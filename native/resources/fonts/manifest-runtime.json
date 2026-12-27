@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "fonttools": "4.69.1",
+  "inputs": {
+    "SourceHanSansCN-Regular.otf": {
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/CN/SourceHanSansCN-Regular.otf",
+      "sha256": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4"
+    },
+    "SourceHanSansTW-Regular.otf": {
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/TW/SourceHanSansTW-Regular.otf",
+      "sha256": "5034bc32aa64bc93ce673fe05752724bb31fc6757c6bc1d23e925052c54fd2ac"
+    },
+    "SourceHanSansJP-Regular.otf": {
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/JP/SourceHanSansJP-Regular.otf",
+      "sha256": "40d1b760d1135539f6b6e0ee2b9f415de6d97576f7676840b06306c7c190c074"
+    },
+    "SourceHanSansKR-Regular.otf": {
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/SubsetOTF/KR/SourceHanSansKR-Regular.otf",
+      "sha256": "d8299926a5284f7461b46fa0617cc05d4f1fce8f034ffff78084225ce8b38071"
+    },
+    "OFL-SourceHanSans.txt": {
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/LICENSE.txt",
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2"
+    },
+    "Tinos-Bold.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/tinos/Tinos-Bold.ttf",
+      "sha256": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b"
+    },
+    "Tinos-Regular.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/tinos/Tinos-Regular.ttf",
+      "sha256": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61"
+    },
+    "OFL-Tinos.txt": {
+      "url": "https://raw.githubusercontent.com/googlefonts/tinos/3b4482a99b80ea5fc75f187b1be3120a3f5905b3/OFL.txt",
+      "sha256": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b"
+    },
+    "NotoSans-VF.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/NotoSans%5Bwdth,wght%5D.ttf",
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d"
+    },
+    "OFL-NotoSans.txt": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans/OFL.txt",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+    },
+    "NotoSansArabic-VF.ttf": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic/NotoSansArabic%5Bwdth,wght%5D.ttf",
+      "sha256": "63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e"
+    },
+    "OFL-NotoSansArabic.txt": {
+      "url": "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic/OFL.txt",
+      "sha256": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96"
+    }
+  },
+  "files": {
+    "GPL-WangLiShu.txt": "db511383a96a22db478ae02390b8ab8ea8c7da44020c8a4fb59b1b2d7bba538e",
+    "manifest-japanese.json": "638f79c6ca08b00ecbeed0206ff599b20b2e8be9ce1f2f0c7b5ba0466d0eb00e",
+    "manifest-mashan.json": "8c5f95e39f0e74c62678f0127296ed1c8188d7e654a3cd7be0d7bf264bd6fe8b",
+    "manifest-serif-sc.json": "8ff74df95654e12d9bc7d569b355deba4909cf89025352855ddb56f855e104bc",
+    "manifest-wang-lisu.json": "9003e08664dc29afd4d5d5bdc97a00dc114de720574588594450c929ed144b37",
+    "manifest-wenkai.json": "fcbba245d1eac76e17d171b2e2e570ae89f1ba12cfdc29ed0910556277757cbc",
+    "manifest-zhuque.json": "f19a7561f83420c3f293d6d4cc4c861bcd21adb03eac8950c2bcf248aded1bb1",
+    "manifest.json": "b7e777f80886d17601218843551d95102b87babb4cdef818004569c595f4edf0",
+    "NanumMyeongjo-Bold.ttf": "bc9ed8e60d93fe6db054b8fb988481b625f2eef8cb2317ad0e9834681b8fe3f3",
+    "OFL-MaShanZheng.txt": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+    "OFL-NanumMyeongjo.txt": "8eb1c1019fe7fe6d0b6e7d7bbbba1d9cbdd969d8c5f26455708f6cfb8a77284c",
+    "OFL-NotoSans.txt": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+    "OFL-NotoSansArabic.txt": "07fc70bfeb985cc1a87a8587d0a0c80bab11c86c9dc3fd95b6f0cb332f983e96",
+    "OFL-SourceHanSans.txt": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2",
+    "OFL-Tinos.txt": "cb3382d4643e8b02c12e322c220a3c76a5020d667e4fd4e7c75e744cca6caa6b",
+    "OFL-WenKai.txt": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+    "OFL-Zhuque.txt": "66cc01ad4df62fca6936431a426104cb32a52ce8da49de9a7d643e02d7659043",
+    "OFL.txt": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "README.md": "9bfddcd28e3d8e023f11c29f255f4b0e064389f253c93f97b3595cc20b8fa257",
+    "RecvxUIArabic-Bold.ttf": "f82a9841a02287a59a8ef263c0fa8355cf49d34e7201ce048880849ab774c9d1",
+    "RecvxUIArabic-Regular.ttf": "a02f2273ef0eecf34a857ebf80616eb16751509455f0d6415e020ad08748285e",
+    "RecvxUIHanWangLiShu-Regular.ttf": "7228e47ce839401829a3cd409c9f1edea6a66c836ba526cc25767b054340c85d",
+    "RecvxUIKaiSC-Regular.ttf": "3d9c01232c27f7199fd5133935e3295ce6c0ad44787c7943ce19aedc3fc586d6",
+    "RecvxUIMaShanZheng-Regular.ttf": "0c96d1c9455a8ce5fca0d161a3fd2e0cb4de418f46acca9d03f2aeb750800662",
+    "RecvxUISans-Bold.ttf": "0173421261a8b7844be4f35fef8f22fca9d6fe97728f9b3df95b77162607bb39",
+    "RecvxUISans-Regular.ttf": "6b9663ef4a6402b422d9da0879feeeab16da52d37f1fd1d733323b2b7a909d84",
+    "RecvxUISerifJP-Regular.otf": "3efda43244f0f0bb214851950f82e91fbae34bfe9cbbd46ebcd16426c4cbe08e",
+    "RecvxUISerifSC-Regular.otf": "3431eda4f8da6f0cd955ad9c41ec81338bfcdcb14fa50ada50e60edd4958b383",
+    "RecvxUIZhuqueFangsong-Regular.ttf": "d5769fdad20b5499e987615d506221e67b6fdba37aa8576017949bf00883fd85",
+    "SourceHanSansCN-Regular.otf": "e2bc8a2e7f37474b774fff8db758681ece40bb6947a90d571bce9dd60671a8e4",
+    "SourceHanSansJP-Regular.otf": "40d1b760d1135539f6b6e0ee2b9f415de6d97576f7676840b06306c7c190c074",
+    "SourceHanSansKR-Regular.otf": "d8299926a5284f7461b46fa0617cc05d4f1fce8f034ffff78084225ce8b38071",
+    "SourceHanSansTW-Regular.otf": "5034bc32aa64bc93ce673fe05752724bb31fc6757c6bc1d23e925052c54fd2ac",
+    "Tinos-Bold.ttf": "393269dbab8899f938db19783eca5eac92eb431f7ae0ab45b8349ca895f1a06b",
+    "Tinos-Regular.ttf": "60a0e8ef0c04dd5dd69ffe91025fa2ae5836cbd35600a82ba031977557e2cb61"
+  }
+}
