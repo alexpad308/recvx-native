@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "purpose": "Explicit restoration of ignored production source inputs; configure/build never download. No pin changes.",
+  "source_groups": [
+    {
+      "name": "recvx-decomp",
+      "root": "deps/sources/recvx-decomp",
+      "repository": "https://github.com/AshfordFamily/recvx-decomp",
+      "commit": "23bc6cb06c1b0e1093eeba0abca566dadec69a64",
+      "files_manifest": "deps/manifests/ps2-source-files.json",
+      "encoding": "identity"
+    },
+    {
+      "name": "recvx-enhanced-port",
+      "root": "deps/sources/recvx-enhanced-port/decomp",
+      "repository": "https://github.com/aikatore/recvx-decomp",
+      "commit": "7ca3b204b4b9c48768f9538f61a8ad3daad4c6b3",
+      "parent_commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+      "files_manifest": "deps/manifests/enhanced-source-files.json",
+      "encoding": "identity",
+      "repository_evidence": "Parent .gitmodules at 3c8f8e9c8229d733ab6f558705ecfbc141c65641 declares https://github.com/aikatore/recvx-decomp.git; its decomp gitlink is 7ca3b204b4b9c48768f9538f61a8ad3daad4c6b3."
+    }
+  ],
+  "extra_files": [
+    {
+      "path": "deps/sources/recvx-enhanced-port/LICENSE",
+      "repository": "https://github.com/aikatore/recvx-enhanced-port",
+      "commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+      "upstream_path": "LICENSE",
+      "sha256": "371e73cc175bdcc635f5ebe23a6d762ed3c5eacfaa7f15f96032d783a4346518",
+      "pin_blob": "26b88602406d8ae7653d03cdb4cac1137cc826ab",
+      "encoding": "identity",
+      "identity_evidence": "parent pinned tree blob"
+    },
+    {
+      "path": "deps/sources/recvx-enhanced-port/THIRD_PARTY_NOTICES.md",
+      "repository": "https://github.com/aikatore/recvx-enhanced-port",
+      "commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+      "upstream_path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "cc8773ffd51d163f09d2f5e5decade84e7612f958e922a0b8c785a8bf7d0d67f",
+      "pin_blob": "f77101186fb1fbc16c5a9336109f54b84ef38ac9",
+      "encoding": "identity",
+      "identity_evidence": "parent pinned tree blob"
+    },
+    {
+      "path": "deps/sources/fidelityfx-fsr1/ffx_a.h",
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "upstream_path": "ffx-fsr/ffx_a.h",
+      "sha256": "f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb",
+      "pin_blob": "d04bff55cbe5f0c77af7a39d6a3452f2744dc6f4",
+      "encoding": "identity",
+      "identity_evidence": "existing pinned FSR receipt SHA-256; Git blob derived from exact bytes"
+    },
+    {
+      "path": "deps/sources/fidelityfx-fsr1/ffx_fsr1.h",
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "upstream_path": "ffx-fsr/ffx_fsr1.h",
+      "sha256": "93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5",
+      "pin_blob": "4e0b3d548553e61eedd384021409f24e3eb74de3",
+      "encoding": "identity",
+      "identity_evidence": "existing pinned FSR receipt SHA-256; Git blob derived from exact bytes"
+    },
+    {
+      "path": "deps/sources/fidelityfx-fsr1/LICENSE.txt",
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "upstream_path": "license.txt",
+      "sha256": "db089274ce766da70f5b7d791029c3486f9f9e27c8c79c652689603d3192e802",
+      "pin_blob": "324cba594d11f918191907676a99deed2fea51d0",
+      "encoding": "identity",
+      "identity_evidence": "existing pinned FSR receipt SHA-256; Git blob derived from exact bytes"
+    }
+  ],
+  "local_receipts": [
+    {
+      "path": "deps/sources/fidelityfx-fsr1/receipt.json",
+      "sha256": "603885365c97bab00e65c2e83ceb7794750871cf85b2009f26702faf4cab2620",
+      "utf8": "{\r\n  \"repository\": \"https://github.com/GPUOpen-Effects/FidelityFX-FSR\",\r\n  \"commit\": \"a21ffb8f6c13233ba336352bdff293894c706575\",\r\n  \"files\": {\r\n    \"ffx-fsr/ffx_a.h\": \"f60e2722fcd13989523b9164d776ab382b3692791767f3bf8bb19967f763f3fb\",\r\n    \"ffx-fsr/ffx_fsr1.h\": \"93c3922362ea7fc99cbcc698ca30c98de4f8c246d1fbb0b09e015ddef38ce3a5\",\r\n    \"license.txt\": \"db089274ce766da70f5b7d791029c3486f9f9e27c8c79c652689603d3192e802\"\r\n  }\r\n}"
+    }
+  ],
+  "byte_policy": "All current source inputs are exact LF blobs; identity only. Review metadata explicitly before adopting a different byte representation."
+}

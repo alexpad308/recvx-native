@@ -1,0 +1,1267 @@
+{
+  "acquisition": "Pinned x64 release assets and SDK files verified against upstream digests or Git blobs. Configure and build stay offline.",
+  "decoder_scope": "Only matching decoder headers/import libraries and avcodec,avformat,avutil,swresample,swscale DLLs. Encoder/ffplay/filter/device binaries and download archives excluded.",
+  "default_backend": "d3d11",
+  "packages": [
+    {
+      "license": "LGPL-3.0-or-later",
+      "receipt": "source/sdk/ffmpeg/recvx-sdk-receipt.json",
+      "root": "source/sdk/ffmpeg",
+      "consumer": "recvx_movie_video",
+      "role": "production decoder SDK and runtime",
+      "files": [
+        {
+          "path": "include/libavcodec/ac3_parser.h",
+          "sha256": "200c6d2e96975196e8ba5f5716223dc9dda999d51578dabce2fca93175a05252",
+          "bytes": 1207
+        },
+        {
+          "path": "include/libavcodec/adts_parser.h",
+          "sha256": "d466583a8dc1260b015e588adbe3abd45f3f8ca0e43722f3088b472e80492a15",
+          "bytes": 1354
+        },
+        {
+          "path": "include/libavcodec/avcodec.h",
+          "sha256": "59217cab982643a99d430660ba3765f7d8d5c78d2819ed9adaee11c25385550f",
+          "bytes": 110960
+        },
+        {
+          "path": "include/libavcodec/avdct.h",
+          "sha256": "c13d581750798e92f6d93e5903fbfdf81ee3a3b56003cbb2683f95d87e84b725",
+          "bytes": 2767
+        },
+        {
+          "path": "include/libavcodec/bsf.h",
+          "sha256": "c6828fd017fad0bcc302c596250d7d75cdf123ed22e8e8648391d620c3be1725",
+          "bytes": 25846
+        },
+        {
+          "path": "include/libavcodec/codec_desc.h",
+          "sha256": "d1fc6e89a3a7e49e61893620e00256d4f00db994764435ebe159b46a3c4326b5",
+          "bytes": 4264
+        },
+        {
+          "path": "include/libavcodec/codec_id.h",
+          "sha256": "fafab42b684cc7b212f407ee4e69397aa96d6a30e6a498f30dd74db9cd41fcb5",
+          "bytes": 18756
+        },
+        {
+          "path": "include/libavcodec/codec_par.h",
+          "sha256": "c33270179f2d44d94a75438923400f6a1c6dacf7b755692e723e3101cbeb65d3",
+          "bytes": 8400
+        },
+        {
+          "path": "include/libavcodec/codec.h",
+          "sha256": "199d906581b4fd6b0076d36b9f27202d373a2694e0eb4e7dc3a97d4fc55e4bef",
+          "bytes": 11922
+        },
+        {
+          "path": "include/libavcodec/d3d11va.h",
+          "sha256": "0a5b324124f3dd67942bac8d8288aba152215fb0ef2dede40d492198e0989346",
+          "bytes": 2610
+        },
+        {
+          "path": "include/libavcodec/defs.h",
+          "sha256": "bcbdde9926db4f3c6ad5dc7da9d66a0a7562e01f10e71cabeca6f5e2612c8628",
+          "bytes": 13981
+        },
+        {
+          "path": "include/libavcodec/dirac.h",
+          "sha256": "09fd1f670422ee61713568abd90fdf371b30e6fe35bc6fb8213f1ad32b45cf56",
+          "bytes": 4126
+        },
+        {
+          "path": "include/libavcodec/dv_profile.h",
+          "sha256": "19f59e0b20ac583de4bfd76d18889d334bf0b6cdf7b5356723a33f3874738466",
+          "bytes": 3694
+        },
+        {
+          "path": "include/libavcodec/dxva2.h",
+          "sha256": "3a603c2cf8bc00d0c9df6cc80a5f0ed091d48d20303713baac1c7e432619f0bb",
+          "bytes": 2128
+        },
+        {
+          "path": "include/libavcodec/exif.h",
+          "sha256": "f3305bce9777fe9bafdb6abf2b90ebdd9c3b17a4149b33002d8c22d1c4d9a6d3",
+          "bytes": 8430
+        },
+        {
+          "path": "include/libavcodec/jni.h",
+          "sha256": "f98405ffb7ba26665cde92daef33bc4371c91aa6c85b522b36864ed289600ebc",
+          "bytes": 2263
+        },
+        {
+          "path": "include/libavcodec/mediacodec.h",
+          "sha256": "95f6af31c31a50432bf448bcbe10b2c317cd3a24f35fce6bc3cecbaf1425a1f2",
+          "bytes": 3742
+        },
+        {
+          "path": "include/libavcodec/packet.h",
+          "sha256": "bd838a64b182d52e6690d594bfa94787017776fac0f1025540a64cd9e9b5d0fa",
+          "bytes": 33047
+        },
+        {
+          "path": "include/libavcodec/qsv.h",
+          "sha256": "e45780237ab0e9ea9ec11aab9f62dfb8b059138f846632ecacdc024db16dfb1b",
+          "bytes": 3844
+        },
+        {
+          "path": "include/libavcodec/smpte_436m.h",
+          "sha256": "6e5a93aad21b7c098fb8ac5d1e4ba469887f8cfce0eb21762b35c2fd1097f2a8",
+          "bytes": 11580
+        },
+        {
+          "path": "include/libavcodec/vdpau.h",
+          "sha256": "014ec822b00aa33305d503ea128c04287e7d1265194fda3a91cc00cd2a763272",
+          "bytes": 4555
+        },
+        {
+          "path": "include/libavcodec/version_major.h",
+          "sha256": "35121ed4ad0c5a4785dd4d80a2de618d2d4381ba6430c1cd9853950ce2325650",
+          "bytes": 1696
+        },
+        {
+          "path": "include/libavcodec/version.h",
+          "sha256": "bedd4afd29fe88d66bbc2d450deb84be163ed2bf17608867893e3fc7b367c09c",
+          "bytes": 1619
+        },
+        {
+          "path": "include/libavcodec/videotoolbox.h",
+          "sha256": "b182be72a4404f99dc761680193f647c47c2a792ab50d975f6d8b75984c6f5b9",
+          "bytes": 2445
+        },
+        {
+          "path": "include/libavcodec/vorbis_parser.h",
+          "sha256": "57077b2e1d28d42636cab0f69e4b92b1ad64ac2eaa2843c270a6afaf308a76ae",
+          "bytes": 2285
+        },
+        {
+          "path": "include/libavformat/avformat.h",
+          "sha256": "862ad366484554ac23e131916083b61daf26cc001d9024a7ae774307b8e45d79",
+          "bytes": 127623
+        },
+        {
+          "path": "include/libavformat/avio.h",
+          "sha256": "a8ac57107c70f3d96e1180eac12dfc0f7e2d7724c72fcd0fc1c793f715b31572",
+          "bytes": 31872
+        },
+        {
+          "path": "include/libavformat/version_major.h",
+          "sha256": "c5fd8bec06a4a5336bbf81cef88e27ed39ef32dda3397fc20b504cd51e05fc4e",
+          "bytes": 2024
+        },
+        {
+          "path": "include/libavformat/version.h",
+          "sha256": "08b64bb52109a07ae3ee1a1dafd12ad336d0a646c23aea075c5024b9437f3b29",
+          "bytes": 1652
+        },
+        {
+          "path": "include/libavutil/adler32.h",
+          "sha256": "f21a861957bf4b1812ed67fdc528890f9cff1bb483facf0f5109e4a51932fe3b",
+          "bytes": 1696
+        },
+        {
+          "path": "include/libavutil/aes_ctr.h",
+          "sha256": "fbbb94888bfab2ea7141e7e1afa5872de099e7ee57baea17632c3d4fdd2cba3f",
+          "bytes": 2443
+        },
+        {
+          "path": "include/libavutil/aes.h",
+          "sha256": "0a86ebeaf9ed33548bf0f92359f7047e521d4d80fe6b0ef1c8ef9505e38b6d28",
+          "bytes": 1912
+        },
+        {
+          "path": "include/libavutil/ambient_viewing_environment.h",
+          "sha256": "00135de08089f8c711bb113588f80575a1d26e86d50b6dac5928a27a0ff9a8c7",
+          "bytes": 2585
+        },
+        {
+          "path": "include/libavutil/attributes.h",
+          "sha256": "041300e50a7e4c97d5ab3ea8c92d3db637e7047c8cb021f64ead2874391ee954",
+          "bytes": 6672
+        },
+        {
+          "path": "include/libavutil/audio_fifo.h",
+          "sha256": "3c513ca46927346c0673cd9db302afe62dbbf976844f36da0307fd10f7f47bfd",
+          "bytes": 5966
+        },
+        {
+          "path": "include/libavutil/avassert.h",
+          "sha256": "986182bd395e6559ec1a20243e540018ac99a64f1cd148f203ab6fbc4878f3ac",
+          "bytes": 4015
+        },
+        {
+          "path": "include/libavutil/avconfig.h",
+          "sha256": "975611ad5eba15212d9e1d5fca9d4fdf0daec6d2269b2fcab8e29af8667164bc",
+          "bytes": 180
+        },
+        {
+          "path": "include/libavutil/avstring.h",
+          "sha256": "630d231013e996b10b2c9aec98c569f8f88dc53a425491d435d868172a53ecb0",
+          "bytes": 14962
+        },
+        {
+          "path": "include/libavutil/avutil.h",
+          "sha256": "01a511d927eaab20cf57076611ff5649bc6089d2d766c4b20c9d11c3da095efd",
+          "bytes": 8702
+        },
+        {
+          "path": "include/libavutil/base64.h",
+          "sha256": "81ac13d23f3744fe85ea2651ce903e201cd55fc63fcdd899d2cfe5560d50ef3d",
+          "bytes": 2285
+        },
+        {
+          "path": "include/libavutil/blowfish.h",
+          "sha256": "b955a63c60c8b3be0203ec6c3973f9084d848cf884fe56cd56088301aeef7992",
+          "bytes": 2394
+        },
+        {
+          "path": "include/libavutil/bprint.h",
+          "sha256": "5e3800d797fb8f67ffa7917420d3710c759afaca6f84b655fb64bf4dfa4650d2",
+          "bytes": 8818
+        },
+        {
+          "path": "include/libavutil/bswap.h",
+          "sha256": "1d985324139f195d3247c3bb59aa7976c074fbaaf85b8b783f88c178c59f48d3",
+          "bytes": 2788
+        },
+        {
+          "path": "include/libavutil/buffer.h",
+          "sha256": "f16742d574216434580573a2b09f56fc5b66b7dda1960d4f02ba59e3269ba548",
+          "bytes": 11998
+        },
+        {
+          "path": "include/libavutil/camellia.h",
+          "sha256": "1db30753e71c73f1937e807850069e8215cdf37a1bc3ff89d3a6370a719c1fde",
+          "bytes": 2139
+        },
+        {
+          "path": "include/libavutil/cast5.h",
+          "sha256": "05b2e13aecaa0adbb470081a689f45baffb8e03a71997c31f37a22ea4e383a60",
+          "bytes": 2561
+        },
+        {
+          "path": "include/libavutil/channel_layout.h",
+          "sha256": "eeebd67b523a7fd9bc22cf21d94e03efbf775a1b84350dddfdf45fc617fc50fc",
+          "bytes": 35181
+        },
+        {
+          "path": "include/libavutil/common.h",
+          "sha256": "08f14cf0ea3fede141d3790b30df2ed6edfc5dd81eb3c8181c3a33c314c46bbb",
+          "bytes": 17359
+        },
+        {
+          "path": "include/libavutil/container_fifo.h",
+          "sha256": "d8bbe3f1f4dfcdcd56f40618961736ff3bc34fafd81f52ac6c993c91ef43916a",
+          "bytes": 4855
+        },
+        {
+          "path": "include/libavutil/cpu.h",
+          "sha256": "cedc1c7fd533160b039d2b87f85e3164dbb5282b50504651b1b232908fb7b147",
+          "bytes": 6899
+        },
+        {
+          "path": "include/libavutil/crc.h",
+          "sha256": "5728cf65705a46723ea28b4f6c8361aad82b76a90e859943efe8af0edb79ec86",
+          "bytes": 3259
+        },
+        {
+          "path": "include/libavutil/csp.h",
+          "sha256": "2760b91454642f77f88339f39b614da987c806b30ea54b6f6eddb1a7ac3a738e",
+          "bytes": 7304
+        },
+        {
+          "path": "include/libavutil/des.h",
+          "sha256": "15ebdda1af65d91c4607a3444c5f749d5e9757ff5d7f4b04213b3194603f74d9",
+          "bytes": 2514
+        },
+        {
+          "path": "include/libavutil/detection_bbox.h",
+          "sha256": "8f5817d77af243a52e905947aa5ae73c218d68dba909040b2f63bd2ca6f93922",
+          "bytes": 3524
+        },
+        {
+          "path": "include/libavutil/dict.h",
+          "sha256": "b8b7abebb6e5ab5ffa70b8463df52c96d4e774aa2d5574bebbc02f6031e62ad8",
+          "bytes": 9521
+        },
+        {
+          "path": "include/libavutil/display.h",
+          "sha256": "b9c78c80aa9331b945802b6bcd1db4ecc9ec4f9fad41993cc82b880c0dec2576",
+          "bytes": 3472
+        },
+        {
+          "path": "include/libavutil/dovi_meta.h",
+          "sha256": "e0ca4be00b203f35ceff50b53c92f448450c823eb24df7f01db0cd0d6c9077cb",
+          "bytes": 12730
+        },
+        {
+          "path": "include/libavutil/downmix_info.h",
+          "sha256": "4ccc043482cf1cf2c209242e709aab5fe3df54f750393f4a31f7c6a7c9849883",
+          "bytes": 5373
+        },
+        {
+          "path": "include/libavutil/encryption_info.h",
+          "sha256": "782fcd91eee6cce50eb6336d6311c4c113a38f1d8f21e6cc1eb616cb1cac653b",
+          "bytes": 7878
+        },
+        {
+          "path": "include/libavutil/error.h",
+          "sha256": "bcf4f7e69c7e0d658ad6e81611810f7cf1f0b8334ebe948d27e518c459e4104c",
+          "bytes": 5555
+        },
+        {
+          "path": "include/libavutil/eval.h",
+          "sha256": "68efeaa9b6600ec47dae9031d1f0869818c88083b24fb133de3c2cf73f8adf1f",
+          "bytes": 6600
+        },
+        {
+          "path": "include/libavutil/executor.h",
+          "sha256": "db578edacd55adbb7be49ff6662777f3ddb84f530e0ad7d7cd8e0c18f0aae878",
+          "bytes": 1924
+        },
+        {
+          "path": "include/libavutil/ffversion.h",
+          "sha256": "1421b282bd0b0ba68f5eacf60ad3bac1249ae1326aa7ee86cffa4f904fc070c2",
+          "bytes": 207
+        },
+        {
+          "path": "include/libavutil/fifo.h",
+          "sha256": "9d6e9a6db887d32ee3f4bdafab68869d00f9d89590e33718922c37067eb7f5fe",
+          "bytes": 8487
+        },
+        {
+          "path": "include/libavutil/file.h",
+          "sha256": "aa3decafcf549592b6020a58d15165cdcbfef47ff6c513f3ef30bef8cb832bcd",
+          "bytes": 3416
+        },
+        {
+          "path": "include/libavutil/film_grain_params.h",
+          "sha256": "414d2755769a6993d0c3f4b5a7e92e22a558675f0c49b44df3afc876473e825c",
+          "bytes": 9190
+        },
+        {
+          "path": "include/libavutil/frame.h",
+          "sha256": "4d2999686293f452f04f193732e65436c090d57a3bcf6712508dbbc56bbb5341",
+          "bytes": 44367
+        },
+        {
+          "path": "include/libavutil/hash.h",
+          "sha256": "b0896571267220736679eea28c454783795a02a0f1aef008ebe7c40489a75fdd",
+          "bytes": 8457
+        },
+        {
+          "path": "include/libavutil/hdr_dynamic_metadata.h",
+          "sha256": "1db2511ab2e373eeea1d3396dacdfb9921ecac7c842e53c4ba59d05e1a01b90e",
+          "bytes": 18538
+        },
+        {
+          "path": "include/libavutil/hdr_dynamic_vivid_metadata.h",
+          "sha256": "91580e9f4eb39ef296365aa756ef48a170b57c07b288be4bb10affd98ede83f2",
+          "bytes": 8427
+        },
+        {
+          "path": "include/libavutil/hmac.h",
+          "sha256": "d14d625a897d6bba0668acdf33dc597bb0050237c5c1a5f7e568fe36822782e7",
+          "bytes": 2865
+        },
+        {
+          "path": "include/libavutil/hwcontext_amf.h",
+          "sha256": "1d0a9157bf9ac429b2746ffd308c09b19e486784700d64b270dae3bc2b9548ee",
+          "bytes": 2292
+        },
+        {
+          "path": "include/libavutil/hwcontext_cuda.h",
+          "sha256": "a1c0baf49f0b02f299938e5fd66d3462c25e3cc8b0ca72ffc550e4fa849a76f1",
+          "bytes": 4025
+        },
+        {
+          "path": "include/libavutil/hwcontext_d3d11va.h",
+          "sha256": "957a72ccf18757fc9034e8d4bf7ef78a9c9ea3500af69de097d9a2826c30226a",
+          "bytes": 7653
+        },
+        {
+          "path": "include/libavutil/hwcontext_d3d12va.h",
+          "sha256": "62c67ab00795c6a521801d3ac32e9e09180982958130d3737a48f38d2db9d75b",
+          "bytes": 6201
+        },
+        {
+          "path": "include/libavutil/hwcontext_drm.h",
+          "sha256": "b598f37f40cf1342f923c0b97784a6f2830b543868eccee046375e096fbd5f24",
+          "bytes": 4673
+        },
+        {
+          "path": "include/libavutil/hwcontext_dxva2.h",
+          "sha256": "73a0333b65e99675834dcb1b63a5e9339638ccc619f1a2fcba85cdd0e179ade0",
+          "bytes": 2411
+        },
+        {
+          "path": "include/libavutil/hwcontext_mediacodec.h",
+          "sha256": "8c602859ebca906ba6e43ea548ff28821cf2886b4500b2be1deaaf2d552496d4",
+          "bytes": 1988
+        },
+        {
+          "path": "include/libavutil/hwcontext_oh.h",
+          "sha256": "62df338901602b1ac41b8a61fb26b2179de39662e78f3e2b87b6464c53895ddc",
+          "bytes": 1098
+        },
+        {
+          "path": "include/libavutil/hwcontext_opencl.h",
+          "sha256": "c6e9ec709d824a24928e1dd9e5f80411b008657402320d6e02d149df83dc6c3c",
+          "bytes": 3098
+        },
+        {
+          "path": "include/libavutil/hwcontext_qsv.h",
+          "sha256": "735168cd07100f41000e2cb4121786dcbd7d54fc12585b4682faae28f883d653",
+          "bytes": 2515
+        },
+        {
+          "path": "include/libavutil/hwcontext_vaapi.h",
+          "sha256": "5a63f50d3f1972b63038f03e005d53d8e666f119d8015f07038312c713aaf0f1",
+          "bytes": 3784
+        },
+        {
+          "path": "include/libavutil/hwcontext_vdpau.h",
+          "sha256": "6c96373d9e5deb2c500004f3f55ee1d2cea0f76cdfaeabaf5a3ad3e4938e8252",
+          "bytes": 1360
+        },
+        {
+          "path": "include/libavutil/hwcontext_videotoolbox.h",
+          "sha256": "a14d10459d3566a87db7ae5f90952605bd96eebe46b65340b5e71267dff02eee",
+          "bytes": 4745
+        },
+        {
+          "path": "include/libavutil/hwcontext_vulkan.h",
+          "sha256": "aeb211e2a4c97eac7fd2ff8908e57b075dc2a125f66a2fe47e770c8cf7cc2634",
+          "bytes": 11870
+        },
+        {
+          "path": "include/libavutil/hwcontext.h",
+          "sha256": "4059e33d50586f0d68f8bffb768526881c29072cd13194830639d489eee2ab76",
+          "bytes": 24790
+        },
+        {
+          "path": "include/libavutil/iamf.h",
+          "sha256": "c085745f71262d01c47f7c4eadbfd624cfd192056a87e4a83a9224e868c789ce",
+          "bytes": 21603
+        },
+        {
+          "path": "include/libavutil/imgutils.h",
+          "sha256": "8e0055fd86fb10b7c9e435e9375736b6db201cb9930a38fb4ff1e1a1da8e0cff",
+          "bytes": 16326
+        },
+        {
+          "path": "include/libavutil/intfloat.h",
+          "sha256": "3a29e4eebc8c269cfd867b96de91d8231773d392c12a8820e46eaba96d2b4ca1",
+          "bytes": 1726
+        },
+        {
+          "path": "include/libavutil/intreadwrite.h",
+          "sha256": "6e9c404e70f71a02208af81910434e47c501cbe1b0a80116e731cb673f98c734",
+          "bytes": 19426
+        },
+        {
+          "path": "include/libavutil/lfg.h",
+          "sha256": "6f094721480df57814cad6e6ce0f3f81867ffec24c58ee4d3e1800ec3484a061",
+          "bytes": 2542
+        },
+        {
+          "path": "include/libavutil/log.h",
+          "sha256": "b8ef46be6210baadb3ad61eb72ee48e7dd7d6be39c17c3a8bbc8c81ba9e26110",
+          "bytes": 14088
+        },
+        {
+          "path": "include/libavutil/lzo.h",
+          "sha256": "61e89928dee9d83030adececac06aa6c1ae2aada06c5682fde52c52015c53556",
+          "bytes": 2048
+        },
+        {
+          "path": "include/libavutil/macros.h",
+          "sha256": "b63b3a268b096f0eed1e91b821714cff334e5dc5bb34365148704393ae15321e",
+          "bytes": 2304
+        },
+        {
+          "path": "include/libavutil/mastering_display_metadata.h",
+          "sha256": "dbb1584931d4d8ff7d7a868b519097b6d92f0426d781543987cb784f80ba973a",
+          "bytes": 4284
+        },
+        {
+          "path": "include/libavutil/mathematics.h",
+          "sha256": "e85c71fb77b0fe7823a88db904982e2a9b953e806ced0714fe6cc6b8a0951469",
+          "bytes": 9565
+        },
+        {
+          "path": "include/libavutil/md5.h",
+          "sha256": "5b42de1758d289f78b4d20c47686f443e4ea8a5a6411c0deb357f709d2ef34d7",
+          "bytes": 2092
+        },
+        {
+          "path": "include/libavutil/mem.h",
+          "sha256": "43e82d29d562a040499c993b92d9da628cda1412bb55f14303a4235ea89999d5",
+          "bytes": 20521
+        },
+        {
+          "path": "include/libavutil/motion_vector.h",
+          "sha256": "dc0b0a15a638c8b91df95a418c5951ee5e787d518f22b6e3d70094922536e8bb",
+          "bytes": 1770
+        },
+        {
+          "path": "include/libavutil/murmur3.h",
+          "sha256": "649258a51c4737fa19a025a489e2ac9e9b06a96eafa802f2765178c684382887",
+          "bytes": 3507
+        },
+        {
+          "path": "include/libavutil/opt.h",
+          "sha256": "694fc643ac5a4fa366a9ae4f729cee0ef517eab2b1280611490c2ab3668b13f9",
+          "bytes": 46402
+        },
+        {
+          "path": "include/libavutil/parseutils.h",
+          "sha256": "184fac0d913eb0ada20d74227b60b7a1088a760c92db1edb48310da1689fee49",
+          "bytes": 7925
+        },
+        {
+          "path": "include/libavutil/pixdesc.h",
+          "sha256": "4dc17f708daedb294fd3aa7ec1940f4b9a504518b4d4813be83db605ac13494d",
+          "bytes": 16432
+        },
+        {
+          "path": "include/libavutil/pixelutils.h",
+          "sha256": "339cd6ffb6460d06401801c5dfb91ca66b9bdc028e1acc9ff4a0f447cfd3785c",
+          "bytes": 2051
+        },
+        {
+          "path": "include/libavutil/pixfmt.h",
+          "sha256": "cdc22010c923bd14584718e33a15f276ed8a210191bbf5a0056c360bfa26683d",
+          "bytes": 48517
+        },
+        {
+          "path": "include/libavutil/random_seed.h",
+          "sha256": "4490fd79919aadb18f765caac0c210d22cafa4d63cddcf9275e6f5bf66e2fdea",
+          "bytes": 1889
+        },
+        {
+          "path": "include/libavutil/rational.h",
+          "sha256": "f4fb850924b414f9ca35579df4e50d6f406734eb9735bbfbf388ae22ec5a0a9c",
+          "bytes": 6287
+        },
+        {
+          "path": "include/libavutil/rc4.h",
+          "sha256": "61b69b7bc0183b17e5d6e4a56e991fa2452bb97c0d4512c4b0d70b69656ee305",
+          "bytes": 2004
+        },
+        {
+          "path": "include/libavutil/refstruct.h",
+          "sha256": "8e7be80109d14fce52e3de7a30932efea283abe963ccdd755787e219a4699b19",
+          "bytes": 12172
+        },
+        {
+          "path": "include/libavutil/replaygain.h",
+          "sha256": "4ec82edbdc4e5493fba3cae6a27566f0f15d1399ccf16e25073ffd50ba8187ea",
+          "bytes": 1607
+        },
+        {
+          "path": "include/libavutil/ripemd.h",
+          "sha256": "df9ef8c29ee31e5bd8ea299b03d51bd25fe937583793a994db53d1df2b316620",
+          "bytes": 2158
+        },
+        {
+          "path": "include/libavutil/samplefmt.h",
+          "sha256": "02b96f08ae94b165b740f034764ffbb6e25d065bd73e59c3fde3d5400490fbd5",
+          "bytes": 10562
+        },
+        {
+          "path": "include/libavutil/sha.h",
+          "sha256": "91280db6995b1b99b9e5aad0aa211a3177dc4d2841da2fea097f54964b7891fd",
+          "bytes": 2368
+        },
+        {
+          "path": "include/libavutil/sha512.h",
+          "sha256": "da265152798b221706d7fe95293a0e8cd18fa2b5087bf32504a8120f10e7658f",
+          "bytes": 2413
+        },
+        {
+          "path": "include/libavutil/spherical.h",
+          "sha256": "ab945689e58b593157d8532f315c8fb8674fb4c9f4ac96c1106a5aa62be8889d",
+          "bytes": 8607
+        },
+        {
+          "path": "include/libavutil/stereo3d.h",
+          "sha256": "32cc28caac01b5bf18ae016af4b0ffffbe40feb77e96cb434d723954a83b776a",
+          "bytes": 7446
+        },
+        {
+          "path": "include/libavutil/tdrdi.h",
+          "sha256": "9b7ac5326cadef9f3956470e22cdb9ba751c0da90b39f9df4562bffc8e4115a3",
+          "bytes": 5280
+        },
+        {
+          "path": "include/libavutil/tea.h",
+          "sha256": "3c1e93c566630bb4eeedad3ef3c8719bd6050081ac1c764b1fde81aba4969076",
+          "bytes": 2035
+        },
+        {
+          "path": "include/libavutil/threadmessage.h",
+          "sha256": "9bb242d7adc48662b947726843108aff7c34547d7a4a0d0e6f58f54a00fc4c9f",
+          "bytes": 3910
+        },
+        {
+          "path": "include/libavutil/time.h",
+          "sha256": "40e11fa242e0585996753affb054443e78be25919b7c3063042d0aaff1656760",
+          "bytes": 1800
+        },
+        {
+          "path": "include/libavutil/timecode.h",
+          "sha256": "20936b639afa89e7a356bd5f5317b33745b1f4c3d467486ad043cb9b5d51527a",
+          "bytes": 7843
+        },
+        {
+          "path": "include/libavutil/timestamp.h",
+          "sha256": "dfd2e2071577f04ddc3cae200abd96ba0fb7d38f53359025af319d4b902f1947",
+          "bytes": 2726
+        },
+        {
+          "path": "include/libavutil/tree.h",
+          "sha256": "2f8e906917612a05c138036dea7ed9f8faee5899413a523fdad4eb51711bc1e5",
+          "bytes": 5408
+        },
+        {
+          "path": "include/libavutil/twofish.h",
+          "sha256": "b71714336821e1c606b65620ba4b1ea47e431666be41f3174facbc51047fd814",
+          "bytes": 2245
+        },
+        {
+          "path": "include/libavutil/tx.h",
+          "sha256": "a1c5c309f493cc22f4637e67696581be676cd33fdcaa0661a01f5bb4345c900a",
+          "bytes": 7141
+        },
+        {
+          "path": "include/libavutil/uuid.h",
+          "sha256": "e669ce76a6b987e189b4d7ff62d0fd9ad6e334fa4967076cc6d912976574b646",
+          "bytes": 4895
+        },
+        {
+          "path": "include/libavutil/version.h",
+          "sha256": "dd1468be9a51ff2c3ea0dcb3517a1c5b6174309e12f1f1a20724f8f0e98183e9",
+          "bytes": 4195
+        },
+        {
+          "path": "include/libavutil/video_enc_params.h",
+          "sha256": "f287486c4f828f82e579f93ea98fccb98749129544f660decfa56da6f818fd57",
+          "bytes": 5991
+        },
+        {
+          "path": "include/libavutil/video_hint.h",
+          "sha256": "7ae7b1e152aa7daf0ae55e29b1ed673039678d62d3f7a11d9c9443cfc8236997",
+          "bytes": 3585
+        },
+        {
+          "path": "include/libavutil/xtea.h",
+          "sha256": "2eb91f780cc4ad86095e4ebbce453475d40f4e9b8737d52bdf20a068dfafcdf0",
+          "bytes": 2834
+        },
+        {
+          "path": "include/libswresample/swresample.h",
+          "sha256": "9745684d3c9e14ee14b4eaf1c87c8bf089b055c927343a7239483f13c778639e",
+          "bytes": 22476
+        },
+        {
+          "path": "include/libswresample/version_major.h",
+          "sha256": "c730cced7041664f716e82872850329b59fa965f1c93044ce37593bd14a59c40",
+          "bytes": 1015
+        },
+        {
+          "path": "include/libswresample/version.h",
+          "sha256": "bd35e01d5dc2528f1129837b4c7b37f743caaf7ce555581cc9724b28ec1aba25",
+          "bytes": 1707
+        },
+        {
+          "path": "include/libswscale/swscale.h",
+          "sha256": "3c3c7c2aec2494f4881e8fed8baf01ef0db8c08e7c01a3300946ea3bb102a162",
+          "bytes": 28916
+        },
+        {
+          "path": "include/libswscale/version_major.h",
+          "sha256": "b5981c7a57dda91c1b58aa9df212dd0214091f9d87448f2d86dac07f0ea17549",
+          "bytes": 1176
+        },
+        {
+          "path": "include/libswscale/version.h",
+          "sha256": "496d45a01d7c3694f31fec61ddaf3093f1b33c31817887ebaa36f698d222b112",
+          "bytes": 1589
+        },
+        {
+          "path": "lib/avcodec.lib",
+          "sha256": "a1b020c159d34ca7b1434a37c88a6466af96c875d11d8f76e0bb73ebf1505cf0",
+          "bytes": 160438
+        },
+        {
+          "path": "lib/avformat.lib",
+          "sha256": "5bb03a5321f0139c0ff9924764debc354b569fdfddb06d97d74990d4322aa421",
+          "bytes": 127640
+        },
+        {
+          "path": "lib/avutil.lib",
+          "sha256": "652b9047acf0879490845d8d37fb0ae3e2dee118edeb8c854096366e52f9856d",
+          "bytes": 518820
+        },
+        {
+          "path": "lib/swresample.lib",
+          "sha256": "bf4de1cdb68dae9e4a311865360da651a881d42da8a4f0905c727b56fefe1635",
+          "bytes": 19876
+        },
+        {
+          "path": "lib/swscale.lib",
+          "sha256": "90898c5e08a78f59919c2ae7b1442621814930942054b946f92d61978f0171bc",
+          "bytes": 33288
+        },
+        {
+          "path": "lib/pkgconfig/libavcodec.pc",
+          "sha256": "61ce42d8912e92ac41eb63435e267ad90967b8a881f1f53eefcc05d9be178ca2",
+          "bytes": 312
+        },
+        {
+          "path": "lib/pkgconfig/libavformat.pc",
+          "sha256": "d9bab224ba77a3b721d8b46e0de714e9c60c599fc5834382431b40ffe5c51b06",
+          "bytes": 350
+        },
+        {
+          "path": "lib/pkgconfig/libavutil.pc",
+          "sha256": "6a16a86e1e25335ec185be9ec4e8b767adea00bbd3f3f513dd409f3117b6e4ad",
+          "bytes": 264
+        },
+        {
+          "path": "lib/pkgconfig/libswresample.pc",
+          "sha256": "17a3f934b03fd8919c0d22ad35787b49f94d172856df04b72fea4545602ef341",
+          "bytes": 301
+        },
+        {
+          "path": "lib/pkgconfig/libswscale.pc",
+          "sha256": "be2a45d858cd0ee6448ab49ffffb90764d87599f2ae772d30bca8a3476cc55d5",
+          "bytes": 295
+        },
+        {
+          "path": "LICENSE.txt",
+          "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+          "bytes": 7651
+        },
+        {
+          "path": "recvx-sdk-receipt.json",
+          "sha256": "32fa4590e7649a4ddc983e6e05584f3ab4f5eae15da4159918d37716abb8641a",
+          "bytes": 800
+        },
+        {
+          "path": "bin/avcodec-63.dll",
+          "sha256": "f512a4aa7ed98b47c01a2d9336384380af0d9fcca53005093949823596c0c2a1",
+          "bytes": 95281664
+        },
+        {
+          "path": "bin/avformat-63.dll",
+          "sha256": "2d652b572413d38c751108471fdcf21cd13fd00b8945dda1233dd67097bf7776",
+          "bytes": 22988800
+        },
+        {
+          "path": "bin/avutil-61.dll",
+          "sha256": "8601818267ba6efc4789861a992a71358a530845dbce4098c972c445057b3a81",
+          "bytes": 3055616
+        },
+        {
+          "path": "bin/swresample-7.dll",
+          "sha256": "1d856c306b723847b954d4e7ce21a4c5a19de5e5859f0bea5264db71a94642d6",
+          "bytes": 754688
+        },
+        {
+          "path": "bin/swscale-10.dll",
+          "sha256": "17f6d8f038c706e5aa3e29277aff0117535afaef039ddc9e50cc7ee14048d20a",
+          "bytes": 2422784
+        },
+        {
+          "path": "include/libavutil/gain_map.h",
+          "sha256": "19ad3f23367c3d3a8dc442f9e271e21022759d9b3d16a6043076ce4b5ce08b71",
+          "bytes": 4771
+        },
+        {
+          "path": "include/libavutil/raw_color_params.h",
+          "sha256": "8eb1427c61d5b0de5eec9939a1503c03d95ba19676f71d31361710212fa9d306",
+          "bytes": 5621
+        },
+        {
+          "path": "lib/avcodec-63.def",
+          "sha256": "acecf01cacc9b5684a3c5c6f182c8434d7308b641d302b1a0cc05838297f5021",
+          "bytes": 5306
+        },
+        {
+          "path": "lib/avformat-63.def",
+          "sha256": "fcf994a59d5de475d95ff7745b54301088e95edbfd44ed31a4f65498f1dd4b80",
+          "bytes": 3646
+        },
+        {
+          "path": "lib/avutil-61.def",
+          "sha256": "23fb122dfbea88ad14e80cac7f1c31fd38384a2bb7ab449715bc740f4ffd9e27",
+          "bytes": 15939
+        },
+        {
+          "path": "lib/swresample-7.def",
+          "sha256": "f9218bbdf6a09284adae3ef14e4b481a7a405d5a57de39907a6e803950114677",
+          "bytes": 475
+        },
+        {
+          "path": "lib/swscale-10.def",
+          "sha256": "f99d273291bd67ecf4959e28cacad0b2d1ce67a4f6d318954cb389a1959bd8a1",
+          "bytes": 911
+        }
+      ],
+      "name": "ffmpeg",
+      "distribution_note": "Matching LGPL shared decoder SDK retained for local build/run; the original receipt does not claim a redistribution package.",
+      "source": {
+        "download_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-21-12-44/ffmpeg-n9.1-55-g7b14643730-win64-lgpl-shared-9.1.zip",
+        "asset_name": "ffmpeg-n9.1-55-g7b14643730-win64-lgpl-shared-9.1.zip",
+        "asset_bytes": 82925700,
+        "sha256": "2548ba6b3132c69404559e20d460574980bf0e8bc6b243392df4d4bfebb717f0",
+        "libraries": {
+          "avcodec": "63.24.100",
+          "avformat": "63.16.100",
+          "avutil": "61.19.100",
+          "swresample": "7.6.100",
+          "swscale": "10.5.100"
+        },
+        "recovery_note": "Pinned dated release. Use the matching headers, import libraries and DLLs together.",
+        "repository": "https://github.com/FFmpeg-Builds/FFmpeg-Builds",
+        "version": "n9.1-55-g7b14643730",
+        "recovery_manifest": "deps/manifests/movie_ffmpeg_recovery.json"
+      },
+      "platform": "windows-x64",
+      "license_path": "source/sdk/ffmpeg/LICENSE.txt",
+      "restoration": "Explicit restoration only; configure/build do not fetch. Verify registered per-file hashes before use."
+    },
+    {
+      "license": "See package LICENSE",
+      "receipt": "source/sdk/dxvk/recvx-dxvk-receipt.json",
+      "root": "source/sdk/dxvk",
+      "consumer": "recvx_quad / vulkan option",
+      "role": "existing optional renderer runtime",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a5cb1a6ded7d2d7e92d550ba28edd21be2d1d4044662b399887351023e30ce64",
+          "bytes": 1074
+        },
+        {
+          "path": "recvx-dxvk-receipt.json",
+          "sha256": "c2d4fbf7abf7477539eb1660fea14e09db0c1e71cf38336ea6ba15f526af9983",
+          "bytes": 1086
+        },
+        {
+          "path": "rv11.dll",
+          "sha256": "c9b2136c759d50899252b8313b107e0483f09587219284301be6d328f6d79729",
+          "bytes": 7671808
+        },
+        {
+          "path": "rvgi.dll",
+          "sha256": "eeada6e931a810333c8888dc7eea7195c7ed735ec8f7cebbbbb9ff6eac26e401",
+          "bytes": 5640192
+        }
+      ],
+      "name": "dxvk",
+      "source": {
+        "repository": "https://github.com/doitsujin/dxvk",
+        "version": "3.2.1",
+        "commit": "83247ae03db742faee609d31619a86dcdbfe0a3e",
+        "url": "https://github.com/doitsujin/dxvk/releases/download/v3.2.1/dxvk-3.2.1.tar.gz",
+        "sha256": "18798917339c189a6b310f7f72a52fb85bbffc3b2c947b7934b5d271e522405c",
+        "modification": "d3d11 PE import dxgi.dll -> rvgi.dll; DLL filenames rv11/rvgi; no code changes"
+      },
+      "platform": "windows-x64",
+      "license_path": "source/sdk/dxvk/LICENSE",
+      "restoration": "Explicit restoration only; configure/build do not fetch. Verify registered per-file hashes before use."
+    },
+    {
+      "license": "See package LICENSE.txt",
+      "receipt": "source/sdk/nvidia-dlss/recvx-sdk-receipt.json",
+      "root": "source/sdk/nvidia-dlss",
+      "consumer": "recvx_quad / DLSS option",
+      "role": "existing optional renderer SDK",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0",
+          "bytes": 26620
+        },
+        {
+          "path": "recvx-sdk-receipt.json",
+          "sha256": "abf0b104765665d3ca63edf54a8b7be0a875bf7ea58a923b54e7fbba34b79bb5",
+          "bytes": 3081
+        },
+        {
+          "path": "include/nvsdk_ngx_defs_dlssd.h",
+          "sha256": "2e97fe1595b1334f71b51724f2cb67496e8c296a7a2eec5606da53055882e716",
+          "bytes": 14693
+        },
+        {
+          "path": "include/nvsdk_ngx_defs_dlssg.h",
+          "sha256": "c29765ab9e0125f9d724ae9811cc2abe03738d17486ec8eee80d78a1504549e1",
+          "bytes": 23208
+        },
+        {
+          "path": "include/nvsdk_ngx_defs_vk.h",
+          "sha256": "0a24d0861ace7d6b9362a67b7f08bea1b33ea123c5ce730b19133de8a891d031",
+          "bytes": 3196
+        },
+        {
+          "path": "include/nvsdk_ngx_defs.h",
+          "sha256": "ea23f33497cd274860d1c25a97644fce807dcb0037c594547203343103fad03e",
+          "bytes": 44313
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_cuda.h",
+          "sha256": "f2851a76107bdf4fbcb7b261f3c35573c312d8ecb4bc18fb02d9e2cec7705042",
+          "bytes": 3593
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_d3d.h",
+          "sha256": "ec75224f36ed6580baaf250fa83620405ad81a1d98c2c436654a0c9cf6a6b8ba",
+          "bytes": 31976
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssd_cuda.h",
+          "sha256": "7e35cde214d905346a487b9a28c05d35e1c55b480e237fe3de69580a7e332730",
+          "bytes": 29175
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssd_d3d.h",
+          "sha256": "6df9d02c6f47feee3afc8d12340a9f554a7ddce4ddacb1b6a13a42b26c2c6293",
+          "bytes": 72668
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssd_vk.h",
+          "sha256": "11df8fbda532a97fe867c8ef2b40058b49b7898183710f3468e55b1eedb8f40b",
+          "bytes": 38337
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssd.h",
+          "sha256": "a25fdda925b479dfe869593aeba311ef08793da54e0391f2fe2fe756cbef5532",
+          "bytes": 732
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssg_d3d.h",
+          "sha256": "6335ebcb95de39a361e87fe0257d6ce0723e5d8deaa15db3b35afacf2b3f4220",
+          "bytes": 17445
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssg_vk.h",
+          "sha256": "b371d90b9f4372b9a415e68a0afbdc2f31b7b552e219a9637d848749bc965316",
+          "bytes": 17077
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_dlssg.h",
+          "sha256": "6881d21419c40c78ec948b326902ece09fc112b0223144d51c4905f3fced7a1f",
+          "bytes": 732
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers_vk.h",
+          "sha256": "c192bff72138f12f770db48e12c1d8f712dfc81ea0e8e055ebb27d8dd1b31623",
+          "bytes": 19720
+        },
+        {
+          "path": "include/nvsdk_ngx_helpers.h",
+          "sha256": "5bcbadfe7478b802cf6d3aca4dc5ddd7d0889b99726e69c63f9e9bd555f44471",
+          "bytes": 5317
+        },
+        {
+          "path": "include/nvsdk_ngx_loader.h",
+          "sha256": "abdf5f66a692620538357d29fdf78e3e2a677ee8140b7a638962ecb766585e75",
+          "bytes": 13252
+        },
+        {
+          "path": "include/nvsdk_ngx_params_dlssd.h",
+          "sha256": "d41e3ba8f1d72583b55273092c99bf426dc4a0d46de827229e25d5b1325a370e",
+          "bytes": 1199
+        },
+        {
+          "path": "include/nvsdk_ngx_params_dlssg.h",
+          "sha256": "c24fa5aa68ffa2808c828b75cfa32843f1606f80a145f84055ac450d7e6c74ad",
+          "bytes": 6137
+        },
+        {
+          "path": "include/nvsdk_ngx_params.h",
+          "sha256": "943bc8cc5cdae03b6303016fbad3183636f2335ae27a2d18776798c3b4efabbc",
+          "bytes": 7744
+        },
+        {
+          "path": "include/nvsdk_ngx_standalone_common.h",
+          "sha256": "38413c3338b0aea0202c07da95d426bfee7080a42913823fa2d9dd585b087b53",
+          "bytes": 12985
+        },
+        {
+          "path": "include/nvsdk_ngx_standalone_cuda.h",
+          "sha256": "b23436ed5040051ac8e81554c9af080f2463c941435bbc3b82222e5431a09499",
+          "bytes": 10906
+        },
+        {
+          "path": "include/nvsdk_ngx_vk.h",
+          "sha256": "2d364ce7132881eb669e9498fd570d74cba563b1fbebc82c235f8e1ad2dd8b6d",
+          "bytes": 38382
+        },
+        {
+          "path": "include/nvsdk_ngx.h",
+          "sha256": "dc38e7467cf415379c9d12ae1b6e4a494c453ed92720fb53e92aecb523e7b848",
+          "bytes": 40289
+        },
+        {
+          "path": "lib/Windows_x86_64/rel/nvngx_dlss.dll",
+          "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e",
+          "bytes": 58956912
+        },
+        {
+          "path": "lib/Windows_x86_64/x64/nvsdk_ngx_d_dbg.lib",
+          "sha256": "3f804d50b0323baa2c4976c4c94e2454c4a3f9c6c04e7d1f2302392d5add0009",
+          "bytes": 4266536
+        },
+        {
+          "path": "lib/Windows_x86_64/x64/nvsdk_ngx_d.lib",
+          "sha256": "bc43df9ec032004fde681d3e3afd01cde239e03a0125b822e88674c84287f99c",
+          "bytes": 4090658
+        }
+      ],
+      "name": "nvidia-dlss",
+      "source": {
+        "repository": "https://github.com/NVIDIA/DLSS",
+        "commit": "9981c6350dc58c0ce21f024fd65e31e851c31689",
+        "tag": "v310.9.16"
+      },
+      "platform": "windows-x64",
+      "license_path": "source/sdk/nvidia-dlss/LICENSE.txt",
+      "restoration": "Explicit restoration only; configure/build do not fetch. Verify registered per-file hashes before use."
+    },
+    {
+      "license": "See package LICENSE.txt",
+      "receipt": "source/sdk/intel-xess/recvx-sdk-receipt.json",
+      "root": "source/sdk/intel-xess",
+      "consumer": "recvx_quad / XeSS option",
+      "role": "existing optional renderer SDK",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "784be42c39a4a4d03cf85d88e15e59d75828fca773ce45b8dbfffbd7eaf208df",
+          "bytes": 4194
+        },
+        {
+          "path": "recvx-sdk-receipt.json",
+          "sha256": "bd93e4c4524c0388e8527be7dbb59278257cb438b6587e6aa1678989c8bbade0",
+          "bytes": 1384
+        },
+        {
+          "path": "third-party-programs.txt",
+          "sha256": "e8d8899dbfc4de0e8ca25560be9358e03c1405d7c956d20a1838c3c709b9b51c",
+          "bytes": 35788
+        },
+        {
+          "path": "bin/libxess_dx11.dll",
+          "sha256": "c7cfe86f0c9d94e4fb3696d3cd5035e2bbb6a8b1b0572f8b7395a4cdfd0c625e",
+          "bytes": 156016
+        },
+        {
+          "path": "bin/libxess.dll",
+          "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7",
+          "bytes": 77795704
+        },
+        {
+          "path": "inc/xess/xess_d3d11.h",
+          "sha256": "f154e48039ee4de4cb1ab94c908eeacfcbcd72ce46c5a44a57ad972b7907d1bb",
+          "bytes": 5289
+        },
+        {
+          "path": "inc/xess/xess_d3d12_debug.h",
+          "sha256": "a1c1c2a2f10fa3602fbefbbb89d567c3ce92eaacc13448587b8d9eff1f151f53",
+          "bytes": 5535
+        },
+        {
+          "path": "inc/xess/xess_d3d12.h",
+          "sha256": "a582a60c3e39ee6fd6aa4871e23082cfb5ec510f98a19fc04acf7a7edb2f6b6c",
+          "bytes": 8107
+        },
+        {
+          "path": "inc/xess/xess_debug.h",
+          "sha256": "067d2ba4cc8380d83b36d4648412cd1f911f7990085b0a063ae5b4adb0cce358",
+          "bytes": 7334
+        },
+        {
+          "path": "inc/xess/xess_vk_debug.h",
+          "sha256": "4357d6bf06966682cc9df3c0be5390cad20eaa290165ae2eb017e0e3de5e670c",
+          "bytes": 4239
+        },
+        {
+          "path": "inc/xess/xess_vk.h",
+          "sha256": "859086df3c531ceccab628b287f69bd9a4528045bcbdd8c639589082dcbf8977",
+          "bytes": 12482
+        },
+        {
+          "path": "inc/xess/xess.h",
+          "sha256": "98dc435f5aed252d83a161fc1f86223f20c67eb863214fe3b5cb215a3f6e3319",
+          "bytes": 15991
+        },
+        {
+          "path": "lib/libxess_dx11.lib",
+          "sha256": "7628b8b706dde4eca8e23f774ab05bee283fe945b83d0dcdd3dc7c625068b730",
+          "bytes": 15102
+        },
+        {
+          "path": "lib/libxess.lib",
+          "sha256": "5e16bf3745358b54ecfb52f04bc4327536409f981a317819005075f57e0be813",
+          "bytes": 20004
+        }
+      ],
+      "name": "intel-xess",
+      "source": {
+        "repository": "https://github.com/intel/xess",
+        "commit": "8fe81bdbbaf00b3c1b733fd0d830c333dc84e6f0",
+        "tag": "v3.0.2"
+      },
+      "platform": "windows-x64",
+      "license_path": "source/sdk/intel-xess/LICENSE.txt",
+      "restoration": "Explicit restoration only; configure/build do not fetch. Verify registered per-file hashes before use."
+    },
+    {
+      "license": "See package LICENSE.md",
+      "receipt": "source/sdk/vulkan-headers/recvx-sdk-receipt.json",
+      "root": "source/sdk/vulkan-headers",
+      "consumer": "recvx_quad vendor bridge",
+      "role": "existing optional renderer compile headers",
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "95ad366d23fadf701d355bc45fb8b82ae2d700239471d35d41286ac3b08ff903",
+          "bytes": 495
+        },
+        {
+          "path": "recvx-sdk-receipt.json",
+          "sha256": "45b8b1e37ffb292e897641fb141cc0715e5ca932f7037b015ca99749f32ba521",
+          "bytes": 2243
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_av1std_decode.h",
+          "sha256": "e37184b12c11fe5c4990133040158c0e5ecdbafc52285880276cddee6aecb8d5",
+          "bytes": 4259
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_av1std.h",
+          "sha256": "83bc45ed585e664ccd57f112ad0eaf2a83c12276bf5a30081ae9e742b8ffeb6c",
+          "bytes": 16697
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h264std_decode.h",
+          "sha256": "e401c6aea14f2e5d33cc8215d6a6725a9a6659e266a4f0b371c91d2a4cbde505",
+          "bytes": 2732
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h264std_encode.h",
+          "sha256": "30ef5fc7be25aec0fbebde8c4908d631690f2063d33c10ccea9edaa2ed0d728a",
+          "bytes": 6887
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h264std.h",
+          "sha256": "072e863dd05e8151b9e0f5b18a4cb52acbe618079b4ace71e3b60cce1ec9ccbc",
+          "bytes": 13964
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h265std_decode.h",
+          "sha256": "2da3a4c697f9b0b75a11181880e082ab13553ed5d915782c841e01be4793dfb0",
+          "bytes": 2438
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h265std_encode.h",
+          "sha256": "bbc4a232434a2268c3689a676a488a13bf1912bfa4ff9aeb3a54077905316bd1",
+          "bytes": 7471
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_h265std.h",
+          "sha256": "ba1668e412d3483d945fc3707e3b25b30c0c43ffd347d9b8b536a1cc622000a8",
+          "bytes": 23449
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codecs_common.h",
+          "sha256": "3fc937e75411bf82fd8dfaa721b07b2bb53307c891a347cc010d4747ce28f971",
+          "bytes": 667
+        },
+        {
+          "path": "include/vulkan/vk_platform.h",
+          "sha256": "a2cd9085c66776845d2524c3b0e73ccf4827ba046aa6f676c4b8ddbed47d6552",
+          "bytes": 2832
+        },
+        {
+          "path": "include/vulkan/vulkan_core.h",
+          "sha256": "f1f57a08d25dfa5c8b6527e956f696efe272d2dfe0b6fc39dfa05c8863be6f6e",
+          "bytes": 1385258
+        },
+        {
+          "path": "include/vulkan/vulkan.h",
+          "sha256": "ace769f4cd4c69a846c1778be95bfcd326038c8adc7630584ba33bcadd2f70a5",
+          "bytes": 1798
+        },
+        {
+          "path": "LICENSES/Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        },
+        {
+          "path": "LICENSES/MIT.txt",
+          "sha256": "1ca3502222d967f3be5751c55f6b7ee735b5383909c3b501495f54b216dbf227",
+          "bytes": 1084
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_av1std_encode.h",
+          "sha256": "c0388defe123f7e5fc02908d6ba868f58479a323da31d8e825b5fe2ac0523acb",
+          "bytes": 5988
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_vp9std.h",
+          "sha256": "1c33ed11eda1225ba52250221378930129b9c78c4aecc91bb368fa3d00f9cf36",
+          "bytes": 5394
+        },
+        {
+          "path": "include/vk_video/vulkan_video_codec_vp9std_decode.h",
+          "sha256": "37d5b7847a9dda12480ea6b27dfedb4c509eb61b91090b5b119a12bbb5c5b190",
+          "bytes": 2380
+        }
+      ],
+      "name": "vulkan-headers",
+      "source": {
+        "repository": "https://github.com/KhronosGroup/Vulkan-Headers",
+        "commit": "b32b336a4e540ca06c830c48deee337b6f5bca20",
+        "tag": "v1.4.372"
+      },
+      "platform": "windows-x64",
+      "license_path": "source/sdk/vulkan-headers/LICENSE.md",
+      "restoration": "Explicit restoration only; configure/build do not fetch. Verify registered per-file hashes before use."
+    },
+    {
+      "license": "MIT",
+      "root": "source/sdk/livesplit-core",
+      "consumer": "recvx_native",
+      "role": "static LiveSplit C API, no runtime DLL",
+      "name": "livesplit-core",
+      "source": {
+        "repository": "https://github.com/LiveSplit/livesplit-core",
+        "tag": "v0.13.0",
+        "asset_id": 89880006,
+        "asset_sha256_local": "ec5cbd078afb82f5544e53cf793dad4d5653e2a375310c9ca8193bb12ebf6173"
+      },
+      "platform": "windows-x64",
+      "license_path": "deps/licenses/livesplit-core-LICENSE-MIT",
+      "restoration": "python tools/build/prepare_livesplit.py --download or --zip ARCHIVE",
+      "files": [
+        {
+          "path": "livesplit_core.h",
+          "bytes": 101209,
+          "sha256": "74813a3c93411d8611d64186780a4fbdfe61bcffec2cecb5457636937ba28cd7"
+        },
+        {
+          "path": "livesplit_core.lib",
+          "bytes": 7253904,
+          "sha256": "c3a6e47b854e782d0ef01e6d417141e34061fc4ad822b4bc9ab1b43660d26642"
+        }
+      ]
+    }
+  ],
+  "schema": 1
+}

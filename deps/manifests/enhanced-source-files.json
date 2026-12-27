@@ -1,0 +1,123 @@
+{
+  "files": [
+    {
+      "path": "src/ps2/veronica/prog/camera.c",
+      "sha256": "69fcebb98b8c34ce629b0a3d61f0b91ec9c7af5d565c7c40638cb2c2db90fb3e",
+      "git_blob": "7b94977b1ae6b35311f4bfaf8787ba6217acf3bd",
+      "pin_blob": "7b94977b1ae6b35311f4bfaf8787ba6217acf3bd",
+      "normalized_git_blob": "7b94977b1ae6b35311f4bfaf8787ba6217acf3bd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/cut.c",
+      "sha256": "db8f8023d87cff2f194d0672195092b674045e71eecf5982fa796d698f1f1074",
+      "git_blob": "8f30fc8bab86cdfb27ad75b4fac8106c60eab25c",
+      "pin_blob": "8f30fc8bab86cdfb27ad75b4fac8106c60eab25c",
+      "normalized_git_blob": "8f30fc8bab86cdfb27ad75b4fac8106c60eab25c",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/event.c",
+      "sha256": "3247285ecc1d7390ba2deaff5fff858f0c15711555d56f134763cbee3417f884",
+      "git_blob": "1f25e2b9f9d76ce8e8d37d9d1b829bf0d81504b8",
+      "pin_blob": "1f25e2b9f9d76ce8e8d37d9d1b829bf0d81504b8",
+      "normalized_git_blob": "1f25e2b9f9d76ce8e8d37d9d1b829bf0d81504b8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/MdlPut.c",
+      "sha256": "164a7a4ea97da7e66d595e42d1c7603a28637883da8d0f67bb711146533a1e27",
+      "git_blob": "bcff45005853d371d6d1b6549601dd66a393416a",
+      "pin_blob": "bcff45005853d371d6d1b6549601dd66a393416a",
+      "normalized_git_blob": "bcff45005853d371d6d1b6549601dd66a393416a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/njplus.c",
+      "sha256": "97a0fc6b9fb3d26e59f572e2e28a8f60bc6b5b9a35de3caeae01d4efc8da9c1b",
+      "git_blob": "5682c6b2cae36e3f7b5113bce08fc79d29026d2e",
+      "pin_blob": "5682c6b2cae36e3f7b5113bce08fc79d29026d2e",
+      "normalized_git_blob": "5682c6b2cae36e3f7b5113bce08fc79d29026d2e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/player.c",
+      "sha256": "7744f452934cdf2f902002413ec419957a6ef2b891e589c78ddcb1954e44323f",
+      "git_blob": "6096662e0bfb8ba422d4dc5ce7ae0f2eaf02b95e",
+      "pin_blob": "6096662e0bfb8ba422d4dc5ce7ae0f2eaf02b95e",
+      "normalized_git_blob": "6096662e0bfb8ba422d4dc5ce7ae0f2eaf02b95e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_dummy.c",
+      "sha256": "a9baf1c452652c8b3119b6ed1ef66ac3ad06dcbe7906e9fae26d210846618e46",
+      "git_blob": "0c4aa6f00a829d699731b488ef9562854df7d1a7",
+      "pin_blob": "0c4aa6f00a829d699731b488ef9562854df7d1a7",
+      "normalized_git_blob": "0c4aa6f00a829d699731b488ef9562854df7d1a7",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaTextureFunction.c",
+      "sha256": "779294df9456be0e47cb78f0b400b509d008177ccd11f47bba82b03e2a0e5e88",
+      "git_blob": "a818a124d1f51f9b550ba7d89424f72ed46871fd",
+      "pin_blob": "a818a124d1f51f9b550ba7d89424f72ed46871fd",
+      "normalized_git_blob": "a818a124d1f51f9b550ba7d89424f72ed46871fd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_texture.c",
+      "sha256": "122d2c896bab7137c92f23113cb78e7da0e3b854b1fd3f914dc9c621fc297ed8",
+      "git_blob": "7400155c1483d9c8e9079c030c669ee0ed0e0ce2",
+      "pin_blob": "7400155c1483d9c8e9079c030c669ee0ed0e0ce2",
+      "normalized_git_blob": "7400155c1483d9c8e9079c030c669ee0ed0e0ce2",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/pwksub.c",
+      "sha256": "dbdece8a38bd4e88f9a8dc1ebcba0e202a038d8b11bb345928812c4f485d5b46",
+      "git_blob": "e2fbbffad63ecfe78c2d0e4b5aed1dd7da60db28",
+      "pin_blob": "e2fbbffad63ecfe78c2d0e4b5aed1dd7da60db28",
+      "normalized_git_blob": "e2fbbffad63ecfe78c2d0e4b5aed1dd7da60db28",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/room.c",
+      "sha256": "49d002aacd50a32e68a73adb3cf4402c01972acb6cc57e56c52b58125542f786",
+      "git_blob": "3a4f52500079d859a8df47b7de0d263a9ee41520",
+      "pin_blob": "3a4f52500079d859a8df47b7de0d263a9ee41520",
+      "normalized_git_blob": "3a4f52500079d859a8df47b7de0d263a9ee41520",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sub1.c",
+      "sha256": "61400c64bf245c94d21a7bf78495c07ed08a716c72ac7b39dce72ad160c7ccd2",
+      "git_blob": "462db5d969a7df836f200465e9fe995e6dc5540f",
+      "pin_blob": "462db5d969a7df836f200465e9fe995e6dc5540f",
+      "normalized_git_blob": "462db5d969a7df836f200465e9fe995e6dc5540f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/player.h",
+      "sha256": "762b9e4e16632c328b1dc629fbb9543b432ebee2567da0407b8aad2b7b8ebdb0",
+      "git_blob": "0778a35dd4b60e29f0b4ea875e119354eb34a01d",
+      "pin_blob": "0778a35dd4b60e29f0b4ea875e119354eb34a01d",
+      "normalized_git_blob": "0778a35dd4b60e29f0b4ea875e119354eb34a01d",
+      "matches_pin": true
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "d97a7a35d8f6b686018b2d1b65c3a1ce9ecde959013e6d6f8bd983d9c6cf8466",
+      "git_blob": "6c566ccaed856d795afa5e7d9354953bfe10ed12",
+      "pin_blob": "6c566ccaed856d795afa5e7d9354953bfe10ed12",
+      "matches_pin": true
+    }
+  ],
+  "root": "deps/sources/recvx-enhanced-port/decomp",
+  "scope": "Only twelve C translation units and player.h required by six production generators, nested license; parent license/notices separately retained. No optional PC project, original SDK/compiler/ELF/ISO or Git metadata.",
+  "parent_commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+  "repository": "https://github.com/aikatore/recvx-enhanced-port",
+  "name": "recvx-enhanced-port",
+  "schema": 1,
+  "commit": "7ca3b204b4b9c48768f9538f61a8ad3daad4c6b3",
+  "license": "MIT"
+}

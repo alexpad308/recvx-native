@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "role": "Existing process-private UI fonts; relocation only, no text/font/layout changes",
+  "provenance": "Each font retains original per-profile manifest, copyright and OFL/GPL license beside it",
+  "files": [
+    {
+      "path": "native/resources/fonts/GPL-WangLiShu.txt",
+      "sha256": "db511383a96a22db478ae02390b8ab8ea8c7da44020c8a4fb59b1b2d7bba538e",
+      "bytes": 18966
+    },
+    {
+      "path": "native/resources/fonts/manifest-japanese.json",
+      "sha256": "fb542f6204c319856dc5a88edbf7225df7469697a9274c545e6565ea807e37e1",
+      "bytes": 16036
+    },
+    {
+      "path": "native/resources/fonts/manifest-mashan.json",
+      "sha256": "e5ac5320f83e6ed583bb56c9dc33feabfcf69ed2363b3f3db4d5cc6caaefa55f",
+      "bytes": 36851
+    },
+    {
+      "path": "native/resources/fonts/manifest-wang-lisu.json",
+      "sha256": "5c90785b773d7268fefc0c50cb7900ea510438416d6612cef3ce3076905710c7",
+      "bytes": 21221
+    },
+    {
+      "path": "native/resources/fonts/manifest-wenkai.json",
+      "sha256": "3ded567ff54e6db10478e19e36baba091a5e4e4ef8c180347d5926e008f726ed",
+      "bytes": 30818
+    },
+    {
+      "path": "native/resources/fonts/manifest-zhuque.json",
+      "sha256": "094c3677e9596ed63ef3005cacab82b2b79a3134e20492804dfa31c3159cbb15",
+      "bytes": 27840
+    },
+    {
+      "path": "native/resources/fonts/manifest.json",
+      "sha256": "b7e777f80886d17601218843551d95102b87babb4cdef818004569c595f4edf0",
+      "bytes": 24309
+    },
+    {
+      "path": "native/resources/fonts/OFL-MaShanZheng.txt",
+      "sha256": "d7bdb1cee215b689e23c2f95672a6084c790542170648267a55114103d756a08",
+      "bytes": 4397
+    },
+    {
+      "path": "native/resources/fonts/OFL-WenKai.txt",
+      "sha256": "1a25e35da1031c6c3436fde545bb9cb5aca954e9873afe510c834b8b79bd21a0",
+      "bytes": 5171
+    },
+    {
+      "path": "native/resources/fonts/OFL-Zhuque.txt",
+      "sha256": "66cc01ad4df62fca6936431a426104cb32a52ce8da49de9a7d643e02d7659043",
+      "bytes": 4389
+    },
+    {
+      "path": "native/resources/fonts/OFL.txt",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+      "bytes": 4301
+    },
+    {
+      "path": "native/resources/fonts/RecvxUIHanWangLiShu-Regular.ttf",
+      "sha256": "bdfe3f78e1cc594376ccc09d72cb1ab1e0f26e97b88032c0ce407fed8ece6a11",
+      "bytes": 880936
+    },
+    {
+      "path": "native/resources/fonts/RecvxUIKaiSC-Regular.ttf",
+      "sha256": "bff6dfaa0b080d95c94497ef677310ae3bc98f4c7631f401eac7e1c7a008da50",
+      "bytes": 1156108
+    },
+    {
+      "path": "native/resources/fonts/RecvxUIMaShanZheng-Regular.ttf",
+      "sha256": "a9abd33fc11f3122810e32e814f84da1ccbecb3c5e240c2db7c48bb4b6d7a956",
+      "bytes": 1204464
+    },
+    {
+      "path": "native/resources/fonts/RecvxUISerifJP-Regular.otf",
+      "sha256": "5d2954ccd211ad2b9f4e8e08607331f1a03d51959b5be2a10ec3006ae0bc6580",
+      "bytes": 854008
+    },
+    {
+      "path": "native/resources/fonts/RecvxUISerifSC-Regular.otf",
+      "sha256": "76f3bf38f3f820a51be6083a9a6bcb4638227772284382e629920da190aaf93a",
+      "bytes": 1214792
+    },
+    {
+      "path": "native/resources/fonts/RecvxUIZhuqueFangsong-Regular.ttf",
+      "sha256": "563e3464bf1736af7e09fc588a0504f589aac1b3256a7d1838097ca621b8fa3d",
+      "bytes": 1438448
+    }
+  ],
+  "root": "native/resources/fonts"
+}

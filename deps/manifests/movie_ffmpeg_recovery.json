@@ -1,0 +1,17 @@
+{
+  "role": "Restore the pinned Windows x64 shared movie decoder SDK",
+  "asset_name": "ffmpeg-n9.1-55-g7b14643730-win64-lgpl-shared-9.1.zip",
+  "asset_id": 915823564,
+  "asset_bytes": 82925700,
+  "download_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-21-12-44/ffmpeg-n9.1-55-g7b14643730-win64-lgpl-shared-9.1.zip",
+  "sha256": "2548ba6b3132c69404559e20d460574980bf0e8bc6b243392df4d4bfebb717f0",
+  "libraries": {
+    "avcodec": "63.24.100",
+    "avformat": "63.16.100",
+    "avutil": "61.19.100",
+    "swresample": "7.6.100",
+    "swscale": "10.5.100"
+  },
+  "license": "LGPL-3.0-or-later shared build; local use, not packaged for redistribution",
+  "recovery_note": "Pinned dated release. Use the matching headers, import libraries and DLLs together."
+}

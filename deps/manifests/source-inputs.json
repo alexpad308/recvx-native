@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {
+      "consumer": "tools/generate and native production generation",
+      "version_check": "Exact Git blob comparison against retained pinned tree plus per-file SHA-256; no Git runtime dependency",
+      "name": "recvx-decomp",
+      "license_path": "deps/sources/recvx-decomp/LICENSE",
+      "files_manifest": "deps/manifests/ps2-source-files.json",
+      "commit": "23bc6cb06c1b0e1093eeba0abca566dadec69a64",
+      "root": "deps/sources/recvx-decomp",
+      "repository": "https://github.com/AshfordFamily/recvx-decomp",
+      "role": "production-source-input"
+    },
+    {
+      "consumer": "tools/generate/embed_fsr1.cmake -> recvx_quad",
+      "root": "deps/sources/fidelityfx-fsr1",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575",
+      "role": "production-shader-source-input",
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "license_path": "deps/sources/fidelityfx-fsr1/LICENSE.txt",
+      "name": "fidelityfx-fsr1",
+      "receipt": "deps/sources/fidelityfx-fsr1/receipt.json"
+    },
+    {
+      "repository": "https://github.com/aikatore/recvx-enhanced-port",
+      "files_manifest": "deps/manifests/enhanced-source-files.json",
+      "nested_commit": "7ca3b204b4b9c48768f9538f61a8ad3daad4c6b3",
+      "version_check": "Nested pin Git blob and SHA-256; only required fixed source inputs, no PC project or Git runtime dependency",
+      "role": "production-generator-reference-input",
+      "nested_license_path": "deps/sources/recvx-enhanced-port/decomp/LICENSE",
+      "root": "deps/sources/recvx-enhanced-port",
+      "commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+      "consumer": "make_active_camera_source, make_actor_morph_source, make_event_room_case, make_file_view, make_texture_registry_source",
+      "license_path": "deps/sources/recvx-enhanced-port/LICENSE",
+      "files_root": "deps/sources/recvx-enhanced-port/decomp",
+      "name": "recvx-enhanced-port"
+    }
+  ],
+  "note": "PS2 is the behavior baseline. Production uses exact upstream blobs. The enhanced source follows the parent gitlink. Full reference trees are outside the build.",
+  "schema": 1
+}

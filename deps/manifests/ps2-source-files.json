@@ -1,0 +1,2240 @@
+{
+  "repository": "https://github.com/AshfordFamily/recvx-decomp",
+  "commit": "23bc6cb06c1b0e1093eeba0abca566dadec69a64",
+  "name": "recvx-decomp",
+  "schema": 1,
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob": "6c566ccaed856d795afa5e7d9354953bfe10ed12",
+      "pin_blob": "6c566ccaed856d795afa5e7d9354953bfe10ed12",
+      "sha256": "d97a7a35d8f6b686018b2d1b65c3a1ce9ecde959013e6d6f8bd983d9c6cf8466",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/adv.h",
+      "git_blob": "554a37eea08c49c710fecc6b4b142b9c78c01d74",
+      "pin_blob": "554a37eea08c49c710fecc6b4b142b9c78c01d74",
+      "sha256": "e27475751097f366d71d28e47d63025adba1b8812eecad1807d04260b93b1f0f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/adxwrap.h",
+      "git_blob": "40ea70cbbed2a4c7da97678ae908f216e2c2b33c",
+      "pin_blob": "40ea70cbbed2a4c7da97678ae908f216e2c2b33c",
+      "sha256": "0897572a71745f0350d1e58177ef4f50c90f0f78b637396408f930924ab05980",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/backup.h",
+      "git_blob": "675c5fab84f80d3bad381c27874ed5ce8be03e90",
+      "pin_blob": "675c5fab84f80d3bad381c27874ed5ce8be03e90",
+      "sha256": "17fa1715e3405aaf5fd82d657f318025b60c41caa12d0914c1f295d3cae2fe88",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/binfunc.h",
+      "git_blob": "4d6b19a9cfed7a1636e69edd91e4ca3873059658",
+      "pin_blob": "4d6b19a9cfed7a1636e69edd91e4ca3873059658",
+      "sha256": "7e4f6ef70d4ebf6415a9c3dd929c9401b690b0d3a1384ba977ed1d908a50c9da",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/bup_00.h",
+      "git_blob": "5ce2378954edaa51f63ffbc81ac393969a0749de",
+      "pin_blob": "5ce2378954edaa51f63ffbc81ac393969a0749de",
+      "sha256": "3e897b7995f6f0b0e9de460567cf6e0e10d7067e03b25d47adf2ecbdf0d63387",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/camera.h",
+      "git_blob": "03312ac446b9406d6ce1d29aade3c3ba9f774b67",
+      "pin_blob": "03312ac446b9406d6ce1d29aade3c3ba9f774b67",
+      "sha256": "1e4c594461be04f88d3dda29e277df809dc15fbf7a02dd1d418d11cf67b9ab77",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/cut.h",
+      "git_blob": "dc1b3a91a1e7d82842ef0f55db36bc27af2b0810",
+      "pin_blob": "dc1b3a91a1e7d82842ef0f55db36bc27af2b0810",
+      "sha256": "1fbbe90a894fba06ddf2cd86edbdd1ba32219eb931b6e037a37e41a95ddd694b",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/door.h",
+      "git_blob": "20c6a14b5757cb7fe7c29ab4b0640469aefa80ef",
+      "pin_blob": "20c6a14b5757cb7fe7c29ab4b0640469aefa80ef",
+      "sha256": "82f6820f7269be1f8b6b634a67cb0507166616dc115ec911b77832dd3b40d7b9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/dread.h",
+      "git_blob": "30732520898a31ea2b4fd6029630cd29a8ac9a41",
+      "pin_blob": "30732520898a31ea2b4fd6029630cd29a8ac9a41",
+      "sha256": "1e6dc5012eca892a591c0370c2c83deecc5651571e47d7635ef254b3443d6193",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effect.h",
+      "git_blob": "cd557d9ea9e064fe1cb94ea7e5b37841dc5ecd68",
+      "pin_blob": "cd557d9ea9e064fe1cb94ea7e5b37841dc5ecd68",
+      "sha256": "96783837dbd34ed2edd9dc361b1cf7bb70ac53e2a662f10cd0c6712a52250391",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub0.h",
+      "git_blob": "49168dfc1967254e8babc6388874d8b25fade89f",
+      "pin_blob": "49168dfc1967254e8babc6388874d8b25fade89f",
+      "sha256": "0e0a9aea5a839d9cf280ea5a81c9578d696bf1997638ddf5d9ff0c62e2c4b046",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub1.h",
+      "git_blob": "04a839165ee4e09212048938a0e71613429d698f",
+      "pin_blob": "04a839165ee4e09212048938a0e71613429d698f",
+      "sha256": "5652d36dbbcbd2c83a8be051d051b56fb1e1c98a4b8ffca2325ab9dc20469e54",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub1b.h",
+      "git_blob": "08b60f225913d0e20604890b11f6eb7ca6ecd217",
+      "pin_blob": "08b60f225913d0e20604890b11f6eb7ca6ecd217",
+      "sha256": "53122c80a69a9d225502c6b2800d30eaa196444e32ae6f1691df7600e688fc4f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub2.h",
+      "git_blob": "fbcd1bf77b4a5eaa4124a30444abe7866bf48f73",
+      "pin_blob": "fbcd1bf77b4a5eaa4124a30444abe7866bf48f73",
+      "sha256": "4cd69c36d3db168ed354939f6aba36a9f1603a8eda7628b88d4fa3441278e64f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub3.h",
+      "git_blob": "74deeb639278b5f2fd6d151f53104bc7e5007833",
+      "pin_blob": "74deeb639278b5f2fd6d151f53104bc7e5007833",
+      "sha256": "bae0ee70e54926445c708abd4aece33e38764de863b1011b5fe74f364b0fd132",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub4.h",
+      "git_blob": "5d4dfcb19fac91a1aeb0397935ffc114c67c72c8",
+      "pin_blob": "5d4dfcb19fac91a1aeb0397935ffc114c67c72c8",
+      "sha256": "e9ebffbfba8c60f3827be9906ffc97c42989d3c8971301cb3b3a49b830bdf61a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub5.h",
+      "git_blob": "dd19f66aa878344ae9660d29d8ecc56ed298e32c",
+      "pin_blob": "dd19f66aa878344ae9660d29d8ecc56ed298e32c",
+      "sha256": "79dc406fc318a1c60eefdea703cf8df3eb3ddf21633cfca8edd9da758120edfa",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/effsub6.h",
+      "git_blob": "298b1bb13704f4d7f337939ead4994486e49903f",
+      "pin_blob": "298b1bb13704f4d7f337939ead4994486e49903f",
+      "sha256": "d2aa5c943b05562ce58d97e5e35cbec3fa6d266bce38d5b9f2561495111305c1",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en01.h",
+      "git_blob": "c6f90eaa4faa76d57307c8047030eb4a2ec78f95",
+      "pin_blob": "c6f90eaa4faa76d57307c8047030eb4a2ec78f95",
+      "sha256": "a845ad62cc54080d9692318162e9749416a08f0fbc40ab3104384233cd6ad428",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en01b.h",
+      "git_blob": "52e4d42b600fcff40916e689b49d9d41837024f5",
+      "pin_blob": "52e4d42b600fcff40916e689b49d9d41837024f5",
+      "sha256": "1fd530db9227e1b46e6a04b48dacb09101c91cd0f98fad75a32a176fdf6ca0f4",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en01sub.h",
+      "git_blob": "c4bc902cdad728d91d5d5c822524794c815a26b6",
+      "pin_blob": "c4bc902cdad728d91d5d5c822524794c815a26b6",
+      "sha256": "c011d35a69b3b7d929495f9e09f7344e8103311977c2669f59adf35d70c7b90f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en02.h",
+      "git_blob": "919256f4799dce31f3df709311bfdf487ba6207d",
+      "pin_blob": "919256f4799dce31f3df709311bfdf487ba6207d",
+      "sha256": "cc23c041fa3ac6166552b3289624fb0119fc6663c1d0ba2e86936260fc732a56",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en02sub.h",
+      "git_blob": "62f3c4ab299bb890a3d045add69a93f52627092a",
+      "pin_blob": "62f3c4ab299bb890a3d045add69a93f52627092a",
+      "sha256": "60d179e02040a7a3b858d2b80f024e86bf6d25d334a05bf9ea1f91a81482c771",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en03.h",
+      "git_blob": "51f4228e7b98bb0303325d9276ac05408e2c8b72",
+      "pin_blob": "51f4228e7b98bb0303325d9276ac05408e2c8b72",
+      "sha256": "f6269fb7812b5ed10d560e442341550f9554dc2bd55099fec8a9d97f760815a2",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en03sub.h",
+      "git_blob": "d8eed2cc533cc59d5bbf814b39148fe672360567",
+      "pin_blob": "d8eed2cc533cc59d5bbf814b39148fe672360567",
+      "sha256": "f9e401184ceeed2ebdf8cf89ee7dbc9c735db395caed9ae1929eba201c8b1a72",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en04.h",
+      "git_blob": "215d11c354f1d4752a5f7323551ac69dd0c68d76",
+      "pin_blob": "215d11c354f1d4752a5f7323551ac69dd0c68d76",
+      "sha256": "3cdc0d3a0fc7abb6951535bb73cd7ca454c206f7df27abcccee3e4c39dc6166a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en05.h",
+      "git_blob": "2640ff7cebf5886b613fad67baff1519f8cedd05",
+      "pin_blob": "2640ff7cebf5886b613fad67baff1519f8cedd05",
+      "sha256": "ce539024ad5d00e5589cde917006f62559374d4bd7825258b21ba6fc46b1694b",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en05sub.h",
+      "git_blob": "d64558d034172db6d6e966f16037308f5bbbf23b",
+      "pin_blob": "d64558d034172db6d6e966f16037308f5bbbf23b",
+      "sha256": "295966bd2b44b4437262f976b3976595f6df92ab782425781422c80b49e3d33c",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en06.h",
+      "git_blob": "68a986a432186ec132591f9da028743c153ac02b",
+      "pin_blob": "68a986a432186ec132591f9da028743c153ac02b",
+      "sha256": "533ed44002e99da25d80d7b1203e608c3f688667560460cc2a410b31dbf01860",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en06sub.h",
+      "git_blob": "80739fee7750ed23fb23adfe848bd145cfe2f94c",
+      "pin_blob": "80739fee7750ed23fb23adfe848bd145cfe2f94c",
+      "sha256": "42f64ca6530651e4549a29a5259e19c09472f3d5fcc17a4c76b929cdd7278ff3",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en07.h",
+      "git_blob": "c9d4031549dc14977c273c5e35a2926b3701989f",
+      "pin_blob": "c9d4031549dc14977c273c5e35a2926b3701989f",
+      "sha256": "c5406eff53b22f907eb03e1e37b73d9412d8426e2c013639de9ba4da366458db",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en08.h",
+      "git_blob": "73d1eccddfc008f7e4e66f7aea9f552f79f49039",
+      "pin_blob": "73d1eccddfc008f7e4e66f7aea9f552f79f49039",
+      "sha256": "198f70d4a92c168a5bf888587e08a76dcc0f5d96164b423d2fde02be5ea22ddc",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en09.h",
+      "git_blob": "7a632a1398f56ef738e56943293360fec5117c9d",
+      "pin_blob": "7a632a1398f56ef738e56943293360fec5117c9d",
+      "sha256": "92896a5ad4c5b6735a8696ed756177babca14ddd388a540e8ea89929a39ce0fa",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en10.h",
+      "git_blob": "7de663cdb9fe17a1f253791091b4ceaed8a5b5be",
+      "pin_blob": "7de663cdb9fe17a1f253791091b4ceaed8a5b5be",
+      "sha256": "ced27e812df20683a6f3bc8ec529e457c20ff7d9bd57cc5d486c94ac1b931bb3",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en11.h",
+      "git_blob": "f8901d607c189438fa7339ec391472fe9196773e",
+      "pin_blob": "f8901d607c189438fa7339ec391472fe9196773e",
+      "sha256": "82ba5d1d5e9ac4d34d1865477a33431827c7ca72426d3977ba833cadc960b79e",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en12.h",
+      "git_blob": "7c42760c13a114e81902949cd800950423a8028b",
+      "pin_blob": "7c42760c13a114e81902949cd800950423a8028b",
+      "sha256": "7e52c4f53757a04d3667524d2f698e70f1e2c0cd77d5d4827694db5b530524d6",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en13.h",
+      "git_blob": "3652cca2df7b5c02dbb4965fbc69dd9fba4d018c",
+      "pin_blob": "3652cca2df7b5c02dbb4965fbc69dd9fba4d018c",
+      "sha256": "050d3c79325d0a3b2f94d7c676973cb97d07438509286c4d183355dd16b3171a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en13sub.h",
+      "git_blob": "23e7c29125e1b74e25f8a90c31abf2c90878fa5e",
+      "pin_blob": "23e7c29125e1b74e25f8a90c31abf2c90878fa5e",
+      "sha256": "85d20e727a6b50306d72535441243d679db10b24ff0de47db9581b234531ac98",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en14.h",
+      "git_blob": "d36ac0d503f68f0a9a1ab1969a9b7ac88176596e",
+      "pin_blob": "d36ac0d503f68f0a9a1ab1969a9b7ac88176596e",
+      "sha256": "1ea7a5affb0fe04d57eef4e6279f69c812d89ae80afc8456380aec02e739f21f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en15.h",
+      "git_blob": "4ea7f164f10427d6157a85fe12cca1fe3150aafc",
+      "pin_blob": "4ea7f164f10427d6157a85fe12cca1fe3150aafc",
+      "sha256": "b0b5fa5f3c7c5a8a7b3a89619e39cd368201b560a8530289f15345d329b09dfb",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en16.h",
+      "git_blob": "a44dc81dccb31dd62c6781cd30a10f2cbe8d7a63",
+      "pin_blob": "a44dc81dccb31dd62c6781cd30a10f2cbe8d7a63",
+      "sha256": "74163c1caa0063c2f88684307848107bb2f31d23bf42e3c07a2440e02d49d84e",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en17.h",
+      "git_blob": "afa871298748d5bee9d8edc565f196e54507d2e4",
+      "pin_blob": "afa871298748d5bee9d8edc565f196e54507d2e4",
+      "sha256": "3b814aaf30a547d40103c83b2067f82f4f8cb2098fb2ee579e8957d0bebd8041",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en17sub.h",
+      "git_blob": "98b08c0cd698a853b30a5a92363ab5a3794ab2ba",
+      "pin_blob": "98b08c0cd698a853b30a5a92363ab5a3794ab2ba",
+      "sha256": "26120d304bd939a1691034ea9a764817a97016c9ab71615c9eb3ec07e4a7c9d3",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en18.h",
+      "git_blob": "67f3a56d8ca13184e4add05975034be11f50d266",
+      "pin_blob": "67f3a56d8ca13184e4add05975034be11f50d266",
+      "sha256": "4711c108999799563344a6b43c5a4beac721082ca173d1b84f4c2b6bebc4d0bc",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en19.h",
+      "git_blob": "7ff11ce3141c0c77819939f0421b9318d5f5ce2b",
+      "pin_blob": "7ff11ce3141c0c77819939f0421b9318d5f5ce2b",
+      "sha256": "220646035737c9dfcbf8f5f6bed90ccc5b1bf51a34512d2d5668b1bfcb00aa66",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en20.h",
+      "git_blob": "43aba8fbe31123319222a07f6c47da823017e0bf",
+      "pin_blob": "43aba8fbe31123319222a07f6c47da823017e0bf",
+      "sha256": "4db893d791d0c7f40ae37175168b5c1d1918b9718b65da2ded22d0a65db4ded8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en21.h",
+      "git_blob": "716bd9a84e2e240b0fa5eb4eeff2c3feb7e7f40b",
+      "pin_blob": "716bd9a84e2e240b0fa5eb4eeff2c3feb7e7f40b",
+      "sha256": "abb78af6fdcac895ec9be4d7d4c7fd0923a287d039352a1d3fe34b5d6fe86f8c",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en22.h",
+      "git_blob": "3828b2a04e91ad3b3e40c19fba582fbd17d3c56f",
+      "pin_blob": "3828b2a04e91ad3b3e40c19fba582fbd17d3c56f",
+      "sha256": "da598503ac6134ba50efd306d63d1b3c96b2e779918003722c26e7b91acbf03c",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en23.h",
+      "git_blob": "6ae59378b83e791ea750c0827838af2ce6415a90",
+      "pin_blob": "6ae59378b83e791ea750c0827838af2ce6415a90",
+      "sha256": "1e564bd2ea8debb685c8de5ac6aeadbb3ce8aa9b354ecc95adf8dc8235570737",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en24.h",
+      "git_blob": "08effe6f97731f3617c9705f047a101b2d3f2f53",
+      "pin_blob": "08effe6f97731f3617c9705f047a101b2d3f2f53",
+      "sha256": "dbbabefc923cb8e1d91b8f26d639f5b0476b8a263c172383cfdec5aca79538b8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en25.h",
+      "git_blob": "f593a2684f964e3074069f4f7d412114d095f200",
+      "pin_blob": "f593a2684f964e3074069f4f7d412114d095f200",
+      "sha256": "6433fbeca21f23db3034cd1a6df62ba5ad26c1505f52c544c0aee7efdcefc7f3",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en26.h",
+      "git_blob": "a0a98f8ee1c9f4a30ef7aaee8183b6c08cdc7cac",
+      "pin_blob": "a0a98f8ee1c9f4a30ef7aaee8183b6c08cdc7cac",
+      "sha256": "dbb3c136c138fd4ca700b4d0ae9a34193612583315dfd2bc264c0cb57097927b",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en27.h",
+      "git_blob": "0f73e72472e3ba8ec3b9aeee5d6607d87993acef",
+      "pin_blob": "0f73e72472e3ba8ec3b9aeee5d6607d87993acef",
+      "sha256": "d58141f86c4699153897e7d9485794d58c6f111e1eb96b16cf0d250e81493893",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en29.h",
+      "git_blob": "d3a21882f8a21b74316734d5c7644fca82cbf36f",
+      "pin_blob": "d3a21882f8a21b74316734d5c7644fca82cbf36f",
+      "sha256": "fdda099175f31a02fcadd2449807c58901cf39e6c1acf981c3103d563289998b",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en30.h",
+      "git_blob": "9175178404f78151d1ecac42784e50e67b742454",
+      "pin_blob": "9175178404f78151d1ecac42784e50e67b742454",
+      "sha256": "23a507bc3ed8fda6aeca3da93756be7b834d3769db61e69cbb32bc7073bd35cc",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en54.h",
+      "git_blob": "59b70e63eb2df1b38ddc20ec9c83b5ef7e8b525a",
+      "pin_blob": "59b70e63eb2df1b38ddc20ec9c83b5ef7e8b525a",
+      "sha256": "6b1070dcf72a0b108113f8eeda435f090a29207fc5d22529d56f31a1df084c73",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en55.h",
+      "git_blob": "89743e9a855346ab5a00b3238498fba02b746df7",
+      "pin_blob": "89743e9a855346ab5a00b3238498fba02b746df7",
+      "sha256": "5625b801d085ecb2d48190677ebc8650304899267915e77952dc3ff9b9523cd4",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/en71.h",
+      "git_blob": "39f1f6bc0bca7dfbc7caa9d56969fd797ec83d73",
+      "pin_blob": "39f1f6bc0bca7dfbc7caa9d56969fd797ec83d73",
+      "sha256": "a93c9d0475ec3d6adedfdd3e8405114e0ee6de4aa3182bd34cd95f3cb73dcb01",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/eneset.h",
+      "git_blob": "bd1e255d6dd1fd2923fedfe7b16fb61049a604de",
+      "pin_blob": "bd1e255d6dd1fd2923fedfe7b16fb61049a604de",
+      "sha256": "67ef86fd047bab0b38c382e31f83cba0a56815b20cc44bd6eaf849353eb9a66d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/event.h",
+      "git_blob": "3d1becde5ec164448e5af56222851ca0ee696c7e",
+      "pin_blob": "3d1becde5ec164448e5af56222851ca0ee696c7e",
+      "sha256": "37c5f12594cff39cc9b37ae148a2b7d410cf5cc9f844381f828865db09b7b118",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/expand.h",
+      "git_blob": "1f9a358a911b16216906027765cab400708ee211",
+      "pin_blob": "1f9a358a911b16216906027765cab400708ee211",
+      "sha256": "a33ed2fbeed3ea82607341789958bfac54746202f451f567134b45344062b213",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/face_bh.h",
+      "git_blob": "6b59f1e162698b5b757c228180040a8b46e33989",
+      "pin_blob": "6b59f1e162698b5b757c228180040a8b46e33989",
+      "sha256": "7ad0e5350cd2a0eebacae80b7594f71cde0edf1e9a6688e1dc1ec8c689d52910",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/face.h",
+      "git_blob": "7e8de5d60a559b07f9f7f2ad0a7e1d52dd639312",
+      "pin_blob": "7e8de5d60a559b07f9f7f2ad0a7e1d52dd639312",
+      "sha256": "08b2dc54ba2f1cca53cf7fc8206f3c44e369a388f11a2b5df2e47be26ff1e108",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/fileview.h",
+      "git_blob": "16ba29ae8d7428f3ccedb6f331531d81c3b384f4",
+      "pin_blob": "16ba29ae8d7428f3ccedb6f331531d81c3b384f4",
+      "sha256": "245576948265a13955adcde17839b398c1d48c57609820ca4553d94d84f51515",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/flag.h",
+      "git_blob": "d31189c31c12644aef61ccf7d6696cc3ed10fba9",
+      "pin_blob": "d31189c31c12644aef61ccf7d6696cc3ed10fba9",
+      "sha256": "a7914ba21c98faffccfd734b92727b9a1df4fd08c7458da45e4496b1c067f511",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/game.h",
+      "git_blob": "aa06b2897f1e2ee9a46ec23771b1572abc19c42c",
+      "pin_blob": "aa06b2897f1e2ee9a46ec23771b1572abc19c42c",
+      "sha256": "aefc3327dea5697ab6dcae6cdf288e72dcc47c173d23e067cd50175ff7aac2f5",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/gameover.h",
+      "git_blob": "d2d3e672388dd23f203ec7d4467b85de895c42e4",
+      "pin_blob": "d2d3e672388dd23f203ec7d4467b85de895c42e4",
+      "sha256": "489f4fff8be416982b7cb568fac118bacd03a5ac2ff02cd5d6c6e0f02a73346d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/gdlib.h",
+      "git_blob": "d4c54029a48e1181c069a786ea07a5475d677d2d",
+      "pin_blob": "d4c54029a48e1181c069a786ea07a5475d677d2d",
+      "sha256": "60c0432e6313f31e729060cf34ee2f8de2b8f3a45c13d9aecae44ef6c20e6d54",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/hitchk.h",
+      "git_blob": "dbfb3c9e522a45dfdf0b96c96ac051e467630dcc",
+      "pin_blob": "dbfb3c9e522a45dfdf0b96c96ac051e467630dcc",
+      "sha256": "bc0ece00430a13662a1c7eb5ecb8628314e5c55b885f9db2975030b562928c66",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/hitchkl.h",
+      "git_blob": "df97b7414f4bcca8cac6b9d955718696765e1662",
+      "pin_blob": "df97b7414f4bcca8cac6b9d955718696765e1662",
+      "sha256": "6b11b032be520ebab65e0711262bfa30d8f28d757b5ebbea7685376c813e8ff9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/item.h",
+      "git_blob": "57ef94a1ed45f1ac62967e3d866b5b1bbcc811f7",
+      "pin_blob": "57ef94a1ed45f1ac62967e3d866b5b1bbcc811f7",
+      "sha256": "041fd568a46fa8a5ca82a8d7639587d6fc2d54f4952c7e6f3a1ce4fe50ec6b64",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/itemview.h",
+      "git_blob": "50306058b40a94875148e2c6f8a0d0ac79854571",
+      "pin_blob": "50306058b40a94875148e2c6f8a0d0ac79854571",
+      "sha256": "5697c14c514e5066fb9060374c38063995b8466401bfdd1a385e1e714e29c8d8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/katana_extra.h",
+      "git_blob": "d5a2c9f4456132c9e37f7f4524edade79b194d35",
+      "pin_blob": "d5a2c9f4456132c9e37f7f4524edade79b194d35",
+      "sha256": "866d4b0523fcb29d814f1e96690e4e143da634f477931728c39e11cf9a70a6a3",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/light.h",
+      "git_blob": "7a0739e781727ff97276ad5197cf94e9247e2670",
+      "pin_blob": "7a0739e781727ff97276ad5197cf94e9247e2670",
+      "sha256": "aa51b88f2b60f62508ff0c6d9cdb873849a45e32f0f9ae39f5e28b69da59173b",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/macros.h",
+      "git_blob": "7494626cce3ddb0de4edcf5c9fc24e2e2690cc4e",
+      "pin_blob": "7494626cce3ddb0de4edcf5c9fc24e2e2690cc4e",
+      "sha256": "f766d2424689d7bf32a8428e259bf6d69b5753ab6bb41212eaeb790fc6c95a54",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/main.h",
+      "git_blob": "5f8b80eff2e5bce8ac8943e2b208b36f7f7032ed",
+      "pin_blob": "5f8b80eff2e5bce8ac8943e2b208b36f7f7032ed",
+      "sha256": "38b3bd8695c7fd20a493659b50f4894091930c7bddea39a491b9cef2777e5c42",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/map.h",
+      "git_blob": "25a4d220ff6934e471dd8b00e70e39efb0688a98",
+      "pin_blob": "25a4d220ff6934e471dd8b00e70e39efb0688a98",
+      "sha256": "3a165e403aded03140d8c324b42f9b9c061b7f42fedd4a0445ed73d9f399561a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/MdlPut.h",
+      "git_blob": "aaae8706685e86af548e4f2b691c7b687d81c056",
+      "pin_blob": "aaae8706685e86af548e4f2b691c7b687d81c056",
+      "sha256": "810760e114e49f6b4564f9604ba844d61f8788bc7141fa1a0ed2ecb7fc0c4a9a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/message.h",
+      "git_blob": "9eb8094e283e1ae5d149c3d4ec05ebcf7cad2b80",
+      "pin_blob": "9eb8094e283e1ae5d149c3d4ec05ebcf7cad2b80",
+      "sha256": "ff19b6ae254d33a0ea2102137549bc5d8bed3166c5d5a520fbfc8be5e46d87d0",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/Motion.h",
+      "git_blob": "c4df1748ce53f3e3d6850ef595f6e5bc90276208",
+      "pin_blob": "c4df1748ce53f3e3d6850ef595f6e5bc90276208",
+      "sha256": "28f7adc4b9133e390986e19c07750173dc0243733b0b8f8e7d90ce7cd4202604",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/mwcc_hacks.h",
+      "git_blob": "e616eb7a52461e77b4feb35a534638fb9f2ce2f1",
+      "pin_blob": "e616eb7a52461e77b4feb35a534638fb9f2ce2f1",
+      "sha256": "3dd10607b8943a837495ff764c894ecef7ff5feaa0666ca9e19ffb930497d6ab",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/mwwrap.h",
+      "git_blob": "16c636b45cea7ab77b66d7ffbab1d0a33efd7b21",
+      "pin_blob": "16c636b45cea7ab77b66d7ffbab1d0a33efd7b21",
+      "sha256": "f3c8e9e9cdafc939f393fac81ee10273cb8f04c807b2bc75f9dfb123e79d119a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/njloop.h",
+      "git_blob": "fe6b33bebaf7b1140936be4665ec29f79080baf8",
+      "pin_blob": "fe6b33bebaf7b1140936be4665ec29f79080baf8",
+      "sha256": "ef885589a0019922cd5951d70ac9727a2a46032a6ef9022fe3130b321e9e91ad",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/njplus.h",
+      "git_blob": "9a283064bd5c43118b005060acfbcd40ea5205dd",
+      "pin_blob": "9a283064bd5c43118b005060acfbcd40ea5205dd",
+      "sha256": "a31b9dc23a8a79a76f22690aef3aa57ff1c0e9bd88f724225a8cf8017879e075",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/objitm.h",
+      "git_blob": "aceb0913e757e17150777b3de4b0b956cbba9bea",
+      "pin_blob": "aceb0913e757e17150777b3de4b0b956cbba9bea",
+      "sha256": "ac67262222097fbc8027bc2bef75fba2655750d4ae0fb9ba3eac27338bed0053",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/override_katana.h",
+      "git_blob": "3d89c9c4583d9b5fe68b8c998e131c5c38c21a9b",
+      "pin_blob": "3d89c9c4583d9b5fe68b8c998e131c5c38c21a9b",
+      "sha256": "b11ecc785122aaa7de07d0577e486f683939d3795653ba7cb08c56436e7aefb8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/pad.h",
+      "git_blob": "78b5a9101a76146fe27a79626a1f03337d33d49f",
+      "pin_blob": "78b5a9101a76146fe27a79626a1f03337d33d49f",
+      "sha256": "0f8ec281b01398c243684c0f5ed2b1ab39de3b77ae1f69a6cbe4511234f5be7e",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/padman.h",
+      "git_blob": "aa459460c159e0d468ac064fe656d0a2fdea15db",
+      "pin_blob": "aa459460c159e0d468ac064fe656d0a2fdea15db",
+      "sha256": "2d3425012366f99ea244d53017e0684e26046a4bed73954fe538233fbeea71b1",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/pl_evt.h",
+      "git_blob": "8411d41f9877220a4c3da448ec22afea4cd8aef6",
+      "pin_blob": "8411d41f9877220a4c3da448ec22afea4cd8aef6",
+      "sha256": "15bd4379df0ccde82b689b8dbcc407a8cee0752d5d1a01359c9b7563eb23a339",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/player.h",
+      "git_blob": "0778a35dd4b60e29f0b4ea875e119354eb34a01d",
+      "pin_blob": "0778a35dd4b60e29f0b4ea875e119354eb34a01d",
+      "sha256": "762b9e4e16632c328b1dc629fbb9543b432ebee2567da0407b8aad2b7b8ebdb0",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/playpch.h",
+      "git_blob": "ea110082422d936c4ddd7296fe6f96dd47ff0ac7",
+      "pin_blob": "ea110082422d936c4ddd7296fe6f96dd47ff0ac7",
+      "sha256": "8c434266e0f1c2d820402b373f8ce95973e7d19706c5e1ba2efce341fa8b15d9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/playpch2.h",
+      "git_blob": "afbb44a8a577d5117950de6e95aa7a9017851e56",
+      "pin_blob": "afbb44a8a577d5117950de6e95aa7a9017851e56",
+      "sha256": "e26c9a9f38f47896b223affb2c8417083dc1c5a287fad4903bcefb603ec78efb",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_cri_adxt.h",
+      "git_blob": "251488714173cd5c7e4f8a0712ea35df35fc1f3c",
+      "pin_blob": "251488714173cd5c7e4f8a0712ea35df35fc1f3c",
+      "sha256": "1d651f23c37b66645fff10ba5c5398741380f5a8a0f7d0a892f3a890c51a8c51",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_dummy.h",
+      "git_blob": "eb2d5a1547565b1a01dea8636d7f2ae8b2b43516",
+      "pin_blob": "eb2d5a1547565b1a01dea8636d7f2ae8b2b43516",
+      "sha256": "5aa80ef1c0c7b2d7a50ccbd7a876ed21c814105c648e068f5d876b757319c8a1",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_dvd_image.h",
+      "git_blob": "c1ec7a2a6f7e0c7b7a3d6f31fb9b9cd08d75e7e8",
+      "pin_blob": "c1ec7a2a6f7e0c7b7a3d6f31fb9b9cd08d75e7e8",
+      "sha256": "bf1090df06e0f25cc0bc131aec072b27ab6f60278f829cf41ab43bd3203a1582",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_event.h",
+      "git_blob": "cbe7dbc109d3405f01188d593eb06e7f0f9f46c3",
+      "pin_blob": "cbe7dbc109d3405f01188d593eb06e7f0f9f46c3",
+      "sha256": "86cd71b1b2a50bb30e2a9985aa3a765469b1a7009ed9c4c151cd7726b1f05600",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_LoadScreen.h",
+      "git_blob": "b10133de8c5c8aec5cba8ac9750e87e2b3666020",
+      "pin_blob": "b10133de8c5c8aec5cba8ac9750e87e2b3666020",
+      "sha256": "fd9d750ee805af0b02fe3fcc69b50b4b46529abde207c1ffdb0e90f9b36f49db",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_loadtim2.h",
+      "git_blob": "ce299fd2bd01f563315cf00534976cd8ae681d32",
+      "pin_blob": "ce299fd2bd01f563315cf00534976cd8ae681d32",
+      "sha256": "662917106fba660c07ce2068128820fb1131a4e54c4d3694298386ababe4c56a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_McSaveFile.h",
+      "git_blob": "5980c112485dab6064fb22b3e69418c78947daa7",
+      "pin_blob": "5980c112485dab6064fb22b3e69418c78947daa7",
+      "sha256": "cb45efc6ad86e62e64ddbb17aa8b3a39846d9f8dae1ababd789a1db639d23f68",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_MemoryCard..h",
+      "git_blob": "8857ac2d9ca0138abe151f6a807165440ae60028",
+      "pin_blob": "8857ac2d9ca0138abe151f6a807165440ae60028",
+      "sha256": "f114ad21200b0780bfc06817fa722c19ed7c72fedc10b54c56d8361c17e00bd2",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_MovieFunc.h",
+      "git_blob": "afa8f66bb2aaa1653eedf002f46e9a9ec3b7c1e3",
+      "pin_blob": "afa8f66bb2aaa1653eedf002f46e9a9ec3b7c1e3",
+      "sha256": "84448860adbc1bc7c72bb03f4511b820d7fc674dcb56d7460b663c082befdb7e",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_MovieWork.h",
+      "git_blob": "7b94e8eeafaf2833e3a2ce89218d7708242cf9ee",
+      "pin_blob": "7b94e8eeafaf2833e3a2ce89218d7708242cf9ee",
+      "sha256": "a2be165ad362fce15f9e635bf4a55883f2708a28f424537234888efb80e4bc00",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaColi.h",
+      "git_blob": "be0668c84f55733091d1852699172631939276fe",
+      "pin_blob": "be0668c84f55733091d1852699172631939276fe",
+      "sha256": "6108fb59ecc6b819f241bd6d0288d93b79f027aa578c08def061999bcbb88709",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaDebugFontFunction.h",
+      "git_blob": "24ee4c6d5e2dff68ba5be7549f281b53addee370",
+      "pin_blob": "24ee4c6d5e2dff68ba5be7549f281b53addee370",
+      "sha256": "fce649378e6947a03042cec0fee7828985427bd2f45dca7d8b3b88cf91750cef",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaDraw.h",
+      "git_blob": "0d71e2c336216e94ae7c0fe17c88829382fa11fa",
+      "pin_blob": "0d71e2c336216e94ae7c0fe17c88829382fa11fa",
+      "sha256": "20a261f0e4730f6e86e2144b3a3b8692d7374b79d6d537b1272f4b2c02fbe494",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaDraw2D.h",
+      "git_blob": "25687096628e6b774dc45b68e36f5e27d3b165a7",
+      "pin_blob": "25687096628e6b774dc45b68e36f5e27d3b165a7",
+      "sha256": "af6b37178711a198c5557c80a4e5de792c5970bb6ec666cd3fda7ae56f452769",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaFog.h",
+      "git_blob": "429032c9d280b3e481f24cabac18fa39ad643ee4",
+      "pin_blob": "429032c9d280b3e481f24cabac18fa39ad643ee4",
+      "sha256": "3b3d742acd3549249d5225d401153cd29132bad4406f98cb3ee6335ad4e3be18",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaGraphics3D.h",
+      "git_blob": "7a29947d1c291a1e01168ad022bf178032338188",
+      "pin_blob": "7a29947d1c291a1e01168ad022bf178032338188",
+      "sha256": "088a64b970908d16d86b2579c9cbddd4c0ed77419115a2393fff788a2adb4789",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaMath.h",
+      "git_blob": "b1756ad3fd663a0d618244fe16d24a1d2a0a0b36",
+      "pin_blob": "b1756ad3fd663a0d618244fe16d24a1d2a0a0b36",
+      "sha256": "99a785ffcf935df9d7fd7691b879e00749972852385cc8e1466c8525696fc65d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaMatrix.h",
+      "git_blob": "a908ce2e366638ed10f63f04e800aa6a525ed3c8",
+      "pin_blob": "a908ce2e366638ed10f63f04e800aa6a525ed3c8",
+      "sha256": "8f435c9789245c447c668de44122f4a5c257e6a54ccc54fe850c82a6ec66bc64",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaMem.h",
+      "git_blob": "cde32ad231fafd39f3a5c3e88ed25ebb71155829",
+      "pin_blob": "cde32ad231fafd39f3a5c3e88ed25ebb71155829",
+      "sha256": "da1146424e48392f8dc9f6fbf7163d7152fd8709672093f4f6f919d142ff1a57",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaSprite.h",
+      "git_blob": "197b7cb4075f4f26ad2e03e82801b452f8d087f8",
+      "pin_blob": "197b7cb4075f4f26ad2e03e82801b452f8d087f8",
+      "sha256": "082d1565af5a7c85aa2a98beca4582a8dc2c2b7f13ba8a85315f68cbcba93c1a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaSystem.h",
+      "git_blob": "3db47dcd518599e21b7e24dc425c276b730cd627",
+      "pin_blob": "3db47dcd518599e21b7e24dc425c276b730cd627",
+      "sha256": "16f12a32d4f8ffa62cc6f3e1cfc2bb2d6347ce1880fe9db252367bfbfb30b97e",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaTextureFunction.h",
+      "git_blob": "a73a386252b7d11a7c8b0c93bcd0df0c5361194e",
+      "pin_blob": "a73a386252b7d11a7c8b0c93bcd0df0c5361194e",
+      "sha256": "8a2d42627367d667abc44e5713a114f633a399e29b6c953298d58fe688fa201a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NaView.h",
+      "git_blob": "719423c9eb1140915590a8937dd52fbda7e4dd02",
+      "pin_blob": "719423c9eb1140915590a8937dd52fbda7e4dd02",
+      "sha256": "4003e5c9fca95e418af8fa0da6aa45513d80ce4f9ef0f65408883fec61b2942d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NinjaCnk.h",
+      "git_blob": "6e6c7b33e463bb77fd2aedcf0edd16b1ab0ebdcd",
+      "pin_blob": "6e6c7b33e463bb77fd2aedcf0edd16b1ab0ebdcd",
+      "sha256": "bb22df3f17929d97ee0cc9128b7e3e973a722defe4b61b6b183d45bde71d8fc9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_Ninjapad.h",
+      "git_blob": "a2168ff253a672edaabb47194a8a6f35465175a9",
+      "pin_blob": "a2168ff253a672edaabb47194a8a6f35465175a9",
+      "sha256": "ba9b1b6c6198fef923cc5e1ccdeb98afe9c358568ecdb9a828c9e81436ef0dff",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_NinjaPtcl.h",
+      "git_blob": "acde9cbdc04f82fcc2f79bb46f173c0ad22fc5e0",
+      "pin_blob": "acde9cbdc04f82fcc2f79bb46f173c0ad22fc5e0",
+      "sha256": "b2bdfbc14b0fa5c1458c8765b63e6f7e46fb055c63709f01042a5bcb85c1fb73",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_pxlconv.h",
+      "git_blob": "276b572053bffcb19aed71b54e21581aa041c328",
+      "pin_blob": "276b572053bffcb19aed71b54e21581aa041c328",
+      "sha256": "dfba692add95f402df64df0f2915f5540ddf1eccd8fcaf95d34baa5736bd47b8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_SaveScreen.h",
+      "git_blob": "795df9c0b8ef024026d582d56c4648c9a8b193cc",
+      "pin_blob": "795df9c0b8ef024026d582d56c4648c9a8b193cc",
+      "sha256": "76c174bebe08f143c7835aba1dec0af451f78c8c1302d8999d80bc7effb2a652",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sfd_mw.h",
+      "git_blob": "1e6a3e9d4067f8f9d621d9757063a34c6422a995",
+      "pin_blob": "1e6a3e9d4067f8f9d621d9757063a34c6422a995",
+      "sha256": "6e4b9f2f415f72becbdee54e83bc62870f673dd3b233ffa170e5f1d58d53c809",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_bup.h",
+      "git_blob": "7233f1eee890aeab81295fc38a7a11d421dcee91",
+      "pin_blob": "7233f1eee890aeab81295fc38a7a11d421dcee91",
+      "sha256": "d174f2b51abdf533a23063e2cf156804fea908636cf94c7edfa7972506bbd8db",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_gd.h",
+      "git_blob": "cd51f7f2792e492d2087769f950d0e1de2c86283",
+      "pin_blob": "cd51f7f2792e492d2087769f950d0e1de2c86283",
+      "sha256": "0da274fc727ac90b2278cee46b4034086c62562325ecb8d009844a78fe798770",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_maloc.h",
+      "git_blob": "7bce1d10f627e580ede26ed34bc88e7a43741c2b",
+      "pin_blob": "7bce1d10f627e580ede26ed34bc88e7a43741c2b",
+      "sha256": "22fa12a3d492cbe31665416c6ec89620d2dc879776ea82eab2d55ed9cf9205d9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_pad.h",
+      "git_blob": "eb5963f6ce3477dd34edb336dc1fd34548b08c71",
+      "pin_blob": "eb5963f6ce3477dd34edb336dc1fd34548b08c71",
+      "sha256": "51cb3be0c155b43f7578944d75bf1d26594f000049029d813bccbe04dddb7dd6",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_pdvib.h",
+      "git_blob": "c9c065215f5544cb73ce7e97a4cafa0ef8d64623",
+      "pin_blob": "c9c065215f5544cb73ce7e97a4cafa0ef8d64623",
+      "sha256": "103f71dd6d9ddaae359a127fe33cf1c1b975035b972de6cce0e8be701d1aa681",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_sd.h",
+      "git_blob": "e6d4fbf52cafcceb2cb8b8c1e922df94e68fc9fc",
+      "pin_blob": "e6d4fbf52cafcceb2cb8b8c1e922df94e68fc9fc",
+      "sha256": "38c464f910ff93780115bb9d12ad446d964dedcc4a8728b36625653aa5ab030a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_sybt.h",
+      "git_blob": "fde3de768b5358a700dc15747d247afc657a6871",
+      "pin_blob": "fde3de768b5358a700dc15747d247afc657a6871",
+      "sha256": "f0a98baf0f596c59b5676d0d3b8fed6668962c35ab12006144879b386e8322f6",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_sycbl.h",
+      "git_blob": "6067b435d7a1b7b430da4a4515154f9c0d4f0265",
+      "pin_blob": "6067b435d7a1b7b430da4a4515154f9c0d4f0265",
+      "sha256": "2aa411607ce159e696949f5c31a348379b5331b58924d0da1ba61ce29cf8a0c4",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_sycfg.h",
+      "git_blob": "28e19af5b0bea248f8aef870ad1e31021f40c89f",
+      "pin_blob": "28e19af5b0bea248f8aef870ad1e31021f40c89f",
+      "sha256": "90643b4e131af13d7416808208ad41e2d7cce0b0498f3aa7db04f2ecb134b559",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_syhw.h",
+      "git_blob": "9e0824d052aaece7f99b70afb1bf133487986a01",
+      "pin_blob": "9e0824d052aaece7f99b70afb1bf133487986a01",
+      "sha256": "e62d6de4c179a05f9d1a64d7406515ef37dc16be02e29ec059dde17ba65968f2",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_syrtc.h",
+      "git_blob": "91bd3923155601e774aabf76db1560b0e6d4a67c",
+      "pin_blob": "91bd3923155601e774aabf76db1560b0e6d4a67c",
+      "sha256": "7990b992d4e2068e6e7520bbf31ec8bec5b7806b4152a344babc9b8bf67e207a",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_sg_sytmr.h",
+      "git_blob": "506b6d65f4c37cf4a4fd31dcd600a6e0d131b9d2",
+      "pin_blob": "506b6d65f4c37cf4a4fd31dcd600a6e0d131b9d2",
+      "sha256": "42df15ccdc964359bec55e17b9c046113228c0e33cf0450c6b9600e1cd3e1bb2",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_snddrv.h",
+      "git_blob": "9dfd111cab0e98db22603016ff152bb254abc10a",
+      "pin_blob": "9dfd111cab0e98db22603016ff152bb254abc10a",
+      "sha256": "c3c28f275182794813df4e3fb5a762e8e9286350899547b5d0e7c1c38ddf4fae",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_SystemLoadScreen.h",
+      "git_blob": "fdcd62266b50ad8a2092b59f472897f5eabbf95b",
+      "pin_blob": "fdcd62266b50ad8a2092b59f472897f5eabbf95b",
+      "sha256": "3f9429c6623f42f9233c6cd3f0da1da37c4bf1e844524ce87d87b1dfb7fc4fc8",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_SystemSaveScreen.h",
+      "git_blob": "c70e75b5c84a73ba3ff78662f0773028014b1426",
+      "pin_blob": "c70e75b5c84a73ba3ff78662f0773028014b1426",
+      "sha256": "8b5ebb00fb6c6de52334c42a97eaf2d5d5006e5bed85f8d105c795eb6b34252c",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_texture.h",
+      "git_blob": "ef95fdc0a414a70443339abd9cfc95deaeaf3c0c",
+      "pin_blob": "ef95fdc0a414a70443339abd9cfc95deaeaf3c0c",
+      "sha256": "fb9f4f4f042ee124b895a39269171f21ab083a65f41468c42a2303f453664a97",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_Vu1Scissor2.h",
+      "git_blob": "37707166b043d5feadf3ab672f9c2700b76021c4",
+      "pin_blob": "37707166b043d5feadf3ab672f9c2700b76021c4",
+      "sha256": "5ae307bd5a6909620d5c3470d502a943932b6d50267e9ef4ac012a8f4fe8a2c1",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ps2_Vu1Strip.h",
+      "git_blob": "1011addfe8810a7cf498afb602a48f538ade244b",
+      "pin_blob": "1011addfe8810a7cf498afb602a48f538ade244b",
+      "sha256": "badb9801022168867a35b234bea092e774477083b989580c206811c86e6118f2",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/pwksub.h",
+      "git_blob": "ffba6053bafd334e538f3c278a6a4a3fbab73e0b",
+      "pin_blob": "ffba6053bafd334e538f3c278a6a4a3fbab73e0b",
+      "sha256": "6fb106057e4ec7b075e866ccce940c9b8f873740ce7fa052142e8c1a4694b2fc",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/ranking.h",
+      "git_blob": "3b401e428657a339dc563f37fea1c59b5eda89fe",
+      "pin_blob": "3b401e428657a339dc563f37fea1c59b5eda89fe",
+      "sha256": "9ac322e140a928c31e694e79b2b5397f4f060c211c6f9a894410d8b26151e7f7",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/room.h",
+      "git_blob": "86cde88394eea0c95d05a87f987c8f98733d4b89",
+      "pin_blob": "86cde88394eea0c95d05a87f987c8f98733d4b89",
+      "sha256": "8f34b237c22d4b68131dbf7529afe57b2c5c6db0d280c808e81592c9879c8ecf",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/rutchk.h",
+      "git_blob": "1f9f2cdd481bf126f5f71d3c681c37f0002f89e4",
+      "pin_blob": "1f9f2cdd481bf126f5f71d3c681c37f0002f89e4",
+      "sha256": "07c42b19b64db177e0ba0a00fe16577a7f16b216360b35a5083e839444befe40",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sbinit.h",
+      "git_blob": "966c3beca7d5ff49dda6bf8891fa76b13e8a365d",
+      "pin_blob": "966c3beca7d5ff49dda6bf8891fa76b13e8a365d",
+      "sha256": "6137e0619650607671cfe79da72a463465b2337fb6df19873ef3872aadd93732",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/screen.h",
+      "git_blob": "85947e86f13148f3c54afd2ea3b6e6a90bbaea02",
+      "pin_blob": "85947e86f13148f3c54afd2ea3b6e6a90bbaea02",
+      "sha256": "da75288425f5ed3c3abb77b992722f21b55119f276fc70f3aad32253101232ac",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sdc.h",
+      "git_blob": "6ab555a8e53d7ff6a2ec999157c601543bade380",
+      "pin_blob": "6ab555a8e53d7ff6a2ec999157c601543bade380",
+      "sha256": "97e4461d02e1c36099e4f62553a71d6026fcd5bb5b1365fadb43b7243cc2148f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sdcwrap.h",
+      "git_blob": "e4236d3226b07311af9109f669b3ae63cdcabf46",
+      "pin_blob": "e4236d3226b07311af9109f669b3ae63cdcabf46",
+      "sha256": "bf65b479a17bd06430128c3b2c26baeb7696235251a83785d75b7f3b3e1f6468",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sdfunc.h",
+      "git_blob": "cd2c1e8c721278d1d72242e04825788c45c8515d",
+      "pin_blob": "cd2c1e8c721278d1d72242e04825788c45c8515d",
+      "sha256": "4b69a33e8e4116e22c194618790dddc33b8b8c073fa78c2088c1e6123d9fc2f4",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sp_evt.h",
+      "git_blob": "e83d32ccc89b407cc5e55c9e01c82e886669a15c",
+      "pin_blob": "e83d32ccc89b407cc5e55c9e01c82e886669a15c",
+      "sha256": "69e6e18ed0bea3d202a15d1bd8cdf60def94d44726fdee1e6ccdc17f055949ce",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sub1.h",
+      "git_blob": "c4132f210208cc406c523824e65b8ec0dccf97b6",
+      "pin_blob": "c4132f210208cc406c523824e65b8ec0dccf97b6",
+      "sha256": "d1d14ac9498545f91b555006857a0504dd860f9748621d7da597a9c1151f319f",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/subpl.h",
+      "git_blob": "1d186e14e783107f106697c6ca0e10af995b710b",
+      "pin_blob": "1d186e14e783107f106697c6ca0e10af995b710b",
+      "sha256": "45fa7e38e70fadfcf12c6f90e50b2716b415509befd4345c2aa9b0eda3d1be4d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/sync.h",
+      "git_blob": "a6dc4a6c0f2a46bd2ad4379acb7cc9e259ab6fa1",
+      "pin_blob": "a6dc4a6c0f2a46bd2ad4379acb7cc9e259ab6fa1",
+      "sha256": "d0664a927145e9bfea5a201c21170687831192bb5908fc8e773208a0d18fc99d",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/system.h",
+      "git_blob": "241eac64aec4639821d3d41b2312c1a50f1e73c4",
+      "pin_blob": "241eac64aec4639821d3d41b2312c1a50f1e73c4",
+      "sha256": "24bdfc692e3afc3a84ed55b13ac36ace7e42f7877ac13fb46abbd47064617c04",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/types.h",
+      "git_blob": "6d6ebc064791395f333f24ccf7bf3d9cf1017c55",
+      "pin_blob": "6d6ebc064791395f333f24ccf7bf3d9cf1017c55",
+      "sha256": "d3fc0d8781194b330001756c32a9387b470228aaaa395c7d8120ef4bbc520492",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/vibman.h",
+      "git_blob": "eab674a867933957d15d82ad3f88cba54c3bae07",
+      "pin_blob": "eab674a867933957d15d82ad3f88cba54c3bae07",
+      "sha256": "89792b0a3a4fa239b04998e554e755db2f2baadba1ae207e62512abe20dab2f9",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/weapon.h",
+      "git_blob": "91fb06a35e8e40f2b702174506e73bad160fb1e4",
+      "pin_blob": "91fb06a35e8e40f2b702174506e73bad160fb1e4",
+      "sha256": "5865ebbe6cc5cf958640b8d21f5e18f03ee490a4ca21aae5e6352ccaeb39bffb",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/zonzon.h",
+      "git_blob": "af9c311c7ff33dc8e58eea711c6dc1733de13eb3",
+      "pin_blob": "af9c311c7ff33dc8e58eea711c6dc1733de13eb3",
+      "sha256": "cf78fd282dd47a9a5417ccdc2639becf624cb9ed417e67bbefe5e74f448e21a6",
+      "matches_pin": true
+    },
+    {
+      "path": "include/ps2/veronica/prog/zonzon1.h",
+      "git_blob": "744b692e013c5b9ca628f40ee4f3c9a48a4184b6",
+      "pin_blob": "744b692e013c5b9ca628f40ee4f3c9a48a4184b6",
+      "sha256": "1e94d9dda09d215b46cc7a904197aa984b1f101c37b850a4344a51e8fd5a784e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/adv.c",
+      "git_blob": "31b566791097766fea386593a66ff7e6cc45d718",
+      "pin_blob": "31b566791097766fea386593a66ff7e6cc45d718",
+      "sha256": "a1c8bca6902dab1ae53196bda4362a92c4a8ad7a78e9954875a20da851ebd492",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/adxwrap.c",
+      "git_blob": "d7e59eea4b8a212b8d939cb9bf93a016fb0b9406",
+      "pin_blob": "d7e59eea4b8a212b8d939cb9bf93a016fb0b9406",
+      "sha256": "9ec72c469583929c5ec8d30fbe26c839ff8b05d72594510692d6a1de3a86030d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/backup.c",
+      "git_blob": "ba700d2bffa707582c703b30290817a8f600ab1f",
+      "pin_blob": "ba700d2bffa707582c703b30290817a8f600ab1f",
+      "sha256": "3bd1a19f919283a50d35eb99523513c19027a5d7ce3928586525d6a8693a79c7",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/binfunc.c",
+      "git_blob": "7c0e8ae97f1a0ba6436189a594c5d52dd47b4096",
+      "pin_blob": "7c0e8ae97f1a0ba6436189a594c5d52dd47b4096",
+      "sha256": "cbac99bc3241d482c205b3000f851bc27d9ef428653a28749db39569eda91682",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/bup_00.c",
+      "git_blob": "4fff437af147b0dc01a92298208b894e60089ac8",
+      "pin_blob": "4fff437af147b0dc01a92298208b894e60089ac8",
+      "sha256": "735659b15a7a1a533bb45690e21b2ecddd158852ecad7f4b30cbe6546de9af63",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/camera.c",
+      "git_blob": "b6c88042fddd7177200db7bb617d632ca09dd69d",
+      "pin_blob": "b6c88042fddd7177200db7bb617d632ca09dd69d",
+      "sha256": "c7ca634abccd18eaf72040876906b560f065c5315e5891e28bfa0e9dc4c9de9a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/cut.c",
+      "git_blob": "7f67cdb36b596e3b267834a325bc1240d896b7f9",
+      "pin_blob": "7f67cdb36b596e3b267834a325bc1240d896b7f9",
+      "sha256": "0aec216360135695b407b7cf55ea3ba75524521f7dfd5bea5a9c483772b7631e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/door.c",
+      "git_blob": "894c7a2ca58ecda697d4f3dfdab9837ff1a17f70",
+      "pin_blob": "894c7a2ca58ecda697d4f3dfdab9837ff1a17f70",
+      "sha256": "62fb18482c3e3cec3b428e33c2463a3b1313406342e4bcc3c2626b0bf626cd28",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/dread.c",
+      "git_blob": "5c8db17faf512372989e6c7be9e2771ed1a182f3",
+      "pin_blob": "5c8db17faf512372989e6c7be9e2771ed1a182f3",
+      "sha256": "8863b6526f47402387c933aae40d1e943d0d8d48db1e55046c9e56b3433f8b17",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effect.c",
+      "git_blob": "e283dcf698918c92331a544d3cf4db5303f08a60",
+      "pin_blob": "e283dcf698918c92331a544d3cf4db5303f08a60",
+      "sha256": "33fbc2e7bcdae4c69ee602609794388ae0cf6cf6c1295eb67a3d21f9317a20f6",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub0.c",
+      "git_blob": "67de447c137c8566bda6fc45f8621d870d50a4be",
+      "pin_blob": "67de447c137c8566bda6fc45f8621d870d50a4be",
+      "sha256": "370f333477fcc005914b04c9300d33d97c738b3c65c699a039e000dccae17e8e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub1.c",
+      "git_blob": "310faea7a5e873e7a48470980ea1718e7e7219cb",
+      "pin_blob": "310faea7a5e873e7a48470980ea1718e7e7219cb",
+      "sha256": "7d589cfa3394cfbf9efd6b15b5b80301b502e5f30db3913948f3cae57d10531e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub1b.c",
+      "git_blob": "1beb502aaf2f4ae9390e6e8cb4d128f9a0825c79",
+      "pin_blob": "1beb502aaf2f4ae9390e6e8cb4d128f9a0825c79",
+      "sha256": "cb698f05db3583f0dc86711100ee3d3a7339a6c85496cf9b793d3a02fab2ec24",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub2.c",
+      "git_blob": "e7d90e95b9af43fcb64140eb501f415240ff1620",
+      "pin_blob": "e7d90e95b9af43fcb64140eb501f415240ff1620",
+      "sha256": "7b19fadc9e2a5bd2ed8b1b8ed8b2275ec8af3852eaa4164e4476de6cadb5040f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub3.c",
+      "git_blob": "0562c69e9515cc99db671f05cedc075704605be9",
+      "pin_blob": "0562c69e9515cc99db671f05cedc075704605be9",
+      "sha256": "c0afb75ae60de2f137fd574f9df8614a4c3608fd0fbb6be6423056339a45ef9e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub4.c",
+      "git_blob": "ace6176a94254853deded6ddb936161a2f54f20c",
+      "pin_blob": "ace6176a94254853deded6ddb936161a2f54f20c",
+      "sha256": "1494c00f9a5f82bfab59f04fe4bac680c359b612ad0113029270f9b1193692cd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub5.c",
+      "git_blob": "96dd136a7d02fa25d706f0ef66dd5949e1596ba3",
+      "pin_blob": "96dd136a7d02fa25d706f0ef66dd5949e1596ba3",
+      "sha256": "3e7b7996b94ab9e27ab67302152424b227345871b724aeef4ac952817314c9bd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/effsub6.c",
+      "git_blob": "c49ab06fa9d3a3eff7954d766fbaf3f93488a83a",
+      "pin_blob": "c49ab06fa9d3a3eff7954d766fbaf3f93488a83a",
+      "sha256": "a0a1b57437efdf0314de330ccfa42f73e9391c6df94faeaeeca510fea9df9236",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en01.c",
+      "git_blob": "14b50a8ddd7d24dae2f548a3079f7de1b5012d36",
+      "pin_blob": "14b50a8ddd7d24dae2f548a3079f7de1b5012d36",
+      "sha256": "98060a9085997494b87c59f7e070fd418377a8995db33454a15802bdb6396945",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en01b.c",
+      "git_blob": "bc4cbcc197a63c75fe786ac021bdde3e645d85ca",
+      "pin_blob": "bc4cbcc197a63c75fe786ac021bdde3e645d85ca",
+      "sha256": "6c487be3f0a2d14cf941fa0c08a372f82616524b977cb1da5f9d248e8f537b1a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en01sub.c",
+      "git_blob": "9d1490c623496f740a28473f9ccb5a33262df658",
+      "pin_blob": "9d1490c623496f740a28473f9ccb5a33262df658",
+      "sha256": "55c69a58d46f0e4c61d4170bf18db1b2d7a676b3658bbfc213c2e36aa695e8e2",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en02.c",
+      "git_blob": "211d4e6c48e7104497779826798c1efa1ae9094c",
+      "pin_blob": "211d4e6c48e7104497779826798c1efa1ae9094c",
+      "sha256": "dda8797c1b6b9c9d2025ec5f3bf0a1df9ed5e66d6f29d66b7bde5372731314e3",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en02sub.c",
+      "git_blob": "4a26932dcdbe165999c803019221ab0b3a611a63",
+      "pin_blob": "4a26932dcdbe165999c803019221ab0b3a611a63",
+      "sha256": "cd939d05cefbebfc289db2f7d82812d5c9d4c222a0aff23eb42ef8d0a26d69c0",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en03.c",
+      "git_blob": "ce638dc414330d0c7b14a8ff0551a0821b630f8a",
+      "pin_blob": "ce638dc414330d0c7b14a8ff0551a0821b630f8a",
+      "sha256": "e153d45e03db562cb385ba91821d182415f8361dcdac9b884af230b1a4a6f335",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en03sub.c",
+      "git_blob": "0fdb227e4b42ca5de689ce533d1ce7d0629d0172",
+      "pin_blob": "0fdb227e4b42ca5de689ce533d1ce7d0629d0172",
+      "sha256": "b5fd89832b0daeb494af6bdaab360d8e72e830b98dffbc68954a76ed6d4418eb",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en04.c",
+      "git_blob": "032a18a914b2e9b8d88141ee09d4f0f55b00f963",
+      "pin_blob": "032a18a914b2e9b8d88141ee09d4f0f55b00f963",
+      "sha256": "965ac0dec9f3345bb0b1ffce368bf160b28a47bacb21393426316c87c0d8e0f8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en05.c",
+      "git_blob": "2bc999ee0567b3e18bf910f51cd9699571145419",
+      "pin_blob": "2bc999ee0567b3e18bf910f51cd9699571145419",
+      "sha256": "5fe5f448f8bd00b3608d1523d806351932d8d769e2bf57165d3063ab5edc9fd9",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en05sub.c",
+      "git_blob": "682190c794a15775e7a8919421a873eb3a799e18",
+      "pin_blob": "682190c794a15775e7a8919421a873eb3a799e18",
+      "sha256": "3f04a32c09ddb7bb2d1c49bc9a11d427e06a69245e061f50154090f89109bfee",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en06.c",
+      "git_blob": "63f52723cd551615bf48f4569489fcdf846a0ff7",
+      "pin_blob": "63f52723cd551615bf48f4569489fcdf846a0ff7",
+      "sha256": "e094e5a1eec26ccc937d373fbf8fbd95f579a37fe9a5e7532de16422b07c28a6",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en06sub.c",
+      "git_blob": "47e07730d0db9e229e8156552e7987cfc8f77a1e",
+      "pin_blob": "47e07730d0db9e229e8156552e7987cfc8f77a1e",
+      "sha256": "c9ead93125f2bca7493055f10a71ae93a0eb4b2d25a8fb5165e236e220ccc177",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en07.c",
+      "git_blob": "1d2da4563727aac849f2ee24bb45090c59e37c57",
+      "pin_blob": "1d2da4563727aac849f2ee24bb45090c59e37c57",
+      "sha256": "6fda86b6b2db3d791648d791f2088aa2f8f52fd920d64d4bec711d7f892ec478",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en08.c",
+      "git_blob": "e1362b9ff05edd5124782c1625b7f0b852864010",
+      "pin_blob": "e1362b9ff05edd5124782c1625b7f0b852864010",
+      "sha256": "89fcb68b30e0c6f49e9005d7a35c76b4e97ca2650083549240621154a4086776",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en09.c",
+      "git_blob": "14580d5a39bdcbb9050cc0ea3feedf33150a7db1",
+      "pin_blob": "14580d5a39bdcbb9050cc0ea3feedf33150a7db1",
+      "sha256": "502a58a1937c9e3e2257ef48620c34b9db390e6bb4f1555c3372173cebc86c49",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en10.c",
+      "git_blob": "bc622c8f14fa57c88433fd6251fd9adef891cf9b",
+      "pin_blob": "bc622c8f14fa57c88433fd6251fd9adef891cf9b",
+      "sha256": "dfbed8743b532abe6cacc76312de9333faa328a2547023beeca9008ad6d62ac5",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en11.c",
+      "git_blob": "cb7dedc17cfc54e47a54d06124505f4385a963ec",
+      "pin_blob": "cb7dedc17cfc54e47a54d06124505f4385a963ec",
+      "sha256": "fedde828e2220dfa0939fd2d30ffcaa7a32c7138f4768ba308d0fa99ff030b5e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en12.c",
+      "git_blob": "5df4bef1610abb2125ef3e78a68beb501ad0e2be",
+      "pin_blob": "5df4bef1610abb2125ef3e78a68beb501ad0e2be",
+      "sha256": "bdbf09b9fb4602b062fff188e305e2d981e8debf537afa1ff79bd553202bf697",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en13.c",
+      "git_blob": "b33fd60d9e0cafb1ee23a6dba7a0de6ee81d08b0",
+      "pin_blob": "b33fd60d9e0cafb1ee23a6dba7a0de6ee81d08b0",
+      "sha256": "e575ca909bf270f50ed1f0b2a9ae38aa7f36c6dde760a02478df3b2a8292d531",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en13sub.c",
+      "git_blob": "7d2583bf9d913a8d1b0cc7d4a80be4769370c980",
+      "pin_blob": "7d2583bf9d913a8d1b0cc7d4a80be4769370c980",
+      "sha256": "d9b8dbf47b7419a51a34c4f0c45af2171dd767fc653c4646a6ad3b9ce0025b91",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en14.c",
+      "git_blob": "5dbca423153951150f9659e4681854e0c899a45a",
+      "pin_blob": "5dbca423153951150f9659e4681854e0c899a45a",
+      "sha256": "32bafa250312ec3c28e26abbbe47a50601c0634e3f8354ac63511f5ec0ff0090",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en15.c",
+      "git_blob": "3ef37b103e99d7d806ce49183902513f2fcf055d",
+      "pin_blob": "3ef37b103e99d7d806ce49183902513f2fcf055d",
+      "sha256": "f7fe4cc3134e58b88c15c606e9c095141ab0a1fcba5e81180b7be129b062c541",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en16.c",
+      "git_blob": "73eb3189906f17071f7c56c27e9225b9b169464b",
+      "pin_blob": "73eb3189906f17071f7c56c27e9225b9b169464b",
+      "sha256": "bb523682f621e5da1533d67b745e50ae771c2d8d114ba558c0ce8d56c4b949d7",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en17.c",
+      "git_blob": "f0d39d070fc2867655976ff51c584af77f715b25",
+      "pin_blob": "f0d39d070fc2867655976ff51c584af77f715b25",
+      "sha256": "2f5fec883652a34bf529d7a25bc2d4b277aa656c96ea590f66db9ba0b4fa645f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en17sub.c",
+      "git_blob": "5a8495b49377363017d6e969d3569e29ceeca96f",
+      "pin_blob": "5a8495b49377363017d6e969d3569e29ceeca96f",
+      "sha256": "ff76d9d280b44e224b648002de46a5e0d0cd45fe554538c9237c813d0964418b",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en18.c",
+      "git_blob": "bcfd08283ea849525c58417a0459fd5d8437c3f3",
+      "pin_blob": "bcfd08283ea849525c58417a0459fd5d8437c3f3",
+      "sha256": "566326bf2e84e650d9c10bc3be9592c579d3eaae9f2ddad761f7eeb37a69e354",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en19.c",
+      "git_blob": "00ead91c28e744d82c7e8430c5fd394e50df8dbb",
+      "pin_blob": "00ead91c28e744d82c7e8430c5fd394e50df8dbb",
+      "sha256": "638fad927a6841950b6c17355aeb96e4423d1e53c0c9ad83026dd40bbc6192ae",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en20.c",
+      "git_blob": "937abbbb9b9edcd39c66e455bb17b2703ca0f077",
+      "pin_blob": "937abbbb9b9edcd39c66e455bb17b2703ca0f077",
+      "sha256": "113b1becc24fd3e05c436534a504597ba2ee352b9a375b62500e760633954a6c",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en21.c",
+      "git_blob": "106d0f521ebdffe2105edd2808d436a505f96335",
+      "pin_blob": "106d0f521ebdffe2105edd2808d436a505f96335",
+      "sha256": "e141ca5ea6b59da5edf4ca18a74c18667be39d79e37fa101ab99d7cb7910c280",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en22.c",
+      "git_blob": "1a0c13e6ddb4d8d744e68e8fedb3e53d414555e1",
+      "pin_blob": "1a0c13e6ddb4d8d744e68e8fedb3e53d414555e1",
+      "sha256": "62b2ca53f7c02af132ee04f7b89813f766b7f7ff9ea4747195a02cb5ad5b33f6",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en23.c",
+      "git_blob": "a1cd90beda915d98e5d6552bf51d2bd1535d774a",
+      "pin_blob": "a1cd90beda915d98e5d6552bf51d2bd1535d774a",
+      "sha256": "4cfb0681bf04925c792bed581b659fb7f7bf0836b5b9775cb1ff4c1f38e1cd30",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en24.c",
+      "git_blob": "e125b734a563ade138687756a397eb2c6146da5a",
+      "pin_blob": "e125b734a563ade138687756a397eb2c6146da5a",
+      "sha256": "075c8a27cf78a8b6e86f221b717fb40886b292bd9d04c56598db408c2befc1fd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en25.c",
+      "git_blob": "60b29b76f57b48d31a5722967a51cc07c303f0d6",
+      "pin_blob": "60b29b76f57b48d31a5722967a51cc07c303f0d6",
+      "sha256": "0d2f212075eb95fd2c8732845545b287aff2315a2ab612b0fbd3f73d80b4f0f9",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en26.c",
+      "git_blob": "3e7b075b53a54299f1fd1d44679750eb8a077e6e",
+      "pin_blob": "3e7b075b53a54299f1fd1d44679750eb8a077e6e",
+      "sha256": "e50b90407b3c93b34db83f74a1b3a5a46081afa1c6ee1c4e177b7a3d88ffcabd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en27.c",
+      "git_blob": "6daf90cb64bd346c3766c5584d44887862d21120",
+      "pin_blob": "6daf90cb64bd346c3766c5584d44887862d21120",
+      "sha256": "1111a18dd61ab84411de6ff507e347d978b3403bc620d9f3c110b920b6dd40e9",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en29.c",
+      "git_blob": "a7406554737dff842c5b1525f2c7a25e8de33101",
+      "pin_blob": "a7406554737dff842c5b1525f2c7a25e8de33101",
+      "sha256": "c66693fdd9dafe765e49589c1cf610a69fa4cf7c5802a74186b406f6917adaa7",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en30.c",
+      "git_blob": "71a6c13a8c2ee1146ee8a66a6b1a182f7b97170e",
+      "pin_blob": "71a6c13a8c2ee1146ee8a66a6b1a182f7b97170e",
+      "sha256": "3dfc7d18e5819ed0524c7b41dc322d6ef4931918ba0ecbc91af7d79f7a915e79",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en54.c",
+      "git_blob": "8e0ac67bcc0684c4d4a5f9cef1785e41dda3e933",
+      "pin_blob": "8e0ac67bcc0684c4d4a5f9cef1785e41dda3e933",
+      "sha256": "0b01e2f5f663fab5981833f009ec4d01fd16365ba11f69b36010f2574bd488e0",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en55.c",
+      "git_blob": "e014b87bcce5630cfd4cdae1097f26af95421aef",
+      "pin_blob": "e014b87bcce5630cfd4cdae1097f26af95421aef",
+      "sha256": "4a2a40fea0f0c0b5b8d3abb9ce0d2053a8d9afa703ac5c2fe38361bf5e894797",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/en71.c",
+      "git_blob": "7d51e9f1e3cddfe57c6eb98ef02caad0422b62ca",
+      "pin_blob": "7d51e9f1e3cddfe57c6eb98ef02caad0422b62ca",
+      "sha256": "c215346a2974c0268e7f44923ac01b0e17ee6a637b70df2ca1c8cc6e1d67f020",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/eneset.c",
+      "git_blob": "b0fc06c86e892cf640e666191d33f9eb24a33014",
+      "pin_blob": "b0fc06c86e892cf640e666191d33f9eb24a33014",
+      "sha256": "96ead986bc3599da044c00afae703a2dba592d6dc08346c2ff577947ac2edf6e",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/event.c",
+      "git_blob": "b0c0100e97dccfb93b32ba83463b83436e95f17d",
+      "pin_blob": "b0c0100e97dccfb93b32ba83463b83436e95f17d",
+      "sha256": "dd32f74de97b57ee13704b8f5e3ebc279547fec9ee1b529b1cccd8e414820c02",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/expand.c",
+      "git_blob": "2b8e8836a131e2c375e467eca20671e34bbd3e47",
+      "pin_blob": "2b8e8836a131e2c375e467eca20671e34bbd3e47",
+      "sha256": "d2335fae249b54c9d81a9b510ad551feab9eaaaa941d7ae8887481ce6c9837bc",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/face_bh.c",
+      "git_blob": "a639979ba7a87f30d1d8977edfbd448c8398926d",
+      "pin_blob": "a639979ba7a87f30d1d8977edfbd448c8398926d",
+      "sha256": "94fc3fab7b7b7a79cc1573a14a8786f72b93773b4e0bf36cf3610ba85ae2dfd8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/face.c",
+      "git_blob": "c2530f397e249ed17db8a62b56499db639f85e02",
+      "pin_blob": "c2530f397e249ed17db8a62b56499db639f85e02",
+      "sha256": "4e9142a7b2ec4d31f94307c53af92595bbb441bd456443e15797f8d875e3128a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/fileview.c",
+      "git_blob": "e0bdcb34f8f4522a1d071be3ae578cc63a9aafb6",
+      "pin_blob": "e0bdcb34f8f4522a1d071be3ae578cc63a9aafb6",
+      "sha256": "241a267838105147d7636eff47002f20552ccf1bdb3e9aec28a65e7d560a7fda",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/flag.c",
+      "git_blob": "ed673b9038a9ed4289c23e086669566542df10d9",
+      "pin_blob": "ed673b9038a9ed4289c23e086669566542df10d9",
+      "sha256": "80b90be775fc94b2a9aba1df1bf2e48c284349761a96daa9f92c7ddb5d3ea365",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/game.c",
+      "git_blob": "43891632b578764ce5afb6919d1d354b8efbedac",
+      "pin_blob": "43891632b578764ce5afb6919d1d354b8efbedac",
+      "sha256": "399311e87e33bf1babc1a0cb30a51d5a7c79f510195b98579409aef2a31ec333",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/gameover.c",
+      "git_blob": "1028c57a0200a2e7ba381a28f9c899b6ad71b52e",
+      "pin_blob": "1028c57a0200a2e7ba381a28f9c899b6ad71b52e",
+      "sha256": "124135b3de326aba40d6467b4edbf5e4ee0340743ab0f962dc44faab2f363610",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/gcc_wrapper.c",
+      "git_blob": "438f64c33c40b70d3445070a84cf76d65f101dc3",
+      "pin_blob": "438f64c33c40b70d3445070a84cf76d65f101dc3",
+      "sha256": "9e09fc33e99f88816613979ae23e2bff0804d990870947a6394b563d1b28c759",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/gdlib.c",
+      "git_blob": "6875fd71deaf085989119f9f44aea01d9205789f",
+      "pin_blob": "6875fd71deaf085989119f9f44aea01d9205789f",
+      "sha256": "38d4e43675951d8c92b284b407cf8c2a6a070a29d09ecb13d3a1e51453b1aeb1",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/hitchk.c",
+      "git_blob": "4ef4ae75a2545b98a74ce0642a902ecf942ee89e",
+      "pin_blob": "4ef4ae75a2545b98a74ce0642a902ecf942ee89e",
+      "sha256": "481da7a18d90d5993544460ffbdb8d359465178cfe7e41e04117633f24aff729",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/hitchkl.c",
+      "git_blob": "a8424cdc2675325e2326076dd850cb73880bf07d",
+      "pin_blob": "a8424cdc2675325e2326076dd850cb73880bf07d",
+      "sha256": "5d90bcf622c308406ac5d665a261ce722dbf77a8d32bdb43c23e4774be647961",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/item.c",
+      "git_blob": "034d1fc63cd8ced4cdbba7baf3487c5752e3ed29",
+      "pin_blob": "034d1fc63cd8ced4cdbba7baf3487c5752e3ed29",
+      "sha256": "7af40458706238f40b8cc0d4317604c24c97632b2a6f866d69cb9f7779ec11ae",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/itemview.c",
+      "git_blob": "6ec6f9ad4190a253397267cafa695c3a6a3f9230",
+      "pin_blob": "6ec6f9ad4190a253397267cafa695c3a6a3f9230",
+      "sha256": "3e31cba00307a35df1ce4c0924d32c583ea11ce79d1ae4aaeb8a992d366b0d3a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/light.c",
+      "git_blob": "4ea1a85d74c6252d626c0ae5f4da87e2d10da430",
+      "pin_blob": "4ea1a85d74c6252d626c0ae5f4da87e2d10da430",
+      "sha256": "9c4429f3baa79cc6943631bb7659344d0e946928db0b59c1f852afd52b27b59f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/main.c",
+      "git_blob": "51b259be6848ed84f96dbf66381d1146f81ec502",
+      "pin_blob": "51b259be6848ed84f96dbf66381d1146f81ec502",
+      "sha256": "6347fc83a11accad3a31184e6913abaa7270ae3df8d79cdde9beb02011e62523",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/map.c",
+      "git_blob": "994e02c5e045ecaf3d7f67adab5290be1588a85b",
+      "pin_blob": "994e02c5e045ecaf3d7f67adab5290be1588a85b",
+      "sha256": "1785009f46dc8fa7be6c17c6fa37ada8c26682411eb0b86f0859dfb0cb23a169",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/MdlPut.c",
+      "git_blob": "32ab4d5438b12c293fde1a9f75a388ab56956c10",
+      "pin_blob": "32ab4d5438b12c293fde1a9f75a388ab56956c10",
+      "sha256": "59846768e1a5c3a8b7b5e0ba0ca99c71bdde80fb4eaa034c8e1369685a54bb91",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/message.c",
+      "git_blob": "e48c4e8556169e4f8ff854606fef4e364750a811",
+      "pin_blob": "e48c4e8556169e4f8ff854606fef4e364750a811",
+      "sha256": "41e47a0d34046f0328e7c64a7f6a1abb14eeae949e19d6a1db3f06f79a07718f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/Motion.c",
+      "git_blob": "66f198207133d33891eef7b07ece71244198b969",
+      "pin_blob": "66f198207133d33891eef7b07ece71244198b969",
+      "sha256": "a66895b63b6ac57bccbbc65eea540ee10aace7382972ff5a747f35ece870d30b",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/mwwrap.c",
+      "git_blob": "96f5f60768aa13e41ecf910cc3a46cd08120c435",
+      "pin_blob": "96f5f60768aa13e41ecf910cc3a46cd08120c435",
+      "sha256": "5d7324057dbcc39fc57e155370ed2acea2c6cc4a39d190cf44e711dfeba59b3a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/njloop.c",
+      "git_blob": "9adb1167a1726e885a2faeebf81aa75431f25077",
+      "pin_blob": "9adb1167a1726e885a2faeebf81aa75431f25077",
+      "sha256": "38257a7cf75f7ecaf0065ebb90302ec08ca1c51160856f32e29cc17ada252641",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/njplus.c",
+      "git_blob": "625f7c7cf414b365845d53f22d2482b7f7eda659",
+      "pin_blob": "625f7c7cf414b365845d53f22d2482b7f7eda659",
+      "sha256": "9f7cb07badb5b7a694f8365fd5df6656a8c0ddc16e589d83631ddc3b00a0d067",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/objitm.c",
+      "git_blob": "c9826a72e719d7b3f0c751c417bbf856038a348d",
+      "pin_blob": "c9826a72e719d7b3f0c751c417bbf856038a348d",
+      "sha256": "b292fd3efee4dff316b8eaf6804b2d2fba83fb024b96baafc232710773d0a125",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/pad.c",
+      "git_blob": "6290ea36c1bdafec0788a19381ab1923380badd9",
+      "pin_blob": "6290ea36c1bdafec0788a19381ab1923380badd9",
+      "sha256": "28400bcbd8796654f4584710b1b3f3621421e0e51bb4761949d42d61c6ef640d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/padman.c",
+      "git_blob": "e7fc4c623e87af0a45202658d3d8bec452713f57",
+      "pin_blob": "e7fc4c623e87af0a45202658d3d8bec452713f57",
+      "sha256": "254faa00d20ae4ad4ecdc98f288e506426f05b49dffa0602359e5e3308e2250f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/pl_evt.c",
+      "git_blob": "09d6347a8509c62ef763aa1f716b38d5af0d1861",
+      "pin_blob": "09d6347a8509c62ef763aa1f716b38d5af0d1861",
+      "sha256": "7afc3999b6592672ae86600c6a04ef8c91b3685d4788ddb2a080d1a06fd03ba0",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/player.c",
+      "git_blob": "809b47df4246971cd57a879c5326662da2b8d7f9",
+      "pin_blob": "809b47df4246971cd57a879c5326662da2b8d7f9",
+      "sha256": "a577e94d6e255478825e94a3f3d9a01337ae829be7a58d8a08d11bcc0eb2bd44",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/playpch.c",
+      "git_blob": "a49407a419824a00f4b18aa6fc0c32003aa0ebfc",
+      "pin_blob": "a49407a419824a00f4b18aa6fc0c32003aa0ebfc",
+      "sha256": "2e41ae8fc76614fc466510aa642166598b16276f3c77d40ff278b033a269dbd3",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/playpch2.c",
+      "git_blob": "087386ec2cdd47eabbef0a701d749321561d2b7d",
+      "pin_blob": "087386ec2cdd47eabbef0a701d749321561d2b7d",
+      "sha256": "810b6001e82bbf8b51428e19afa5790e8a2d13969e3a14a56fa0dfcad23e7817",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_cri_adxt.c",
+      "git_blob": "37fbe35214928d0ff3c819ada61b4bf737020a52",
+      "pin_blob": "37fbe35214928d0ff3c819ada61b4bf737020a52",
+      "sha256": "c20fc750d25de3fd1c005eeb609c121a18b1cebbddbe8b26f8b8174c88fcc9a8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_dummy.c",
+      "git_blob": "c83b1a76212b3ea98769709f475f3b29f2542653",
+      "pin_blob": "c83b1a76212b3ea98769709f475f3b29f2542653",
+      "sha256": "bd0aedd8a1ba563221943a23474b3f0b5476445a4e4c936487b4f60e16bbc242",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_dvd_image.c",
+      "git_blob": "aa422ff239a64cbfd3496ab193d790bc17c2d79e",
+      "pin_blob": "aa422ff239a64cbfd3496ab193d790bc17c2d79e",
+      "sha256": "28b753dec0a375763aa1f62406d540cb2040843d53274845edbfcd2a55eff653",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_event.c",
+      "git_blob": "801b7a273f7486b121f21c939b2004f338c8c530",
+      "pin_blob": "801b7a273f7486b121f21c939b2004f338c8c530",
+      "sha256": "72cc6319a5dec9fef915f3610196d83ce1efa97894a45a1aae8cc97e908ff543",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_LoadScreen.c",
+      "git_blob": "0b12b6ddc5b397d05e691e1a153af822786daa63",
+      "pin_blob": "0b12b6ddc5b397d05e691e1a153af822786daa63",
+      "sha256": "cd9f87b8562fe00ab8465be204cca768fdd408c722669e1474abbcac78044aac",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_loadtim2.c",
+      "git_blob": "a3e5fc9ac6707891ba8ee77a485cbc20aa2264a1",
+      "pin_blob": "a3e5fc9ac6707891ba8ee77a485cbc20aa2264a1",
+      "sha256": "a9b6fff390998e30b91200f2c432a61056a7f6169fcbafafdf2a92d2e3715d5b",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_McSaveFile.c",
+      "git_blob": "8592de0e76d3fc70336ba49e58a3c271d1ab14e4",
+      "pin_blob": "8592de0e76d3fc70336ba49e58a3c271d1ab14e4",
+      "sha256": "3032624536759625fb5d442a9c5c849c24efe4224ce80b857e2fd27c43f5e8f1",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_MemoryCard..c",
+      "git_blob": "0d9468ede048d0945c5f4e7a2e503e8c9dfed652",
+      "pin_blob": "0d9468ede048d0945c5f4e7a2e503e8c9dfed652",
+      "sha256": "772e9843e145e7c0f5c61023c26355525232c1ad7029885d0f1c326c0dbff75d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_MovieFunc.c",
+      "git_blob": "bbb850af3ba71de8c3de3b30c1cc604faf84ef76",
+      "pin_blob": "bbb850af3ba71de8c3de3b30c1cc604faf84ef76",
+      "sha256": "8e5cece07a3a821961ce7110a343a77381bad8fc0223a0dbc70a3acc96282a3f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_MovieWork.c",
+      "git_blob": "b951ed8fe1b17b942087ca9aef63fb1903fb7384",
+      "pin_blob": "b951ed8fe1b17b942087ca9aef63fb1903fb7384",
+      "sha256": "15de40d1d99101da9d1661d9c07e607345c9b108d36836518b42e53f815772f8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaColi.c",
+      "git_blob": "f20c1df5d9fa48f36edaffe1fb18fbfa947ad66f",
+      "pin_blob": "f20c1df5d9fa48f36edaffe1fb18fbfa947ad66f",
+      "sha256": "d2aa7e6eac41a2920f783642e11903d6c8201b23901bf1877a150ccc241c6869",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaDebugFontFunction.c",
+      "git_blob": "f02af1ebae625b37d1c8eae291eebc91f0e0deb2",
+      "pin_blob": "f02af1ebae625b37d1c8eae291eebc91f0e0deb2",
+      "sha256": "3009f528c6c5512d5f6d237e40206ab7862806e8f850eb1c71f4cab9321e910d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaDraw.c",
+      "git_blob": "d8a611d416b65b98d50d8dc1cc83ae462e5a8ffb",
+      "pin_blob": "d8a611d416b65b98d50d8dc1cc83ae462e5a8ffb",
+      "sha256": "b0620028ba963339bdb251a058af59dbeee098684aecc9f33ab3f5fbcba7d9ff",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaDraw2D.c",
+      "git_blob": "8df309ffe78e6559f3f1df1542d4a09af92ce780",
+      "pin_blob": "8df309ffe78e6559f3f1df1542d4a09af92ce780",
+      "sha256": "fa5d4b22457e4c609980cec61cf34441dcdd61314bb9be75b616c6639e1bfd7b",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaFog.c",
+      "git_blob": "1a0718fdff81c39f6b2c9428a763855310d42bcd",
+      "pin_blob": "1a0718fdff81c39f6b2c9428a763855310d42bcd",
+      "sha256": "c190ede165cafac47c9c747992108564889eb0cdc61a149d2ea0d8b0b2435ec7",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaGraphics3D.c",
+      "git_blob": "b9bc2db581fa7d593c7f6186c93632e138dfa97e",
+      "pin_blob": "b9bc2db581fa7d593c7f6186c93632e138dfa97e",
+      "sha256": "2494488d74047b6148b356715e1bb1ae21702d8916abcb962a32a733511e73a5",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaMath.c",
+      "git_blob": "8aca5be0146401750cb6947100a3122c4d72b328",
+      "pin_blob": "8aca5be0146401750cb6947100a3122c4d72b328",
+      "sha256": "8432e6d0fc8084fb46f1bb3d10364fab9abbb9e715aaafca02a0db32189db2db",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaMatrix.c",
+      "git_blob": "694b2e415bb1b4ec44724fb5248e486f1516549e",
+      "pin_blob": "694b2e415bb1b4ec44724fb5248e486f1516549e",
+      "sha256": "ba9165c07003bb314d320f08a46484642dd0ff8d932eadc9f38a0d9da2dbd3fb",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaMem.c",
+      "git_blob": "ed071154500eb5829f92e1c0a301449c25c25f24",
+      "pin_blob": "ed071154500eb5829f92e1c0a301449c25c25f24",
+      "sha256": "fb33610234b3a45980814f795b564aadf75696734061f76d6625dfa43d92f8ef",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaSprite.c",
+      "git_blob": "f43aadad32dccbdf5aa22013c9fa7cef89d5a328",
+      "pin_blob": "f43aadad32dccbdf5aa22013c9fa7cef89d5a328",
+      "sha256": "2c3dc118696745590d5d9e4035d0423ea582c175a84e664e69e41bb9cd749af3",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaSystem.c",
+      "git_blob": "bcb4b8f091dc5bcba47d7c74aa8dbfe3a12460fd",
+      "pin_blob": "bcb4b8f091dc5bcba47d7c74aa8dbfe3a12460fd",
+      "sha256": "84e64429d364040789ad9094712821dfbde9b16874a465c1bf6eff0c9fce2368",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaTextureFunction.c",
+      "git_blob": "d2053331252ae1e3aa4fc74f36c5b24c836fc1e6",
+      "pin_blob": "d2053331252ae1e3aa4fc74f36c5b24c836fc1e6",
+      "sha256": "9a72286b0e93a855b8e9304bbba9efdb07cb9b38eefa20f37ca6a007168b8d4f",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NaView.c",
+      "git_blob": "2c732ee522ff8e546196a732eb04f96b0d9493c0",
+      "pin_blob": "2c732ee522ff8e546196a732eb04f96b0d9493c0",
+      "sha256": "d49f303e42c11a94c60d32965605132da82f1dc1c333bf675710aeac9f5478c1",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NinjaCnk.c",
+      "git_blob": "a88ef0bb7d5eb3a097f98b8bf4088334be5999b5",
+      "pin_blob": "a88ef0bb7d5eb3a097f98b8bf4088334be5999b5",
+      "sha256": "ebc0a014fdb466877af279b519471f28f91f93d6fa71fa1422b79e6996885c1a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_Ninjapad.c",
+      "git_blob": "90528a506621b777393aa8da1c55e879e2e5b036",
+      "pin_blob": "90528a506621b777393aa8da1c55e879e2e5b036",
+      "sha256": "0bd606f0426dfbd6b04db75a826ff3f8ac250af6e81fb2775ee9f53dfb417f5a",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_NinjaPtcl.c",
+      "git_blob": "b1f992e37c4ce130c3070fa75614587a1ab291e5",
+      "pin_blob": "b1f992e37c4ce130c3070fa75614587a1ab291e5",
+      "sha256": "fdf08836b7b4fab31f664a2ae921a2791f0d118adf8e274b02550b0cd4c79ddf",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_pxlconv.c",
+      "git_blob": "74d221354afee85e56cfa40edfef16b5e36c3ffb",
+      "pin_blob": "74d221354afee85e56cfa40edfef16b5e36c3ffb",
+      "sha256": "3697f0e30fe625491bf148b4b46c6acd5baf04e2ac076279bff8e0a316d281ab",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_SaveScreen.c",
+      "git_blob": "f13baeb3ad45bbc04a758c67a73ed391b744757c",
+      "pin_blob": "f13baeb3ad45bbc04a758c67a73ed391b744757c",
+      "sha256": "38e526936fdc46c5cd3a5bc345349d7efece4e1ea8c33ffdb5978079cf2a4bbe",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sfd_mw.c",
+      "git_blob": "2bd1d70f43a7ecad34da6f146bfa1682eec38939",
+      "pin_blob": "2bd1d70f43a7ecad34da6f146bfa1682eec38939",
+      "sha256": "95cdb87543b25636f593edd73569241ba02e3922c0ca43feb943f59acd2075d4",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_bup.c",
+      "git_blob": "3e863294d594965142a7c30ab8f6e93a76aeea34",
+      "pin_blob": "3e863294d594965142a7c30ab8f6e93a76aeea34",
+      "sha256": "8468d017552882b097238d107d68bccde68a56c52354363acf54a7300f108055",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_gd.c",
+      "git_blob": "583db27bc4eae12cb39bfdb748fd747dc9597fd8",
+      "pin_blob": "583db27bc4eae12cb39bfdb748fd747dc9597fd8",
+      "sha256": "ff44f0598b5406405e615308b99eab20d7b70ff389b5f5ffca702ae7521fbd38",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_maloc.c",
+      "git_blob": "49ea30a40db6c2038dd56fcd0e5c86061165b22b",
+      "pin_blob": "49ea30a40db6c2038dd56fcd0e5c86061165b22b",
+      "sha256": "4b58f4da6d893469f5eb23e561ce14ccbb56b7144f7003b6eb4bb122be37883d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_pad.c",
+      "git_blob": "7c67dc8fca2d1166edf9f441b62d013c5442bcdd",
+      "pin_blob": "7c67dc8fca2d1166edf9f441b62d013c5442bcdd",
+      "sha256": "12365e9ce80d3cd37ce44040b3a97e75dc0799f55c0e4e5088c7f0cffe5558e9",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_pdvib.c",
+      "git_blob": "3b13471519845e15a10ec750bdd7e09e138cc95e",
+      "pin_blob": "3b13471519845e15a10ec750bdd7e09e138cc95e",
+      "sha256": "3fd698d0a36679f30c287c536f63bc123f52f3f4213953f7391186804047d3bb",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_sd.c",
+      "git_blob": "888efe62c93e293665ad5db5bcf587832514a9f5",
+      "pin_blob": "888efe62c93e293665ad5db5bcf587832514a9f5",
+      "sha256": "7ba2e1605bdd71210798464a86c9a0e6fdc0f69831972d1b5f34f1251ff5baf6",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_sybt.c",
+      "git_blob": "f146d4e5b841c0539a4ea4cd20b9eafe61308de8",
+      "pin_blob": "f146d4e5b841c0539a4ea4cd20b9eafe61308de8",
+      "sha256": "77f8f9066aee6f1ca62cee360987df0fd61c4cb5c31230dc0a136f2c0786c7c0",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_sycbl.c",
+      "git_blob": "fda5d6bb345b07a29956a39fce0ec2a795959025",
+      "pin_blob": "fda5d6bb345b07a29956a39fce0ec2a795959025",
+      "sha256": "5dbdbd7bb17e20ea9d012d330618b2290d0bde73f4c898e53e2f5495b8a78856",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_sycfg.c",
+      "git_blob": "d82bc0c99512dd165b2b1e9f63d1130e1509b271",
+      "pin_blob": "d82bc0c99512dd165b2b1e9f63d1130e1509b271",
+      "sha256": "48d7000149146bab8c78e3552177882485647ec1b01cae6d1f5a3cf403593845",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_syhw.c",
+      "git_blob": "6eb193bf72ee31acdf1fd939af2855f462f8de1b",
+      "pin_blob": "6eb193bf72ee31acdf1fd939af2855f462f8de1b",
+      "sha256": "1babc45cc6ad6487635fa5c42baedcb408d4511bdb66dc2aec89f664ea184332",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_syrtc.c",
+      "git_blob": "bf13d944961ad148d9a66249ceb806fc2a090cd6",
+      "pin_blob": "bf13d944961ad148d9a66249ceb806fc2a090cd6",
+      "sha256": "9d0d8a55f2527929239bca17660513b9291e27945ce7ad0d15d8e9a1318830aa",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_sg_sytmr.c",
+      "git_blob": "706ffde115fdbe234319b876629f5b6cb2617c59",
+      "pin_blob": "706ffde115fdbe234319b876629f5b6cb2617c59",
+      "sha256": "cb20b445625b3b02e7b2a32a8fc70b02657f387692db7040402ea3b4a975576c",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_snddrv.c",
+      "git_blob": "d42468b17b8aed0814f93a511646f491896adc1b",
+      "pin_blob": "d42468b17b8aed0814f93a511646f491896adc1b",
+      "sha256": "067b61d99eafaa65474ed43352f7f4182b5078b44a353b4a66dbc782c52f7349",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_SystemLoadScreen.c",
+      "git_blob": "3307d3a14bb6457dc037e207a389a5f2d55712e3",
+      "pin_blob": "3307d3a14bb6457dc037e207a389a5f2d55712e3",
+      "sha256": "35eb0cfcd1baca5221fd770679c48f747eed8b08f964d664a53f8f7ffae7552d",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_SystemSaveScreen.c",
+      "git_blob": "10a61e4b73f48dc0a2bbf680bd17c00236dd2138",
+      "pin_blob": "10a61e4b73f48dc0a2bbf680bd17c00236dd2138",
+      "sha256": "59aba09234d8c73b4a8da72f0932acac17e8427ad6f72a16213872621aca427c",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_texture.c",
+      "git_blob": "e85d8b7b1ea7f451021c0c4f35c25c8525ac7c2c",
+      "pin_blob": "e85d8b7b1ea7f451021c0c4f35c25c8525ac7c2c",
+      "sha256": "5fa4c16fa767c854fec39dea5aa731cfe3848c7777fe2aee520cb9454d6dee36",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_Vu1Scissor2.c",
+      "git_blob": "e2c66eed2b600e426e4568d819cb9774b965b578",
+      "pin_blob": "e2c66eed2b600e426e4568d819cb9774b965b578",
+      "sha256": "38aecd8f2c472716a7004f76cbbc503b0efeca6a1d515b550b7fe35d44414886",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ps2_Vu1Strip.c",
+      "git_blob": "40d0075e38e865e6916524a4bdeeb104060cb599",
+      "pin_blob": "40d0075e38e865e6916524a4bdeeb104060cb599",
+      "sha256": "0fa988a713ac4b545dfc82bf66489414de05f469581d89c9a2ad39b33e0846ea",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/pwksub.c",
+      "git_blob": "7b1bc3dfa6ce01cc897198551d1ab015e4e83a0f",
+      "pin_blob": "7b1bc3dfa6ce01cc897198551d1ab015e4e83a0f",
+      "sha256": "79fb8a7a153e6178af46dd7fd05058592fa9ed0ea7d5ae17a427a1e9fa21f547",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/ranking.c",
+      "git_blob": "efd2b1b468d23710fa137d894c23c4023721ff3a",
+      "pin_blob": "efd2b1b468d23710fa137d894c23c4023721ff3a",
+      "sha256": "696128060276492784f74f7673c800158802acbb84bcf8554c8b956b2e5aaa72",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/room.c",
+      "git_blob": "a288c47cf930ae285422223b1b66d7c7f0ca8b98",
+      "pin_blob": "a288c47cf930ae285422223b1b66d7c7f0ca8b98",
+      "sha256": "800e87081bd469a38bae3efad308f5afbaf7b245cff51a25f3d0fce2f7ff5793",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/rutchk.c",
+      "git_blob": "807bd176cd719a723aec9621f73d8dc48dacf9cc",
+      "pin_blob": "807bd176cd719a723aec9621f73d8dc48dacf9cc",
+      "sha256": "51793c42f1ffb5823495e01b33a851faf6f8b7dc825ff9557ea1309b800d8e97",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sbinit.c",
+      "git_blob": "466a5de362dbb966a66e2c26c820938a57c0fc85",
+      "pin_blob": "466a5de362dbb966a66e2c26c820938a57c0fc85",
+      "sha256": "916db56ddbc44f3634405771a05e8127445d5127b9345ba87d97b8e552857ad8",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/screen.c",
+      "git_blob": "d0938b880027f68152f62479225b3946ca8157b6",
+      "pin_blob": "d0938b880027f68152f62479225b3946ca8157b6",
+      "sha256": "3f0a895469501ce19b681c0611b84ad886ce6a46a22f100ed7c3c4ad4f915dae",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sdc.c",
+      "git_blob": "17693527c50eafdad2b9d33b67c12b2ef29f57fb",
+      "pin_blob": "17693527c50eafdad2b9d33b67c12b2ef29f57fb",
+      "sha256": "47d56cde565b8babc9cd57ce3061aee7dcbc0155c19c86d295e1aa932f2204e5",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sdcwrap.c",
+      "git_blob": "669658a68ff0b2f7ed975006e998ee067184bc07",
+      "pin_blob": "669658a68ff0b2f7ed975006e998ee067184bc07",
+      "sha256": "e0cd595a75d740fd47c10063fa6151cbd3b676884c07c1ccdb02a060914fcf52",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sdfunc.c",
+      "git_blob": "5dd8f5cc14d4868169662e9477b728f8ddb1bb68",
+      "pin_blob": "5dd8f5cc14d4868169662e9477b728f8ddb1bb68",
+      "sha256": "3d32e14756834ff906d37c165e5e86277c4e2f88895aa1d19586ff9654f829cd",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sp_evt.c",
+      "git_blob": "b6c6aeee6d96381d5cb4f5320bb88ee4fd2edd7f",
+      "pin_blob": "b6c6aeee6d96381d5cb4f5320bb88ee4fd2edd7f",
+      "sha256": "ce6aa26969d7afbf99984d8742d3ef07749812315fd248fb0dd1b2331c1b0446",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sub1.c",
+      "git_blob": "d786826c17f7f251d93df60f8bcbc8665048ecd3",
+      "pin_blob": "d786826c17f7f251d93df60f8bcbc8665048ecd3",
+      "sha256": "433b12b2dc1932a58a1939b7634ba81522883cc2ee9636e5a5c0305e4b6764c0",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/subpl.c",
+      "git_blob": "8187ff692b9e47e30dfcb279231a25ef45771db3",
+      "pin_blob": "8187ff692b9e47e30dfcb279231a25ef45771db3",
+      "sha256": "df8fbdd58a2c678e5005708f36346f2efcc34bd75b0a1c0bb63dc29363678188",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/sync.c",
+      "git_blob": "13829d5797cdb97d8c09083817812bd62a8615be",
+      "pin_blob": "13829d5797cdb97d8c09083817812bd62a8615be",
+      "sha256": "7523225117d53a48afd4d075ec2eaa22118c71d29f45b010247bf9913258566c",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/system.c",
+      "git_blob": "7c3e65a9cb8996775651338b999f1b3976464b8d",
+      "pin_blob": "7c3e65a9cb8996775651338b999f1b3976464b8d",
+      "sha256": "c65734940c36ffce39e7fb1230457919491d2bd7970be7826a39795cd0852ea5",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/vibman.c",
+      "git_blob": "7749e05472f42112f71cfeb4c4664f14767e9737",
+      "pin_blob": "7749e05472f42112f71cfeb4c4664f14767e9737",
+      "sha256": "3bb92e1ac302ce95ce7097b85d3e0bb3f3d29b24ef8d52e54327fefb2856fec9",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/weapon.c",
+      "git_blob": "7a9727b6901ed4593cdf3e5fb538d105e75c0033",
+      "pin_blob": "7a9727b6901ed4593cdf3e5fb538d105e75c0033",
+      "sha256": "212f8ade652d1def0e506933ead0f2fa043bc546304493eec18c4dda56cb8c01",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/zonzon.c",
+      "git_blob": "052d690db6678f9a200d38d57e5c8fb178f800bc",
+      "pin_blob": "052d690db6678f9a200d38d57e5c8fb178f800bc",
+      "sha256": "3666aa133684271fe14e6b01b1cc0b390d2ed4903e81a73e1c240b704e6d48ff",
+      "matches_pin": true
+    },
+    {
+      "path": "src/ps2/veronica/prog/zonzon1.c",
+      "git_blob": "233f199e72879c7283c51986129e0f824a8a520a",
+      "pin_blob": "233f199e72879c7283c51986129e0f824a8a520a",
+      "sha256": "68c288bdbff3237f13a74191eb06650adbd2ba708e56db47dea02805e7b29f2b",
+      "matches_pin": true
+    },
+    {
+      "path": "src/cri/mwlib/ee/lib/libadxe/adx_dcd.c",
+      "git_blob": "c104331cf21e0575db55f580944f56b438cb5f3a",
+      "pin_blob": "c104331cf21e0575db55f580944f56b438cb5f3a",
+      "sha256": "c5a31a43e9ef8ad4df5c78da36b0585ef3f59bef286b59d75af202e234a615c1",
+      "matches_pin": true
+    },
+    {
+      "path": "src/cri/mwlib/ee/lib/libadxe/adx_dcd3.c",
+      "git_blob": "9e5204a44576ef970d9a6a9ea1227f7b538ce886",
+      "pin_blob": "9e5204a44576ef970d9a6a9ea1227f7b538ce886",
+      "sha256": "db26a3c8f1335cb9bfb4ab35e1b13b8164bf30ff56b31a1ce63258ea95c7b667",
+      "matches_pin": true
+    },
+    {
+      "path": "src/cri/mwlib/ee/lib/libadxe/adx_qtbl.c",
+      "git_blob": "1315e9140677262eaafef20ae340a239b108dcf1",
+      "pin_blob": "1315e9140677262eaafef20ae340a239b108dcf1",
+      "sha256": "1c089d11e22adb725910c149885ecf6f99a9838732b4c8342ca2f3fa5424f4a0",
+      "matches_pin": true
+    },
+    {
+      "path": "vsm/ps2_vu0.vsm",
+      "git_blob": "d009ff810a1659dea8c14b56e855874312965602",
+      "pin_blob": "d009ff810a1659dea8c14b56e855874312965602",
+      "sha256": "f58fa01c50385e1655022bd51d5d85b55dc050bdc0526f403bf4d3a6156e7cd6",
+      "matches_pin": true
+    },
+    {
+      "path": "vsm/ps2_vu1.vsm",
+      "git_blob": "927409b30d29d2e1d5f8ee6437ad055b13f60a0f",
+      "pin_blob": "927409b30d29d2e1d5f8ee6437ad055b13f60a0f",
+      "sha256": "433d34caa1abb54ec72cffd037fcc3c03ecea206d61d5d4de08e2d119258968d",
+      "matches_pin": true
+    }
+  ],
+  "root": "deps/sources/recvx-decomp",
+  "role": "production-source-generation-input",
+  "scope": "src/ps2/veronica/prog, include/ps2/veronica/prog, three production CRI ADX decoder C units, vsm/ps2_vu0.vsm and LICENSE only",
+  "acquisition": "Exact Git blobs at the registered commit, verified against the upstream tree.",
+  "license_path": "deps/sources/recvx-decomp/LICENSE"
+}
