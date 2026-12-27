@@ -1,0 +1,206 @@
+﻿RM,stage,room,case,chapter,日本語・原盤,中文・译名,English translation,map_entries
+RM_0000.RDX,0,0,0,claire_rockfort,囚人管理室,囚犯管理室,Prisoner Administration Office,5
+RM_0010.RDX,0,1,0,claire_rockfort,囚人管理室前通路,囚犯管理室前通道,Passage outside the Prisoner Administration Office,5
+RM_0020.RDX,0,2,0,claire_rockfort,墓場,墓地,Graveyard,6
+RM_0021.RDX,0,2,1,claire_rockfort,墓場,墓地,Graveyard,6
+RM_0030.RDX,0,3,0,claire_rockfort,守衛塔前広場,守卫塔前广场,Guard Tower Forecourt,6
+RM_0031.RDX,0,3,1,claire_rockfort,守衛塔前広場,守卫塔前广场,Guard Tower Forecourt,6
+RM_0040.RDX,0,4,0,claire_rockfort,監視室,监视室,Surveillance Room,6
+RM_0050.RDX,0,5,0,claire_rockfort,囚人棟前通路,囚犯楼前通道,Passage outside the Prisoner Quarters,6
+RM_0060.RDX,0,6,0,claire_rockfort,囚人棟集会室,囚犯楼集会室,Prisoner Assembly Room,6
+RM_0070.RDX,0,7,0,claire_rockfort,囚人棟寝室,囚犯楼寝室,Prisoner Dormitory,6
+RM_0080.RDX,0,8,0,claire_rockfort,ギロチン前広場,断头台前广场,Guillotine Forecourt,6
+RM_0090.RDX,0,9,0,claire_rockfort,作業室,作业室,Workroom,6
+RM_0100.RDX,0,10,0,claire_rockfort,鉄橋,铁桥,Iron Bridge,65
+RM_0110.RDX,0,11,0,claire_rockfort,医務室,医务室,Infirmary,6
+RM_0120.RDX,0,12,0,claire_rockfort,処刑室,处刑室,Execution Room,6
+RM_0130.RDX,0,13,0,claire_rockfort,拷問室前通路,拷问室前通道,Passage outside the Torture Room,5
+RM_0140.RDX,0,14,0,claire_rockfort,拷問室,拷问室,Torture Room,5
+RM_0150.RDX,0,15,0,claire_rockfort,試練の部屋,试炼室,Trial Room,5
+RM_0160.RDX,0,16,0,claire_rockfort,医療棟前通路,医疗楼前通道,Passage outside the Medical Building,6
+RM_1000.RDX,1,0,0,claire_rockfort,公邸前庭,公邸前庭,Official Residence Forecourt,12
+RM_1001.RDX,1,0,1,claire_rockfort,公邸前庭,公邸前庭,Official Residence Forecourt,12
+RM_1002.RDX,1,0,2,claire_rockfort,公邸前庭,公邸前庭,Official Residence Forecourt,12
+RM_1020.RDX,1,2,0,claire_rockfort,公邸ホール,公邸大厅,Official Residence Hall,12;13
+RM_1021.RDX,1,2,1,claire_rockfort,公邸ホール,公邸大厅,Official Residence Hall,12;13
+RM_1030.RDX,1,3,0,claire_rockfort,洗面所,盥洗室,Washroom,12
+RM_1040.RDX,1,4,0,claire_rockfort,肖像画の間,肖像画室,Portrait Room,12
+RM_1050.RDX,1,5,0,claire_rockfort,映写室,放映室,Projection Room,12
+RM_1060.RDX,1,6,0,claire_rockfort,会議室,会议室,Conference Room,12
+RM_1070.RDX,1,7,0,claire_rockfort,会議室前廊下,会议室前走廊,Corridor outside the Conference Room,12
+RM_1080.RDX,1,8,0,claire_rockfort,秘書室,秘书室,Secretary's Office,13
+RM_1090.RDX,1,9,0,claire_rockfort,執務室,办公室,Office,13
+RM_1100.RDX,1,10,0,claire_rockfort,石橋,石桥,Stone Bridge,67
+RM_1110.RDX,1,11,0,claire_rockfort,カジノバー,赌场酒吧,Casino Bar,13
+RM_1120.RDX,1,12,0,claire_rockfort,連絡通路,连接通道,Connecting Passage,66
+RM_1121.RDX,1,12,1,claire_rockfort,連絡通路,连接通道,Connecting Passage,66
+RM_1122.RDX,1,12,2,claire_rockfort,連絡通路,连接通道,Connecting Passage,66
+RM_1130.RDX,1,13,0,claire_rockfort,公邸停泊所,公邸泊船处,Official Residence Dock,11
+RM_1140.RDX,1,14,0,claire_rockfort,潜水艦内,潜艇内部,Submarine Interior,11
+RM_2000.RDX,2,0,0,claire_rockfort,噴水広場,喷泉广场,Fountain Courtyard,17
+RM_2010.RDX,2,1,0,claire_rockfort,私邸ホール,私邸大厅,Private Residence Hall,17;18
+RM_2011.RDX,2,1,1,claire_rockfort,私邸ホール,私邸大厅,Private Residence Hall,17;18
+RM_2020.RDX,2,2,0,claire_rockfort,私邸リビング,私邸客厅,Private Residence Living Room,17
+RM_2030.RDX,2,3,0,claire_rockfort,寝室前廊下,寝室前走廊,Corridor outside the Bedrooms,18
+RM_2031.RDX,2,3,1,claire_rockfort,寝室前廊下,寝室前走廊,Corridor outside the Bedrooms,18
+RM_2040.RDX,2,4,0,claire_rockfort,アルフレッド寝室,阿尔弗雷德寝室,Alfred's Bedroom,18
+RM_2050.RDX,2,5,0,claire_rockfort,アレクシア寝室,阿莱克西亚寝室,Alexia's Bedroom,18
+RM_2060.RDX,2,6,0,claire_rockfort,玩具部屋,玩具室,Toy Room,19
+RM_2070.RDX,2,7,0,claire_rockfort,勉強部屋,书房,Study,20
+RM_3000.RDX,3,0,0,claire_rockfort,ガレージ,车库,Garage,24;25
+RM_3010.RDX,3,1,0,claire_rockfort,集会広場,集会广场,Assembly Square,24;25
+RM_3011.RDX,3,1,1,claire_rockfort,集会広場,集会广场,Assembly Square,24;25
+RM_3020.RDX,3,2,0,claire_rockfort,戦車置き場,战车停放处,Tank Parking Area,24
+RM_3030.RDX,3,3,0,claire_rockfort,ガレージ横通路,车库旁通道,Passage beside the Garage,24
+RM_3040.RDX,3,4,0,claire_rockfort,模型展示室,模型展示室,Model Exhibition Room,24
+RM_3050.RDX,3,5,0,claire_rockfort,ロッカールーム,更衣室,Locker Room,24
+RM_3060.RDX,3,6,0,claire_rockfort,バスルーム,浴室,Bathroom,24
+RM_3070.RDX,3,7,0,claire_rockfort,警備室,警卫室,Guard Room,24
+RM_3080.RDX,3,8,0,claire_rockfort,警備室前廊下,警卫室前走廊,Corridor outside the Guard Room,24;25
+RM_3090.RDX,3,9,0,claire_rockfort,訓練場,训练场,Training Ground,24
+RM_3091.RDX,3,9,1,claire_rockfort,訓練場,训练场,Training Ground,24
+RM_3100.RDX,3,10,0,claire_rockfort,倉庫,仓库,Storeroom,24;25;51
+RM_3110.RDX,3,11,0,claire_rockfort,休憩室,休息室,Break Room,25;51
+RM_3120.RDX,3,12,0,claire_rockfort,司令室,指挥室,Command Room,25
+RM_3130.RDX,3,13,0,claire_rockfort,準備室,准备室,Preparation Room,25;51
+RM_3140.RDX,3,14,0,claire_rockfort,生物実験室,生物实验室,Biology Laboratory,25;51
+RM_3150.RDX,3,15,0,claire_rockfort,北側廊下,北侧走廊,North Corridor,25;51
+RM_3160.RDX,3,16,0,claire_rockfort,備品倉庫前通路,备品仓库前通道,Passage outside the Equipment Storeroom,23
+RM_3170.RDX,3,17,0,claire_rockfort,地下換気室,地下通风室,Underground Ventilation Room,23
+RM_3180.RDX,3,18,0,claire_rockfort,リフト置き場,升降平台停放处,Lift Parking Area,23;49
+RM_3190.RDX,3,19,0,claire_rockfort,ウィルス保存庫,病毒保存库,Virus Storage Room,23
+RM_3200.RDX,3,20,0,claire_rockfort,備品倉庫,备品仓库,Equipment Storeroom,23
+RM_3210.RDX,3,21,0,claire_rockfort,南側地下水道,南侧地下水道,South Underground Waterway,
+RM_3220.RDX,3,22,0,claire_rockfort,エレベーター,电梯,Elevator,
+RM_3230.RDX,3,23,0,claire_rockfort,,,,
+RM_3240.RDX,3,24,0,claire_rockfort,,,,
+RM_4000.RDX,4,0,0,claire_rockfort,待合室,候机室,Waiting Room,29;30
+RM_4001.RDX,4,0,1,claire_rockfort,待合室,候机室,Waiting Room,29;30
+RM_4010.RDX,4,1,0,claire_rockfort,輸送機停留所,运输机停泊处,Transport Aircraft Stand,29;30
+RM_4011.RDX,4,1,1,claire_rockfort,輸送機停留所,运输机停泊处,Transport Aircraft Stand,29;30
+RM_4012.RDX,4,1,2,claire_rockfort,輸送機停留所,运输机停泊处,Transport Aircraft Stand,29;30
+RM_4020.RDX,4,2,0,claire_rockfort,集荷室,集货室,Cargo Collection Room,29;30
+RM_4030.RDX,4,3,0,claire_rockfort,潜水艦停泊所,潜艇泊船处,Submarine Dock,29
+RM_4040.RDX,4,4,0,claire_rockfort,空港エレベーター,机场电梯,Airport Elevator,29
+RM_4050.RDX,4,5,0,claire_rockfort,潜水艦内,潜艇内部,Submarine Interior,29;53
+RM_5000.RDX,5,0,0,transport,コックピット,驾驶舱,Cockpit,35
+RM_5001.RDX,5,0,1,transport,コックピット,驾驶舱,Cockpit,35
+RM_5010.RDX,5,1,0,transport,カーゴルーム,货舱,Cargo Hold,35
+RM_5500.RDX,5,50,0,battle_game,,,,
+RM_5510.RDX,5,51,0,battle_game,,,,
+RM_5520.RDX,5,52,0,battle_game,,,,
+RM_5530.RDX,5,53,0,battle_game,,,,
+RM_5540.RDX,5,54,0,battle_game,,,,
+RM_5550.RDX,5,55,0,battle_game,,,,
+RM_5580.RDX,5,58,0,battle_game,,,,
+RM_5590.RDX,5,59,0,battle_game,,,,
+RM_5600.RDX,5,60,0,battle_game,,,,
+RM_5610.RDX,5,61,0,battle_game,,,,
+RM_5620.RDX,5,62,0,battle_game,,,,
+RM_5630.RDX,5,63,0,battle_game,,,,
+RM_5640.RDX,5,64,0,battle_game,,,,
+RM_5650.RDX,5,65,0,battle_game,,,,
+RM_5660.RDX,5,66,0,battle_game,,,,
+RM_5670.RDX,5,67,0,battle_game,,,,
+RM_5680.RDX,5,68,0,battle_game,,,,
+RM_5690.RDX,5,69,0,battle_game,,,,
+RM_5700.RDX,5,70,0,battle_game,,,,
+RM_5710.RDX,5,71,0,battle_game,,,,
+RM_5800.RDX,5,80,0,battle_game,,,,
+RM_5810.RDX,5,81,0,battle_game,,,,
+RM_5820.RDX,5,82,0,battle_game,,,,
+RM_5830.RDX,5,83,0,battle_game,,,,
+RM_5840.RDX,5,84,0,battle_game,,,,
+RM_6000.RDX,6,0,0,claire_antarctic,縦穴通路,竖井通道,Shaft Passage,42
+RM_6010.RDX,6,1,0,claire_antarctic,作業員室,工作人员室,Workers' Room,42
+RM_6020.RDX,6,2,0,claire_antarctic,金属加工室,金属加工室,Metalworking Room,42;64
+RM_6030.RDX,6,3,0,claire_antarctic,所長室前通路,所长室前通道,Passage outside the Director's Office,41
+RM_6040.RDX,6,4,0,claire_antarctic,所長室,所长室,Director's Office,41
+RM_6050.RDX,6,5,0,claire_antarctic,荷物仕分け室,货物分拣室,Cargo Sorting Room,41;42;63;64
+RM_6051.RDX,6,5,1,claire_antarctic,荷物仕分け室,货物分拣室,Cargo Sorting Room,41;42;63;64
+RM_6060.RDX,6,6,0,claire_antarctic,採掘室,采掘室,Excavation Room,41;42;63;64
+RM_6070.RDX,6,7,0,claire_antarctic,電力供給室,电力供应室,Power Supply Room,41;42;63
+RM_6080.RDX,6,8,0,claire_antarctic,武器・薬品倉庫,武器及药品仓库,Weapons and Chemical Storeroom,41
+RM_6090.RDX,6,9,0,claire_antarctic,B.O.W.保管倉庫,B.O.W.保管仓库,B.O.W. Storage Warehouse,41;63
+RM_6100.RDX,6,10,0,claire_antarctic,南極ヘリポート,南极直升机坪,Antarctic Heliport,43
+RM_7000.RDX,7,0,0,chris_rockfort,戦車置き場,战车停放处,Tank Parking Area,50
+RM_7010.RDX,7,1,0,chris_rockfort,エレベーター,电梯,Elevator,
+RM_7020.RDX,7,2,0,chris_rockfort,模型展示室,模型展示室,Model Exhibition Room,50
+RM_7030.RDX,7,3,0,chris_rockfort,司令室,指挥室,Command Room,51
+RM_7031.RDX,7,3,1,chris_rockfort,司令室,指挥室,Command Room,51
+RM_7040.RDX,7,4,0,chris_rockfort,備品倉庫,备品仓库,Equipment Storeroom,49
+RM_7050.RDX,7,5,0,chris_rockfort,ウィルス保存庫,病毒保存库,Virus Storage Room,49
+RM_7060.RDX,7,6,0,chris_rockfort,南側地下水道,南侧地下水道,South Underground Waterway,48;49
+RM_7070.RDX,7,7,0,chris_rockfort,B.O.W.保管室,B.O.W.保管室,B.O.W. Storage Room,48;49
+RM_7071.RDX,7,7,1,chris_rockfort,B.O.W.保管室,B.O.W.保管室,B.O.W. Storage Room,48;49
+RM_7080.RDX,7,8,0,chris_rockfort,戦車下通路,战车下方通道,Passage beneath the Tank,49
+RM_7081.RDX,7,8,1,chris_rockfort,戦車下通路,战车下方通道,Passage beneath the Tank,49
+RM_7090.RDX,7,9,0,chris_rockfort,所長室,所长室,Director's Office,49
+RM_7100.RDX,7,10,0,chris_rockfort,北側地下水道,北侧地下水道,North Underground Waterway,48
+RM_7110.RDX,7,11,0,chris_rockfort,リフト置き場,升降平台停放处,Lift Parking Area,49
+RM_7120.RDX,7,12,0,chris_rockfort,ガレージ,车库,Garage,50;51
+RM_7130.RDX,7,13,0,chris_rockfort,訓練場,训练场,Training Ground,50
+RM_7140.RDX,7,14,0,chris_rockfort,集会広場,集会广场,Assembly Square,50;51
+RM_7150.RDX,7,15,0,chris_rockfort,警備室,警卫室,Guard Room,50
+RM_7160.RDX,7,16,0,chris_rockfort,倉庫,仓库,Storeroom,50
+RM_7170.RDX,7,17,0,chris_rockfort,警備室前廊下,警卫室前走廊,Corridor outside the Guard Room,50;51
+RM_7180.RDX,7,18,0,chris_rockfort,準備室,准备室,Preparation Room,51
+RM_7181.RDX,7,18,1,chris_rockfort,準備室,准备室,Preparation Room,51
+RM_7190.RDX,7,19,0,chris_rockfort,ガレージ横通路,车库旁通道,Passage beside the Garage,50
+RM_7191.RDX,7,19,1,chris_rockfort,ガレージ横通路,车库旁通道,Passage beside the Garage,50
+RM_7200.RDX,7,20,0,chris_rockfort,備品倉庫前通路,备品仓库前通道,Passage outside the Equipment Storeroom,49
+RM_7210.RDX,7,21,0,chris_rockfort,地下換気室,地下通风室,Underground Ventilation Room,49
+RM_7220.RDX,7,22,0,chris_rockfort,地下墓地,地下墓地,Underground Cemetery,47
+RM_7221.RDX,7,22,1,chris_rockfort,地下墓地,地下墓地,Underground Cemetery,47
+RM_7230.RDX,7,23,0,chris_rockfort,鍾乳洞,钟乳洞,Limestone Cave,47
+RM_7231.RDX,7,23,1,chris_rockfort,鍾乳洞,钟乳洞,Limestone Cave,47
+RM_7240.RDX,7,24,0,chris_rockfort,壁,墙壁,Wall,
+RM_7250.RDX,7,25,0,chris_rockfort,隠し通路,隐藏通道,Hidden Passage,49
+RM_8000.RDX,8,0,0,chris_rockfort,待合室,候机室,Waiting Room,53;54
+RM_8001.RDX,8,0,1,chris_rockfort,待合室,候机室,Waiting Room,53;54
+RM_8010.RDX,8,1,0,chris_rockfort,輸送機停留所,运输机停泊处,Transport Aircraft Stand,53;54
+RM_8020.RDX,8,2,0,chris_rockfort,集荷室,集货室,Cargo Collection Room,53;54
+RM_8030.RDX,8,3,0,chris_rockfort,司令室,指挥室,Command Room,
+RM_8040.RDX,8,4,0,chris_rockfort,空港エレベーター,机场电梯,Airport Elevator,53
+RM_8050.RDX,8,5,0,chris_rockfort,潜水艦停泊所,潜艇泊船处,Submarine Dock,53
+RM_9000.RDX,9,0,0,antarctic_late,縦穴通路,竖井通道,Shaft Passage,64
+RM_9010.RDX,9,1,0,antarctic_late,作業員室,工作人员室,Workers' Room,64
+RM_9020.RDX,9,2,0,antarctic_late,金属加工室,金属加工室,Metalworking Room,64
+RM_9030.RDX,9,3,0,antarctic_late,所長室前通路,所长室前通道,Passage outside the Director's Office,63
+RM_9040.RDX,9,4,0,antarctic_late,所長室,所长室,Director's Office,63
+RM_9050.RDX,9,5,0,antarctic_late,荷物仕分け室,货物分拣室,Cargo Sorting Room,64
+RM_9060.RDX,9,6,0,antarctic_late,採掘室,采掘室,Excavation Room,64
+RM_9070.RDX,9,7,0,antarctic_late,電力供給室,电力供应室,Power Supply Room,64
+RM_9080.RDX,9,8,0,antarctic_late,武器・薬品倉庫,武器及药品仓库,Weapons and Chemical Storeroom,63
+RM_9090.RDX,9,9,0,antarctic_late,格納庫,机库,Hangar,64
+RM_9091.RDX,9,9,1,antarctic_late,格納庫,机库,Hangar,64
+RM_9100.RDX,9,10,0,antarctic_late,エレベーター通路,电梯通道,Elevator Passage,64
+RM_9110.RDX,9,11,0,antarctic_late,実験体水中保管室,实验体水下保管室,Underwater Specimen Storage Room,64
+RM_9120.RDX,9,12,0,antarctic_late,配電室前通路,配电室前通道,Passage outside the Power Distribution Room,60
+RM_9130.RDX,9,13,0,antarctic_late,ホール前庭,大厅前庭,Hall Forecourt,60
+RM_9140.RDX,9,14,0,antarctic_late,地下配電室,地下配电室,Underground Power Distribution Room,60
+RM_9150.RDX,9,15,0,antarctic_late,南極ホール,南极大厅,Antarctic Hall,60;61
+RM_9160.RDX,9,16,0,antarctic_late,滅菌室,灭菌室,Sterilization Room,60
+RM_9170.RDX,9,17,0,antarctic_late,アリ塚部屋,蚁冢室,Ant Mound Room,59
+RM_9180.RDX,9,18,0,antarctic_late,アレクシアルーム,阿莱克西亚室,Alexia Room,59
+RM_9190.RDX,9,19,0,antarctic_late,アレクシア研究室,阿莱克西亚研究室,Alexia's Research Room,59
+RM_9200.RDX,9,20,0,antarctic_late,隠し廊下,隐藏走廊,Hidden Corridor,61
+RM_9210.RDX,9,21,0,antarctic_late,図書室,图书室,Library,61
+RM_9220.RDX,9,22,0,antarctic_late,遺伝子研究室,遗传学研究室,Genetics Laboratory,61
+RM_9230.RDX,9,23,0,antarctic_late,アルフレッド寝室,阿尔弗雷德寝室,Alfred's Bedroom,61
+RM_9240.RDX,9,24,0,antarctic_late,アレクシア寝室,阿莱克西亚寝室,Alexia's Bedroom,61
+RM_9250.RDX,9,25,0,antarctic_late,隠し部屋,隐藏房间,Hidden Room,62
+RM_9260.RDX,9,26,0,antarctic_late,居間,起居室,Living Room,61
+RM_9270.RDX,9,27,0,antarctic_late,L字廊下,L形走廊,L-shaped Corridor,61
+RM_9280.RDX,9,28,0,antarctic_late,牢獄,牢狱,Prison,61
+RM_9290.RDX,9,29,0,antarctic_late,地下監禁室,地下监禁室,Underground Confinement Room,61
+RM_9300.RDX,9,30,0,antarctic_late,制御室前通路,控制室前通道,Passage outside the Control Room,61
+RM_9301.RDX,9,30,1,antarctic_late,制御室前通路,控制室前通道,Passage outside the Control Room,61
+RM_9302.RDX,9,30,2,antarctic_late,制御室前通路,控制室前通道,Passage outside the Control Room,61
+RM_9310.RDX,9,31,0,antarctic_late,制御室,控制室,Control Room,61
+RM_9320.RDX,9,32,0,antarctic_late,南極ホール,南极大厅,Antarctic Hall,60;61
+RM_9321.RDX,9,32,1,antarctic_late,南極ホール,南极大厅,Antarctic Hall,60;61
+RM_9340.RDX,9,34,0,antarctic_late,,,,
+RM_9350.RDX,9,35,0,antarctic_late,,,,
+RM_9360.RDX,9,36,0,antarctic_late,,,,
+RM_9370.RDX,9,37,0,antarctic_late,,,,
