@@ -1,6 +1,6 @@
 # RECVX Native
 
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
+[简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [العربية](docs/README.ar.md) · [Čeština](docs/README.cs.md) · [Deutsch](docs/README.de.md) · [Español (España)](docs/README.es.md) · [Español (Latinoamérica)](docs/README.es-419.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Polski](docs/README.pl.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Русский](docs/README.ru.md) · [Türkçe](docs/README.tr.md) · [Українська](docs/README.uk.md)
 
 **Resident Evil CODE: Veronica X for Windows** · v1.0.9 · Windows x64 · Direct3D 11
 
@@ -12,10 +12,14 @@ Explore Rockfort Island with the original fixed cameras or switch to an over-the
 
 ## Features
 
-- **Camera and controls** — Press `F10` to switch views. In shoulder view, move with `WASD`, look with the mouse, hold the right mouse button to aim and left-click to fire. Keyboard, mouse and controller bindings are customizable.
-- **Display** — Choose a window or borderless fullscreen and set the rendering resolution separately. Play in 4:3 or use the UI and texture packs together for 16:9 widescreen.
-- **Languages** — The installer and launcher support 18 languages and default to the Windows display language. Select the game language separately. The text pack supplies translations and subtitles.
-- **Optional content** — Import original Dreamcast character details and an alternate confrontation, or choose from nine character appearances based on the Wii release.
+**[Full guide and default controls](docs/README.en.md)** · [Project website](https://alexpad308.github.io/recvx-native/?lang=en)
+
+- **Picture and sound** — Set rendering and window size separately. Choose 4K, widescreen and HD movies, tune local lights and fog, or play in 4:3 with the original shadows. Soft silhouettes follow the characters.
+- **Controls and languages** — F10 switches between fixed and shoulder cameras. Remap mouse, keyboard and controller inputs separately. Swap shoulders, equip quick-slot weapons and feel weapon-specific resistance on PS5 DualSense triggers. The game, launcher and installer can follow Windows in 18 languages.
+- **Saves and pacing** — Keep the typewriter or enable ribbon-free room-entry snapshots. Skip doors and stairs manually or automatically. Cutscene skipping is a separate setting.
+- **Combat** — Hard adjusts enemy health and damage. Random critical hits, handgun boosts and the visual effects for headshots and severed limbs have separate controls. Battle Game offers three views. The Mercenaries is in development and cannot be entered in v1.0.9.
+- **Speedrunning and practice** — The built-in LiveSplit timer splits automatically. Practice with invincibility, HP protection or infinite ammo. Inventory edits and room travel mark the run as practice, disabling records and rewards.
+- **Characters and extras** — Change player and NPC appearances independently. Import nine Wii looks or restore Steve’s hair, Wesker’s photos and the original Dreamcast confrontation with Alexia.
 
 ## Install and play
 

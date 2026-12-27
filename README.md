@@ -1,6 +1,6 @@
 # RECVX Native
 
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
+[简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [العربية](docs/README.ar.md) · [Čeština](docs/README.cs.md) · [Deutsch](docs/README.de.md) · [Español (España)](docs/README.es.md) · [Español (Latinoamérica)](docs/README.es-419.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Polski](docs/README.pl.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Русский](docs/README.ru.md) · [Türkçe](docs/README.tr.md) · [Українська](docs/README.uk.md)
 
 **《生化危机 代号：维罗妮卡 完全版》Windows 原生移植**  ·  v1.0.9  ·  Windows x64  ·  Direct3D 11
 
@@ -12,10 +12,14 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 
 ## 游戏特色
 
-- **两种视角**　使用经典固定镜头，或按默认快捷键 `F10` 切换越肩视角。越肩模式下用 `WASD` 移动、鼠标控制视线，按住右键瞄准、左键射击。
-- **画面与操作**　支持窗口模式、无边框全屏、独立渲染分辨率和可自定义的键鼠、手柄按键。安装高清界面与宽屏背景包后，可使用 16:9 画面。
-- **语言与字幕**　安装器和启动器支持 18 种语言，默认跟随 Windows 显示语言。游戏语言可以单独选择，译文和字幕由语言包提供。
-- **额外内容**　导入对应版本的 DC 光盘可选择初版人物细节与对决演出。导入 Wii 光盘可使用九套角色外观。
+**[完整功能指南与默认键位表](docs/README.zh-CN.md)** · [项目主页](https://alexpad308.github.io/recvx-native/)
+
+- **画面与声音**　窗口和内部渲染分辨率分别设置，支持 4K、16:9 和高清 CG。雾气按机位微调，局部光源配合柔和的角色轮廓阴影。也可保留 4:3、原版雾气和阴影。
+- **操作与语言**　F10 切换固定镜头和越肩视角。键鼠与手柄单独改键，支持换肩、快捷武器和 PS5 DualSense 自适应扳机。安装器、启动器和游戏均支持 18 种语言，可跟随 Windows。
+- **存档与流程**　保留打字机存档，另可开启不消耗色带的进房快照。开门、楼梯可手动或自动跳过，剧情跳过单独设置。
+- **战斗与挑战**　困难模式调整敌人体力与伤害。随机爆头、手枪强化、爆头与断肢表现可分别控制。战斗模式支持三种视角。佣兵模式开发中，v1.0.9 仅播放提示音，无法进入。
+- **速攻与练习**　内置 LiveSplit 计时与自动分段。可选无敌、生命保护、无限弹药。编辑道具栏或穿越房间后按练习处理，不计成绩及奖励。
+- **角色与特典**　分别替换玩家和剧情角色外观。Wii 版提供九套外观，DC 美版初版可还原史蒂夫的发型、威斯克的照片及他与阿莱克西亚的对决演出。
 
 ## 安装与启动
 
