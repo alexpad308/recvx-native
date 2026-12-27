@@ -92,6 +92,56 @@ const auto = el('option');
 auto.value = 'auto';
 $('lang').replaceChildren(auto, ...supported.map(makeOption));
 
+function renderGuide() {
+  const guide = playerGuides[language];
+  const panel = $('field-guide');
+  const expanded = [...panel.querySelectorAll('details')].map(d => d.open);
+  panel.replaceChildren(el('h3', guide.heading), el('p', guide.intro));
+  guide.sections.forEach((group, i) => {
+    const details = el('details');
+    details.open = Boolean(expanded[i]);
+    const heading = el('summary');
+    const index = el('small', String(i + 1).padStart(2, '0'));
+    index.dir = 'ltr';
+    heading.append(index, el('span', group.title));
+    const body = el('div');
+    body.className = 'topics';
+    for (const [title, content] of group.items) {
+      const topic = el('div');
+      topic.append(el('h4', title), el('p', content));
+      body.append(topic);
+    }
+    details.append(heading, body);
+    if (i === 1) {
+      const [columns, ...bindings] = guide.bindings;
+      const table = el('table');
+      table.createCaption().textContent = columns[0];
+      const header = table.createTHead().insertRow();
+      for (const title of columns) {
+        const cell = el('th', title);
+        cell.scope = 'col';
+        header.append(cell);
+      }
+      const rows = table.createTBody();
+      for (const [label, classic, modern] of bindings) {
+        const row = rows.insertRow();
+        const name = el('th', label);
+        name.scope = 'row';
+        row.append(name);
+        for (const value of [classic, modern]) {
+          const cell = row.insertCell();
+          cell.dir = 'ltr';
+          cell.textContent = value;
+        }
+      }
+      details.append(el('p', guide.keyHelp), table);
+    }
+    panel.append(details);
+  });
+  $('read-guide').textContent = guide.label + ' ↗';
+  $('read-guide').href = $('guide').href;
+}
+
 function render() {
   const system = systemLocale();
   language = choice || system;
@@ -108,8 +158,8 @@ function render() {
   $('lang').setAttribute('aria-label', text.language);
   $('lang').title = text.auto + ' · ' + translations[system].name;
   document.querySelectorAll('[data-i]').forEach(e => e.textContent = text[e.dataset.i]);
-  const guide = language.startsWith('zh-') ? 'README.md' : language === 'ja' ? 'README.ja.md' : 'README.en.md';
-  $('guide').href = 'https://github.com/alexpad308/recvx-native/blob/main/' + guide;
+  $('guide').href = 'https://github.com/alexpad308/recvx-native/blob/main/docs/README.' + language + '.md';
+  renderGuide();
   $('status').textContent = text[verified] || '';
   $('steps').replaceChildren(...[1, 2, 3].map(s => el('li', text['s' + s])));
   const open = [...$('questions').children].map(q => q.open);
