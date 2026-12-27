@@ -1,0 +1,17 @@
+{
+  "modules": {
+    "recvx-decomp": {
+      "repository": "https://github.com/AshfordFamily/recvx-decomp",
+      "commit": "23bc6cb06c1b0e1093eeba0abca566dadec69a64"
+    },
+    "fidelityfx-fsr1": {
+      "repository": "https://github.com/GPUOpen-Effects/FidelityFX-FSR",
+      "commit": "a21ffb8f6c13233ba336352bdff293894c706575"
+    },
+    "recvx-enhanced-port": {
+      "repository": "https://github.com/aikatore/recvx-enhanced-port",
+      "commit": "3c8f8e9c8229d733ab6f558705ecfbc141c65641",
+      "decomp": "7ca3b204b4b9c48768f9538f61a8ad3daad4c6b3"
+    }
+  }
+}

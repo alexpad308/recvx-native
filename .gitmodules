@@ -1,0 +1,9 @@
+[submodule "deps/upstream/recvx-decomp"]
+	path = deps/upstream/recvx-decomp
+	url = https://github.com/AshfordFamily/recvx-decomp.git
+[submodule "deps/upstream/fidelityfx-fsr1"]
+	path = deps/upstream/fidelityfx-fsr1
+	url = https://github.com/GPUOpen-Effects/FidelityFX-FSR.git
+[submodule "deps/upstream/recvx-enhanced-port"]
+	path = deps/upstream/recvx-enhanced-port
+	url = https://github.com/aikatore/recvx-enhanced-port.git

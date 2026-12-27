@@ -1,0 +1,51 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 4,
+    "minor": 2,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "native_x64",
+      "displayName": "Native Windows x64 (MSVC)",
+      "generator": "Visual Studio 18 2026",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/source/build/native_x64",
+      "cacheVariables": {
+        "Python3_FIND_REGISTRY": "LAST",
+        "RECVX_DISTRIBUTION": "OFF"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "Visual Studio"
+        }
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "native_debug",
+      "displayName": "Native Debug (x64)",
+      "configurePreset": "native_x64",
+      "configuration": "Debug",
+      "targets": [
+        "recvx_native"
+      ],
+      "nativeToolOptions": [
+        "/m:1"
+      ]
+    },
+    {
+      "name": "native_relwithdebinfo",
+      "configurePreset": "native_x64",
+      "configuration": "RelWithDebInfo",
+      "targets": [
+        "recvx_native"
+      ],
+      "nativeToolOptions": [
+        "/m:1"
+      ]
+    }
+  ]
+}
