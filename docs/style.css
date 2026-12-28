@@ -222,12 +222,42 @@ body:has(#lightbox[open]){overflow:hidden}
 .keys button{display:flex;gap:8px;text-align:start;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:13px 0}
 .keys button[aria-pressed=true]{background:#dbb77b16;color:var(--gold)}
 kbd{font:15px/1.5 Consolas,monospace;border:1px solid #dbb77b60;border-radius:4px;padding:2px 8px;color:#f2cf97;min-width:38px;text-align:center}
-.pad{display:block;width:min(100%,460px);margin:16px auto 0}
-.pad text{fill:#f4e7cf;font:600 15px "Segoe UI",sans-serif;text-anchor:middle}
-.pad .hot text{fill:white}
-.pad .hot circle,.pad .hot rect{stroke:#ffdfb0;fill:#ad372d}
-.pad g[role=button]{cursor:pointer}
-.pad g[role=button]:hover circle,.pad g[role=button]:hover rect{stroke:white}
+.padFigure{margin:18px 0 12px;padding:14px 0 0;background:radial-gradient(ellipse 42% 62% at 50% 47%,#957b5624,transparent);border-block:1px solid var(--line)}
+.pad{display:block;width:min(100%,746px);height:auto;margin:0 auto;overflow:visible;direction:ltr;user-select:none;touch-action:manipulation}
+.pad image{pointer-events:none;filter:drop-shadow(0 5px 5px #0009)}
+.pad text{fill:#e2ded9;font:600 13px "Segoe UI",Arial,sans-serif;text-anchor:middle;pointer-events:none}
+.pad .stickName{font-size:10px;fill:#e2e6f1}
+.pad .menuName{font-size:11px;letter-spacing:.25px}
+.pad .padHit{fill:transparent;pointer-events:all}
+.pad .wire,.pad .wireShadow{fill:none;stroke:#b5a58c;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pad .wireShadow{stroke:#18191b;stroke-width:2.25}
+.pad .tagBox{stroke:#72644f;stroke-width:.8;fill:#191817}
+.pad .padRing,.pad .padBorder{stroke:none;fill:none;pointer-events:none}
+.pad g[role=button]{cursor:pointer;outline:none}
+.pad .padKey:is(.hot,[role=button]:hover,:focus-visible) .padBorder{stroke:#2d1813;stroke-width:4}
+.pad .padKey:is(.hot,[role=button]:hover,:focus-visible) .padRing{stroke:#ffcb79;stroke-width:2;filter:drop-shadow(0 0 2px #ff8519bb)}
+.pad .padKey:is(.hot,[role=button]:hover,:focus-visible) .wire{stroke:#ffc771;stroke-width:1.9}
+.pad .padKey:is(.hot,[role=button]:hover,:focus-visible) .tagBox{fill:#9b3025;stroke:#ffcf8b;stroke-width:1.25}
+.pad .padKey:is(.hot,[role=button]:hover,:focus-visible) text{fill:#fff}
+.pad .padKey:focus-visible .padRing{stroke:#fff;stroke-dasharray:4 2}
+.padStatus{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:50px;padding:2px 8px 15px;color:#fff1df}
+.padStatus kbd{flex-shrink:0;max-width:48%;background:#2a221a;border-color:#be985e;color:#ffda97}
+.keys button{padding-inline:10px}
+.keys button[aria-pressed=true]{box-shadow:inset 3px 0 var(--gold)}
+[dir=rtl] .keys button[aria-pressed=true]{box-shadow:inset -3px 0 var(--gold)}
+@media(max-width:620px){
+  .padFigure{padding-top:18px}
+  .pad .triggerName{font-size:18px}
+  .pad .menuName{font-size:13px}
+  .pad .stickName{font-size:13px}
+  .padStatus{min-height:46px;font-size:.93rem;padding-bottom:8px}
+  .padStatus kbd{font-size:14px}
+  #keyBody .keyFilters{gap:8px}
+  #keyBody .keyFilters input{order:3;flex:1 0 100%;min-width:0}
+  #keyBody .keyFilters select:first-child{flex:1 1 8em}
+  #keyBody .keyFilters select{font-size:.9rem}
+}
+.padStatus[hidden]{display:none}
 .release{grid-template-columns:1fr 2.3fr}
 .release p+p{margin-top:10px}#practice:not(:empty){padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--gold)}.strip img,.gridPhotos img{background:#1f1a17}#mediaTabs button[aria-pressed=true]{border-color:#d6af75} .section#tools summary{padding-block:3px}
 footer #privacy{width:100%;font-size:.86rem;color:var(--soft)}

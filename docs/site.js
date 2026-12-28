@@ -503,27 +503,62 @@ const padNames = {
 let padDevice = 'keys', profile = 1, selectedAction = 0;
 let jp = /^(zh|ja)/.test(systemLocale());
 function padGraphic(names) {
+  // The project's settings artwork uses a 320 x 220 coordinate system.
+  const xbox = padDevice === 'Xbox';
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-  svg.setAttribute('viewBox','0 0 440 244');
-  svg.setAttribute('class','pad');
-  svg.setAttribute('dir','ltr');
   const draw = (parent,tag,attrs) => {
     const s = document.createElementNS(svg.namespaceURI,tag);
-    for(const [k,v] of Object.entries(attrs)) s.setAttribute(k,v);
+    for (const [key,value] of Object.entries(attrs)) s.setAttribute(key,value);
     parent.append(s);
     return s;
   };
-  draw(svg,'path',{d:'M88 73 Q37 78 24 162 L12 219 Q18 251 53 227 L117 186 Q218 218 323 186 L387 227 Q422 251 428 219 L416 162 Q403 78 352 73 Z',fill:'#201c19',stroke:'#8f7c65','stroke-width':2});
-  const xbox = padDevice==='Xbox';
-  const cross = xbox?[157,158]:[96,124];
-  draw(svg,'path',{d:'M-7 -24 H7 V-7 H24 V7 H7 V24 H-7 V7 H-24 V-7 H-7 Z',transform:'translate('+cross.join(' ')+')',fill:'#53483b'});
-  const pts = [[306,126],[342,162],[378,126],[342,90],[90,54],[350,54],[90,20],[350,20],[174,101],[266,101],xbox?[91,113]:[157,158],[269,161]];
-  pts.forEach(([x,y],i) => {
-    const g=draw(svg,'g',{'data-key':i+1,transform:'translate('+x+' '+y+')'});
-    if (i<4||i>9) draw(g,'circle',{r:i<4?17:21,fill:'#131212',stroke:'#a6865a'});
-    else draw(g,'rect',{x:-39,y:-14,width:78,height:28,rx:8,fill:'#151314',stroke:'#a6865a'});
-    draw(g,'text',{x:0,y:5}).textContent=names[i];
+  svg.setAttribute('viewBox','-90 -14 500 238');
+  svg.setAttribute('class','pad');
+  svg.setAttribute('dir','ltr');
+  svg.setAttribute('role','group');
+  svg.setAttribute('aria-label',padDevice);
+  const image = draw(svg,'image',{href:'pad-'+padDevice.toLowerCase()+'.webp',width:320,height:220});
+  image.addEventListener('error',()=>{ svg.hidden=true; svg.style.display='none'; });
+  const label = (g,x,y,text,cls) => {
+    draw(g,'text',{x,y,class:cls,'dominant-baseline':'central','aria-hidden':true}).textContent=text;
+  };
+  function key(i) {
+    const g=draw(svg,'g',{'data-key':i,class:'padKey'});
+    draw(g,'title',{}).textContent=names[i-1];
+    return g;
+  }
+  function mark(g,x,y,w,h,r,hitW=w,hitH=h) {
+    const area=(a,b)=>({x:x-a/2,y:y-b/2,width:a,height:b,rx:r});
+    draw(g,'rect',{...area(hitW,hitH),class:'padHit'});
+    draw(g,'rect',{...area(w,h),class:'padBorder'});
+    draw(g,'rect',{...area(w,h),class:'padRing'});
+  }
+  [[239,76],[260,97],[281,76],[260,55]].forEach(([x,y],i)=>{
+    mark(key(i+1),x,y+0.5,24,24,12,29,29);
   });
+  for (const side of [0,1]) {
+    const px = x=>side?320-x:x;
+    const stick=key(11+side);
+    const [sx,sy]=xbox && !side?[65,76]:[px(111),118];
+    mark(stick,sx,sy-1,43,43,22,54,54);
+    label(stick,sx,sy-1,names[10+side],'stickName');
+    const calls=[
+      [7,3,'M-16 3 H34 Q40 3 45 5 L61 13',77,14,34,12,5],
+      [5,41,'M-16 41 H17 Q24 41 29 37 L45 26 Q48 24 54 24',77,24,45,7,3],
+      xbox ? [9,79,'M-16 79 H2 Q10 79 14 73 L36 46 Q43 37 54 37 H92 Q100 37 106 44 L123 69',130,77,21,21,11]
+           : [9,79,'M-16 79 H3 Q10 79 16 73 L40 46 Q45 40 54 40 H73 Q80 40 84 45',90,46,13,21,6]
+    ];
+    for(const [n,row,route,x,y,w,h,r] of calls) {
+      const id=n+side, g=key(id);
+      const line=draw(g,'g',side?{transform:'translate(320 0) scale(-1 1)'}:{});
+      draw(line,'path',{d:route,class:'wireShadow'});
+      draw(line,'path',{d:route,class:'wire'});
+      mark(g,px(x),y,w,h,r,n===9?26:w,n===9?27:h);
+      const cx=px(-52);
+      draw(g,'rect',{x:cx-36,y:row-14,width:72,height:28,rx:5,class:'tagBox'});
+      label(g,cx,row,names[id-1],n===9?'menuName':'triggerName');
+    }
+  }
   return svg;
 }
 function renderControls(guide) {
@@ -554,18 +589,30 @@ function renderControls(guide) {
     const names=padNames[padDevice];
     const pad = names ? padGraphic(names) : null;
     illustration.replaceChildren();
+    illustration.className = pad ? 'padFigure' : '';
+    const status = tagged('div','padStatus');
+    status.setAttribute('role','status');
+    status.setAttribute('aria-atomic','true');
     if(pad) {
       region.replaceChildren(new Option('US · '+names[1]+' ✓'),new Option('JP · '+names[2]+' ✓'));
       region.selectedIndex=jp?1:0;
       toolbar.append(region);
-      illustration.append(pad);
+      illustration.append(pad,status);
     } else region.remove();
     keys.replaceChildren();
     const areas=padRows[profile].map(lst=>lst.map(k=>jp && [2,3].includes(k)?5-k:k));
     const select = i=>{
       selectedAction=i;
       for(const b of keys.children) b.setAttribute('aria-pressed',String(Number(b.dataset.irow)===i));
-      pad?.querySelectorAll('g').forEach(g=>g.classList.toggle('hot',areas[i].includes(+g.dataset.key)));
+      if (!pad) return;
+      for (const g of pad.querySelectorAll('g[data-key]')) {
+        const active=areas[i].includes(+g.dataset.key);
+        g.classList.toggle('hot',active);
+        if (g.hasAttribute('role')) g.setAttribute('aria-pressed',String(active));
+      }
+      const cap = el('kbd',areas[i].map(k=>names[k-1]).join(' / '));
+      cap.dir='ltr';
+      status.replaceChildren(cap,el('span',bindings[i][0]));
     };
     bindings.forEach(([name,...values],i)=>{
       const codes=pad?areas[i].map(k=>names[k-1]).join(' / '):values[profile];
@@ -580,13 +627,17 @@ function renderControls(guide) {
       keys.append(b);
     });
     none.hidden = keys.children.length>0;
+    status.hidden = !none.hidden;
     if(none.hidden) select([...keys.children].some(b=>+b.dataset.irow===selectedAction)?selectedAction:+keys.firstChild.dataset.irow);
-    pad?.querySelectorAll('g').forEach(g=>{
+    pad?.querySelectorAll('g[data-key]').forEach(g=>{
       const matches = [...keys.children].filter(b=>areas[+b.dataset.irow].includes(+g.dataset.key));
       if(!matches.length) return;
       g.setAttribute('role','button');
+      g.setAttribute('aria-pressed',String(g.classList.contains('hot')));
       g.setAttribute('tabindex','0');
-      g.setAttribute('aria-label',names[+g.dataset.key-1]+' · '+matches.map(b=>b.firstChild.textContent).join(' / '));
+      const hint = names[+g.dataset.key-1]+' · '+matches.map(b=>b.firstChild.textContent).join(' / ');
+      g.setAttribute('aria-label',hint);
+      g.querySelector('title').textContent=hint;
       g.onclick=()=>select(+matches[(matches.findIndex(b=>+b.dataset.irow===selectedAction)+1)%matches.length].dataset.irow);
       g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault();g.onclick(); } };
     });
