@@ -6,7 +6,7 @@
 // Profiles 0/1 use Windows VKs plus wheel pulses, 2/3 use physical pad codes.
 enum class RecvxControl : unsigned {
     Aim, Fire, Reload, Interact, Run, Swap, FireMode, Scope, ZoomIn, ZoomOut, Target, Light,
-    Inventory, Map, Options, Skip, Forward, Back, Left, Right, AimUp, AimDown, QuickTurn,
+    Inventory, Map, Options, Skip, Forward, Back, Left, Right, MoveUp, MoveDown, MoveLeft, MoveRight, AimUp, AimDown, QuickTurn,
     LookUp, LookDown, LookLeft, LookRight,
     Confirm, Cancel, MenuUp, MenuDown, MenuLeft, MenuRight, Prev, Next,
     InspectIn, InspectOut, BoxPrev, BoxNext, MapIn, MapOut, MapChange, DoorSkip, TitleStart, DemoExit, Count
@@ -35,4 +35,6 @@ std::string recvx_control_name(bool pad,unsigned code);
 std::string recvx_control_text(bool pad,const RecvxSlots &slots);
 std::string recvx_control_value(const RecvxKeyboardConfig &,const std::string &key);
 bool recvx_control_parse(const RecvxKeyboardConfig &,bool pad,const std::string &,RecvxSlots &);
+bool recvx_control_parse_row(const RecvxKeyboardConfig &,unsigned profile,unsigned action,
+    const std::string &,RecvxSlots &);
 bool recvx_bind(RecvxKeyboardConfig &,const std::wstring &assignment);
