@@ -31,7 +31,15 @@ struct HudFade {
 
 // 快捷武器栏只接收宿主输入，不占用物品菜单的命令和光标。
 struct QuickWeapons : WeaponSheet {
-    using Slots=std::array<unsigned,4>;
+    struct Binding {
+        unsigned id=0,variant=0,copy=0;
+        explicit operator bool() const {return id!=0u;}
+        bool operator==(const Binding &other) const {
+            return id==other.id && variant==other.variant && copy==other.copy;
+        }
+    };
+    using Slots=std::array<Binding,4>;
+    using Values=std::array<unsigned,4>;
     enum class Panel { Closed, Actions, Move, Register };
     Panel panel=Panel::Closed;
     Slots slots{};
@@ -88,32 +96,89 @@ struct QuickWeapons : WeaponSheet {
         default:return run_label(L"Empty",L"空槽",L"空欄",L"空き");
         }
     }
-    // 整理背包或换箱后，无法区分同名武器时不自动选取。
-    unsigned find(unsigned id) const {
-        unsigned found=0;
-        if(id)for(unsigned i=1;i<12;++i)if(identity(bag.words[i])==id) {
-            if(found)return 0;
-            found=i;
+    // Only stable equipment attributes participate. Firing must never change a binding.
+    static unsigned variant_mask(unsigned id) {
+        return 0x800u|(id==6u?0x7000u:id==7u?0x2000u:0u);
+    }
+    static unsigned variant(unsigned word) {
+        return (word>>16)&variant_mask(identity(word));
+    }
+    static unsigned special_ammo(unsigned word) {
+        const unsigned id=identity(word);
+        if(id==6u) {
+            switch(variant(word)&0x7000u) {
+            case 0x1000u:return 16u;
+            case 0x2000u:return 17u;
+            case 0x4000u:return 37u;
+            }
         }
-        return found;
+        return id==7u && (word&0x20000000u)?36u:0u;
+    }
+    // A lone weapon retains the legacy binding across ammo changes. Copies
+    // use their order within the same variant, independent of other items.
+    Binding binding(unsigned pos,bool specific=false) const {
+        const unsigned word=bag.words[pos],id=identity(word);
+        if(!id)return {};
+        const unsigned kind=variant(word);
+        unsigned count=0,copy=0;
+        for(unsigned i=1;i<12;++i)if(identity(bag.words[i])==id) {
+            ++count;
+            if(i<=pos && variant(bag.words[i])==kind)++copy;
+        }
+        return specific || count>1u?Binding{id,kind,copy}:Binding{id};
+    }
+    unsigned find(const Binding &target) const {
+        if(!target)return 0;
+        unsigned copy=0;
+        for(unsigned i=1;i<12;++i)if(identity(bag.words[i])==target.id) {
+            if(!target.copy || (variant(bag.words[i])==target.variant && ++copy==target.copy))return i;
+        }
+        return 0;
+    }
+    std::wstring display(unsigned pos) const {
+        const unsigned word=bag.words[pos],id=identity(word);
+        auto result=name(id);
+        if(!binding(pos).copy)return result;
+        unsigned order=1;
+        for(unsigned i=1;i<pos;++i)if(identity(bag.words[i])==id)++order;
+        if(const unsigned ammo=special_ammo(word)) {
+            auto label=recvx_game_item_label(ammo);
+            if(!label.empty())result=std::move(label);
+        }
+        result+=L" "+std::to_wstring(order);
+        if(word&0x08000000u)result+=std::wstring(L" ")+infinite_label();
+        else if(id!=8u && id!=RECVX_AXE_TYPE && id!=55u)result+=L" · "+std::to_wstring(word&65535u);
+        return result;
     }
     std::vector<unsigned> choices() const {
         std::vector<unsigned> list;
-        for(unsigned i=1;i<12;++i) {
-            const unsigned id=identity(bag.words[i]);
-            if(id && find(id)==i)list.push_back(id);
-        }
+        for(unsigned i=1;i<12;++i)if(bag.words[i])list.push_back(i);
         return list;
     }
     Slots automatic() const {
         Slots out{};
         unsigned count=0;
-        const unsigned current=identity(bag.words[bag.equipped]);
-        if(find(current))out[count++]=current;
-        // Keep existing weapon priority when the fixed-slot lighter is not equipped.
-        for(unsigned id:choices())if(id!=current && id!=55u && count<4)out[count++]=id;
-        if(current!=55u && count<4 && find(55u))out[count++]=55u;
+        if(bag.words[bag.equipped])out[count++]=binding(bag.equipped);
+        // Preserve weapon priority, including saves with a lighter outside slot 1.
+        for(bool lighter:{false,true})for(unsigned i=1;i<12 && count<out.size();++i)
+            if(i!=bag.equipped && bag.words[i] && (identity(bag.words[i])==55u)==lighter)
+                out[count++]=binding(i);
         return out;
+    }
+    static bool read_slots(std::istream &file,Slots &saved) {
+        unsigned version=0;
+        if(!(file>>version) || (version!=1u && version!=2u))return false;
+        for(auto &entry:saved) {
+            if(!(file>>entry.id) || !known(entry.id))return false;
+            if(version==2u && !(file>>entry.variant>>entry.copy))return false;
+            const unsigned ammo=entry.variant&0x7000u;
+            if(entry.copy>11u || (!entry && entry.copy) || (!entry.copy && entry.variant) ||
+               (entry.variant&~variant_mask(entry.id)) || (ammo && (ammo&(ammo-1u))))return false;
+        }
+        for(unsigned i=0;i<saved.size();++i)for(unsigned j=0;j<i;++j)
+            if(saved[i] && saved[i].id==saved[j].id &&
+               (!saved[i].copy || !saved[j].copy || saved[i]==saved[j]))return false;
+        return true;
     }
     std::filesystem::path path() const {
         return run_file(L"weapons-"+std::to_wstring(profile)+L".txt");
@@ -123,7 +188,8 @@ struct QuickWeapons : WeaponSheet {
         const bool profile_changed=profile!=next;
         const bool changed=profile_changed || bag.generation!=live.generation;
         bool items=false;
-        for(unsigned j=1;j<12;++j)items|=identity(bag.words[j])!=identity(live.words[j]);
+        for(unsigned j=1;j<12;++j)
+            items|=identity(bag.words[j])!=identity(live.words[j]) || variant(bag.words[j])!=variant(live.words[j]);
         bag=live;
         if(changed || items)hide();
         if(profile_changed) {
@@ -131,13 +197,8 @@ struct QuickWeapons : WeaponSheet {
             manual=false;
             std::ifstream file(path());
             Slots saved{};
-            unsigned version=0;
-            if(file>>version>>saved[0]>>saved[1]>>saved[2]>>saved[3] && version==1) {
-                manual=true;
-                for(unsigned id:saved)if(id && (!known(id) ||
-                    std::count(saved.begin(),saved.end(),id)!=1))manual=false;
-                if(manual)slots=saved;
-            }
+            manual=read_slots(file,saved);
+            if(manual)slots=saved;
         }
         // 普通过门保留槽位，只有物品变化或切换角色配置时才重新自动分配。
         if(!manual && (items || !initialized))slots=automatic();
@@ -148,8 +209,12 @@ struct QuickWeapons : WeaponSheet {
     // 选定操作后只提交一次。先写入配置，成功后再更新本次游戏的槽位。
     void save_slots(const Slots &draft,bool reset=false) {
         std::ostringstream stream;
-        stream<<(reset?0:1);
-        for(auto id:draft)stream<<" "<<id;
+        const bool copies=std::any_of(draft.begin(),draft.end(),[](const Binding &entry){return entry.copy!=0u;});
+        stream<<(reset?0:copies?2:1);
+        for(const auto &entry:draft) {
+            stream<<" "<<entry.id;
+            if(copies && !reset)stream<<" "<<entry.variant<<" "<<entry.copy;
+        }
         if(!run_write(path(),stream.str()+"\n")) {
             tell(run_label(L"Could not save slots",L"快捷栏保存失败",L"快捷欄儲存失敗",L"保存できません"));
         } else {
@@ -170,7 +235,7 @@ struct QuickWeapons : WeaponSheet {
             switch(choice) {
             case 0: panel=Panel::Move;break;
             case 1: choice=0;panel=Panel::Register;break;
-            case 2: draft[source]=0;save_slots(draft);break;
+            case 2: draft[source]={};save_slots(draft);break;
             case 3: save_slots(automatic(),true);break;
             }
             return;
@@ -181,9 +246,16 @@ struct QuickWeapons : WeaponSheet {
             const int count=int(list.size());
             choice=unsigned((int(choice)+step+count)%count);
             if(!ok)return;
-            const unsigned id=list[choice];
-            const auto previous=std::find(draft.begin(),draft.end(),id);
-            if(previous==draft.end())draft[source]=id;
+            const unsigned pos=list[choice];
+            auto target=binding(pos);
+            // Split legacy type-only shortcuts before registering another
+            // copy. Two shortcuts must never resolve to the same live item.
+            for(auto &entry:draft)if(entry.id==target.id) {
+                if(entry.copy)target=binding(pos,true);
+                else if(target.copy)entry=binding(find(entry),true);
+            }
+            const auto previous=std::find(draft.begin(),draft.end(),target);
+            if(previous==draft.end())draft[source]=target;
             else std::swap(*previous,draft[source]);
         } else {
             // 操作页与移动页都可直接按目标槽，松开按键不会再次触发装备。
@@ -217,7 +289,7 @@ struct QuickWeapons : WeaponSheet {
     }
     bool apply() {
         if(!request)return false;
-        const unsigned key=request-1,id=slots[key],pos=find(id);
+        const unsigned key=request-1,id=slots[key].id,pos=find(slots[key]);
         request=0;
         // Only a genuinely empty shortcut can unequip the current item.
         if(id && !pos) {
@@ -238,7 +310,7 @@ struct QuickWeapons : WeaponSheet {
             return true;
         }
         selected_empty=id?0u:key+1u;
-        tell(slot_label(key)+L"  "+(id?name(id):run_label(L"Unarmed",L"空手",L"空手",L"素手")));
+        tell(slot_label(key)+L"  "+(id?display(pos):run_label(L"Unarmed",L"空手",L"空手",L"素手")));
         return result>0;
     }
 
@@ -262,10 +334,10 @@ struct QuickWeapons : WeaponSheet {
         if(panel==Panel::Move)return prefix+run_label(L"Select slot",L"请选择目标槽",L"請選擇目標欄",L"移動先を選択");
         const auto list=choices();
         return list.empty()?run_label(L"No available weapons",L"没有可登记的装备",L"沒有可登記的裝備",L"登録できません"):
-            prefix+L"<   "+name(list[choice%list.size()])+L"   >";
+            prefix+L"<   "+display(list[choice%list.size()])+L"   >";
     }
     recvx::art::Image axe;
-    Slots cached{},tints{};
+    Values cached{},tints{};
     unsigned cached_pictures=0;
     bool draw(recvx::QuadRenderer &renderer,const RecvxKeyboardConfig &config,
               unsigned width,unsigned height,Cache &icons) {
@@ -284,9 +356,10 @@ struct QuickWeapons : WeaponSheet {
            recvx_monitor_options_active() || recvx_monitor_door_active() || recvx_monitor_message_input() ||
            recvx_monitor_map_frame() || recvx_monitor_pointer_modal() || recvx_monitor_cinematic_input())return true;
         const bool pad=pad_hold;
-        Slots colors{};
+        Values colors{},ids{},positions{};
         for(unsigned j=0;j<4;++j) {
-            const unsigned pos=find(slots[j]);
+            ids[j]=slots[j].id;
+            const unsigned pos=positions[j]=find(slots[j]);
             const bool selected=bag.equipped ? pos==bag.equipped : !slots[j] && selected_empty==j+1;
             colors[j]=((editing() && j==source) || held==j+1)?3u:selected?2u:pos?1u:0u;
         }
@@ -294,11 +367,11 @@ struct QuickWeapons : WeaponSheet {
         const Cache::Icon *pictures[4]={};
         unsigned mask=0;
         for(unsigned j=0;j<4;++j) {
-            if(!slots[j] || slots[j]==RECVX_AXE_TYPE)continue;
-            pictures[j]=icons.get(slots[j],*view);
+            if(!ids[j] || ids[j]==RECVX_AXE_TYPE)continue;
+            pictures[j]=icons.get(ids[j],*view);
             if(pictures[j] && !pictures[j]->empty())mask|=1u<<j;
         }
-        if(!renderer.texture_available(atlas) || slots!=cached || colors!=tints || mask!=cached_pictures) {
+        if(!renderer.texture_available(atlas) || ids!=cached || colors!=tints || mask!=cached_pictures) {
             std::vector<uint8_t> pixels(768u*144u*4u,0);
             for(unsigned j=0;j<4;++j) {
                 const Color border=colors[j]==3?Color{253,200,113,255}:colors[j]==2?
@@ -312,7 +385,7 @@ struct QuickWeapons : WeaponSheet {
                     if((std::min)(x,191-x)+(std::min)(y,143-y)<14)continue;
                     pixel(x,y,d<5 || (colors[j]>1 && y>=134)?border:Color{7,18,23,187});
                 }
-                const unsigned id=slots[j];
+                const unsigned id=ids[j];
                 if(!id)continue;
                 if(id==RECVX_AXE_TYPE) {
                     if(axe.bytes.empty() && recvx::art::axe_mesh())recvx::art::axe_icon(axe);
@@ -329,7 +402,7 @@ struct QuickWeapons : WeaponSheet {
                 }
             }
             if(!renderer.texture_slot(atlas,768,144,pixels.data(),pixels.size()))return false;
-            cached=slots;tints=colors;cached_pictures=mask;
+            cached=ids;tints=colors;cached_pictures=mask;
         }
         if(!renderer.select_texture(atlas))return false;
         // 场景缩放后按窗口像素绘制，淡入淡出只改变顶点透明度。
@@ -354,12 +427,12 @@ struct QuickWeapons : WeaponSheet {
             const float u=float(j)*0.25f;
             const auto cell=region(float(x),float(y),48,36,u,0.25f);
             if(!renderer.draw(cell,true,true))return false;
-            const unsigned pos=find(slots[j]),word=bag.words[pos];
+            const unsigned pos=positions[j],word=bag.words[pos];
             const auto color=colors[j]==3?0xffffcf80u:colors[j]==2?0xff85efdbu:0xffedf2efu;
             if(!pad)label(std::to_wstring(j+1),x,y-1,15,10,color);
-            if(slots[j] && (slots[j]==RECVX_AXE_TYPE?axe.bytes.empty():!(mask&(1u<<j))))
-                label(name(slots[j]),x+1,y+8,46,9,pos?color:0xff999999u);
-            if(!pos || (slots[j]!=8u && slots[j]!=RECVX_AXE_TYPE && slots[j]!=55u)) {
+            if(ids[j] && (ids[j]==RECVX_AXE_TYPE?axe.bytes.empty():!(mask&(1u<<j))))
+                label(name(ids[j]),x+1,y+8,46,9,pos?color:0xff999999u);
+            if(!pos || (ids[j]!=8u && ids[j]!=RECVX_AXE_TYPE && ids[j]!=55u)) {
                 const bool unlimited=config.infinite_ammo || (word&0x08000000u) ||
                     (pos==bag.equipped && view->shoulder_unlimited);
                 label(!pos?(slots[j]?L"×":L"–"):unlimited?infinite_label():std::to_wstring(word&65535u),

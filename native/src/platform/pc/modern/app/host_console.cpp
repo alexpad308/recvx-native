@@ -115,7 +115,11 @@ std::vector<Setting> settings()
 #endif
         {"gameplay.player_appearance",L"Switch character or model. Close Home to apply, then reopen to save. original restores the story character.",L"切换操作角色或外观。按 Home 关闭控制台后生效，切换成功后可重新打开并用 save 保存。original 恢复剧情角色。",L"操作キャラクターまたは外見を切り替えます。Home で閉じると反映されます。切り替え後に再度開いて save で保存できます。original で本編のキャラクターに戻します。",true},
         {"gameplay.mouse_sensitivity",L"Mouse look and aim, 25–300 percent",L"鼠标镜头与瞄准灵敏度，25–300%",L"マウス視点と照準感度 25–300%",true},
+        {"gameplay.classic_default_run",L"Default movement in classic view. Run switches speeds.",L"经典视角下的默认移动方式。用跑步键切换走跑。",L"従来視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"經典視角下的預設移動方式。用跑步鍵切換走跑。"},
         {"gameplay.classic_run_toggle",L"Classic run toggle instead of hold",L"经典跑步切换，关闭为长按",L"従来の走行切替、オフで長押し",true},
+        {"gameplay.classic_3d_default_run",L"Classic 3D movement. Choose walk or run for the left stick and keypad.",L"设置经典视角下左摇杆和小键盘 3D 移动的默认速度。",L"左スティックとテンキーでの3D移動時に歩くか走るかを選びます。",true,L"設定經典視角下左搖桿和數字鍵盤 3D 移動的預設速度。"},
+        {"gameplay.classic_3d_run_toggle",L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.",L"经典 3D 移动时，点按跑步键切换走跑，或仅在按住时改变速度。",L"3D移動中に走行ボタンで切り替えるか、押している間だけ変更します。",true,L"經典 3D 移動時，點按跑步鍵切換走跑，或僅在按住時改變速度。"},
+        {"gameplay.modern_default_run",L"Default movement in modern view. Run switches speeds.",L"现代视角下的默认移动方式。用跑步键切换走跑。",L"モダン視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"現代視角下的預設移動方式。用跑步鍵切換走跑。"},
         {"gameplay.modern_run_toggle",L"Modern run toggle instead of hold",L"现代跑步切换，关闭为长按",L"モダン走行切替、オフで長押し",true},
         {"gameplay.adaptive_triggers",L"Weapon resistance on supported triggers in modern controls",L"现代模式按武器调整自适应扳机阻力",L"モダン操作で武器に応じてトリガーの重さを調整",true},
         {"gameplay.modern_saves",L"Default room snapshots use RCtrl + 0–9 to load, RAlt + 1–7 to save.",L"进房快照默认右 Ctrl 加 0–9 读档，右 Alt 加 1–7 存档。",L"右 Ctrl＋0–9 で読込、右 Alt＋1–7 で保存。",true},
@@ -145,6 +149,7 @@ std::vector<Setting> settings()
         {"handgun_kills.all",L"Global handgun test for supported enemies. Use help on each enemy key to see its hit threshold. When off, use individual switches.",L"已接入敌人的全局手枪测试。各敌人的命中阈值见独立项帮助。关闭后按独立开关生效。",L"対応済みの敵へのハンドガンテスト。必要な命中数は各敵の設定ヘルプを参照。オフ時は個別設定が有効。",true},
         {"gameplay.invincible",L"Ignore player hits and instant death. Overrides lock_hp. true/false",L"无敌，免受攻击和即死，优先于锁血。true/false",L"無敵。攻撃と即死を無効化。HP固定より優先。true/false",true},
         {"gameplay.lock_hp",L"off/full/caution/one. Full prevents poison. Floors of 30/1 HP allow poison. All active modes prevent instant death.",L"off 关闭，full 始终满血并免疫中毒，caution 橙血保底（30），one 1 血保底。两种保底均可中毒，开启后均防即死。",L"off 無効、full 常に全快・毒無効、caution HP30 保障、one HP1 保障。保障時は毒有効。全モードで即死を防止（off を除く）。",true},
+        {"gameplay.infinite_healing",L"Keep healing items after use. Mixing still consumes ingredients.",L"使用恢复药品时不消耗，合成仍消耗材料。",L"回復アイテムは使用しても減りません。調合時は材料を消費します。",true,L"使用恢復藥品時不消耗，合成仍消耗材料。"},
         {"gameplay.infinite_ammo",L"Unlimited shots without consuming loaded ammo. true/false",L"无限弹，射击不消耗已装弹药。true/false",L"弾数無限。発射しても装填弾を消費しない。true/false",true},
         {"gameplay.handgun_random_headshot",L"Bullet critical kills for zombies/dogs: true/false (handgun_kills takes priority)",L"丧尸/犬类概率致死：true/false（handgun_kills优先）",L"ゾンビ・犬への確率即死：true/false（handgun_killsが優先）",true},
         {"graphics.enhanced_lighting",L"Enhanced world lighting (true/false)",L"增强场景光照（true/false）",L"シーンの照明強化（true/false）",true},
@@ -280,7 +285,11 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     RECVX_HANDGUN_ENEMIES(RECVX_VALUE_HANDGUN)
 #undef RECVX_VALUE_HANDGUN
     if(key=="gameplay.mouse_sensitivity")return std::to_string(c.mouse_sensitivity);
+    if(key=="gameplay.classic_default_run")return boolean(c.classic_default_run);
     if(key=="gameplay.classic_run_toggle")return boolean(c.classic_run_toggle);
+    if(key=="gameplay.classic_3d_default_run")return boolean(c.classic_3d_default_run);
+    if(key=="gameplay.classic_3d_run_toggle")return boolean(c.classic_3d_run_toggle);
+    if(key=="gameplay.modern_default_run")return boolean(c.modern_default_run);
     if(key=="gameplay.modern_run_toggle")return boolean(c.modern_run_toggle);
     if(key=="gameplay.adaptive_triggers")return boolean(c.adaptive_triggers);
     if(key=="gameplay.modern_saves")return boolean(c.modern_saves);
@@ -304,6 +313,7 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
         if(key.substr(8)==recvx_host_actions[i])return recvx_keyboard_key_name(c.host_keys[i]);
     if(key=="gameplay.invincible")return boolean(c.invincible);
     if(key=="gameplay.lock_hp")return recvx_hp_protection_name(c.lock_hp);
+    if(key=="gameplay.infinite_healing")return boolean(c.infinite_healing);
     if(key=="gameplay.infinite_ammo")return boolean(c.infinite_ammo);
     if(key=="gameplay.handgun_random_headshot")return boolean(c.handgun_random_headshot);
     if(key=="graphics.enhanced_lighting")return boolean(c.enhanced_lighting);
@@ -410,7 +420,11 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.controls=from.controls;
     to.pad_region=from.pad_region;
     to.custom_controls=from.custom_controls;
+    to.classic_default_run=from.classic_default_run;
     to.classic_run_toggle=from.classic_run_toggle;
+    to.classic_3d_default_run=from.classic_3d_default_run;
+    to.classic_3d_run_toggle=from.classic_3d_run_toggle;
+    to.modern_default_run=from.modern_default_run;
     to.modern_run_toggle=from.modern_run_toggle;
     for(unsigned j=0;j<4;++j) {
         to.soft_reset[j]=from.soft_reset[j];
@@ -423,6 +437,7 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     }
     for(unsigned i=0;i<unsigned(RecvxHostAction::Count);++i)to.host_keys[i]=from.host_keys[i];
     to.lock_hp=from.lock_hp;
+    to.infinite_healing=from.infinite_healing;
     to.infinite_ammo=from.infinite_ammo;
     to.player_appearance=from.player_appearance;
     to.jackets=from.jackets;

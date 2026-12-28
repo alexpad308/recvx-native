@@ -100,7 +100,7 @@ struct Painter {
     // Cell units are decoded PS2 texels, not screen pixels. Anchors -1/0/1.
     void print(const std::wstring &text,unsigned x,unsigned y,unsigned w,unsigned h,
                unsigned color=0xeee8dcu,bool metal=false,int anchor=0,bool rotate=false,
-               int spacing=0,float size_factor=1.0f,PlateMetrics metrics={})
+               int spacing=0,float size_factor=1.0f,PlateMetrics metrics={},bool shift_left=false)
     {
         if(!ok)return;
         auto &ink=runs[{text,spacing}];
@@ -113,7 +113,8 @@ struct Painter {
             std::min(size_factor*fit*float(max_h)/float(ink.height),1.12f*float(max_w)/float(ink.width));
         const unsigned iw=std::clamp(unsigned(std::lround(scale*float(ink.width))),1u,max_w);
         const unsigned ih=std::clamp(unsigned(std::lround(scale*float(ink.height))),1u,max_h);
-        const unsigned dx=metrics.inset+(anchor<0?0u:anchor>0?max_w-iw:(max_w-iw)/2u);
+        unsigned dx=metrics.inset+(anchor<0?0u:anchor>0?max_w-iw:(max_w-iw)/2u);
+        if(shift_left && dx>2u)--dx;
         const unsigned dy=metrics.em?unsigned(std::clamp(metrics.baseline-std::lround(ink.baseline*scale),2L,long(max_h-ih)+2L)):
             2u+(max_h-ih)/2u;
         // Build coverage at the final cell resolution. Colour the edge
@@ -161,7 +162,10 @@ struct Painter {
             else if(text.size()==4u)spacing=4;
         }
         const bool health=id==Word::Condition || (id>=Word::Fine && id<=Word::Poison);
-        print(text,x,y,w,h,color,metal,0,false,spacing,health?0.85f:1.0f,label_metrics(id,h));
+        const auto language=recvx_ui_language();
+        const bool nudge=id==Word::Use && (language==RecvxUiLanguage::Chinese ||
+                                          language==RecvxUiLanguage::TraditionalChinese);
+        print(text,x,y,w,h,color,metal,0,false,spacing,health?0.85f:1.0f,label_metrics(id,h),nudge);
     }
     void navigation_well(unsigned left,unsigned top,unsigned bottom_rgb,unsigned top_rgb)
     {
@@ -281,6 +285,7 @@ struct Painter {
     {
         switch(kind) {
         case Plate::Commands: {
+            // PARTS04[3] and PARTS09[22] stretch the blank area above Equip.
             constexpr Word actions[]={Word::Equip,Word::Use,Word::Check,Word::Combine,Word::Auto,Word::Manual};
             for(unsigned i=0;i<6u;++i)label(actions[i],182,90+28*i,73,24,0xcacacau);
             break;
