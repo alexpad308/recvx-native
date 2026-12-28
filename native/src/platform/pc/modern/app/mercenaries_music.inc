@@ -6,9 +6,8 @@ class MercMusic {
     static constexpr float gain=0.30f;
     std::unique_ptr<recvx::PcmVoice> voice;
     std::vector<int16_t> prepared;
-    bool paused=false,muted=false;
+    bool paused=false;
 
-public:
     static bool decode(std::vector<int16_t> &pcm) {
         const auto file=recvx::paths::asset(L"extras/darkside/music/menu05.brstm");
         std::ifstream input(file,std::ios::binary);
@@ -50,6 +49,7 @@ public:
         }
         return true;
     }
+public:
     ~MercMusic() { stop(); }
     void stop() {
         if(!voice)return;
@@ -66,14 +66,12 @@ public:
         prepared.swap(pcm);
     }
     bool ready() const { return !prepared.empty(); }
-    void start(bool gallery) {
-        muted=gallery;
-        paused=false;
+    void start() {
         std::vector<int16_t> pcm;
         prepared.swap(pcm);
         auto next=std::make_unique<recvx::PcmVoice>();
         std::string error;
-        if(!next->open(32000,error,2) || !next->play_loop(pcm,muted?0.0f:gain,loop,frames,error) ||
+        if(!next->open(32000,error,2) || !next->play_loop(pcm,gain,loop,frames,error) ||
            recvx_bgm_runtime_cover(1)) {
             std::fprintf(stderr,"merc.music output unavailable %s\n",error.c_str());
             return;
@@ -81,15 +79,10 @@ public:
         voice=std::move(next);
         std::fputs("merc.music MENU05 stereo 32000 loop=587776..4491040\n",stderr);
     }
-    void gallery_mute(bool value) {
-        if(!voice || muted==value)return;
-        muted=value;
-        fade_out(0.0f);
-    }
     void fade_out(float progress) {
         if(!voice)return;
         std::string error;
-        if(!voice->set_volume(muted?0.0f:gain*(1.0f-progress),error)) {
+        if(!voice->set_volume(gain*(1.0f-progress),error)) {
             std::fprintf(stderr,"merc.music fade failed %s\n",error.c_str());
             stop();
         }

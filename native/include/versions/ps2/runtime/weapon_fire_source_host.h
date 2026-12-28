@@ -29,7 +29,6 @@
 #define bhDrawWeaponEffect recvx_weapon_source_draw_muzzle
 #define bhEff113 recvx_weapon_source_fragment_burst
 #define bhEff114 recvx_weapon_source_fragment_tick
-#define bhEff115 recvx_weapon_source_water_emitter
 #define bhEff123 recvx_weapon_source_pickup_glint
 #define bhEff122 recvx_room_source_decal
 #define bhEff125 recvx_room_source_dust_emitter
@@ -236,7 +235,6 @@ void bhEff003(O_WRK *);
 void bhDrawWeaponEffect(O_WRK *);
 void bhEff113(O_WRK *);
 void bhEff114(O_WRK *);
-void bhEff115(O_WRK *);
 void bhEff123(O_WRK *);
 void bhEff_Sub398(O_WRK *);
 void bhEff122(O_WRK *);

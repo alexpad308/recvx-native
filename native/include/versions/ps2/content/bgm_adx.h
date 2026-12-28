@@ -36,9 +36,6 @@ void recvx_bgm_runtime_reset(void);
 /* Host replacement music suppresses just the ADX BGM output. Its source
  * state, fades and completion clock keep running. Pair calls on game thread. */
 int recvx_bgm_runtime_cover(int covered);
-int recvx_bgm_runtime_covered(void);
-/* Independent of the arena cover. A gallery session can span room resets. */
-int recvx_bgm_runtime_gallery_mute(int muted);
 int recvx_bgm_runtime_can_stop(void);
 int recvx_bgm_runtime_stop(int rate);
 /* Deferred room arrival may reach the original ADX start with a stopped BGM ID. */

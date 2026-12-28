@@ -682,8 +682,7 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
         p->wax=p->waxp=(short)s->shoulder_aim->pitch;
     }
     s->crossbow_triple=services && services->crossbow_triple;
-    const int result=recvx_actor_source_player_firearm(s,services && services->manual_reload,
-        services ? services->held_fire_weapon : 0u);
+    const int result=recvx_actor_source_player_firearm(s,services && services->manual_reload);
     s->crossbow_triple=0;
     s->shoulder_aim=NULL;
     s->player_resource=NULL;
@@ -867,25 +866,6 @@ static int source_route_arena_read(void *context,unsigned char index,float field
     return 1;
 }
 
-/* Some flat route maps use the spawn plane while all floor contacts use
- * a slightly raised ground plane. Keep both endpoints in the actor view.
- * Never broaden multilevel maps or change the immutable RDX records. */
-static void align_flat_route_floor(RecvxActorSourceState *source)
-{
-    const float ground = source->room.grand[2];
-    if (!(ground > 0.0f && ground <= 0.1f) || !source->room.flr_n) return;
-    for (int i = 0; i < source->room.flr_n; ++i) {
-        const ATR_WORK *floor = &source->room.flrp[i];
-        if (floor->flr_no != 0 || floor->py != ground || floor->h != 0.0f) return;
-    }
-    for (int i = 0; i < source->room.rut_n; ++i) {
-        const ATR_WORK *route = &source->room.rutp[i];
-        if (route->type != 10u || route->flr_no != 0 || route->py != 0.0f || route->h != 0.0f) return;
-    }
-    for (int i = 0; i < source->room.rut_n; ++i)
-        source->room.rutp[i].h = ground;
-}
-
 static int import_source_routes(RecvxActorGraphRoomOwner *owner,
     const RecvxRoomResourceView *resource)
 {
@@ -908,7 +888,6 @@ static int import_source_routes(RecvxActorGraphRoomOwner *owner,
     if (!owner->source.room.rutp) return 0;
     for (uint32_t i = 0; i < count; ++i)
         copy_room_atr(&owner->source_routes.records[i], &owner->source.room.rutp[i]);
-    align_flat_route_floor(&owner->source);
     return 1;
 }
 
@@ -1341,11 +1320,6 @@ static int bind_player_source(RecvxActorGraphRoomOwner *owner,
     if(owner->player_stair_active) {
         if(actor->motion_bank!=owner->player_motion_bank)
             return require_owner(error,error_size,"active stair motion generation changed");
-        /* The common player pass and inventory own HP and poison changes
-         * between projections. Keep the traversal, event flags and EXP0 live. */
-        owner->source.player.hp=*input->player_hp;
-        owner->source.player.stflg=(owner->source.player.stflg & ~(unsigned)RECVX_POISON_MASK) |
-            (*input->player_status_flags & (unsigned)RECVX_POISON_MASK);
         return RECVX_ROOM_OK;
     }
     if (!owner->player_bound) {
@@ -1491,92 +1465,6 @@ static void bind_source_model(BH_PWORK *actor, unsigned ordinal,
     actor->mbp[ordinal] = nodes;
 }
 
-/* Fixed RDX placements. Only standing EN01 records with paired EneSetCk
- * and DieCk are eligible. Hidden/dead records keep their own assignments.
- * Model is an identity check, never a request to replace a resource. */
-static void assign_hard_zombies(RecvxActorGraphRoomOwner *owner)
-{
-    static const struct {
-        unsigned short room;
-        unsigned char record, model, role;
-    } placements[] = {
-        { 120, 3,  2, RECVX_ZOMBIE_STRONG},
-        { 140, 0,  1, RECVX_ZOMBIE_AGILE},
-        {1021, 2,  7, RECVX_ZOMBIE_STRONG},
-        {1070, 1,  3, RECVX_ZOMBIE_AGILE},
-        {1100, 4,  7, RECVX_ZOMBIE_STRONG},
-        {1120, 3,  3, RECVX_ZOMBIE_AGILE},
-        {2031, 2,  3, RECVX_ZOMBIE_STRONG},
-        {3050, 4,  7, RECVX_ZOMBIE_AGILE},
-        {3070, 1,  8, RECVX_ZOMBIE_STRONG},
-        {3170, 1,  3, RECVX_ZOMBIE_AGILE},
-        {3200, 0,  5, RECVX_ZOMBIE_STRONG},
-        {4020, 4,  2, RECVX_ZOMBIE_AGILE},
-        {6050, 1, 38, RECVX_ZOMBIE_STRONG},
-        {6050, 2, 36, RECVX_ZOMBIE_AGILE},
-        {7031, 0,  8, RECVX_ZOMBIE_AGILE},
-        {7071, 4, 32, RECVX_ZOMBIE_STRONG},
-        {7071, 5, 32, RECVX_ZOMBIE_AGILE},
-        {7120, 2,  2, RECVX_ZOMBIE_AGILE},
-        {7120, 4,  3, RECVX_ZOMBIE_STRONG},
-        {7150, 1,  8, RECVX_ZOMBIE_AGILE},
-        {7150, 2,  7, RECVX_ZOMBIE_STRONG},
-        {7180, 0,  7, RECVX_ZOMBIE_AGILE},
-        {7180, 1,  7, RECVX_ZOMBIE_STRONG},
-        {7210, 0,  7, RECVX_ZOMBIE_STRONG},
-        {7210, 1,  8, RECVX_ZOMBIE_AGILE},
-        {7210, 2,  7, RECVX_ZOMBIE_STRONG},
-        {8001, 0,  8, RECVX_ZOMBIE_STRONG},
-        {8001, 2,  8, RECVX_ZOMBIE_AGILE},
-        {9020, 0, 36, RECVX_ZOMBIE_STRONG},
-        {9020, 1, 36, RECVX_ZOMBIE_STRONG},
-        {9020, 2, 35, RECVX_ZOMBIE_AGILE},
-        {9030, 4, 34, RECVX_ZOMBIE_AGILE},
-        {9030, 5, 34, RECVX_ZOMBIE_STRONG},
-        {9120, 0, 38, RECVX_ZOMBIE_STRONG},
-        {9120, 1,  4, RECVX_ZOMBIE_AGILE},
-        {9120, 2, 38, RECVX_ZOMBIE_AGILE},
-        {9120, 3,  4, RECVX_ZOMBIE_STRONG},
-        {9190, 1, 37, RECVX_ZOMBIE_STRONG},
-        {9190, 4, 37, RECVX_ZOMBIE_AGILE},
-        {9200, 0,  4, RECVX_ZOMBIE_STRONG},
-        {9200, 1,  4, RECVX_ZOMBIE_AGILE},
-        {9200, 3, 38, RECVX_ZOMBIE_AGILE},
-        {9200, 4, 38, RECVX_ZOMBIE_STRONG},
-        {9290, 2, 21, RECVX_ZOMBIE_STRONG},
-        {9290, 3,  4, RECVX_ZOMBIE_AGILE},
-        {9290, 4,  4, RECVX_ZOMBIE_AGILE},
-        {9310, 0, 34, RECVX_ZOMBIE_AGILE},
-        {9310, 1, 21, RECVX_ZOMBIE_STRONG},
-    };
-    RecvxActorSourceState *s=&owner->source;
-    const RecvxRoomRuntimeView *room=owner->room_binding;
-    if(!s->system.hard_story || !room || s->effect_room_case>9u)return;
-    const unsigned stage=(unsigned char)s->system.stg_no;
-    const unsigned number=(unsigned char)s->system.rom_no;
-    if(stage>9u || number>99u)return;
-    const unsigned key=stage*1000u+number*10u+s->effect_room_case;
-    for(size_t i=0;i<sizeof(placements)/sizeof(placements[0]);++i) {
-        const unsigned record=placements[i].record;
-        if(placements[i].room!=key || record>=room->enemy_count ||
-           !room->actor_source_valid[record])continue;
-        const RecvxRoomEntityView *entry=&room->enemies[record];
-        const RecvxRoomActorSourceIdentity id=room->actor_source_identity[record];
-        if(entry->id!=1u || entry->type!=0u || entry->model_version!=placements[i].model ||
-           id.slot>=128u || room->enemy_pool_slot[record]!=id.slot)continue;
-        const RecvxActorSourceRef ref={id.room_generation,id.slot_generation,id.slot};
-        const BH_PWORK *actor=recvx_actor_source_resolve(s,ref);
-        RecvxZombieSourceExpansion *work=&s->zombie[id.slot];
-        if(!actor || actor->id!=1u || (actor->flg&0x80u) ||
-           work->owner_generation!=id.slot_generation || actor->exp0!=work->scalar.bytes)continue;
-        work->hard_role=placements[i].role;
-        fprintf(stderr,"Hard zombie: room=%04u record=%u model=%u slot=%u generation=%llu epoch=%llu role=%s\n",
-            key,record,(unsigned)entry->model_version,(unsigned)id.slot,
-            (unsigned long long)id.room_generation,(unsigned long long)id.slot_generation,
-            work->hard_role==RECVX_ZOMBIE_STRONG ? "strong" : "agile");
-    }
-}
-
 static int initialize_source_actors(RecvxActorGraphRoomOwner *owner,
     char *error, size_t error_size)
 {
@@ -1613,7 +1501,6 @@ static int initialize_source_actors(RecvxActorGraphRoomOwner *owner,
     for (unsigned slot = 0; slot < 128u; ++slot)
         if (owner->source.actors[slot].flg & 1u) highest = slot + 1u;
     owner->source.system.ewk_n = highest;
-    assign_hard_zombies(owner);
     owner->actors_initialized = 1;
     return RECVX_ROOM_OK;
 }
@@ -2818,7 +2705,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                     RecvxEffect3DDraw *draw = &draws[count];
                     blood_sprite_command(draw, &effect->mtx[0][12], effect->sx, effect->sy,
                         effect->tv[0].col, effect->id, effect->type,
-                        (uint16_t)((effect->id==252u || effect->id==253u || effect->id==306u)?effect->tex_id:(effect->stflg&0x20u)?effect->tex_id+effect->ani_ct:effect->ani_ct));
+                        (uint16_t)((effect->id==252u || effect->id==253u)?effect->tex_id:(effect->stflg&0x20u)?effect->tex_id+effect->ani_ct:effect->ani_ct));
                     if((effect->bl_src!=8u && effect->bl_src!=11u &&
                         !(launcher_trail && effect->bl_src==9u && effect->bl_dst==10u)) ||
                         (effect->bl_dst!=3u && effect->bl_dst!=6u && effect->bl_dst!=10u))return UINT_MAX;
@@ -2829,9 +2716,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                     if (effect->id == 19u && effect->type == 3u && effect->bl_src == 11u &&
                         effect->bl_dst == 3u && draw->color == 0x60ffffffu)
                         draw->color = 0x30ffffffu;
-                    /* bhEff252 and all eight bhEff306 presets use SYSTEM 8. */
-                    if((effect->id==252u || effect->id==306u) &&
-                       ((effect->stflg&0x20u) || effect->tex_id!=8 || effect->ani_ct))
+                    if(effect->id==252u && ((effect->stflg&0x20u) || effect->tex_id!=8 || effect->ani_ct))
                         return UINT_MAX;
                     if(effect->id==259u && (!(effect->stflg&0x20u) || effect->tex_id!=2 || effect->ani_ct))
                         return UINT_MAX;
@@ -2856,8 +2741,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                                owner->model_slot_generation[texture_ref.slot]==texture_ref.slot_generation &&
                                s->effect_texture_model[slot]<16u &&
                                (zombie_acid?s->actors[texture_ref.slot].id==1u:
-                                effect->id==369u?(effect->tex_id>=0 && effect->tex_id==
-                                    recvx_actor_smoke_texture(s->actors[texture_ref.slot].id,effect->type)):
+                                effect->id==369u?s->actors[texture_ref.slot].id==17u:
                                 hunter_blood?s->actors[texture_ref.slot].id==5u:
                                 albinoid_electric?s->actors[texture_ref.slot].id==22u:
                                 nosferatu_poison?(s->effect_texture_model[slot]==0u &&
@@ -2970,8 +2854,8 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                             draw->texture_stream=stream;draw->texture_slot=(uint16_t)local_slot;
                         }
                     }
-                    if(effect->id==191u || effect->id==203u || effect->id==207u || effect->id==267u) {
-                        const unsigned texture=effect->id==191u?429u:effect->id==203u?60u:effect->id==267u?81u:62u;
+                    if(effect->id==191u || effect->id==203u || effect->id==207u || effect->id==267u || effect->id==306u) {
+                        const unsigned texture=effect->id==191u?429u:effect->id==203u?60u:effect->id==267u?81u:effect->id==306u?8u:62u;
                         uint32_t stream=0,local_slot=0;
                         if(effect->tex_id!=(int)texture || effect->ani_ct!=0 ||
                            recvx_room_effect_texture_selector(owner->room_binding,texture,0u,&stream,&local_slot)) {
@@ -9646,19 +9530,6 @@ int recvx_room_actor_graph_frame(RecvxRoomRuntimeView *room,
         owner->source.player_weapon_context=NULL;
         if (result && error && error_size) {
             const int slot=owner->source.dispatch_slot;
-            if(slot>=0 && slot<128 && owner->source.actors[slot].id==4u) {
-                const BH_PWORK *dog=&owner->source.actors[slot];
-                fprintf(stderr,"Native boundary failure: boundary=actor.en04 caller=bhControlEnemy "
-                    "room=%u/%u/%u tick=%u generation=%llu slot=%d owner=%llu mode=%u/%u/%u/%u "
-                    "motion=%u frame=%d floor=%d player_floor=%d stair=%d hp=%d reason=%s\n",
-                    input->stage,input->room_number,input->room_case,input->game_frame,
-                    (unsigned long long)owner->room_generation,slot,
-                    (unsigned long long)owner->source.slot_generation[slot],
-                    dog->mode0,dog->mode1,dog->mode2,dog->mode3,(unsigned)dog->mtn_no,
-                    (int)dog->frm_no,(int)dog->flr_no,(int)owner->source.player.flr_no,
-                    dog->kdnp?(int)dog->kdnidx:-1,(int)dog->hp,
-                    owner->source.failure ? owner->source.failure : "required");
-            }
             if(slot>=0 && slot<128) snprintf(error,error_size,
                 "actor graph source frame: slot=%d id=%u mode=%u/%u/%u/%u: %s",slot,
                 owner->source.actors[slot].id,owner->source.actors[slot].mode0,
@@ -9797,13 +9668,8 @@ static int stage_source_actor_parent(const RecvxRoomRuntimeView *room,
     project_source_entity(source, entity_out);
     actor_out->model_number = source->mdl_no < RECVX_ROOM_ENEMY_MAX_MODELS ?
         source->mdl_no : actor_out->model_version;
-    /* The final larvae and ants switch work models without updating mdl_no.
-     * Draw the joint chain that the source animated for this same tick. */
-    if (source->id==30u) {
-        if (source->mlwP==&source->mdl[0]) actor_out->model_number=0u;
-        else if (source->mdl_n>=2 && source->mlwP==&source->mdl[1]) actor_out->model_number=1u;
-        else return require_owner(error,error_size,"alexia.final.baby-model.selection");
-    } else if (source->id==10u || source->id==71u) {
+    /* The ant controllers cycle mlwP directly and leave mdl_no unchanged. */
+    if (source->id==10u || source->id==71u) {
         unsigned ordinal=0;
         while (ordinal<RECVX_ROOM_ENEMY_MAX_MODELS && source->mlwP!=&source->mdl[ordinal])
             ++ordinal;

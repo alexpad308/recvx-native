@@ -4,7 +4,7 @@
 
 // Optional presentation copies. No change to PS2 dimensions, palette or texture handles.
 namespace recvx::art {
-enum class ImageKind { Original, BakedHD, Localized };
+enum class ImageKind { Original, BakedHD, Localized, DcResult };
 bool wide_ready();
 const wchar_t *condition_label(bool poisoned,bool danger);
 enum class MapLabel { Item, Save, Storage, Change, Zoom };

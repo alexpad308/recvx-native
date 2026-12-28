@@ -37,9 +37,6 @@ def append_crossbow(parts, record, receipts):
             new=new.replace("aa = 2730;", "aa = op->mode2 ? 1183 : 2730;")
             new=new.replace(search, search + " ||\n            (op->mode2 == 2 && "
                             "(aa = 2730, " + search + "))")
-            if new.count("bhCheckGunAtari(&gat)")!=1:
-                raise ValueError("crossbow direct hit drift")
-            new=new.replace("bhCheckGunAtari(&gat)", "recvx_gun_contact(&gat, op)")
             new=new.replace("op->exp0 = &sys->ahtp->flg;", "op->exp0 = (unsigned char *)&sys->ahtp->flg;")
             new=new.replace("op->lkwkp = (unsigned char*)&ene[gat.wpn_no];", "op->lkwkp = (unsigned char*)&ene[gat.wpn_no];\n            recvx_actor_bolt_link(op);")
             new=new.replace("        op->mode0 = 1;", "        recvx_actor_bolt_target(op,1);\n        op->mode0 = 1;",1)

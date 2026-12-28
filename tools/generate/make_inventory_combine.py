@@ -10,19 +10,6 @@ import re
 from make_pad_source import ROOT, UP, PIN, source, replace_checked
 
 
-def preserve_ammo_remainder(body):
-    # In selector 5 the first selection is the ammo. Combi_01 returns 3
-    # when that slot survives, so retirement must not shift the weapon.
-    call = "ok = Combi_01(st->cmbitm, aite, moto);"
-    if body.count(call) != 1:
-        raise ValueError("ItemCombination reverse ammo merge drift")
-    start = body.index(call) + len(call)
-    end = body.index("case 6:", start)
-    branch = replace_checked(body[start:end], "if (st->listcsr_1 < *st->pip)",
-                             "if ((ok == 1) && (st->listcsr_1 < *st->pip))")
-    return body[:start] + branch + body[end:]
-
-
 def array_body(text, declaration):
     match = re.search(declaration + r"\s*=\s*(\{.*?\n\});", text, re.S)
     if not match:
@@ -103,12 +90,9 @@ def main():
                      "patch": "explicit indexed item type at two sites; native signature"})
     start = caller.index("        switch ((unsigned char)(&combidata[2])[st->cmbitm])")
     end = caller.index("        if ((ok != 0) && ((unsigned char)ok != 4))", start)
-    raw_dispatch = caller[start:end].rstrip()
-    dispatch = preserve_ammo_remainder(raw_dispatch)
+    dispatch = caller[start:end].rstrip()
     evidence.append({"function": "ItemCombination.case2.dispatch",
-                     "sha256": hashlib.sha256(raw_dispatch.encode()).hexdigest(),
-                     "adopted_sha256": hashlib.sha256(dispatch.encode()).hexdigest(),
-                     "patch": "selector 5 shifts equipment only when the ammo slot is emptied"})
+                     "sha256": hashlib.sha256(dispatch.encode()).hexdigest()})
     init_start = caller.index("        mct_00 = mct = 0;")
     init_end = caller.index("    case 1:", init_start)
     cursor_init = caller[init_start:init_end].rstrip()

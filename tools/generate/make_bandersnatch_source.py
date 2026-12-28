@@ -60,14 +60,6 @@ def append_bandersnatch(parts, layouts, record, receipts):
         # Native objects carry pointers and stream sizes, so use typed indexing.
         for index in (1, 2, 3):
             new = new.replace("obj->pos[" + str(13 * index) + "]", "obj[" + str(index) + "].pos[0]")
-        if name == "bhEne09_PlyDG00":
-            # The recovered lethal grab passes an uninitialized direction at frame 70.
-            # Use the positive Y axis of its joint offset and preserve the packed ARGB.
-            color = "0xffffffffff5f0000"
-            if new.count("NJS_POINT3 pd;") != 1 or new.count("&ps, &pd, " + color + ", 0xc)") != 3:
-                raise ValueError("Review EN09 lethal grab particle inputs")
-            new = new.replace("NJS_POINT3 pd;", "NJS_POINT3 pd = {0.0f, 1.0f, 0.0f};")
-            new = new.replace(color, "0xff5f0000u")
         if name == "bhEne09_DmgCheck":
             new = new.replace("return; // no value", "return flg; /* Source caller discards this result. */")
         if name == "bhEne09_GetCloseEnemyAtari":

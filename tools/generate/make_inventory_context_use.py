@@ -10,14 +10,6 @@ from make_pad_source import ROOT, UP, PIN, source, function, replace_checked
 from make_title_state import extract
 
 
-def define_herb_use(body):
-    # Only the two explicit success writes authorize consumption. The red
-    # herb and the special poison warning leave the original local unset.
-    if body.count("herbuse = 1;") != 2 or body.count("return herbuse;") != 1:
-        raise ValueError("Use_00 consumption drift")
-    return replace_checked(body, "unsigned char herbuse;", "unsigned char herbuse = 0;")
-
-
 def main():
     if source_pin() != PIN:
         raise ValueError("Review inventory context use before changing the PS2 pin")
@@ -41,8 +33,10 @@ def main():
             adopted = adopted.replace(name + "()", name + "(S_WORK* unused)", 1)
             adopted = adopted.replace("{", "{\n    (void)unused;", 1)
         if name == "Use_00":
-            adopted = define_herb_use(adopted)
+            adopted = adopted.replace("unsigned char herbuse;", "unsigned char herbuse; int return_valid = 0;")
+            adopted = adopted.replace("herbuse = 1;", "herbuse = 1; return_valid = 1;")
             adopted = adopted.replace("sys->spray_ct++;", "increment_spray_count();")
+            adopted = adopted.replace("return herbuse;", "if (!return_valid) { if (use_return_required) source_failure = 1; return 0; }\n    return herbuse;")
         if name == "ItemUse":
             # The source keeps a 16-bit local but returns only 0 or 2.
             adopted = replace_checked(adopted, "return useon;", "return (unsigned char)useon;")
@@ -113,6 +107,7 @@ static USE_ROOM *rom;
 static struct { uint16_t type; } itemdata[156];
 static RecvxInventoryContextUse *active;
 static int source_failure;
+static int use_return_required;
 static RecvxInventoryPickupEffects *pickup_effects;
 static struct { int32_t hp; uint32_t stflg; unsigned mode3,wpnr_no; } player, *plp = &player;
 #define getbulletmax recvx_source_getbulletmax
@@ -372,6 +367,7 @@ int recvx_inventory_context_use(RecvxInventoryContextUse *work)
     player.hp = work->player_hp; player.stflg = work->player_status;
     pulsework.pulseflg = work->healing_pulse.pulse_flags;
     active = work; sys = &projected; rom = &projected_room; source_failure = 0;
+    use_return_required=1;
     work->close_requested = 0; work->message = 0; work->pulse_initialized = 0;
     work->source_executed = 1;
     work->use_result = ItemUse(&swork);
@@ -466,6 +462,8 @@ static int pickup_execute(RecvxInventoryContextUse *work,
     pulsework.pulseflg=work->healing_pulse.pulse_flags;
     RecvxInventoryPickupEffects requested={0};
     active=work;sys=&projected;pickup_effects=&requested;source_failure=0;
+    /* GetItem discards Use_00's return. Undefined herbuse must never be read. */
+    use_return_required=0;
     work->source_executed=1;work->close_requested=0;work->message=0;work->pulse_initialized=0;
     GetItem(&swork);
     work->interaction_item=(uint16_t)projected.sb_id;
@@ -674,7 +672,7 @@ int recvx_inventory_context_background_tick(uint32_t status_flags,
     (out / "inventory_context_use.json").write_text(json.dumps({"upstream": PIN,
         "functions": evidence, "scope": "GetItem/ItemUse/Use_00..05, full Pulse family, KazariAnim, MultiWindowBack and BgColorInit/BGFadeIn/Out; existing inventory/player/message/close owners",
         "curedata_sha256": hashlib.sha256(cure[0].encode()).hexdigest(),
-        "undefined_return": "Use_00 defaults to no consumption until either explicit success write. GetItem ignores the result."}, indent=2) + "\n", encoding="utf-8")
+        "undefined_return": "ItemUse requires a defined return after partial writes; GetItem discards it without reading herbuse"}, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

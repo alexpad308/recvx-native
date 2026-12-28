@@ -339,8 +339,3 @@ html{scroll-padding-top:80px}
   .rx-assist-total, .rx-assist-required, .rx-check-results > div { flex-wrap: wrap; gap: 6px; }
   .rx-check-results span { text-align: start; }
 }
-
-#drive p, #drive .row, #gitee .row { overflow-wrap:anywhere; }
-#drive .row { color:var(--gold); font: .9rem/1.6 Consolas, monospace; }
-#gitee .actions, #gitee .row { margin:16px 0; }
-#gitee summary { color: #c4b9ab; }

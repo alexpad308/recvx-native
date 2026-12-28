@@ -63,16 +63,13 @@ def player_test_policy(name, base):
         once("if ((((plp->mode0 != 3)", f"if (!{invincible} && (((plp->mode0 != 3)")
     elif name == "bhEne17_PlayerDGCheck":
         once("    i = 0;", f"    if ({protected} && epw->mtn_no == 2) return 0;\n    i = 0;")
-        # Ordinary axe hits preselect death before the 120 HP subtraction.
-        # Motion 2 above is a separate, unconditional execution.
-        once("if (pl->hp < 120)", f"if (!{protected} && pl->hp < 120 && (!sys->hard_story || pl->hp <= 1))")
+        once("if (pl->hp < 120)", f"if (!{protected} && pl->hp < 120)")
     elif name == "bhEne12_BR00":
         once("if (dist < 7.0f &&", f"if (!{protected} && dist < 7.0f &&")
     elif name == "bhEne25_MV01":
         once("(EXP0_UC(0x8) == 0)", f"(EXP0_UC(0x8) == 0) && !{protected}")
     elif name == "bhEne04_PlyDamageCheck":
-        # The dog's normal 12 HP hit has the same early death selection.
-        once("(plp->hp < 12)", f"(!{protected} && plp->hp < 12 && (!sys->hard_story || plp->hp <= 1))")
+        once("(plp->hp < 12)", f"(!{protected} && plp->hp < 12)")
     elif name == "bhEne02_MV02":
         once("(plp->hp < 60)", f"(!{protected} && plp->hp < 60)")
     elif name == "bhEne05_MV06":
@@ -112,27 +109,6 @@ def player_test_policy(name, base):
                       lambda m: f"(({m[0]}) | ({invincible} ? " +
                       ("0x80000000u" if "stflg" in m[0] else "4u") + " : 0u))", body)
 
-    if name == "bhEne01_MV02":
-        once("((recvx_actor_source_rand() % 10) == 1)", "recvx_actor_zombie_fast_walk(epw)")
-    elif name == "bhEne01_Brain00":
-        # A missing route endpoint returns 0xff without writing pos. The
-        # adjacent Brain02 already follows the player on a missed route.
-        once("NJS_POINT3 pos;", "NJS_POINT3 pos = { plp->px, plp->py, plp->pz };")
-    elif name == "bhEne01_DmgCheckType00":
-        # Gate both parts before either the leg reaction or forced HP write.
-        once("if ((epw->mdlver != 31)", "if (!recvx_actor_zombie_strong(epw) && (epw->mdlver != 31)")
-    elif name == "bhCheckGunAtari":
-        # bhEff013 tests only the last six units. Its own launch point is
-        # borrowed synchronously, never staged in the actor or effect pool.
-        once("int bhCheckGunAtari(GA_WORK* gap)",
-             "static int recvx_gun_contact(GA_WORK* gap, const O_WRK *bolt)")
-        once("\n        if (nr < 15.0f)", """
-        if (bolt && wno == 10 && sys->hard_story && pp->id == 1)
-        {
-            recvx_actor_normal_bolt_damage(pp, kno, bolt);
-        }
-        else if (nr < 15.0f)""")
-
     # Hard runs the Normal PS2 tables. Adjust only initial rolls, before any
     # HP copies into linked actors or phase bookkeeping. Never rescale saves.
     if name == "bhEne01_Init":
@@ -142,11 +118,8 @@ def player_test_policy(name, base):
         standing = name == "bhEne01_NG00"
         original = "en01_PersonalType[EXP0_I(0x4C)].add_atk + " + ("10" if standing else "5")
         # Keep the original 25/60 damage events, escape counter and leg clamp.
-        # Match the attacking zombie, even in mixed rooms or with a borrowed player model.
-        graveyard = "(frm == 25 ? 55 : 60)" if standing else "25"
-        regular = ("(sys->ply_id == 2 ? 161 : sys->ply_id == 0 ? (frm == 25 ? 85 : 90) : (frm == 25 ? 55 : 65))"
-                   if standing else "(sys->ply_id == 2 ? 80 : sys->ply_id == 0 ? 40 : 30)")
-        hard = f"((epw->mdlver == 9 || epw->mdlver == 10) ? {graveyard} : {regular})"
+        hard = ("(sys->ply_id == 2 ? 161 : sys->ply_id == 0 ? (frm == 25 ? 85 : 90) : (frm == 25 ? 55 : 65))"
+                if standing else "(sys->ply_id == 2 ? 80 : sys->ply_id == 0 ? 40 : 30)")
         once("pl->hp -= " + original + ";", "pl->hp -= sys->hard_story ? " + hard + " : " + original + ";")
     elif name in ("bhEne05_Init", "bhEne09_Init"):
         table = "recvx_en05_ENE05_HITPOINT" if name == "bhEne05_Init" else "recvx_en09_en09_hp_tbl"
@@ -198,52 +171,21 @@ def player_test_policy(name, base):
         # Refund at most the amount actually charged (Hard may charge 4).
         once("plp->hp += 3;", "plp->hp += (recvx_actor_player_protected() && hp_before_cloud - plp->hp < 3 ? hp_before_cloud - plp->hp : 3);")
 
-    # Tie later bites to the same grab only. The source's next case 0
-    # starts a fresh attack, including when the attacker slot is unchanged.
-    grab = name in ("bhEne01_NG00", "bhEne26_NG00", "bhEne03_NG00", "bhEne03_NG01")
-    if grab:
-        start = ("plp" if name.startswith("bhEne03") else "pl") + "->mode0 = 4;"
-        once(start, "recvx_actor_begin_player_grab();\n        " + start)
-
-    # Only direct attacks with lethal HP semantics. Excludes PS2 nonlethal
-    # clamps (leg bites, parasites, etc.), the poison cloud debit/refund,
-    # scripted deaths and executions. The worm and Steve mix both kinds.
-    contact = grab or name in (
-        "bhEff_Sub350", "bhEff_E03_Acid", "bhEff_E12_FrameLiquid", "bhEff_E14_Fire",
-        "bhCheckBombAtari", "bhEne04_MV07", "bhEne04_MV09", "bhEne23_MV10",
-        "bhEne05_MV03", "bhEne05_MV05", "bhEne05_MV15", "bhEne05_MV17",
-        "en15/bhEne15_AttackPlayerCC", "en15/bhEne15_AttackPlayerBC", "en15/DrivePlayer",
-        "bhEne09_MV07", "bhEne09_MV12", "bhEne09_PlyNageCheck", "bhEne09_CollChkArm2",
-        "bhEne19_PlySetDamage", "bhEne13B_MV01", "bhEne16_MV02", "bhEne21_NG00",
-        "bhEne22_PlyerHitCheck", "bhEne22_MV04", "bhEne29_PlySetDamage")
-    mixed_hit = {"bhEne02_MV02": "((30) * 6", "bhEne02_MV04": "((30) * 6",
-                 "bhEne17_PlayerDGCheck": "pl->hp -= 120;"}.get(name)
-
     def damage(m):
         indent, statement, player = m.groups()
         player = player or "plp"
         if re.search(r"hp\s*=(?!=)", statement) and name != "bhEne16_MV02":
             return indent + "{ if (!" + protected + ") { " + statement + " } }"
         hp = player + "->hp"
-        if contact or (mixed_hit and mixed_hit in statement):
-            source = "epw" if grab else "NULL"
-            result = f"recvx_actor_contact_hp(hp_before_hit, {hp}, {source})"
-        else:
-            result = f"recvx_actor_player_damage_hp(hp_before_hit, {hp}, sys->gm_mode)"
         return (indent + "{ if (!" + invincible + " && !recvx_actor_player_full_hp()) { "
                 "const int hp_before_hit = " + hp + "; " + statement + " " + hp +
-                " = " + result + "; } }")
+                " = recvx_actor_player_damage_hp(hp_before_hit, " + hp + ", sys->gm_mode); } }")
 
     if re.search(r"(?:bhEne|bhEff|bhCheckBombAtari|en15/)", name):
         body = re.sub(r"(?m)^([ \t]*)((plp|plP|pl)->hp\s*(?:-=|\+=|--|=(?!=))[^;\n]*;"
                       r"|recvx_actor_bomb_delta\(&plp->hp, -d(?:min|max)\);)", damage, body)
         body = re.sub(r"plp->stflg \|= 0x(?:80000|200000);",
                       lambda m: "{ if (!recvx_actor_player_full_hp()) " + m[0] + " }", body)
-    if contact or mixed_hit:
-        expected = {"bhEne04_MV07": 3, "bhEne03_NG01": 2, "bhCheckBombAtari": 2,
-                    "bhEne13B_MV01": 2, "bhEne16_MV02": 3, "bhEne22_PlyerHitCheck": 2}.get(name, 1)
-        if body.count("recvx_actor_contact_hp(") != expected:
-            raise ValueError("Hard player contact drift " + name)
     if body == base:
         return body, None
     a, b = base.splitlines(True), body.splitlines(True)
@@ -535,18 +477,11 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
         if name == "SetLockOnDirection":
             shoulder.append(("topP = bhSearchEnemy(pwP,",
                              "topP = recvx_actor_source_active->shoulder_aim ? NULL : bhSearchEnemy(pwP,", 1))
-        if name == "bhCheckGunAtari":
-            # Observe the actual wall endpoint without a second gun pass.
-            shoulder.append(("    watflg = 0;",
-                "#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)\n"
-                "    if (walhit && recvx_actor_source_active->shoulder_aim) recvx_actor_trace_wall(&wps);\n"
-                "#endif\n    watflg = 0;", 1))
         if name in ("bhCPM2_act_atk", "CheckGunHit"):
             count = 2 if name == "bhCPM2_act_atk" else 1
             indent = " " * (16 if count == 2 else 4)
-            node = "obj_no" if name == "CheckGunHit" else "9"
             shoulder.append(("bhCheckGunAtari(&gap);",
-                             "recvx_actor_shoulder_shot(&gap, " + node + ");\n" + indent + "bhCheckGunAtari(&gap);", count))
+                             "recvx_actor_shoulder_shot(&gap);\n" + indent + "bhCheckGunAtari(&gap);", count))
         before_shoulder = new
         for old_call, changed_call, count in shoulder:
             if new.count(old_call) != count:
@@ -839,9 +774,6 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
         raise ValueError("weapon table drift")
     parts.append(table[0])
     parts.append("float recvx_actor_knife_radius(void) { return WpnTab[2].r; }")
-    parts.append("NJS_POINT3 recvx_actor_muzzle_offset(unsigned weapon) { "
-                 "if (weapon >= 23u) recvx_actor_source_invalid(\"player.shoulder.weapon\"); "
-                 "return WpnTab[weapon].wp_fps1; }")
     parts.append("int recvx_actor_weapon_hit_effect(unsigned weapon) { return weapon < 23 ? WpnTab[weapon].hiteff : -1; }")
     for table_name, count, args in (("bhEne01_Mode0", 6, "BH_PWORK*"),
                                     ("bhEne01_PlyDmgMode", 2, "BH_PWORK*, BH_PWORK*"),
@@ -2833,7 +2765,7 @@ _Static_assert(sizeof(En04_WpnDamageTbl) / sizeof(*En04_WpnDamageTbl) == 22,
             prototype = "void bhEne04_DmmyBrain(BH_PWORK *unused)"
         parts.append(prototype + ";")
     # MV06 consumes Escape's state writes only. MV02 also consumes the result;
-    # compute its direction only for the caller using the result.
+    # keep one source body but admit that undefined-local read only on demand.
     parts.append("static void recvx_en04_escape_update(BH_PWORK *epw, int res, int r, int *direction);")
     for table in re.finditer(r"^void \(\*bhEne04_\w+\[\d+\]\)\([^)]*\)\s*=\s*\{.*?\};", en04, re.M | re.S):
         parts.append(table[0])
@@ -2918,47 +2850,16 @@ _Static_assert(sizeof(En04_WpnDamageTbl) / sizeof(*En04_WpnDamageTbl) == 22,
             new = re.sub(r"\b" + table + r"\b", "recvx_en04_" + table, new)
         if name in ("bhEne04_PlyDG00", "bhEne04_PlyDG01"):
             new = new.replace("= -0.785082;", "= (float)-0.785082;").replace("= -4.901211;", "= (float)-4.901211;")
-        # A route miss leaves the output untouched. Seed only EN04's
-        # local destination from the same target as direct pursuit.
-        if name == "bhEne04_Brain":
-            if old.count("NJS_POINT3 pos;") != 1 or old.count("bhCheckRoute(") != 2:
-                raise ValueError("Cerberus route target drift")
-            new = new.replace("NJS_POINT3 pos;", "NJS_POINT3 pos = {plp->px, plp->py, plp->pz};")
+        # The pinned decomp contains undefined local reads on specific paths.
+        # Reject when a consumer needs that value; never invent steering.
         if name == "bhEne04_MV02":
-            # The turn latch changes phase without moving. Sample the same
-            # signed turn as phase 2/3 for RunMotion, without advancing yaw.
-            latch = "if (EXP0_I(0x10) & 0x1000) {"
-            turn = "rot = ikou3(epw, (NJS_POINT3*)&EXP0_UC(0x24), 1280);"
-            if old.count(latch) != 1 or old.count(turn) != 1 or old.count("switch (epw->mode3)") != 1:
-                raise ValueError("Cerberus run turn drift")
-            new = new.replace(latch, latch + "\n            " + turn)
-            new = new.replace("switch (epw->mode3)",
-                'if (epw->mode3 > 5) recvx_actor_source_invalid("en04.MV02 phase invalid");\n    switch (epw->mode3)')
-            new = new.replace("int rot;", "int rot = 0;")
-        if name in ("bhEne04_MV11", "bhEne04_DG01", "bhEne04_DG00"):
-            # Retire this actor's occupancy after a successful paired release.
-            # DG01 still reads the independent EXP0 stair direction below.
-            release = "bhClrUseKaidanFlag(epw);"
-            if old.count(release) != 1:
-                raise ValueError("Cerberus stair release drift")
-            new = new.replace(release, release + " epw->kdnp = NULL; epw->kdnidx = 0;")
-        if name == "bhEne04_DG01":
-            floor = "rom->grand[epw->flr_no + 2]"
-            if old.count("epw->py == 0.0f") != 1 or old.count(floor) != 2:
-                raise ValueError("Cerberus stair landing drift")
-            new = new.replace("epw->py == 0.0f", "epw->py == " + floor)
-            # MV11 adjusts body height on ascent and disables contact.
-            # Restore both on the live recovery exit, not during the fall
-            # or on the death branch. No later chase state restores them.
-            recover = "EXP0_I(0x10) |= 0x2100000;"
-            if old.count(recover) != 1:
-                raise ValueError("Cerberus stair recovery drift")
-            new = new.replace(recover, "epw->cah = 4.0f;\n            EXP0_I(0x10) |= 0x20;\n            " + recover)
-        # The active RDX projection has 31 height entries with floor zero
-        # at index two. Check each actual read, including jump and damage.
-        for index in ("epw->flr_no + 2", "2 + epw->flr_no"):
-            new = new.replace("rom->grand[" + index + "]",
-                "rom->grand[recvx_actor_cerberus_index((unsigned)(epw->flr_no + 2),31)]")
+            new = new.replace("int rot;", "int rot; int recvx_rot_valid=0;")
+            new = re.sub(r"(?m)^(\s*)rot = ([^;]+);", r"\1rot = \2; recvx_rot_valid=1;", new)
+            new = new.replace("bhEne04_RunMotion(epw, rot);",
+                'if(!recvx_rot_valid) recvx_actor_source_require("en04.MV02 undefined rot evidence required");\n    bhEne04_RunMotion(epw, rot);')
+            # Initialize storage only to satisfy C dataflow analysis; the
+            # validity check above prevents this value reaching gameplay.
+            new = new.replace("int rot; int recvx_rot_valid=0;", "int rot=0; int recvx_rot_valid=0;")
         if name == "bhEne04_Escape":
             signature = "int bhEne04_Escape(BH_PWORK* epw, int res, int r)"
             result_expression = "return ((d_tmp != 0) ? ((d_tmp > 0) ? 1 : -1) : 0) + 1;"
@@ -2966,20 +2867,15 @@ _Static_assert(sizeof(En04_WpnDamageTbl) / sizeof(*En04_WpnDamageTbl) == 22,
                 raise ValueError("Cerberus Escape update/result boundary drift")
             new = new.replace(signature,
                 "static void recvx_en04_escape_update(BH_PWORK* epw, int res, int r, int *direction)")
-            # Phase 0 selects wax before falling through. Keep that turn
-            # in phase 1 even when the wall contact has not arrived yet.
-            contact = "if (EXP0_I(0x3C) != 0)"
-            if old.count(contact) != 1:
-                raise ValueError("Cerberus escape phase drift")
-            new = new.replace("int d_tmp;", "int d_tmp = 0;")
-            contact_turn = "EXP0_I(0x48)++;\n            d_tmp = epw->wax;"
-            if new.count(contact_turn) != 1:
-                raise ValueError("Cerberus escape contact drift")
-            new = new.replace(contact_turn, "EXP0_I(0x48)++;")
-            new = new.replace(contact, "d_tmp = epw->wax;\n        " + contact)
+            new = new.replace("int d_tmp;", "int d_tmp=0; int recvx_direction_valid=0;")
+            new = re.sub(r"(?m)^(\s*)d_tmp = ([^;]+);", r"\1d_tmp = \2; recvx_direction_valid=1;", new)
             new = new.replace("    switch (EXP0_I(0x48))",
                 '    if((unsigned)EXP0_I(0x48)>4u) recvx_actor_source_invalid("en04.Escape state invalid");\n    switch (EXP0_I(0x48))', 1)
-            new = new.replace(result_expression, "if (direction) *direction = " + result_expression[7:])
+            new = new.replace(result_expression,
+                'if(direction) {\n'
+                '        if(!recvx_direction_valid) recvx_actor_source_require("en04.Escape undefined direction evidence required");\n'
+                '        *direction = ((d_tmp != 0) ? ((d_tmp > 0) ? 1 : -1) : 0) + 1;\n'
+                '    }')
             new += '''
 int bhEne04_Escape(BH_PWORK *epw, int res, int r)
 {
@@ -3036,13 +2932,6 @@ int bhEne04_Escape(BH_PWORK *epw, int res, int r)
         # Object identity and count must be checked before original wire writes.
         new = new.replace("sys->obwp[hp->prm2]", "(*recvx_actor_cerberus_object(hp->prm2))")
         new = new.replace("&sys->obwp[i]", "recvx_actor_cerberus_objects() + i")
-        if name == "bhEne04":
-            # Do not form an object pointer for an empty scan. Negative
-            # counts must still reach the owner validation.
-            scan = "for (i = 4, op = recvx_actor_cerberus_objects() + i;"
-            if new.count(scan) != 1:
-                raise ValueError("Cerberus wire scan drift")
-            new = new.replace(scan, "if ((unsigned)rom->obj_n > 5u)\n    " + scan)
         record(name, old, new)
     parts.append("#undef EXP0_I\n#undef EXP0_UC\n#undef EXP0_US\n#undef EXP0_S\n#undef EXP0_C\n#undef EXP0_F\n#undef EP_EXP0_I\n#undef EXP1_I\n#undef PEXP0_F\n#undef lcmat\n#undef en04_contact_flg\n#undef en04_atari_flg")
     # ID7 bats share one original eight-byte flock work through the source scan.
@@ -3945,7 +3834,7 @@ static float recvx_death_ground(int floor) {
             "remaining":"historical body dedup; full typed ObjItm/list and runtime validation"})
     # Rotating push uses the original object and player controllers as one family.
     parts.append("static void recvx_actor_player_set_flag(unsigned int *, unsigned int);")
-    parts.append("int recvx_actor_run_turntable(void);")
+    parts.append("int recvx_actor_modern_run_turntable(void);")
     old = function(object_source, "bhObj007")
     replacements = [
         ("njDistanceP2L((NJS_POINT3*)&plp->px, &lin, &ps0);", "recvx_actor_wall_distance((NJS_POINT3*)&plp->px, &lin, &ps0);"),
@@ -3953,7 +3842,7 @@ static float recvx_death_ground(int floor) {
         ("PEXP0_F(80)", "((EXP_WORK*)plp->exp0)->spz"),
         ("op->ct0++;", "op->ct0 = recvx_actor_item_pulse_add(op->ct0, 1);"),
         ("if ((plp->mode2 == 3) || (plp->mode2 == 4) || (plp->mode2 == 5))",
-         "if ((plp->mode2 == 3) || (plp->mode2 == 4) || (plp->mode2 == 5) || recvx_actor_run_turntable())"),
+         "if ((plp->mode2 == 3) || (plp->mode2 == 4) || (plp->mode2 == 5) || recvx_actor_modern_run_turntable())"),
         ("ABS((short)op->ay)", "ABS(recvx_actor_clpn_short(op->ay))"),
         ("bhStFlg(sys->ev_flg, 2);", "recvx_actor_player_set_flag(recvx_actor_player_event_flags(2u), 2);")]
     new, counts = old, []
@@ -4414,8 +4303,6 @@ static void bhCPM2_act_atk(void);
             else:
                 record(name, old, new)
             if name == "bhCheckGunAtari":
-                receipts[-1]["generated_symbol"] = "recvx_gun_contact"
-                parts.append("int bhCheckGunAtari(GA_WORK *shot) { return recvx_gun_contact(shot, NULL); }")
                 parts.append("#pragma warning(pop)")
     # USA retail SLUS_201.84 0x1ea218/21c/228 and 0x1ea388 prove
     # these fields belong to the laser O_WRK reached through EXP0[0].

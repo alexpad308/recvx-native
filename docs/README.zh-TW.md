@@ -2,19 +2,17 @@
 
 [简体中文](README.zh-CN.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**惡靈古堡：聖女密碼 完全版** · v1.0.18 · Windows x64
+**惡靈古堡：聖女密碼 完全版** · v1.0.9 · Windows x64
 
 重返洛克福特島。在 Windows 上以經典的固定視角探索，或切換到越肩視角，親自瞄準敵人。
 
-[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
+[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://alexpad308.github.io/recvx-native/?lang=zh-TW#features)
 
 > 187 MB · 需自備美版 PS2 光碟映像檔（ISO，`SLUS-20184`）
 
-**[版本說明 · v1.0.18](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18)**　新增音樂鑑賞功能，瞄準後按住射擊鍵即可連續攻擊。修正被長手怪抓住時可能閃退的問題。使用翻譯與字幕時，請將文字包更新至 v1.0.18。
-
 ## 從美版 PS2 到 Windows 原生版
 
-從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.18 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
+從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.9 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
 
 ## 畫面與音效
 
@@ -38,7 +36,7 @@
 
 ### 經典與現代模式
 
-劇情模式中按 `F10` 切換。經典模式下，可用左搖桿或數字鍵盤的 8、5、4、6 依畫面方向移動。方向鍵和 WASD 仍以角色面向為準。現代模式用 `WASD` 或左搖桿移動，滑鼠或右搖桿轉動鏡頭。按住滑鼠右鍵瞄準、左鍵射擊，控制器則用 `LT/RT` 或 `L2/R2`。瞄準時可換肩避開牆角遮擋，`MR-7` 可開啟瞄準鏡調整倍率。
+劇情模式中按 `F10` 切換。經典模式下，角色會朝面向的方向前進，鏡頭切換時可繼續按住前進鍵。現代模式用 `WASD` 或左搖桿移動，滑鼠或右搖桿轉動鏡頭。按住滑鼠右鍵瞄準、左鍵射擊，控制器則用 `LT/RT` 或 `L2/R2`。瞄準時可換肩避開牆角遮擋，`MR-7` 可開啟瞄準鏡調整倍率。
 
 ### 快速切換武器與探索
 
@@ -96,7 +94,7 @@
 
 ### 戰鬥模式與傭兵模式
 
-戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。傭兵模式仍在開發中，v1.0.18 選取後只會播放提示音，無法進入。
+戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。傭兵模式仍在開發中，v1.0.9 選取後只會播放提示音，無法進入。
 
 ### 槍械與隨機爆頭
 
@@ -142,19 +140,19 @@
 
 建議使用 Windows 10 或 11 x64、支援 Direct3D 11 功能等級 11_0 的顯示卡及 Visual C++ v14 x64。請預留 20 GB，另需轉換用的暫存空間。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 將 EXE 和下方兩個驗證檔案存入同一個資料夾。執行 `Verify-SHA256.cmd`，確認畫面顯示「SHA-256 OK」。
 2. 執行安裝程式，選擇有寫入權限的資料夾，並指定您依法從自有的美版 PS2 光碟製作的 ISO 檔。其他光碟映像檔可略過。
 3. 依需求選取擴充包。透過桌面捷徑或 `NativeLauncher.exe` 開啟啟動器，設定語言與解析度，再啟動遊戲。
 
-[舊版 · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 下載兩個分割檔和驗證檔。驗證通過後，用 7-Zip 解壓縮第一個分割檔。
+[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 下載兩個分割檔和驗證檔。驗證通過後，用 7-Zip 解壓縮第一個分割檔。
 
 ## 選用擴充包
 
 [開啟 Google 雲端硬碟](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 勾選想要的功能，再依清單從 Google 雲端硬碟下載對應的 ZIP 檔。請保留原始檔名，無需解壓縮。日後也能透過啟動器加裝。
 
-- **翻譯文字與字幕**  `recvx-text-v1.0.18.zip`
+- **翻譯文字與字幕**  `recvx-text-v1.0.9.zip`
 - **16:9 寬螢幕與高畫質介面**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **高畫質 CG 影片**  `recvx-movies-v1.0.0.zip`
 - **日版標題畫面語音**  `recvx-audio-v1.0.0.zip`

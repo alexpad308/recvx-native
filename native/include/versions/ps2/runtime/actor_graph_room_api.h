@@ -163,8 +163,7 @@ int recvx_actor_handgun_kills_all(void);
 void recvx_actor_set_head_gore(int enabled);
 int recvx_actor_head_gore_enabled(void);
 void recvx_actor_set_hunter_decapitation(int enabled);
-void recvx_actor_set_player_tests(int invincible, int lock_hp, int infinite_ammo, int infinite_healing);
-int recvx_actor_infinite_healing(void);
+void recvx_actor_set_player_tests(int invincible, int lock_hp, int infinite_ammo);
 int recvx_actor_hunter_decapitation_enabled(void);
 
 /* Original 30 Hz player controller, independent of presentation rate. */
@@ -782,7 +781,6 @@ typedef struct RecvxActorGraphFrameInput {
     /* Normal death borrows actual SYS fields only for its source call. */
     unsigned player_control_active; /* Existing inventory/modal player slot admission. */
     uint8_t modern_controls; /* Selected modern shoulder control profile. */
-    uint8_t run_push; /* Local forward pass borrowed by this type 7 call only. */
     uint32_t *player_death_task_flags, *player_death_point_flags;
     uint8_t *player_death_gameover_modes;
     float *player_death_fade_alpha, *player_death_fade_red;

@@ -102,10 +102,7 @@ static int room_explosion_id(unsigned id) {return id==158u || id==159u || id==16
 /* Machine231/232 belongs exclusively to recvx_effect_tick_room_animated.
  * Its source work and draw fields live in the shared instance, not here. */
 static int room_detail_id(unsigned id) {return id==122u || id==125u || id==126u || id==220u || id==221u || (id>=240u && id<=249u);}
-static int room_source_id(unsigned id,unsigned type) {
-    return id==398u || id==113u || id==114u || (id==115u && type==0u) ||
-        id==123u || id==230u || room_detail_id(id) || room_explosion_id(id);
-}
+static int room_source_id(unsigned id) {return id==398u || id==113u || id==114u || id==123u || id==230u || room_detail_id(id) || room_explosion_id(id);}
 _Static_assert(sizeof(ATR_WORK)==0x24,"Pointer-free PS2 wall work");
 static int wall_view(ATR_WORK *out,const RecvxRoomCollisionRecord *in) {
     if(in->type>7u || ((in->type==4u || in->type==6u) && in->id>3u))return -1;
@@ -1156,7 +1153,7 @@ int recvx_weapon_fire_tick(RecvxWeaponFireState *state,RecvxEffectInstancePool *
      * view; publishing below keeps that view aligned without a second tick. */
     for(unsigned slot=0;slot<512;++slot) {
         RecvxEffectInstance *v=&pool->instances[slot];
-        if(!(v->flags&1u) || !room_source_id(v->id,v->type))continue;
+        if(!(v->flags&1u) || !room_source_id(v->id))continue;
         O_WRK *op=&eff[slot];
         if((v->id==398u && v->type>10u) || (v->id==113u && v->type>2u) ||
            (v->id==114u && (v->type!=0u || v->model_version>=55u))) {
@@ -1195,10 +1192,7 @@ int recvx_weapon_fire_tick(RecvxWeaponFireState *state,RecvxEffectInstancePool *
         pool->instances[i].native_owner==RECVX_EFFECT_NATIVE_OWNER_WEAPON_FIRE &&
         !(pool->instances[i].status_flags&0x1000000u)) {
         const RecvxEffectInstance *v=&pool->instances[i];
-        ++live;
-        /* Neither the valve nor its droplets and splashes query geometry. */
-        if(v->id==115u || (v->id==15u && v->type<=1u))continue;
-        if(v->id==125 || v->id==126 || (!(v->id==2u && ((v->type==9u && v->model_version==1u) ||
+        ++live;if(v->id==125 || v->id==126 || (!(v->id==2u && ((v->type==9u && v->model_version==1u) ||
             (v->type==1u && v->model_version==0u && v->floor==0))) && v->id!=113 && v->id!=114 && v->id!=123 && v->id!=230 && v->id!=398 && v->id!=27 && !room_detail_id(v->id) && (!room_explosion_id(v->id) ||
             (v->id==165 && (v->type || v->mode1 || v->counters[0])))))++collision_live;
     }
@@ -1258,7 +1252,7 @@ int recvx_weapon_fire_tick(RecvxWeaponFireState *state,RecvxEffectInstancePool *
         RecvxEffectInstance *instance=&pool->instances[slot];O_WRK *op=&eff[slot];
         if(!(instance->flags&1u) || instance->native_owner!=RECVX_EFFECT_NATIVE_OWNER_WEAPON_FIRE ||
            (instance->status_flags&0x1000000u))continue;
-        if(op->id!=instance->id || (!room_source_id(op->id,op->type) && op->id!=229 && op->id!=2 && op->id!=3 && op->id!=7 && op->id!=14 && op->id!=15 && op->id!=11 && op->id!=0 && op->id!=113 && op->id!=114 && op->id!=23 && op->id!=24 && op->id!=25 && op->id!=27)){fprintf(stderr,"Native boundary failure: boundary=weapon.effect.work-identity stage=%u room=%u slot=%u source=%u view=%u owner=%u\n",stage,room_number,slot,op->id,instance->id,instance->native_owner);failure=1;break;}
+        if(op->id!=instance->id || (!room_source_id(op->id) && op->id!=229 && op->id!=2 && op->id!=3 && op->id!=7 && op->id!=14 && op->id!=15 && op->id!=11 && op->id!=0 && op->id!=113 && op->id!=114 && op->id!=23 && op->id!=24 && op->id!=25 && op->id!=27)){fprintf(stderr,"Native boundary failure: boundary=weapon.effect.work-identity stage=%u room=%u slot=%u source=%u view=%u owner=%u\n",stage,room_number,slot,op->id,instance->id,instance->native_owner);failure=1;break;}
         if((op->id==7u || (op->id==0u && op->type==10u)) &&
            (op->mode0<0 || (op->id==7u ? op->type || op->mdlver<0 || op->mdlver>2 ||
              op->mode0>2 : op->mdlver || op->mode0>5) ||
@@ -1396,7 +1390,6 @@ int recvx_weapon_fire_tick(RecvxWeaponFireState *state,RecvxEffectInstancePool *
 #endif
         if(op->id==229)bhEff229(op);else if(op->id==2)bhEff002(op);else if(op->id==3)bhEff003(op);
         else if(op->id==15)bhEff015(op);else if(op->id==11)bhEff011(op);else if(op->id==113)bhEff113(op);
-        else if(op->id==115 && op->type==0)bhEff115(op);
         else if(op->id==7)bhEff007(op);else if(op->id==14)bhEff014(op);
         else if(op->id==398)bhEff_Sub398(op);else if(op->id==114)bhEff114(op);else if(op->id==123)bhEff123(op);else if(op->id==230)bhEff230(op);else if(op->id==23)bhEff023(op);
         else if(op->id==122)bhEff122(op);else if(op->id==125)bhEff125(op);else if(op->id==126)bhEff126(op);
@@ -1575,9 +1568,7 @@ int recvx_weapon_fire_tick(RecvxWeaponFireState *state,RecvxEffectInstancePool *
         if(kokuen) {
             memcpy(instance->scale,&op->sx,12); /* Derived only; no type1 reimport. */
         }
-        if(room_source_id(op->id,op->type)) {
-            /* Retain the emitter stop bit until Event retires the water. */
-            if(op->id==115u)instance->status_flags=op->stflg;
+        if(room_source_id(op->id)) {
             instance->type=op->type;
             instance->mode1=(uint8_t)op->mode1;instance->angle[2]=op->az;
             instance->mode=(uint8_t)op->mode0;instance->counters[0]=op->ct0;instance->counters[1]=op->ct1;

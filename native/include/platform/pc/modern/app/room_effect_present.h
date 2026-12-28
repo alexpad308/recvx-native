@@ -78,7 +78,7 @@ bool recvx_native_room_effect_retire(RecvxNativeRoomEffectPresenter &owner,
 bool recvx_native_screen_cut_present(recvx::QuadRenderer &renderer,
     const RecvxRoomResourceView &room,const RecvxRoomCameraView &camera);
 bool recvx_native_screen_surface_present(recvx::QuadRenderer &renderer,
-    const RecvxEffectInstance &surface,const RecvxRoomCameraView &camera,bool depth_write);
+    const RecvxEffectInstance &surface,const RecvxRoomCameraView &camera);
 bool recvx_native_screen_heat_present(recvx::QuadRenderer &renderer,
     const RecvxScreenEffects &state, float depth_a, float depth_b);
 /* Full snapshot admission happens before clear/capture. A consumed identity
