@@ -1,9 +1,12 @@
 "use strict";
 const pairs = [1,2,3].map(n=>({sd:'cg'+n+'-ps2.webp',hd:'cg'+n+'-hd.webp'}));
 const stills = [
-  {type:'game',src:'live1.webp'}, {type:'cg',src:pairs[0].hd}, {type:'game',src:'live4.webp'},
-  {type:'cg',src:pairs[1].hd}, {type:'game',src:'live3.webp'}, {type:'game',src:'live2.webp'},
-  {type:'cg',src:pairs[2].hd}, {type:'game',src:'live5.webp'}, {type:'cg',src:'cg4-hd.webp'}
+  {type:'game',src:'claire-courtyard.webp'}, {type:'cg',src:pairs[0].hd}, {type:'game',src:'rockfort-alley.webp'},
+  {type:'cg',src:'helicopter.webp'}, {type:'game',src:'live3.webp'}, {type:'game',src:'live2.webp'},
+  {type:'game',src:'stairway-aim.webp'}, {type:'cg',src:pairs[1].hd}, {type:'game',src:'live4.webp'},
+  {type:'cg',src:pairs[2].hd}, {type:'game',src:'live5.webp'}, {type:'game',src:'office.webp'},
+  {type:'game',src:'mirror.webp'}, {type:'cg',src:'cg4-hd.webp'}, {type:'cg',src:'snowcat.webp'},
+  {type:'cg',src:'staircase.webp'}, {type:'game',src:'fire.webp'}, {type:'cg',src:'claire-stairs.webp'}
 ];
 const archiveUI = {
   "en": {
