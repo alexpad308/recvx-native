@@ -4,6 +4,8 @@ from source_inputs import enhanced_source, source_pin
 import re,hashlib,json,difflib
 from make_pad_source import ROOT,UP,PIN,source
 from make_title_state import extract
+from make_inventory_combine import preserve_ammo_remainder
+from make_inventory_context_use import define_herb_use
 
 def checked_menu_sounds(body,name,total,insertions):
     """Stop void source callers at a rejected native seam; retain prior writes."""
@@ -437,20 +439,10 @@ def main():
         new=new.replace('bhCkFlg(sys->ev_flg, 74)', 'file_check_flag(sys->event_flags, 74)')
         if n=='TrigerSet':
             if new.count('st->itemid == 10')!=1:raise ValueError('TrigerSet weapon drift')
-            new=new.replace('    if ((item_type & 0x1))',
-                '    parts_06b[16].anim = 8; /* Restore Use after a bow menu. */\n    if ((item_type & 0x1))')
             new=new.replace('st->itemid == 10','fire_mode_item(st->itemid)')
             start=new.index('            if (file_check_flag(sys->event_flags, 74)')
             end=new.index('            }',new.index('parts_06b[17].anim = 11;',start))+13
-            new=new[:start]+"""            if (st->itemid == 7u)
-            {
-                parts_06b[16].anim = fire_mode_tile(7u);
-                parts_06b[17].anim = 8;
-            }
-            else
-            {
-                parts_06b[17].anim = fire_mode_tile(10u);
-            }"""+new[end:]
+            new=new[:start]+'            parts_06b[17].anim = fire_mode_tile(st->itemid);'+new[end:]
         if n=='ItemCommandErase':
             new=new.replace('{\n', '{\n    (void)param; /* Unused source ABI parameter. */\n', 1)
         # PARTS.anim is a signed byte while the source animation table and
@@ -536,6 +528,7 @@ def main():
         old=extract(sub,name)
         new=old.replace('S_WORK','MonitorInventoryWork')
         if name=='ItemCombination':
+            new=preserve_ammo_remainder(new)
             new=new.replace('void ItemCombination(MonitorInventoryWork* st)',
                 'static void fv_ItemCombination(MonitorInventoryWork* st)')
             for decl_ in ('static float mpt[2];','static unsigned char mct;','static unsigned char ok;','static unsigned char mct_00;'):
@@ -603,7 +596,7 @@ def main():
         ev.append({'function':name,'source_file':'sub1.c','source_scope':'complete function','source_sha256':hashlib.sha256(old.encode()).hexdigest(),'generated_sha256':hashlib.sha256(new.encode()).hexdigest(),'adaptation':'live menu/inventory; embedded source static locals; original shared cursor PARTS/atlas; checked message/sound/weapon and recipe bounds; explicit native narrowing'})
         if name=='ItemCombination':
             ev[-1]['checked_failure_calls']={'file_sound':(13,7)}
-            ev[-1]['behavior_change']='Herb selector6 shares direct Combi_03 selector9 arm; target confirm commits, no message155; source animation and retirement retained'
+            ev[-1]['behavior_change']='Herb selector6 shares direct Combi_03 selector9 arm; target confirm commits, no message155; source animation and retirement retained; selector 5 shifts equipment only when the ammo slot is emptied'
         patch.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='sub1.c:'+name,tofile='file_view.inc:'+name))
     # Full CursorSet updates the live menu, without the isolated combine ABI.
     old=extract(sub,'CursorSet')
@@ -778,29 +771,30 @@ def main():
         new=new.replace('        evit = &rom->flrp[sys->flr_idx];','        evit = file_use_floor();\n        if (!evit) return 0;')
         for index in range(4):new=new.replace('evit->prm'+str(index),'evit['+str(index)+']')
         if name=='Use_00':
-            new=new.replace('fv_Use_00(MonitorInventoryWork* st)', 'fv_Use_00(MonitorInventoryWork* st, int return_required)')
+            new=define_herb_use(new)
             new=new.replace('    PULSE_WORK* pw;','').replace('    pw = &pulsework;','')
-            new=new.replace('unsigned char herbuse;', 'unsigned char herbuse = 0;\n    int return_valid = 0;')
-            new=new.replace('herbuse = 1;', 'herbuse = 1; return_valid = 1;')
             new=new.replace('sys->spray_ct++;','file_use_spray_increment();')
             new=new.replace('PulseInit();','if (!file_use_pulse_init(st)) return 0;')
             new=new.replace('pw->pulseflg','st->pulse_work.pulseflg')
-            new=new.replace('return herbuse;', 'if (!return_valid) { if (return_required) file_source_failure="Use_00 defined return required"; return 0; }\n    return herbuse;')
             new=new.replace('itemid = player_interaction_item_id - 20;', 'itemid = (uint8_t)(player_interaction_item_id - 20u);')
         if name in ('Use_02','Use_04'):
             new=new.replace('fv_'+name+'()', 'fv_'+name+'(MonitorInventoryWork *st)')
             if name=='Use_04':new=new.replace('{\n','{\n    (void)st;\n',1)
         if name=='ItemUse':
+            consume = 'if ((bullet) && (ok))'
+            if new.count(consume)!=1:raise ValueError('ItemUse consumption drift')
+            new=new.replace(consume,'if ((bullet) && (ok) && !(recvx_actor_infinite_healing() && recvx_inventory_recovery_item(itemid)))')
             new=new.replace('bullet = st->pip[st->listcsr_0];','bullet = (uint16_t)st->pip[st->listcsr_0];')
             for callee in ('Use_00','Use_01','Use_02','Use_04','Use_05'):
                 new=new.replace('ok = '+callee+'(st);','ok = fv_'+callee+'(st);\n        if (file_source_failure) return 0;')
-            new=new.replace('fv_Use_00(st);','fv_Use_00(st,1);')
             new=new.replace('(st->itemid << 16) | bullet','((uint32_t)st->itemid << 16) | bullet')
             new=new.replace('return useon;', 'return (uint8_t)useon;')
         code=re.sub(r'"(?:\\.|[^"\\])*"','""',new)
         if re.search(r'\b(S_WORK|PULSE_WORK|swork|pulsework|sys->sb_id|plp|ATR_WORK|rom|itemdata|curedata|PulseInit|StatusCancel|bhSetMessage|Use_00|Use_01|Use_02|Use_04|Use_05)\b',code):raise ValueError('Unmapped live USE dependency '+name)
         bodies.append(new+'\n')
-        ev.append({'function':name,'source_file':'sub1.c','source_scope':'complete function','source_sha256':hashlib.sha256(old.encode()).hexdigest(),'generated_sha256':hashlib.sha256(new.encode()).hexdigest(),'adaptation':'live menu/SYS/player; checked source-time floor/message/close/PulseInit services; explicit narrow/wrap and undefined-return rejection after partial writes'})
+        ev.append({'function':name,'source_file':'sub1.c','source_scope':'complete function','source_sha256':hashlib.sha256(old.encode()).hexdigest(),'generated_sha256':hashlib.sha256(new.encode()).hexdigest(),'adaptation':'live menu/SYS/player; checked source-time floor/message/close/PulseInit services; explicit narrow/wrap'})
+        if name=='Use_00':
+            ev[-1]['adaptation']+='; default to no consumption until either explicit success write'
         patch.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='sub1.c:'+name,tofile='file_view.inc:live-'+name))
     # Complete pickup caller shares the live USE/weapon/message/close owners.
     old=extract(sub,'GetItem')
@@ -813,7 +807,7 @@ def main():
     new=re.sub(r'itemdata\[([^\]]+)\]\.type',r'recvx_source_inventory_item_types[\1]',new)
     new=re.sub(r'bhSetMessage\(1, (\d+)\);',r'if (!file_set_message(\1)) return;',new)
     new=new.replace('StatusCancel(st);','if (!file_use_close(st)) return;')
-    new=new.replace('Use_00(st);','if (!file_pickup_heal(st)) return;\n                (void)fv_Use_00(st,0);\n                if (file_source_failure) return;')
+    new=new.replace('Use_00(st);','if (!file_pickup_heal(st)) return;\n                (void)fv_Use_00(st);\n                if (file_source_failure) return;')
     new=new.replace('WeaponSet(amari + 1, amari + 1);','if (!file_pickup_weapon(st,(unsigned)amari+1u)) return;')
     new=new.replace('CallSystemSe(0, 3);','file_sound(0,3);\n            if (file_source_failure) return;')
     # Check source dereferences, not a copied prospective gameplay state.
@@ -871,17 +865,16 @@ def main():
     if (new.count('st->itemid != 10'),new.count('st->itemid == 10'),new.count('switch (st->maincsr)'))!=(1,2,1):
         raise ValueError('ItemCommand fire mode rows drift')
     new=new.replace('st->itemid != 10','!fire_mode_item(st->itemid)').replace('st->itemid == 10','fire_mode_item(st->itemid)')
-    new=new.replace('switch (st->maincsr)','switch (file_command_index(st))')
     start=new.index('                        if (file_check_flag(sys->event_flags, 74)')
     end=new.index('                        break;',start)
     if new[start:end].count('Flg(sys->ev_flg, 74);')!=2:raise ValueError('ItemCommand fire mode flags drift')
     new=new[:start]+"""                        fire_mode_toggle(st->itemid);
-                        parts_06b[13u + st->maincsr].anim = fire_mode_tile(st->itemid);
+                        parts_06b[17].anim = fire_mode_tile(st->itemid);
 """+new[end:]
     new=re.sub(r'(?m)^([ \t]*)CallSystemSe\(([^;]+)\);',lambda m:m[1]+'file_sound('+m[2]+');\n'+m[1]+'if (file_source_failure) return;',new)
     if new.count('file_command_use(')!=2 or re.search(r'\b(S_WORK|swork|sitem|itemdata|itemidtbl|itemflg|dsptbl|ItemUse|WeaponSet|ItemCombination|CallSystemSe|bhCkFlg|bhStFlg|bhCrFlg)\b',new):raise ValueError('Unmapped full ItemCommand dependency')
     bodies.append(new+'\n')
-    ev.append({'function':'ItemCommand','source_file':'sub1.c','source_scope':'complete function','source_sha256':hashlib.sha256(old.encode()).hexdigest(),'generated_sha256':hashlib.sha256(new.encode()).hexdigest(),'adaptation':'live menu/PARTS; checked ItemUse return bridge and model request/id services; existing complete combination/weapon; active Monitor ABI; bow row 4 and handgun row 5 share fire mode helpers'})
+    ev.append({'function':'ItemCommand','source_file':'sub1.c','source_scope':'complete function','source_sha256':hashlib.sha256(old.encode()).hexdigest(),'generated_sha256':hashlib.sha256(new.encode()).hexdigest(),'adaptation':'live menu/PARTS; checked ItemUse return bridge and model request/id services; existing complete combination/weapon; active Monitor ABI; bow and handgun use the original fifth command row'})
     patch.extend(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile='sub1.c:ItemCommand',tofile='file_view.inc:ItemCommand'))
     # Complete contiguous StatusInit tail after persistent Ninja setup.
     # Earlier visibility/Ninja/arena initialization remains explicitly partial.
@@ -2373,12 +2366,16 @@ static int fv_ItemModelResetChild(RecvxItemDisplayResource *r)
             new=new.replace('    itemid = 0;', '    if (flg>1u) { file_source_failure="KazuSet flag malformed"; return; }\n    itemid = 0;',1)
         if name in ('ItemSet','BulletSet','ArmsSet'):
             new=new.replace('{\n','{\n    (void)'+{'ItemSet':'flg','BulletSet':'st','ArmsSet':'wpnr_no'}[name]+';\n',1)
+        if name=='KazuSet':
+            quantity='(fv_box_items[(unsigned char)(itemid >> 16)].type & 0x3800)'
+            if new.count(quantity)!=1:raise ValueError('KazuSet quantity gate drift')
+            new=new.replace(quantity,quantity+' || (recvx_actor_infinite_healing() && recvx_inventory_recovery_item((itemid>>16)&255u))')
         if name=='BulletSet':
             # BulletSet draws inventory, box and equipped quantities. Preserve
             # the packed word and source infinity bit, including when disabled.
             needle='    bullettype0 &= 0x7000;'
             if new.count(needle)!=1:raise ValueError('BulletSet caliber drift')
-            new=new.replace(needle,'    if (recvx_actor_infinite_ammo() && ((itemid>=1u && itemid<=11u && itemid!=8u) || (itemid>=32u && itemid<=34u) || itemid==131u || itemid==142u)) mugen=0x800;\n'+needle)
+            new=new.replace(needle,'    if (recvx_actor_infinite_healing() && recvx_inventory_recovery_item(itemid)) mugen=0x800;\n    if (recvx_actor_infinite_ammo() && ((itemid>=1u && itemid<=11u && itemid!=8u) || (itemid>=32u && itemid<=34u) || itemid==131u || itemid==142u)) mugen=0x800;\n'+needle)
             # Retain the retired native quantity helper's accepted numeric
             # range. Overlarge hundreds must not become percent/infinity glyphs.
             new=new.replace('    if (!mugen)',
