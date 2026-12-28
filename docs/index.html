@@ -3,37 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100f0e">
-<meta name="description" content="RECVX Native v1.0.9 — an unofficial Windows port of Resident Evil CODE: Veronica X. Download, verify, and configure the public client."><title>RECVX Native · Windows x64</title>
-<link rel="stylesheet" href="style.css?v=109-guides">
-<script defer src="locales.js?v=109-guides"></script>
-<script defer src="features.js?v=109-guides"></script>
-<script defer src="site.js?v=109-guides"></script>
+<meta name="theme-color" content="#0d0d0e">
+<meta name="description" content="RECVX Native v1.0.9 for Windows. Compare cinematics, get the installer, check your files and explore the controls. Requires your own US PS2 ISO.">
+<meta property="og:title" content="RECVX Native · CODE: Veronica X">
+<meta property="og:image" content="https://recvx.com/hall.webp">
+<meta property="og:url" content="https://recvx.com/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>RECVX Native · Windows x64</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=109-archive1">
+<script defer src="locales.js?v=109-archive1"></script>
+<script defer src="features.js?v=109-archive1"></script>
+<script defer src="archive.js?v=109-archive1"></script>
+<script defer src="assist.js?v=109-archive1"></script>
+<script defer src="save.js?v=109-archive1"></script>
+<script defer src="site.js?v=109-archive1"></script>
 </head>
-<body id="top"><header><div class="inner"><a class="brand" dir="ltr" href="#top">RECV<b>X</b> Native</a>
-<nav><a href="#features" data-i="features">Features</a><a href="#install" data-i="install">Installation</a><a href="#packs" data-i="packs">Optional packs</a><a href="#faq" data-i="questions">FAQ</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native">GitHub ↗</a></nav>
-<select id="lang" aria-label="Website language"><option value="auto">System default</option></select></div></header>
+<body id="top">
+<header><div class="inner">
+<a class="brand" dir="ltr" href="#top">RECV<b>X</b> Native</a>
+<nav id="nav"><a href="#media" data-t="media">Gallery</a><a href="#features" data-i="features">Features</a><a href="#install" data-t="downloads">Downloads</a><a href="#packs" data-i="packs">Optional packs</a><a href="#tools" data-t="tools">Tools</a><a href="#faq" data-i="questions">FAQ</a></nav>
+<select id="lang" aria-label="Website language"><option value="auto">System default</option></select>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true"><path d="M0 2H21M0 9H21M0 16H21" stroke="currentColor" stroke-width="1.6"/></svg></button>
+</div></header>
 <main><section class="hero"><div class="inner"><div class="kicker" dir="ltr">Windows x64 &nbsp; / &nbsp; v1.0.9</div><h1 dir="ltr">RECV<i>X</i><span>NATIVE</span></h1>
 <h2 data-i="title">Resident Evil CODE: Veronica X</h2><p data-i="intro">Return to Rockfort Island. Play on Windows with classic fixed cameras or an over-the-shoulder view.</p>
-<div class="actions"><a class="button" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/recvx-native-public-109-setup.exe"><span data-i="download">Download for Windows</span> ↓</a><a class="outline" href="#install"><span data-i="install">Installation</span> <span class="arrow" aria-hidden="true">↘</span></a></div><small data-i="need">187 MB · Requires your own US PS2 ISO (SLUS-20184)</small></div></section>
+<div class="actions">
+<a class="button" data-event="download_installer" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/recvx-native-public-109-setup.exe"><span data-i="download">Download for Windows</span> ↓</a>
+<a class="outline" href="#install"><span data-i="install">Installation</span> ↘</a>
+</div>
+<small data-i="need">187 MB · Requires your own US PS2 ISO (SLUS-20184)</small>
+<div class="heroLinks"><a href="#gitee" data-t="alt">Gitee mirror</a><a href="#release" data-t="release">Release notes</a></div>
+<a id="trailer" class="trailer" href="https://www.bilibili.com/video/BV1AESJziEuV/" target="_blank" rel="noopener noreferrer"><span class="ring" aria-hidden="true">▶</span><span><b data-t="watch">Watch the introduction</b><small dir="ltr">BILIBILI ↗</small></span></a>
+</div></section>
 <div class="inner">
-<section class="section" id="features"><div class="kicker" dir="ltr"><bdi>01 / <span data-i="island">Rockfort Island</span></bdi></div>
-<h2 data-i="features">Features</h2><div class="cols" id="cards"></div>
+<div class="numbers"><div><small data-t="release">Release notes</small><a href="#release" dir="ltr">v1.0.9</a></div><div><small data-i="language">Website language</small><a href="#features" dir="ltr">18</a></div>
+<div id="dlStat" hidden><small data-t="count">GitHub · installer downloads</small><a href="https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9" id="dlCount" dir="ltr"></a></div>
+<div><small dir="ltr">GitHub <span id="stars"></span></small><a href="https://github.com/alexpad308/recvx-native" dir="ltr">RECVX ↗</a></div></div>
+<section class="section" id="media"><div class="kicker" dir="ltr">01 / <span data-i="island">Rockfort Island</span></div>
+<div class="sectionHead"><h2 data-t="media">Gallery</h2><div id="mediaTabs" class="switch"></div></div>
+<div id="viewer"><noscript><img src="live1.webp" width="100%" alt="RECVX Native"></noscript></div>
+<div class="filmline"><div class="switch" id="clips"></div><a href="https://www.bilibili.com/video/BV1AESJziEuV/" rel="noopener noreferrer" target="_blank">Bilibili ↗</a></div>
+</section>
+<section class="section" id="features"><div class="kicker" dir="ltr">02 / RECVX</div>
+<h2 data-i="features">Features</h2><div class="cols" id="cards"><article>F10 · Fixed / Over the shoulder</article><article>4:3 / 16:9 · Direct3D 11</article><article>18 languages</article></div>
 <div id="field-guide"></div>
-<a class="outline" id="read-guide" href="README.en.md">Player guide ↗</a></section>
-<section class="section" id="install"><div class="kicker" dir="ltr">02 / SLUS-20184</div>
-<h2 data-i="install">Installation</h2><p data-i="system"></p><ol id="steps"></ol>
-<div class="row"><a href="https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9" data-i="files">Release files</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt">SHA256SUMS.txt ↓</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd">Verify-SHA256.cmd ↓</a><a dir="ltr" href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ x64 ↗</a></div>
-<details style="margin-top:22px"><summary data-i="verify">Verify a local installer</summary><p data-i="privacy"></p><code dir="ltr">121ba05189a0b27b035bd79394f824e4943c8836467a40575fab6cb02757d8af</code>
-<div class="row"><button type="button" id="verify" data-i="choose">Select EXE</button><input type="file" id="input" accept=".exe" hidden><span id="status" role="status"></span></div></details></section>
-<section class="section" id="packs"><div><div class="kicker" dir="ltr">03 / ZIP</div>
-<h2 data-i="packs">Optional packs</h2><p data-i="help"></p>
-<div class="row"><a class="outline" href="https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing"><span data-i="drive">Open Google Drive</span> ↗</a></div></div><div><div id="options"></div>
-<div class="row"><span data-i="total"></span><output id="total" dir="ltr"></output></div><div id="selected" aria-live="polite"></div></div></section>
-<section id="faq" class="section"><div class="kicker" dir="ltr">04 / FAQ</div>
-<h2 data-i="faq">FAQ</h2><div id="questions"></div>
-<div class="row"><a class="outline" id="guide" href="https://github.com/alexpad308/recvx-native/blob/main/README.en.md"><span data-i="guide">Read the guide</span> ↗</a><a href="https://github.com/alexpad308/recvx-native/issues" data-i="issues">Report an issue ↗</a></div></section>
+<div class="row"><a class="outline" id="read-guide" href="https://github.com/alexpad308/recvx-native/blob/main/docs/README.en.md">Player guide ↗</a><a href="#controls" id="keyLink"></a><a id="speedLink" href="#speed"></a></div></section>
+<section class="section" id="install"><div class="kicker" dir="ltr">03 / WINDOWS X64</div>
+<h2 data-t="downloads">Downloads</h2>
+<div class="channels"><div><h3 dir="ltr">GitHub <small>EXE · 187 MB</small></h3>
+<a class="button" data-event="download_installer" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/recvx-native-public-109-setup.exe"><span data-i="download">Download for Windows</span> ↓</a>
+<p data-i="s1">Keep the EXE and both verification files together. Run Verify-SHA256.cmd and check for SHA-256 OK.</p>
+<div class="row"><a dir="ltr" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt">SHA256SUMS.txt ↓</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd">Verify-SHA256.cmd ↓</a></div>
+
+<a href="https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9" data-i="files">Release files</a></div>
+<div id="gitee"><h3 dir="ltr">Gitee <small>7-Zip · 94.2 + 92.7 MB</small></h3>
+<div class="actions" dir="ltr"><a class="outline" data-event="download_gitee" href="https://gitee.com/Alexpad/recvx-native/releases/download/v1.0.9/recvx-native-public-109.7z.001">.7z.001 ↓</a><a class="outline" data-event="download_gitee_002" href="https://gitee.com/Alexpad/recvx-native/releases/download/v1.0.9/recvx-native-public-109.7z.002">.7z.002 ↓</a></div>
+<div class="row"><a dir="ltr" href="https://gitee.com/Alexpad/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt">SHA256SUMS.txt ↓</a><a dir="ltr" href="https://gitee.com/Alexpad/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd">Verify-SHA256.cmd ↓</a></div>
+<p data-t="split">Keep all four Gitee files together. Run Verify-SHA256.cmd, then extract .001 with 7-Zip.</p>
+<a href="https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9" data-i="files">Release files</a></div></div>
+<details class="hash"><summary data-i="verify">Verify a local installer</summary><p data-i="privacy">Files stay on this device.</p><code dir="ltr">121ba05189a0b27b035bd79394f824e4943c8836467a40575fab6cb02757d8af</code>
+<div class="row"><button type="button" id="verify" data-i="choose">Select EXE</button><input type="file" id="input" accept=".exe" hidden><span id="status" role="status"></span></div></details>
+<h3 data-i="install">Installation</h3><p data-i="system">Windows 10/11 x64 · Direct3D 11 FL 11_0 · 20 GB + temporary space</p>
+<ol id="steps"><li>Run the verified EXE. Choose a writable folder and your US PS2 ISO (SLUS-20184).</li><li>Select optional packs. Start NativeLauncher.exe.</li></ol>
+<div class="row"><a href="#packs" data-i="packs">Optional packs</a><a dir="ltr" href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ x64 ↗</a></div></section>
+<section class="section" id="packs"><div><div class="kicker" dir="ltr">04 / ZIP</div>
+<h2 data-i="packs">Optional packs</h2><p data-i="help">Keep the original ZIP names. Import packs during setup or from the launcher.</p>
+<div class="row"><a class="outline" data-event="open_extra_packs" href="https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing"><span data-i="drive">Open Google Drive</span> ↗</a></div></div>
+<div><div id="options"></div><div class="row"><span data-i="total"></span><output id="total" dir="ltr"></output></div><div id="selected" aria-live="polite"></div></div>
+<div id="assistant"></div></section>
+<section id="tools" class="section"><div class="kicker" dir="ltr">05 / RECVX</div>
+<h2 data-t="tools">Player tools</h2>
+<details id="controls"><summary id="keyHead">Controls</summary><div id="keyBody"></div></details>
+<div id="save"></div>
+<div id="practice"></div></section>
+<section id="release" class="section"><div class="kicker" dir="ltr">06 / v1.0.9</div><h2 data-t="release">Release notes</h2>
+<div class="release"><div><time datetime="2026-12-27">2026-12-27</time><h3 dir="ltr">v1.0.9 · Windows x64</h3></div>
+<div><p data-t="notes"></p><p data-i="a3"></p><div class="row"><a href="https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9">GitHub ↗</a><a href="https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9">Gitee ↗</a></div></div></div></section>
+<section id="faq" class="section"><div class="kicker" dir="ltr">07 / FAQ</div>
+<div class="sectionHead"><h2 data-i="faq">FAQ</h2><input id="search" type="search" maxlength="96" autocomplete="off" placeholder="Search" aria-label="Search"></div><div id="questions"><details><summary>US PS2 ISO · SLUS-20184</summary><p>Use an image from your own North American PS2 disc. The launcher can import ZIP packs after installation.</p></details></div><p id="empty" role="status" hidden></p>
+<div class="row"><a class="outline" id="guide" href="https://github.com/alexpad308/recvx-native/blob/main/docs/README.en.md"><span data-i="guide">Read the guide</span> ↗</a><a href="https://github.com/alexpad308/recvx-native/issues" data-i="issues">Report an issue ↗</a><a href="https://gitee.com/Alexpad/recvx-native/issues">Gitee ↗</a></div></section>
 </div></main>
-<footer class="inner"><a dir="ltr" href="https://github.com/alexpad308/recvx-native">GitHub ↗</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native/blob/main/NOTICE.md">GPL-3.0-or-later</a><a href="https://github.com/alexpad308/recvx-native/blob/main/CLAUDE.md" data-i="request">Claude usage request</a><p data-i="notice">Unofficial fan project. Not affiliated with or endorsed by CAPCOM. All game assets and trademarks belong to their respective owners.</p></footer>
-</body>
-</html>
+<footer class="inner"><h3 data-t="credits">About &amp; credits</h3><p data-i="notice">Unofficial fan project. Not affiliated with or endorsed by CAPCOM. All game assets and trademarks belong to their respective owners.</p>
+<a dir="ltr" href="https://github.com/alexpad308/recvx-native">GitHub ↗</a><a dir="ltr" href="https://gitee.com/Alexpad/recvx-native">Gitee ↗</a><a dir="ltr" href="https://github.com/alexpad308/recvx-native/blob/main/NOTICE.md">GPL-3.0-or-later · recvx-decomp · recvx-enhanced-port · PCSX2 · FFmpeg ↗</a><a href="https://github.com/alexpad308/recvx-native/blob/main/CLAUDE.md" data-i="request">Claude usage request</a>
+<div id="privacy"></div><a href="#top" class="back">RECVX ↑</a></footer>
+<dialog id="lightbox" aria-labelledby="caption"><div id="stage"></div><div class="controls"><button id="prev">←</button><span id="caption"></span><button id="next">→</button><button id="close">×</button></div></dialog>
+</body></html>

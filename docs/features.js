@@ -73,7 +73,7 @@ const playerGuides = {
           ],
           [
             "战斗模式与佣兵模式",
-            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。佣兵模式仍在开发中，v1.0.9 的入口只播放提示音，无法进入。"
+            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.9 中选择佣兵模式时只播放提示音，无法进入。"
           ],
           [
             "枪械与随机爆头",
@@ -281,7 +281,7 @@ const playerGuides = {
           ],
           [
             "戰鬥模式與傭兵模式",
-            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。傭兵模式仍在開發中，v1.0.9 選取後只會播放提示音，無法進入。"
+            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.9 選取傭兵模式後只會播放提示音，無法進入。"
           ],
           [
             "槍械與隨機爆頭",
@@ -489,7 +489,7 @@ const playerGuides = {
           ],
           [
             "Battle Game and The Mercenaries",
-            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. The Mercenaries is in development. Selecting it in v1.0.9 plays an alert sound and leaves you at the menu."
+            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.9 plays an alert sound and leaves you at the menu."
           ],
           [
             "Random critical hits",
@@ -697,7 +697,7 @@ const playerGuides = {
           ],
           [
             "バトルゲームとマーセナリーズ",
-            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。マーセナリーズは開発中です。v1.0.9 では選択しても効果音が鳴るだけで、プレイできません。"
+            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.9 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
           ],
           [
             "銃器と確率によるヘッドショット",
@@ -905,7 +905,7 @@ const playerGuides = {
           ],
           [
             "배틀 모드와 머서너리즈",
-            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. 머서너리즈는 개발 중이며 v1.0.9에서 선택하면 알림음만 울리고 시작되지 않습니다."
+            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.9에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
           ],
           [
             "총기와 확률 헤드샷",
@@ -1113,7 +1113,7 @@ const playerGuides = {
           ],
           [
             "طور المعركة وطور المرتزقة",
-            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. طور المرتزقة قيد التطوير، واختياره في v1.0.9 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
+            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.9 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
           ],
           [
             "الأسلحة واحتمال إصابة الرأس",
@@ -1321,7 +1321,7 @@ const playerGuides = {
           ],
           [
             "Bojový režim a Žoldáci",
-            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Režim Žoldáci je ve vývoji. Ve v1.0.9 po jeho výběru pouze zazní zvuk a režim se nespustí."
+            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.9 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
           ],
           [
             "Náhodné zásahy do hlavy",
@@ -1529,7 +1529,7 @@ const playerGuides = {
           ],
           [
             "Kampfmodus und The Mercenaries",
-            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. The Mercenaries ist in Entwicklung. In v1.0.9 ertönt bei Auswahl lediglich ein Hinweiston, der Modus lässt sich nicht starten."
+            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.9 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
           ],
           [
             "Zufällige Kopftreffer",
@@ -1737,7 +1737,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. Los Mercenarios sigue en desarrollo. En v1.0.9 solo se oye un aviso al seleccionarlo y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.9 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -1945,7 +1945,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. Los Mercenarios sigue en desarrollo. En v1.0.9 solo se oye un aviso al seleccionarlo y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.9 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -2153,7 +2153,7 @@ const playerGuides = {
           ],
           [
             "Mode Combat et Mercenaires",
-            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Le mode Mercenaires est en développement. Dans la v1.0.9, le sélectionner produit uniquement un signal sonore."
+            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.9, sélectionner le mode Mercenaires produit uniquement un signal sonore."
           ],
           [
             "Tirs critiques aléatoires",
@@ -2361,7 +2361,7 @@ const playerGuides = {
           ],
           [
             "Modalità Battaglia e Mercenari",
-            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Mercenari è in sviluppo. Nella v1.0.9, selezionandolo si sente solo un segnale acustico e la modalità non si avvia."
+            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.9, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
           ],
           [
             "Colpi alla testa casuali",
@@ -2569,7 +2569,7 @@ const playerGuides = {
           ],
           [
             "Tryb walki i Najemnicy",
-            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. Tryb Najemnicy jest w trakcie tworzenia. W v1.0.9 jego wybranie odtwarza tylko sygnał dźwiękowy."
+            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.9 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
           ],
           [
             "Losowe trafienia w głowę",
@@ -2777,7 +2777,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Os Mercenários está em desenvolvimento. Na v1.0.9, selecionar a opção apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.9, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -2985,7 +2985,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Os Mercenários está em desenvolvimento. Na v1.0.9, selecionar a opção apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.9, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -3193,7 +3193,7 @@ const playerGuides = {
           ],
           [
             "Боевой режим и «Наёмники»",
-            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. «Наёмники» находятся в разработке. В v1.0.9 при выборе пункта слышен только звуковой сигнал."
+            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.9 при выборе режима «Наёмники» слышен только звуковой сигнал."
           ],
           [
             "Оружие и случайные попадания в голову",
@@ -3401,7 +3401,7 @@ const playerGuides = {
           ],
           [
             "Savaş modu ve Paralı Askerler",
-            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. Paralı Askerler geliştirme aşamasındadır. v1.0.9’da seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
+            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.9’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
           ],
           [
             "Ateşli silahlar ve rastgele kafadan vuruşlar",
@@ -3609,7 +3609,7 @@ const playerGuides = {
           ],
           [
             "Бойовий режим і «Найманці»",
-            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. Режим «Найманці» ще в розробці. У v1.0.9 під час вибору лунає лише сигнал."
+            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.9 під час вибору режиму «Найманці» лунає лише сигнал."
           ],
           [
             "Зброя й випадкові влучання в голову",
