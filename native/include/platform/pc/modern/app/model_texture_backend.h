@@ -144,7 +144,6 @@ try {
     }
     if (!renderer.texture_batch(range.first, range.capacity, images.data(), static_cast<unsigned>(images.size())))
         return -1;
-    if(group==7)renderer.dc_result=count==2 && wall.kind==recvx::art::ImageKind::DcResult;
     if(group==5) {
         auto &record=renderer.manual_art;
         record={};
