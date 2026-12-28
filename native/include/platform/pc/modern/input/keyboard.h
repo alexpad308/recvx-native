@@ -82,6 +82,8 @@ struct RecvxKeyboardConfig
     bool pad_vibration=true;
     unsigned mouse_sensitivity=125;
     bool classic_run_toggle=false,modern_run_toggle=true,modern_saves=false;
+    bool classic_default_run=false,modern_default_run=false;
+    bool classic_3d_default_run=true,classic_3d_run_toggle=true;
     bool terminal_keyboard=true, auto_skip_cutscenes=false, skip_intro=false;
     bool quick_weapons=true, speedrun_timer=false;
     bool speedrun_link=false;
@@ -102,7 +104,7 @@ struct RecvxKeyboardConfig
     bool hunter_decapitation = true;
     unsigned handgun_kill_enemies = 0; // Independent switches, masked by kill_all.
     bool handgun_random_headshot = true;
-    bool invincible = false, infinite_ammo = false;
+    bool invincible = false, infinite_ammo = false, infinite_healing = false;
     RecvxHpProtection lock_hp = RECVX_HP_OFF;
     RecvxStoryCast npc_appearance{};
     RecvxJackets jackets=recvx_story_jackets;
@@ -132,7 +134,7 @@ struct RecvxKeyboardConfig
 enum RecvxRunReason : unsigned {
     RecvxRunModern=1,RecvxRunView=2,RecvxRunLook=4,RecvxRunBoost=8,
     RecvxRunCrit=16,RecvxRunGod=32,RecvxRunHealth=64,RecvxRunAmmo=128,
-    RecvxRunQuick=256,RecvxRunContinue=512,RecvxRunTravel=1024
+    RecvxRunQuick=256,RecvxRunContinue=512,RecvxRunTravel=1024,RecvxRunHealing=2048
 };
 inline unsigned recvx_run_rules(const RecvxKeyboardConfig &c,int /*mode*/,int shoulder=-1)
 {
@@ -145,6 +147,7 @@ inline unsigned recvx_run_rules(const RecvxKeyboardConfig &c,int /*mode*/,int sh
     if(c.invincible)mask|=RecvxRunGod;
     if(c.lock_hp!=RECVX_HP_OFF)mask|=RecvxRunHealth;
     if(c.infinite_ammo)mask|=RecvxRunAmmo;
+    if(c.infinite_healing)mask|=RecvxRunHealing;
     return mask;
 }
 
