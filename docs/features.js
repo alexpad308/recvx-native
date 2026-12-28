@@ -3,7 +3,7 @@
 const playerGuides = {
   "zh-CN": {
     "heading": "从美版 PS2 到 Windows 原生版",
-    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.9 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
+    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.18 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
     "sections": [
       {
         "title": "画面与声音",
@@ -31,7 +31,7 @@ const playerGuides = {
         "items": [
           [
             "经典与现代",
-            "剧情模式按 F10 切换。经典模式下前进方向取决于角色朝向，固定镜头切换时可继续向前走。现代模式用 WASD 或左摇杆移动，鼠标或右摇杆转动镜头。按住右键瞄准，左键射击，手柄用 LT/RT 或 L2/R2。瞄准时按 Shift 换肩避开墙角遮挡，MR-7 可开镜变焦。"
+            "剧情模式按 F10 切换。经典模式下，左摇杆和数字小键盘 8、5、4、6 可按画面方向移动，十字键和 WASD 仍按角色朝向操作。现代模式用 WASD 或左摇杆移动，鼠标或右摇杆转动镜头。按住右键瞄准，左键射击，手柄用 LT/RT 或 L2/R2。瞄准时按 Shift 换肩避开墙角遮挡，MR-7 可开镜变焦。"
           ],
           [
             "快捷武器与探索",
@@ -73,7 +73,7 @@ const playerGuides = {
           ],
           [
             "战斗模式与佣兵模式",
-            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.9 中选择佣兵模式时只播放提示音，无法进入。"
+            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.18 中选择佣兵模式时只播放提示音，无法进入。"
           ],
           [
             "枪械与随机爆头",
@@ -211,7 +211,7 @@ const playerGuides = {
   },
   "zh-TW": {
     "heading": "從美版 PS2 到 Windows 原生版",
-    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.9 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
+    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.18 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
     "sections": [
       {
         "title": "畫面與音效",
@@ -239,7 +239,7 @@ const playerGuides = {
         "items": [
           [
             "經典與現代模式",
-            "劇情模式中按 F10 切換。經典模式下，角色會朝面向的方向前進，鏡頭切換時可繼續按住前進鍵。現代模式用 WASD 或左搖桿移動，滑鼠或右搖桿轉動鏡頭。按住滑鼠右鍵瞄準、左鍵射擊，控制器則用 LT/RT 或 L2/R2。瞄準時可換肩避開牆角遮擋，MR-7 可開啟瞄準鏡調整倍率。"
+            "劇情模式中按 F10 切換。經典模式下，可用左搖桿或數字鍵盤的 8、5、4、6 依畫面方向移動。方向鍵和 WASD 仍以角色面向為準。現代模式用 WASD 或左搖桿移動，滑鼠或右搖桿轉動鏡頭。按住滑鼠右鍵瞄準、左鍵射擊，控制器則用 LT/RT 或 L2/R2。瞄準時可換肩避開牆角遮擋，MR-7 可開啟瞄準鏡調整倍率。"
           ],
           [
             "快速切換武器與探索",
@@ -281,7 +281,7 @@ const playerGuides = {
           ],
           [
             "戰鬥模式與傭兵模式",
-            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.9 選取傭兵模式後只會播放提示音，無法進入。"
+            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.18 選取傭兵模式後只會播放提示音，無法進入。"
           ],
           [
             "槍械與隨機爆頭",
@@ -419,7 +419,7 @@ const playerGuides = {
   },
   "en": {
     "heading": "What changes from the US PS2 release?",
-    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.9. It uses the default controls and mentions some enemies and story scenes.",
+    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.18. It uses the default controls and mentions some enemies and story scenes.",
     "sections": [
       {
         "title": "Picture and sound",
@@ -447,7 +447,7 @@ const playerGuides = {
         "items": [
           [
             "Classic or Modern",
-            "Press F10 during the story to switch. In Classic, forward follows your character’s facing even when the camera cuts. In Modern, move with WASD or the left stick and look with the mouse or right stick. Hold right-click to aim and left-click to fire, or use LT/RT or L2/R2. Press Shift while aiming to switch shoulders to see past a corner. The MR-7 has a zoomable scope."
+            "Press F10 during the story to switch. In Classic mode, the left stick and numpad 8, 5, 4 and 6 move you relative to the screen. The D-pad and WASD keep the original tank controls. In Modern, move with WASD or the left stick and look with the mouse or right stick. Hold right-click to aim and left-click to fire, or use LT/RT or L2/R2. Press Shift while aiming to switch shoulders to see past a corner. The MR-7 has a zoomable scope."
           ],
           [
             "Weapons and exploration",
@@ -489,7 +489,7 @@ const playerGuides = {
           ],
           [
             "Battle Game and The Mercenaries",
-            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.9 plays an alert sound and leaves you at the menu."
+            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.18 plays an alert sound and leaves you at the menu."
           ],
           [
             "Random critical hits",
@@ -627,7 +627,7 @@ const playerGuides = {
   },
   "ja": {
     "heading": "北米 PS2 版から変わったところ",
-    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.9 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
+    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.18 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
     "sections": [
       {
         "title": "映像と音声",
@@ -655,7 +655,7 @@ const playerGuides = {
         "items": [
           [
             "クラシックとモダン",
-            "本編では F10 で切り替えます。クラシックではカメラが変わっても、前進でキャラクターの正面へ進みます。モダンでは WASD または左スティックで移動し、マウスか右スティックで周囲を見渡します。右ボタンを押しながら狙い、左クリックで発砲。パッドは LT/RT または L2/R2 です。構えたまま Shift で左右の肩を切り替えると、物陰から狙いやすくなります。MR-7 はスコープの倍率を変えられます。"
+            "本編では F10 で切り替えます。クラシック操作では、左スティックとテンキーの 8・5・4・6 で画面の上下左右に移動できます。方向キーと WASD は従来のラジコン操作です。モダンでは WASD または左スティックで移動し、マウスか右スティックで周囲を見渡します。右ボタンを押しながら狙い、左クリックで発砲。パッドは LT/RT または L2/R2 です。構えたまま Shift で左右の肩を切り替えると、物陰から狙いやすくなります。MR-7 はスコープの倍率を変えられます。"
           ],
           [
             "武器の切り替えと探索",
@@ -697,7 +697,7 @@ const playerGuides = {
           ],
           [
             "バトルゲームとマーセナリーズ",
-            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.9 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
+            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.18 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
           ],
           [
             "銃器と確率によるヘッドショット",
@@ -835,7 +835,7 @@ const playerGuides = {
   },
   "ko": {
     "heading": "북미 PS2판에서 Windows 네이티브 버전으로",
-    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.9의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
+    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.18의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
     "sections": [
       {
         "title": "화면과 사운드",
@@ -863,7 +863,7 @@ const playerGuides = {
         "items": [
           [
             "클래식과 모던",
-            "스토리 모드에서 F10으로 전환합니다. 클래식은 캐릭터가 바라보는 쪽으로 전진하므로 고정 카메라가 바뀌어도 전진 키를 계속 누르면 됩니다. 모던은 WASD나 왼쪽 스틱으로 이동하고 마우스나 오른쪽 스틱으로 시점을 돌립니다. 마우스 오른쪽 버튼을 누른 채 왼쪽 버튼으로 사격하세요. 컨트롤러는 LT/RT 또는 L2/R2를 씁니다. 조준할 때 어깨 방향을 바꿔 벽을 피할 수 있고 MR-7은 스코프 배율도 조절됩니다."
+            "스토리 모드에서 F10으로 전환합니다. 클래식 모드에서 왼쪽 스틱과 숫자 키패드의 8, 5, 4, 6으로 화면 기준 이동이 가능합니다. 방향키와 WASD는 기존처럼 캐릭터가 바라보는 방향을 기준으로 합니다. 모던은 WASD나 왼쪽 스틱으로 이동하고 마우스나 오른쪽 스틱으로 시점을 돌립니다. 마우스 오른쪽 버튼을 누른 채 왼쪽 버튼으로 사격하세요. 컨트롤러는 LT/RT 또는 L2/R2를 씁니다. 조준할 때 어깨 방향을 바꿔 벽을 피할 수 있고 MR-7은 스코프 배율도 조절됩니다."
           ],
           [
             "무기 슬롯과 탐색",
@@ -905,7 +905,7 @@ const playerGuides = {
           ],
           [
             "배틀 모드와 머서너리즈",
-            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.9에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
+            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.18에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
           ],
           [
             "총기와 확률 헤드샷",
@@ -1043,7 +1043,7 @@ const playerGuides = {
   },
   "ar": {
     "heading": "من نسخة PS2 الأمريكية إلى نسخة Windows الأصلية",
-    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.9، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
+    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.18، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
     "sections": [
       {
         "title": "الصورة والصوت",
@@ -1071,7 +1071,7 @@ const playerGuides = {
         "items": [
           [
             "النمط الكلاسيكي والنمط الحديث",
-            "اضغط F10 للتبديل في طور القصة. في النمط الكلاسيكي تتقدم الشخصية في اتجاه نظرها، لذا يمكنك إبقاء زر التقدم مضغوطًا عند تغيّر الكاميرا. في النمط الحديث تحرّك بمفاتيح WASD أو العصا اليسرى وحرّك الكاميرا بالماوس أو العصا اليمنى. اضغط باستمرار على زر الماوس الأيمن للتصويب وأطلق النار بالأيسر، أو استخدم LT/RT أو L2/R2. بدّل الكتف عند التصويب إذا حجبت الزاوية الرؤية. يمكنك ضبط تكبير منظار MR-7."
+            "اضغط F10 للتبديل في طور القصة. في النمط الكلاسيكي تتحرك الشخصية وفق اتجاهات الشاشة بالعصا اليسرى أو مفاتيح 8 و5 و4 و6 على لوحة الأرقام. وتظل أزرار الاتجاهات ومفاتيح WASD مرتبطة باتجاه الشخصية. في النمط الحديث تحرّك بمفاتيح WASD أو العصا اليسرى وحرّك الكاميرا بالماوس أو العصا اليمنى. اضغط باستمرار على زر الماوس الأيمن للتصويب وأطلق النار بالأيسر، أو استخدم LT/RT أو L2/R2. بدّل الكتف عند التصويب إذا حجبت الزاوية الرؤية. يمكنك ضبط تكبير منظار MR-7."
           ],
           [
             "تبديل الأسلحة والاستكشاف",
@@ -1113,7 +1113,7 @@ const playerGuides = {
           ],
           [
             "طور المعركة وطور المرتزقة",
-            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.9 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
+            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.18 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
           ],
           [
             "الأسلحة واحتمال إصابة الرأس",
@@ -1251,7 +1251,7 @@ const playerGuides = {
   },
   "cs": {
     "heading": "Od americké verze pro PS2 k nativní verzi pro Windows",
-    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.9. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
+    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.18. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
     "sections": [
       {
         "title": "Obraz a zvuk",
@@ -1279,7 +1279,7 @@ const playerGuides = {
         "items": [
           [
             "Klasické a moderní ovládání",
-            "V příběhu přepnete pohled klávesou F10. Při klasickém ovládání jde postava vpřed ve směru, kterým se dívá, i při změně záběru. V moderním režimu se pohybujte pomocí WASD nebo levé páčky. Kameru otáčejte myší nebo pravou páčkou. Držte pravé tlačítko myši pro míření a levým střílejte. Na ovladači použijte LT/RT nebo L2/R2. Při míření můžete změnit rameno, abyste viděli za roh. Puškohled MR-7 umožňuje přiblížení."
+            "V příběhu přepnete pohled klávesou F10. V klasickém režimu se levou páčkou a klávesami 8, 5, 4 a 6 na numerické klávesnici pohybujete podle obrazu. Směrový kříž a WASD zachovávají původní ovládání podle natočení postavy. V moderním režimu se pohybujte pomocí WASD nebo levé páčky. Kameru otáčejte myší nebo pravou páčkou. Držte pravé tlačítko myši pro míření a levým střílejte. Na ovladači použijte LT/RT nebo L2/R2. Při míření můžete změnit rameno, abyste viděli za roh. Puškohled MR-7 umožňuje přiblížení."
           ],
           [
             "Rychlá volba zbraní a průzkum",
@@ -1321,7 +1321,7 @@ const playerGuides = {
           ],
           [
             "Bojový režim a Žoldáci",
-            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.9 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
+            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.18 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
           ],
           [
             "Náhodné zásahy do hlavy",
@@ -1459,7 +1459,7 @@ const playerGuides = {
   },
   "de": {
     "heading": "Von der US-Fassung für PS2 zur nativen Windows-Version",
-    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.9 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
+    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.18 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
     "sections": [
       {
         "title": "Bild und Ton",
@@ -1487,7 +1487,7 @@ const playerGuides = {
         "items": [
           [
             "Klassisch oder modern",
-            "Mit F10 wechselst du im Storymodus die Perspektive. Klassisch läuft die Figur in Blickrichtung weiter, auch beim Kamerawechsel. Modern bewegst du dich mit WASD oder dem linken Stick und schaust dich per Maus oder rechtem Stick um. Halte die rechte Maustaste zum Zielen und drücke die linke zum Schießen. Am Controller nutzt du LT/RT oder L2/R2. Wechsle beim Zielen die Schulter, um an Ecken vorbeizusehen. Das Zielfernrohr des MR-7 hat einen Zoom."
+            "Mit F10 wechselst du im Storymodus die Perspektive. Im klassischen Modus bewegst du dich mit dem linken Stick oder den Tasten 8, 5, 4 und 6 des Ziffernblocks in Bildschirmrichtung. Steuerkreuz und WASD richten sich weiter nach der Blickrichtung der Figur. Modern bewegst du dich mit WASD oder dem linken Stick und schaust dich per Maus oder rechtem Stick um. Halte die rechte Maustaste zum Zielen und drücke die linke zum Schießen. Am Controller nutzt du LT/RT oder L2/R2. Wechsle beim Zielen die Schulter, um an Ecken vorbeizusehen. Das Zielfernrohr des MR-7 hat einen Zoom."
           ],
           [
             "Schnellwahl und Erkundung",
@@ -1529,7 +1529,7 @@ const playerGuides = {
           ],
           [
             "Kampfmodus und The Mercenaries",
-            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.9 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
+            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.18 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
           ],
           [
             "Zufällige Kopftreffer",
@@ -1667,7 +1667,7 @@ const playerGuides = {
   },
   "es": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.9. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.18. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -1695,7 +1695,7 @@ const playerGuides = {
         "items": [
           [
             "Clásico y moderno",
-            "Pulsa F10 en la historia para cambiar de modo. En el clásico, el personaje avanza en la dirección en la que mira, incluso al cambiar de plano. En el moderno, muévete con WASD o el stick izquierdo y gira la cámara con el ratón o el stick derecho. Mantén pulsado el botón derecho para apuntar y dispara con el izquierdo. En el mando, usa LT/RT o L2/R2. Al apuntar puedes cambiar de hombro para ver mejor en las esquinas. La mira del MR-7 tiene zoom."
+            "Pulsa F10 en la historia para cambiar de modo. En el modo clásico, el stick izquierdo y las teclas 8, 5, 4 y 6 del teclado numérico mueven al personaje según la pantalla. La cruceta y WASD mantienen los controles originales. En el moderno, muévete con WASD o el stick izquierdo y gira la cámara con el ratón o el stick derecho. Mantén pulsado el botón derecho para apuntar y dispara con el izquierdo. En el mando, usa LT/RT o L2/R2. Al apuntar puedes cambiar de hombro para ver mejor en las esquinas. La mira del MR-7 tiene zoom."
           ],
           [
             "Acceso rápido a armas y exploración",
@@ -1737,7 +1737,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.9 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.18 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -1875,7 +1875,7 @@ const playerGuides = {
   },
   "es-419": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.9. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.18. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -1903,7 +1903,7 @@ const playerGuides = {
         "items": [
           [
             "Clásico y moderno",
-            "Presiona F10 en la historia para cambiar de modo. En el clásico, el personaje avanza en la dirección en la que mira, incluso al cambiar de plano. En el moderno, muévete con WASD o el joystick izquierdo y gira la cámara con el mouse o el joystick derecho. Mantén presionado el botón derecho para apuntar y dispara con el izquierdo. En el control, usa LT/RT o L2/R2. Al apuntar puedes cambiar de hombro para ver mejor en las esquinas. La mira del MR-7 tiene zoom."
+            "Presiona F10 en la historia para cambiar de modo. En el modo clásico, mueve al personaje según la pantalla con la palanca izquierda o las teclas 8, 5, 4 y 6 del teclado numérico. La cruceta y WASD conservan los controles originales. En el moderno, muévete con WASD o el joystick izquierdo y gira la cámara con el mouse o el joystick derecho. Mantén presionado el botón derecho para apuntar y dispara con el izquierdo. En el control, usa LT/RT o L2/R2. Al apuntar puedes cambiar de hombro para ver mejor en las esquinas. La mira del MR-7 tiene zoom."
           ],
           [
             "Acceso rápido a armas y exploración",
@@ -1945,7 +1945,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.9 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.18 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -2083,7 +2083,7 @@ const playerGuides = {
   },
   "fr": {
     "heading": "De la version PS2 américaine à la version native pour Windows",
-    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.9. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
+    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.18. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
     "sections": [
       {
         "title": "Image et son",
@@ -2111,7 +2111,7 @@ const playerGuides = {
         "items": [
           [
             "Classique ou moderne",
-            "En mode Histoire, appuyez sur F10 pour changer de vue. En classique, gardez la touche de marche avant enfoncée pour avancer dans la direction du personnage malgré les changements de plan. En moderne, déplacez-vous avec WASD ou le stick gauche et orientez la caméra à la souris ou au stick droit. Maintenez le bouton droit pour viser et tirez avec le gauche, ou utilisez LT/RT ou L2/R2. Changez d’épaule pour dégager la vue près d’un mur. La lunette du MR-7 permet de zoomer."
+            "En mode Histoire, appuyez sur F10 pour changer de vue. En mode classique, le stick gauche et les touches 8, 5, 4 et 6 du pavé numérique suivent les directions à l’écran. La croix directionnelle et WASD conservent les commandes d’origine. En moderne, déplacez-vous avec WASD ou le stick gauche et orientez la caméra à la souris ou au stick droit. Maintenez le bouton droit pour viser et tirez avec le gauche, ou utilisez LT/RT ou L2/R2. Changez d’épaule pour dégager la vue près d’un mur. La lunette du MR-7 permet de zoomer."
           ],
           [
             "Armes et exploration",
@@ -2153,7 +2153,7 @@ const playerGuides = {
           ],
           [
             "Mode Combat et Mercenaires",
-            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.9, sélectionner le mode Mercenaires produit uniquement un signal sonore."
+            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.18, sélectionner le mode Mercenaires produit uniquement un signal sonore."
           ],
           [
             "Tirs critiques aléatoires",
@@ -2291,7 +2291,7 @@ const playerGuides = {
   },
   "it": {
     "heading": "Dall’edizione americana per PS2 alla versione nativa per Windows",
-    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.9. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
+    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.18. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
     "sections": [
       {
         "title": "Grafica e audio",
@@ -2319,7 +2319,7 @@ const playerGuides = {
         "items": [
           [
             "Stile classico e moderno",
-            "Nella storia premi F10 per cambiare visuale. Con i comandi classici il personaggio avanza nella direzione in cui guarda anche quando cambia l’inquadratura. Con quelli moderni muoviti con WASD o la levetta sinistra e guarda intorno con il mouse o la levetta destra. Tieni premuto il tasto destro per mirare e spara con il sinistro, oppure usa LT/RT o L2/R2. Cambia spalla per vedere oltre un angolo. Il mirino del MR-7 permette di zoomare."
+            "Nella storia premi F10 per cambiare visuale. In modalità classica la levetta sinistra e i tasti 8, 5, 4 e 6 del tastierino numerico seguono le direzioni sullo schermo. La croce direzionale e WASD mantengono i comandi originali. Con quelli moderni muoviti con WASD o la levetta sinistra e guarda intorno con il mouse o la levetta destra. Tieni premuto il tasto destro per mirare e spara con il sinistro, oppure usa LT/RT o L2/R2. Cambia spalla per vedere oltre un angolo. Il mirino del MR-7 permette di zoomare."
           ],
           [
             "Armi rapide ed esplorazione",
@@ -2361,7 +2361,7 @@ const playerGuides = {
           ],
           [
             "Modalità Battaglia e Mercenari",
-            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.9, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
+            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.18, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
           ],
           [
             "Colpi alla testa casuali",
@@ -2499,7 +2499,7 @@ const playerGuides = {
   },
   "pl": {
     "heading": "Od amerykańskiej wersji na PS2 do natywnej wersji na Windows",
-    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.9. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
+    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.18. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
     "sections": [
       {
         "title": "Obraz i dźwięk",
@@ -2527,7 +2527,7 @@ const playerGuides = {
         "items": [
           [
             "Tryb klasyczny i nowoczesny",
-            "W kampanii przełączaj widok klawiszem F10. W trybie klasycznym postać idzie przed siebie także po zmianie ujęcia. W nowoczesnym poruszaj się za pomocą WASD lub lewej gałki, a kamerę obracaj myszą lub prawą gałką. Przytrzymaj prawy przycisk myszy, by celować, i strzelaj lewym. Na padzie użyj LT/RT lub L2/R2. Zmień ramię podczas celowania, gdy widok przesłania ściana. Luneta MR-7 ma regulowane powiększenie."
+            "W kampanii przełączaj widok klawiszem F10. W trybie klasycznym lewy drążek i klawisze 8, 5, 4 i 6 na klawiaturze numerycznej pozwalają poruszać się względem ekranu. Krzyżak i WASD zachowują oryginalne sterowanie. W nowoczesnym poruszaj się za pomocą WASD lub lewej gałki, a kamerę obracaj myszą lub prawą gałką. Przytrzymaj prawy przycisk myszy, by celować, i strzelaj lewym. Na padzie użyj LT/RT lub L2/R2. Zmień ramię podczas celowania, gdy widok przesłania ściana. Luneta MR-7 ma regulowane powiększenie."
           ],
           [
             "Szybki wybór broni i eksploracja",
@@ -2569,7 +2569,7 @@ const playerGuides = {
           ],
           [
             "Tryb walki i Najemnicy",
-            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.9 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
+            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.18 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
           ],
           [
             "Losowe trafienia w głowę",
@@ -2707,7 +2707,7 @@ const playerGuides = {
   },
   "pt-BR": {
     "heading": "Da edição americana de PS2 à versão nativa para Windows",
-    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.9. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
+    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.18. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -2735,7 +2735,7 @@ const playerGuides = {
         "items": [
           [
             "Clássico e moderno",
-            "Pressione F10 no modo história para alternar. No clássico, o personagem segue na direção em que está olhando, mesmo quando a câmera muda. No moderno, movimente-se com WASD ou o analógico esquerdo e gire a câmera com o mouse ou o analógico direito. Segure o botão direito para mirar e atire com o esquerdo. No controle, use LT/RT ou L2/R2. Ao mirar, troque de ombro para enxergar melhor nas esquinas. A mira do MR-7 tem zoom."
+            "Pressione F10 no modo história para alternar. No modo clássico, use o analógico esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para seguir as direções da tela. O direcional e WASD mantêm os controles originais. No moderno, movimente-se com WASD ou o analógico esquerdo e gire a câmera com o mouse ou o analógico direito. Segure o botão direito para mirar e atire com o esquerdo. No controle, use LT/RT ou L2/R2. Ao mirar, troque de ombro para enxergar melhor nas esquinas. A mira do MR-7 tem zoom."
           ],
           [
             "Atalhos de armas e exploração",
@@ -2777,7 +2777,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.9, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.18, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -2915,7 +2915,7 @@ const playerGuides = {
   },
   "pt-PT": {
     "heading": "Da edição americana da PS2 à versão nativa para Windows",
-    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.9. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
+    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.18. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -2943,7 +2943,7 @@ const playerGuides = {
         "items": [
           [
             "Clássico e moderno",
-            "Prime F10 no modo história para alternar. No clássico, a personagem avança na direção em que está virada mesmo quando a câmara muda. No moderno, usa WASD ou o manípulo esquerdo para te moveres e o rato ou o manípulo direito para rodares a câmara. Mantém o botão direito premido para apontar e dispara com o esquerdo. No comando, usa LT/RT ou L2/R2. Troca de ombro ao apontar para veres melhor nas esquinas. A mira da MR-7 tem zoom."
+            "Prime F10 no modo história para alternar. No modo clássico, usa o manípulo esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para te moveres segundo as direções do ecrã. Os botões direcionais e WASD mantêm os controlos originais. No moderno, usa WASD ou o manípulo esquerdo para te moveres e o rato ou o manípulo direito para rodares a câmara. Mantém o botão direito premido para apontar e dispara com o esquerdo. No comando, usa LT/RT ou L2/R2. Troca de ombro ao apontar para veres melhor nas esquinas. A mira da MR-7 tem zoom."
           ],
           [
             "Acesso rápido às armas e exploração",
@@ -2985,7 +2985,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.9, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.18, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -3123,7 +3123,7 @@ const playerGuides = {
   },
   "ru": {
     "heading": "От американской версии для PS2 к игре для Windows",
-    "intro": "Что изменилось в v1.0.9 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
+    "intro": "Что изменилось в v1.0.18 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
     "sections": [
       {
         "title": "Изображение и звук",
@@ -3151,7 +3151,7 @@ const playerGuides = {
         "items": [
           [
             "Классический и современный режимы",
-            "В сюжетной игре переключайтесь клавишей F10. В классическом режиме персонаж идёт туда, куда смотрит. При смене ракурса продолжайте удерживать «вперёд». В современном режиме двигайтесь с помощью WASD или левого стика, вращайте камеру мышью или правым стиком. Удерживайте правую кнопку мыши для прицеливания, стреляйте левой. На геймпаде это LT/RT или L2/R2. Смените плечо, если угол закрывает обзор. У MR-7 есть оптический прицел с переменным увеличением."
+            "В сюжетной игре переключайтесь клавишей F10. В классическом режиме левый стик и клавиши 8, 5, 4 и 6 на цифровом блоке задают направление относительно экрана. Крестовина и WASD сохраняют исходное управление относительно персонажа. При смене ракурса продолжайте удерживать «вперёд». В современном режиме двигайтесь с помощью WASD или левого стика, вращайте камеру мышью или правым стиком. Удерживайте правую кнопку мыши для прицеливания, стреляйте левой. На геймпаде это LT/RT или L2/R2. Смените плечо, если угол закрывает обзор. У MR-7 есть оптический прицел с переменным увеличением."
           ],
           [
             "Быстрая смена оружия и исследование",
@@ -3193,7 +3193,7 @@ const playerGuides = {
           ],
           [
             "Боевой режим и «Наёмники»",
-            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.9 при выборе режима «Наёмники» слышен только звуковой сигнал."
+            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.18 при выборе режима «Наёмники» слышен только звуковой сигнал."
           ],
           [
             "Оружие и случайные попадания в голову",
@@ -3331,7 +3331,7 @@ const playerGuides = {
   },
   "tr": {
     "heading": "ABD PS2 sürümünden Windows’a özel sürüme",
-    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.9’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
+    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.18’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
     "sections": [
       {
         "title": "Görüntü ve ses",
@@ -3359,7 +3359,7 @@ const playerGuides = {
         "items": [
           [
             "Klasik ve modern",
-            "Hikâyede F10 ile mod değiştirin. Klasik modda karakter baktığı yöne ilerler. Kamera değişse bile ileri tuşunu basılı tutabilirsiniz. Modern modda WASD veya sol çubukla hareket edin, fare veya sağ çubukla kamerayı döndürün. Sağ fare tuşunu basılı tutarak nişan alın, sol tuşla ateş edin. Kumandada LT/RT veya L2/R2 kullanın. Köşelerde görüş açmak için nişan alırken omuz değiştirin. MR-7 dürbünüyle yakınlaştırma yapabilirsiniz."
+            "Hikâyede F10 ile mod değiştirin. Klasik modda sol çubukla veya sayısal tuş takımındaki 8, 5, 4 ve 6 tuşlarıyla ekrana göre hareket edebilirsiniz. Yön tuşları ve WASD karakterin baktığı yönü temel alır. Kamera değişse bile ileri tuşunu basılı tutabilirsiniz. Modern modda WASD veya sol çubukla hareket edin, fare veya sağ çubukla kamerayı döndürün. Sağ fare tuşunu basılı tutarak nişan alın, sol tuşla ateş edin. Kumandada LT/RT veya L2/R2 kullanın. Köşelerde görüş açmak için nişan alırken omuz değiştirin. MR-7 dürbünüyle yakınlaştırma yapabilirsiniz."
           ],
           [
             "Hızlı silah seçimi ve keşif",
@@ -3401,7 +3401,7 @@ const playerGuides = {
           ],
           [
             "Savaş modu ve Paralı Askerler",
-            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.9’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
+            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.18’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
           ],
           [
             "Ateşli silahlar ve rastgele kafadan vuruşlar",
@@ -3539,7 +3539,7 @@ const playerGuides = {
   },
   "uk": {
     "heading": "Від американського видання для PS2 до версії для Windows",
-    "intro": "Як у v1.0.9 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
+    "intro": "Як у v1.0.18 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
     "sections": [
       {
         "title": "Зображення та звук",
@@ -3567,7 +3567,7 @@ const playerGuides = {
         "items": [
           [
             "Класичний і сучасний режими",
-            "У сюжетній грі натисніть F10 для перемикання. У класичному режимі персонаж іде туди, куди дивиться. Коли змінюється ракурс, утримуйте клавішу руху вперед. У сучасному режимі рухайтеся клавішами WASD або лівим стіком, а камеру повертайте мишею чи правим стіком. Утримуйте праву кнопку миші для прицілювання, стріляйте лівою. На геймпаді це LT/RT або L2/R2. Якщо стіна затуляє огляд, змініть плече. У MR-7 є оптичний приціл зі змінним збільшенням."
+            "У сюжетній грі натисніть F10 для перемикання. У класичному режимі лівий стік і клавіші 8, 5, 4 та 6 цифрового блока задають напрямок руху відносно екрана. Хрестовина й WASD зберігають керування відносно персонажа. Коли змінюється ракурс, утримуйте клавішу руху вперед. У сучасному режимі рухайтеся клавішами WASD або лівим стіком, а камеру повертайте мишею чи правим стіком. Утримуйте праву кнопку миші для прицілювання, стріляйте лівою. На геймпаді це LT/RT або L2/R2. Якщо стіна затуляє огляд, змініть плече. У MR-7 є оптичний приціл зі змінним збільшенням."
           ],
           [
             "Швидка зміна зброї та дослідження",
@@ -3609,7 +3609,7 @@ const playerGuides = {
           ],
           [
             "Бойовий режим і «Найманці»",
-            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.9 під час вибору режиму «Найманці» лунає лише сигнал."
+            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.18 під час вибору режиму «Найманці» лунає лише сигнал."
           ],
           [
             "Зброя й випадкові влучання в голову",

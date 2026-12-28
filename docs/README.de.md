@@ -2,17 +2,19 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · **Deutsch** · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.9 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.18 · Windows x64
 
 Kehre unter Windows nach Rockfort Island zurück. Erkunde die Insel mit den klassischen festen Kameras oder ziele frei aus der Schulterperspektive.
 
-[Für Windows herunterladen](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [Zusatzpakete](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Spielanleitung ↗](https://alexpad308.github.io/recvx-native/?lang=de#features)
+[Für Windows herunterladen](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Zusatzpakete](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Spielanleitung ↗](https://recvx.com/?lang=de#features)
 
 > 187 MB · Du brauchst ein ISO-Abbild deiner US-Disc für PS2 (`SLUS-20184`)
 
+**[Versionshinweise · v1.0.18](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18)**　In der Musikgalerie kannst du importierte Stücke anhören. Halte beim Zielen die Feuertaste gedrückt, um weiter anzugreifen. Ein möglicher Absturz beim Greifangriff des Bandersnatch wurde behoben. Aktualisiere das Textpaket für Übersetzungen und Untertitel auf v1.0.18.
+
 ## Von der US-Fassung für PS2 zur nativen Windows-Version
 
-Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.9 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.
+Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.18 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.
 
 ## Bild und Ton
 
@@ -36,7 +38,7 @@ Das Paket `movies` enthält Videos in 1080p mit rund 59,94 Bildern pro Sekunde, 
 
 ### Klassisch oder modern
 
-Mit `F10` wechselst du im Storymodus die Perspektive. Klassisch läuft die Figur in Blickrichtung weiter, auch beim Kamerawechsel. Modern bewegst du dich mit `WASD` oder dem linken Stick und schaust dich per Maus oder rechtem Stick um. Halte die rechte Maustaste zum Zielen und drücke die linke zum Schießen. Am Controller nutzt du `LT/RT` oder `L2/R2`. Wechsle beim Zielen die Schulter, um an Ecken vorbeizusehen. Das Zielfernrohr des `MR-7` hat einen Zoom.
+Mit `F10` wechselst du im Storymodus die Perspektive. Im klassischen Modus bewegst du dich mit dem linken Stick oder den Tasten 8, 5, 4 und 6 des Ziffernblocks in Bildschirmrichtung. Steuerkreuz und WASD richten sich weiter nach der Blickrichtung der Figur. Modern bewegst du dich mit `WASD` oder dem linken Stick und schaust dich per Maus oder rechtem Stick um. Halte die rechte Maustaste zum Zielen und drücke die linke zum Schießen. Am Controller nutzt du `LT/RT` oder `L2/R2`. Wechsle beim Zielen die Schulter, um an Ecken vorbeizusehen. Das Zielfernrohr des `MR-7` hat einen Zoom.
 
 ### Schnellwahl und Erkundung
 
@@ -94,7 +96,7 @@ Wähle Schwer beim Spielstart. Gegenüber Normal haben Zombies anfangs etwa das 
 
 ### Kampfmodus und The Mercenaries
 
-Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. The Mercenaries ist in Entwicklung. In v1.0.9 ertönt bei Auswahl lediglich ein Hinweiston, der Modus lässt sich nicht starten.
+Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. The Mercenaries ist in Entwicklung. In v1.0.18 ertönt bei Auswahl lediglich ein Hinweiston, der Modus lässt sich nicht starten.
 
 ### Zufällige Kopftreffer
 
@@ -140,19 +142,19 @@ Disc 1 liefert Steves ursprüngliche Frisur und Porträts sowie Weskers Bilder i
 
 Wir empfehlen Windows 10 oder 11 x64, Direct3D 11 mit Featurelevel 11_0 und Visual C++ v14 x64. Plane 20 GB freien Speicherplatz und zusätzlichen Platz für die Konvertierung ein.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Speichere die EXE-Datei und die beiden unten verlinkten Prüfdateien im selben Ordner. Starte `Verify-SHA256.cmd` und achte auf die Meldung „SHA-256 OK“.
 2. Starte das Installationsprogramm. Wähle einen Ordner mit Schreibzugriff und ein rechtmäßig erstelltes ISO-Abbild deiner US-Disc für PS2. Weitere Discs sind optional.
 3. Wähle die gewünschten Pakete aus. Öffne den Launcher über die Desktopverknüpfung oder `NativeLauncher.exe`, stelle Sprache und Auflösung ein und starte das Spiel.
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Lade beide Teile und die Prüfdateien herunter. Entpacke nach der Prüfung den ersten Teil mit 7-Zip.
+[Ältere Version · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Lade beide Teile und die Prüfdateien herunter. Entpacke nach der Prüfung den ersten Teil mit 7-Zip.
 
 ## Zusatzpakete
 
 [Google Drive öffnen](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Wähle die gewünschten Funktionen und lade die aufgeführten ZIP-Dateien von Google Drive herunter. Behalte die Dateinamen bei und lass die Archive gepackt. Im Launcher kannst du Pakete auch später hinzufügen.
 
-- **Übersetzungen und Untertitel**  `recvx-text-v1.0.9.zip`
+- **Übersetzungen und Untertitel**  `recvx-text-v1.0.18.zip`
 - **16:9-Breitbild und HD-Menüs**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD-Zwischensequenzen**  `recvx-movies-v1.0.0.zip`
 - **Japanische Titelansage**  `recvx-audio-v1.0.0.zip`

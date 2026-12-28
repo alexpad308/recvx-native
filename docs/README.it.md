@@ -2,17 +2,19 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · **Italiano** · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.9 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.18 · Windows x64
 
 Torna sull’isola di Rockfort su Windows. Esplora l’isola con le classiche inquadrature fisse o passa alla visuale da sopra la spalla per mirare liberamente.
 
-[Scarica per Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [Pacchetti extra](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guida al gioco ↗](https://alexpad308.github.io/recvx-native/?lang=it#features)
+[Scarica per Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Pacchetti extra](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guida al gioco ↗](https://recvx.com/?lang=it#features)
 
 > 187 MB · Serve l’immagine ISO del tuo disco PS2 americano (`SLUS-20184`)
 
+**[Note di rilascio · v1.0.18](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18)**　Ascolta i brani importati nella galleria musicale e tieni premuto il tasto di fuoco mentre miri per continuare ad attaccare. Risolto un possibile arresto del gioco durante la presa di un Bandersnatch. Per traduzioni e sottotitoli aggiorna il pacchetto dei testi alla versione v1.0.18.
+
 ## Dall’edizione americana per PS2 alla versione nativa per Windows
 
-Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.9. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.
+Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.18. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.
 
 ## Grafica e audio
 
@@ -36,7 +38,7 @@ Il pacchetto `movies` offre filmati in 1080p a circa 59,94 fotogrammi al secondo
 
 ### Stile classico e moderno
 
-Nella storia premi `F10` per cambiare visuale. Con i comandi classici il personaggio avanza nella direzione in cui guarda anche quando cambia l’inquadratura. Con quelli moderni muoviti con `WASD` o la levetta sinistra e guarda intorno con il mouse o la levetta destra. Tieni premuto il tasto destro per mirare e spara con il sinistro, oppure usa `LT/RT` o `L2/R2`. Cambia spalla per vedere oltre un angolo. Il mirino del `MR-7` permette di zoomare.
+Nella storia premi `F10` per cambiare visuale. In modalità classica la levetta sinistra e i tasti 8, 5, 4 e 6 del tastierino numerico seguono le direzioni sullo schermo. La croce direzionale e WASD mantengono i comandi originali. Con quelli moderni muoviti con `WASD` o la levetta sinistra e guarda intorno con il mouse o la levetta destra. Tieni premuto il tasto destro per mirare e spara con il sinistro, oppure usa `LT/RT` o `L2/R2`. Cambia spalla per vedere oltre un angolo. Il mirino del `MR-7` permette di zoomare.
 
 ### Armi rapide ed esplorazione
 
@@ -94,7 +96,7 @@ Seleziona Difficile iniziando una nuova partita. Rispetto a Normale gli zombi pa
 
 ### Modalità Battaglia e Mercenari
 
-In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Mercenari è in sviluppo. Nella v1.0.9, selezionandolo si sente solo un segnale acustico e la modalità non si avvia.
+In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Mercenari è in sviluppo. Nella v1.0.18, selezionandolo si sente solo un segnale acustico e la modalità non si avvia.
 
 ### Colpi alla testa casuali
 
@@ -140,19 +142,19 @@ Il disco 1 aggiunge l’acconciatura e i ritratti originali di Steve, le foto di
 
 Consigliamo Windows 10 o 11 x64, Direct3D 11 con livello di funzionalità 11_0 e Visual C++ v14 x64. Prevedi 20 GB liberi e altro spazio temporaneo per la conversione.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Salva il file EXE e i due file di verifica indicati qui sotto nella stessa cartella. Esegui `Verify-SHA256.cmd` e controlla che appaia «SHA-256 OK».
 2. Avvia il programma di installazione. Seleziona una cartella in cui puoi scrivere e l’immagine ISO creata legalmente dal tuo disco PS2 americano. Gli altri dischi sono facoltativi.
 3. Scegli i pacchetti desiderati. Apri il launcher dal collegamento sul desktop o da `NativeLauncher.exe`, imposta lingua e risoluzione e avvia il gioco.
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Scarica entrambe le parti e i file di verifica. Dopo il controllo, estrai la prima parte con 7-Zip.
+[Versione precedente · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Scarica entrambe le parti e i file di verifica. Dopo il controllo, estrai la prima parte con 7-Zip.
 
 ## Pacchetti extra
 
 [Apri Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Seleziona le funzioni che ti interessano e scarica i file ZIP elencati da Google Drive. Mantieni i nomi originali e lascia gli archivi compressi. Puoi aggiungere altri pacchetti in seguito dal launcher.
 
-- **Traduzioni e sottotitoli**  `recvx-text-v1.0.9.zip`
+- **Traduzioni e sottotitoli**  `recvx-text-v1.0.18.zip`
 - **Schermo panoramico 16:9 e menu in HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Filmati in HD**  `recvx-movies-v1.0.0.zip`
 - **Voce del titolo in giapponese**  `recvx-audio-v1.0.0.zip`
