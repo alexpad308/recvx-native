@@ -1,4 +1,5 @@
 #include "versions/ps2/runtime/monitor.h"
+#include "game/bit_flags.h"
 #include "versions/ps2/runtime/mercenaries_route.h"
 #include "versions/ps2/runtime/exit_chain.h"
 #include <limits.h>
@@ -1451,7 +1452,7 @@ static int item_box_player_gate, item_box_player_control_executed;
 /* The item-box continuation retains the completed player passes and their camera gates. */
 static unsigned item_box_player_passes;
 enum { PLAYER_PASS_SCRIPT=1u, PLAYER_PASS_DEATH=2u, PLAYER_PASS_STAIR=4u,
-       PLAYER_PASS_NON_ACTION=8u, PLAYER_PASS_BASIC=16u };
+       PLAYER_PASS_NON_ACTION=8u, PLAYER_PASS_BASIC=16u, PLAYER_PASS_PUSH_FORWARD=32u };
 
 static int monitor_item_box_sound(void *context,unsigned prepare)
 {
@@ -4809,7 +4810,7 @@ unsigned recvx_monitor_effect_animation_count(void)
 
 /* Borrow only the accepted room list for this resource generation. The
  * registry entry globalIndex can differ from immutable surface metadata. */
-static int monitor_effect_texture(int32_t texture_id,int32_t animation,uint32_t status,
+static int monitor_room_effect_texture(int32_t texture_id,int32_t animation,uint32_t status,
     uint32_t *gidx,uint32_t *stream,uint32_t *slot)
 {
     if(!sys || !gidx || !stream || !slot || (status&0x20u) || texture_id<0 || animation<0 ||
@@ -4822,12 +4823,37 @@ static int monitor_effect_texture(int32_t texture_id,int32_t animation,uint32_t 
     if(!list->textures || *slot>=list->count)return 0;
     return recvx_texture_registry_global_index(list->registrations,*slot,gidx);
 }
+static int monitor_system_effect_ready(void)
+{
+    return sys && effect_initialized && effect_resource_generation && !sys->effect_textures.first_slot &&
+        sys->effect_textures.ef_ctb==40 && effect_slot_count==40u && system_texture_registrations;
+}
+
+/* bhGetGidx and the 3D draw service use the same live ef_tn table.
+ * SYSTEM owns 0..19 even when the effect was spawned by a room event. */
+static int monitor_effect_texture(int32_t texture_id,int32_t animation,uint32_t status,
+    uint32_t *gidx,uint32_t *stream,uint32_t *slot)
+{
+    if(texture_id>=20)return monitor_room_effect_texture(texture_id,animation,status,gidx,stream,slot);
+    if(!gidx || !stream || !slot || texture_id<0 || animation<0 || (status&0x20u) ||
+       !monitor_system_effect_ready())return 0;
+    const int32_t first=sys->effect_textures.ef_tn[texture_id];
+    const uint32_t count=sys->effect_textures.slot_count[texture_id];
+    if(first<0 || first>=sys->effect_textures.ef_ctb || !count ||
+       count>(uint32_t)(sys->effect_textures.ef_ctb-first) || (uint32_t)animation>=count)return 0;
+    const uint32_t actual=(uint32_t)first+(uint32_t)animation;
+    uint32_t global_index=0;
+    if(!recvx_monitor_effect_texture_global_index(actual,&global_index))return 0;
+    *gidx=global_index;*stream=UINT32_MAX-1u;*slot=actual;
+    return 1;
+}
+
 static int monitor_effect_2d_gidx(void *context,int32_t texture_id,int32_t animation,
     uint32_t status,uint32_t *gidx,uint32_t *stream,uint32_t *slot)
 {
     (void)context;
     if(monitor_effect_texture(texture_id,animation,status,gidx,stream,slot))return 1;
-    fprintf(stderr,"Monitor boundary=effect.2d.gidx caller=bhEff2D/bhGetGidx "
+    fprintf(stderr,"Native boundary failure: boundary=effect.2d.gidx caller=bhGetGidx "
         "room=%d/%d generation=%llu task=%u pc=0x%x texture=%d animation=%d "
         "status=0x%x partial_writes=retained replay=refused\n",
         sys->stg_no,sys->rom_no,(unsigned long long)room_resource_generation,
@@ -4840,6 +4866,9 @@ static int monitor_effect_stored_gidx(void *context,uint32_t global_index,
     uint32_t stream,uint32_t local_slot)
 {
     uint32_t actual=0;(void)context;
+    if(stream==UINT32_MAX-1u)
+        return monitor_system_effect_ready() &&
+            recvx_monitor_effect_texture_global_index(local_slot,&actual) && actual==global_index;
     return sys && !sys->effect_textures.first_slot && room_effect_lists &&
         room_runtime.effect_texture_owner_map_valid &&
         room_model_list_generation==room_resource_generation && stream>=room_effect_first &&
@@ -4936,8 +4965,7 @@ static int monitor_screen_aspect(void *context,float aspect_y)
     return 0;
 }
 
-/* SYSTEM logical0..19 shares the live source ef_tn/ani_ct selector. Room
- * IDs keep the existing accepted list owner; 2D/stored-gidx paths stay scoped. */
+/* The cleared room selector fallback belongs only to the 3D caller. */
 static int monitor_effect_3d_texture(int32_t texture_id,int32_t animation,uint32_t status,
     uint32_t *gidx,uint32_t *stream,uint32_t *slot)
 {
@@ -4955,19 +4983,7 @@ static int monitor_effect_3d_texture(int32_t texture_id,int32_t animation,uint32
             return 0;
         texture_id=0;
     }
-    if(texture_id>=20)return monitor_effect_texture(texture_id,animation,status,gidx,stream,slot);
-    if(!sys || !gidx || !stream || !slot || texture_id<0 || animation<0 || (status&0x20u) ||
-       !effect_initialized || !effect_resource_generation || sys->effect_textures.first_slot ||
-       sys->effect_textures.ef_ctb!=40 || effect_slot_count!=40u || !system_texture_registrations)return 0;
-    const int32_t first=sys->effect_textures.ef_tn[texture_id];
-    const uint32_t count=sys->effect_textures.slot_count[texture_id];
-    if(first<0 || first>=sys->effect_textures.ef_ctb || !count ||
-       count>(uint32_t)(sys->effect_textures.ef_ctb-first) || (uint32_t)animation>=count)return 0;
-    const uint32_t actual=(uint32_t)first+(uint32_t)animation;
-    uint32_t global_index=0;
-    if(!recvx_texture_registry_global_index(system_texture_registrations,actual,&global_index))return 0;
-    *gidx=global_index;*stream=UINT32_MAX-1u;*slot=actual;
-    return 1;
+    return monitor_effect_texture(texture_id,animation,status,gidx,stream,slot);
 }
 
 /* The draw facade supplies its own source-specific refusal context. */
@@ -5416,10 +5432,11 @@ unsigned recvx_monitor_effect_3d_draws(RecvxEffect3DDraw *draws, unsigned capaci
                 monitor_failure="source sand room texture owner required";return UINT32_MAX;
             }
             draw->texture_stream=stream;draw->texture_slot=(uint16_t)slot;
-        } else if(draw->id==252u && draw->texture_stream==UINT32_MAX-1u) {
+        } else if((draw->id==252u || draw->id==306u) && draw->texture_stream==UINT32_MAX-1u) {
             uint32_t gidx, stream, slot;
             if (!monitor_effect_3d_texture(draw->texture_slot, 0, 0, &gidx, &stream, &slot) || slot > UINT16_MAX) {
-                monitor_failure="effect.fire252.system-texture";return UINT32_MAX;
+                monitor_failure=draw->id==306u?"effect.306.system-texture":"effect.fire252.system-texture";
+                return UINT32_MAX;
             }
             draw->texture_stream=stream;draw->texture_slot=(uint16_t)slot;
         } else if(draw->texture_stream==UINT32_MAX-1u && draw->id!=13u && draw->id!=18u &&
@@ -6650,6 +6667,16 @@ int recvx_monitor_message_input(void)
     return monitor_message_active() &&
         (!(sys->state_flags&0x800u) || (sys->state_flags&0x9000u));
 }
+/* ItemUse and ItemCombination borrow the system message controller. Only
+ * expose a page after Event has replaced the previous frame's draw list. */
+static int monitor_item_prompt_active(void)
+{
+    return (inventory_work.subscreenmode & 0xbfu)==2u && inventory_work.mode==4u &&
+        (inventory_work.testmode==3u || monitor_inventory_combining()) &&
+        (sys->state_flags & 0x200u) && message_runtime.valid && message_runtime.system_table &&
+        message_runtime.presentation_ticks && message_draws.count;
+}
+
 int recvx_monitor_inventory_draw_snapshot(RecvxInventoryDrawSnapshot *output)
 {
     if (!output || !sys || !recvx_monitor_inventory_ui_active() || !inventory_work.pip ||
@@ -6726,6 +6753,7 @@ int recvx_monitor_inventory_draw_snapshot(RecvxInventoryDrawSnapshot *output)
     snapshot->list_cursor = slot;
     snapshot->command_cursor = inventory_work.maincsr;
     snapshot->main_command_active = inventory_work.mode == 2;
+    snapshot->item_prompt_active = (unsigned)monitor_item_prompt_active();
     for(unsigned i=0;i<4u;++i) {
         const RecvxFilePart *source_parts[2]={&parts_00b[i],&parts_00b[11u+i]};
         RecvxInventoryShutterDraw *draws[2]={&snapshot->main_backings[i],&snapshot->main_labels[i]};
@@ -7565,6 +7593,24 @@ static int monitor_room_demand_request(void)
     return 1;
 }
 
+/* The original work array spans all these native projections. Retire
+ * them only after actor-owned effects relinquish their reservations. */
+static void monitor_clear_native_effect_work(void)
+{
+    monitor_effect_image_retire();
+    recvx_weather_destroy(weather_state); weather_state = NULL;
+    recvx_weapon_fire_destroy(weapon_fire_state); weapon_fire_state = NULL;
+    effect_instances.bg_opaque_count=0;effect_instances.bg_opaque_generation=0;
+    memset(effect_instances.bg_opaque_slots,0,sizeof(effect_instances.bg_opaque_slots));
+    effect_instances.trs2d_count=0;effect_instances.trs2d_generation=0;
+    memset(effect_instances.trs2d_slots,0,sizeof(effect_instances.trs2d_slots));
+    effect_instances.trs3d_count=0;effect_instances.trs3d_generation=0;
+    memset(effect_instances.trs3d_slots,0,sizeof(effect_instances.trs3d_slots));
+    memset(effect_instances.instances, 0, sizeof(effect_instances.instances));
+    memset(&screen_effects,0,sizeof(screen_effects));
+    memset(&gun_sparks, 0, sizeof(gun_sparks));
+}
+
 /* Native ROM_WORK projections own no allocations here. Graph/effect borrows
  * and GPU lists must retire before these views and arena references are reset. */
 static int monitor_room_work_initialize(void *context)
@@ -7599,18 +7645,7 @@ static int monitor_room_work_initialize(void *context)
     room_runtime.player_state = session_player;
     /* This checked projection executes between original bhInitRoom and
      * bhClearEffect. Native backing/extra slots have no surviving source borrows. */
-    monitor_effect_image_retire();
-    recvx_weather_destroy(weather_state); weather_state = NULL;
-    recvx_weapon_fire_destroy(weapon_fire_state); weapon_fire_state = NULL;
-    effect_instances.bg_opaque_count=0;effect_instances.bg_opaque_generation=0;
-    memset(effect_instances.bg_opaque_slots,0,sizeof(effect_instances.bg_opaque_slots));
-    effect_instances.trs2d_count=0;effect_instances.trs2d_generation=0;
-    memset(effect_instances.trs2d_slots,0,sizeof(effect_instances.trs2d_slots));
-    effect_instances.trs3d_count=0;effect_instances.trs3d_generation=0;
-    memset(effect_instances.trs3d_slots,0,sizeof(effect_instances.trs3d_slots));
-    memset(effect_instances.instances, 0, sizeof(effect_instances.instances));
-    memset(&screen_effects,0,sizeof(screen_effects));
-    memset(&gun_sparks, 0, sizeof(gun_sparks));
+    monitor_clear_native_effect_work();
     return 1;
 }
 
@@ -7658,6 +7693,47 @@ static int monitor_initialize_room_owner(void)
         return 0;
     }
     return monitor_enemy_work_publish(owner);
+}
+
+/* Adjust only the first playable lineup. FinishRoom consumes the decoded
+ * pose, then bhSetEnemy consumes the matching entry. Neither the movie
+ * double nor the special fifth zombie is part of this layout. */
+static void monitor_hard_graveyard(RecvxRoomRuntimeView *room)
+{
+    static const struct {
+        unsigned record;
+        float x, z;
+        int16_t yaw;
+    } lineup[] = {
+        {0,  98.0f,  86.0f, -16380},
+        {1, 163.0f, 108.0f,   9100},
+        {2,  93.0f, 131.0f,  16380},
+        {5,  52.0f,  85.0f,  16380}
+    };
+    int seen;
+    if (room->enemy_count != 6u || room->enemy_pool_count != 6u ||
+        room->enemies[3].id != 1u || room->enemies[3].model_version != 32u ||
+        room->enemies[4].id != 91u ||
+        recvx_game_bit_flag_check(sys->event_flags,
+            sizeof(sys->event_flags)/sizeof(sys->event_flags[0]), 104u, &seen) || seen)
+        return;
+    for (size_t i = 0; i < sizeof(lineup)/sizeof(lineup[0]); ++i) {
+        const unsigned record = lineup[i].record;
+        const RecvxRoomEntityView *entry = &room->enemies[record];
+        if (entry->id != 1u || entry->type || entry->floor || entry->model_version != 9u ||
+            entry->work_number != record || room->enemy_pool_slot[record] != record)
+            return;
+    }
+    for (size_t i = 0; i < sizeof(lineup)/sizeof(lineup[0]); ++i) {
+        const unsigned record = lineup[i].record;
+        RecvxRoomEntityView *entry = &room->enemies[record];
+        RecvxRoomEntityState *state = &room->enemy_state[room->enemy_pool_slot[record]];
+        state->position[0] = entry->x = lineup[i].x;
+        state->position[2] = entry->z = lineup[i].z;
+        state->angles[1] = entry->ay = lineup[i].yaw;
+    }
+    fprintf(stderr, "Hard graveyard: room=0020 generation=%llu records=0,1,2,5 ev104=0\n",
+        (unsigned long long)room_resource_generation);
 }
 
 static int monitor_load_room(void)
@@ -7960,6 +8036,9 @@ static int monitor_load_room(void)
     player_lighter_saved_light_valid = 0;
     player_lighter_effect_slot = -1;
     ++room_resource_generation;
+    if (sys->hard_story && !sys->gm_mode && !merc_title_session &&
+        !stage && room == 2u && !room_initializer_prefix.room_case)
+        monitor_hard_graveyard(&room_runtime);
     if (installed_duel) {
         duel_generation = room_resource_generation;
         fprintf(stderr, "Native extras: RM9321 DC-US entry=%u generation=%llu EVT=%u bytes=%zu\n",
@@ -10778,6 +10857,7 @@ static int monitor_initialization_tick(uint32_t *mode)
             event_runtime.player_change_owner = &sys->cng_pid;
             event_runtime.costume_owner = &sys->costume;
             event_runtime.game_mode = sys->gm_mode;
+            event_runtime.hard_story = (uint8_t)(sys->hard_story && !sys->gm_mode && !merc_title_session);
             if (sys->gm_mode == 3) event_runtime.battle_service = monitor_battle_service;
             event_runtime.effect_slow = &sys->ef_slow;
             event_runtime.stage_timer = &sys->standby_time;
@@ -12277,7 +12357,8 @@ static unsigned inventory_pointer_edge(MonitorInventoryWork *st)
     /* A terminal message consumes the edge in SpriteOnOff, after the
      * command has blocked further actions for this tick. */
     if((sys->state_flags&0xd200u)==0x5200u &&
-       ((box && st->testmode==2u) || (!box && st->mode==4u && st->testmode==3u)))return click;
+       ((box && st->testmode==2u) || (!box && st->mode==4u && st->testmode==3u) ||
+        (!box && monitor_inventory_combining() && st->subcsr==1u && monitor_item_prompt_active())))return click;
     if(box && st->testmode!=1u)return inventory_pointer_box(st,click);
     if(box && click==0x800u && inventory_pointer_hit(&parts_15b[22],&parts_10[0]))return 0x1000u;
     if(!box && st->mode==8u) {
@@ -12366,9 +12447,13 @@ static int monitor_itemselect_status(void)
 {
     const int moved=inventory_work.pointer_moved;
     inventory_work.pointer_moved=0;
-    if(!moved || !recvx_monitor_inventory_ui_active())return monitor_inventory_status_tick();
+    const int pointer=moved && recvx_monitor_inventory_ui_active();
     const unsigned before_slot=inventory_work.listcsr_0,before_command=inventory_work.maincsr;
-    const unsigned edge=inventory_pointer_edge(&inventory_work);
+    /* Hit-test the displayed FILE parts before StatusMain rebuilds them.
+     * Clear even on idle ticks and early exits to retire hidden buttons. */
+    const unsigned edge=pointer?inventory_pointer_edge(&inventory_work):0u;
+    memset(&file_parts_frame,0,sizeof(file_parts_frame));
+    if(!pointer)return monitor_inventory_status_tick();
     if(!edge && !inventory_work.pointer_click && !inventory_work.pointer_wheel &&
        (before_slot!=inventory_work.listcsr_0 || before_command!=inventory_work.maincsr) &&
        recvx_system_sound_play_menu(2)) {
@@ -12387,6 +12472,8 @@ static int monitor_itemselect_status(void)
 }
 static int monitor_itemselect_casings(void)
 {
+    /* ItemTaskCheck retired the menu without entering StatusMain. */
+    memset(&file_parts_frame,0,sizeof(file_parts_frame));
     if(monitor_clear_casings(NULL)) {
         monitor_failure="bhSysCallItemselect bhDeleteYakkyou owner required";return 0;
     }
@@ -12461,7 +12548,7 @@ int recvx_monitor_inventory_tick(void)
     if(inventory_failure.active) {monitor_failure=inventory_failure.reason;return 0;}
     if(!sys) {monitor_failure="bhSysCallItemselect SYS owner required";return 0;}
     inventory_name_ready=0;inventory_name_draws.count=0;
-    memset(&file_parts_frame,0,sizeof(file_parts_frame));inventory_close_pending=0;
+    inventory_close_pending=0;
     if(!fv_bhSysCallItemselect()) {
         monitor_inventory_failure_latch(monitor_failure);return 0;
     }
@@ -12915,9 +13002,29 @@ static int monitor_init_event_scenario(RecvxEventRuntime *r)
 {
     if (recvx_event_begin_scenario(r, 0) != RECVX_EVENT_DONE) return 0;
     r->shoulder_gameplay = monitor_shoulder_gameplay();
+    /* Initial enemy control runs before scd0 applies death and visibility
+     * flags. A dog may already have requested its frame-zero step. */
+    RecvxRoomActorSourceIdentity dogs[RECVX_ROOM_RUNTIME_MAX_ENEMIES];
+    unsigned dog_count=0;
+    for(unsigned record=0;record<room_runtime.enemy_count;++record) {
+        const unsigned slot=room_runtime.enemy_pool_slot[record];
+        if(slot<room_runtime.enemy_pool_count && room_runtime.actor_source_valid[record] &&
+           room_runtime.actor_state[slot].id==4u &&
+           !(room_runtime.enemy_state[slot].status_flags&0x01000000u) &&
+           recvx_room_actor_graph_link_parent_valid(&room_runtime,room_runtime.actor_source_identity[record],slot))
+            dogs[dog_count++]=room_runtime.actor_source_identity[record];
+    }
     /* Scenario Sleep ends this pass using current_work_task; it does not turn
      * scd0 into a scheduled continuation. Event_init creates the real tasks. */
-    return recvx_event_resume(r, 2048) == RECVX_EVENT_DONE;
+    if(recvx_event_resume(r, 2048)!=RECVX_EVENT_DONE)return 0;
+    for(unsigned i=0;i<dog_count;++i) {
+        const unsigned slot=dogs[i].slot;
+        if(recvx_room_actor_graph_link_parent_valid(&room_runtime,dogs[i],slot) &&
+           room_runtime.actor_state[slot].id==4u &&
+           (room_runtime.enemy_state[slot].status_flags&0x01000000u))
+            recvx_game_sound_retire_dog_step(&game_sound_context,slot,room_resource_generation);
+    }
+    return 1;
 }
 
 #include "event_init.inc"
@@ -13193,6 +13300,14 @@ int recvx_monitor_control_event(void)
     const int before_choice=message_runtime.selection;
     const unsigned pickup_edge=inventory_pointer_choice(&inventory_work);
     const unsigned dialog_edge=dialog_pointer_edge();
+    /* FF02 pages advance in Event before ItemCommand. Reserve the left click
+     * for this page only. Final dismissal still belongs to SpriteOnOff. */
+    const unsigned item_page_edge=inventory_work.pointer_moved && inventory_work.pointer_click==1 &&
+        recvx_monitor_inventory_ui_active() && !(inventory_work.statusflg&0x40u) &&
+        !(sys->ts_flg&0x200u) && !((sys->pad_on|sys->pad_ps)&0x589fu) &&
+        monitor_item_prompt_active() && !message_runtime.timer &&
+        (sys->state_flags&0xd200u)==0x1200u ? 0x800u : 0u;
+    if(item_page_edge)inventory_work.pointer_click=0;
     if(!pickup_edge && !dialog_edge && before_choice!=message_runtime.selection &&
        monitor_message_navigation_sound(NULL)) {
         monitor_failure="message pointer navigation sound rejected";
@@ -13211,16 +13326,11 @@ int recvx_monitor_control_event(void)
             return monitor_source_sound_task_result(0);
         }
         if (message_runtime.system_table) {
-            RecvxSystemMessageTables tables;
-            if (recvx_message_system_tables(message_data, message_size, &tables)) {
-                monitor_failure = "bhControlMessage system resource malformed";
-                return monitor_source_sound_task_result(0);
-            }
-            message_view.data = tables.messages;
-            message_view.size = tables.messages_size;
+            message_view.data = item_tables.messages;
+            message_view.size = item_tables.messages_size;
         }
         message_pad.on=sys->pad_on;message_pad.press=sys->pad_ps;message_pad.old=sys->pad_old;
-        message_pad.press|=pickup_edge|dialog_edge;
+        message_pad.press|=pickup_edge|dialog_edge|item_page_edge;
         const int modal_before=message_pad.valid;
         /* ItemModelCheck requests system message 8 for both blade variants.
          * Capture the selected slot before control can retire the page. */
@@ -13230,7 +13340,7 @@ int recvx_monitor_control_event(void)
             &sys->cb_flg,sys->gm_flg,sys->tk_flg,sys->ts_flg,mode,1024,&message_draws,
             &item_tables,player_interaction_item_id,monitor_message_navigation_sound,NULL,
             &sys->sp_flg,&message_pad,error,sizeof(error));
-        message_pad.press&=~(pickup_edge|dialog_edge);
+        message_pad.press&=~(pickup_edge|dialog_edge|item_page_edge);
         inventory_work.pointer_pickup=pickup_edge;
         if(axe_description || (message_draws.resolved_item_valid && message_draws.resolved_item_id==8u &&
            axe_pickup && (sys->cb_flg&0x10u)))message_draws.axe_variant=1;
@@ -14309,7 +14419,11 @@ int recvx_monitor_game_tick(void)
             input.weapon_inventory[ammo_slot] & 0xffffu : 0u;
         const int crossbow=(weapon==10u || weapon==19u) && !(player_passes&PLAYER_PASS_SCRIPT);
         input.crossbow_triple=crossbow && crossbow_triple;
-        const int previous_run_latched=run_latched;
+        const PlayerRunModes previous_run_modes=run_modes;
+        if(!(player_passes&PLAYER_PASS_SCRIPT) && !local_controls_blocked && !quick_generation &&
+           sys->p1per && (input.pad_on&0x110u)==0x110u && weapon>=2u &&
+           weapon==recvx_monitor_aim_weapon())
+            input.held_fire_weapon=weapon;
         const int scope_frame=!(player_passes&PLAYER_PASS_SCRIPT) && (input.weapon_flags&0x20u) &&
             player_actor.mode[0]==1u && !(sys->ss_flg&0x400000u);
         const int scope_input=scope_frame && !local_controls_blocked && player_gameplay_input_active();
@@ -14319,7 +14433,11 @@ int recvx_monitor_game_tick(void)
             weapon_input.scope && (input.pad_on&0x10u) && !(input.game_flags&0x1000000u) &&
             recvx_monitor_aim_weapon()==13u;
         if(was_scope && shoulder_enabled && scope_input)scope_look(&input);
-        if(!shoulder_enabled && !(player_passes&PLAYER_PASS_SCRIPT))player_run_input(&input);
+        ClassicDirection staged_direction={0};
+        if(!shoulder_enabled && !(player_passes&PLAYER_PASS_SCRIPT)) {
+            staged_direction=classic_move(&input);
+            player_run_input(&input,staged_direction.generation ? &run_modes.classic_3d : &run_modes.primary);
+        }
         unsigned staged_reload=0;
         ShoulderView staged_shoulder=shoulder_view;
         if (shoulder_enabled && !(player_passes&PLAYER_PASS_SCRIPT) && shoulder_prepare(&staged_shoulder,&input,&staged_reload,player_error,sizeof(player_error))) {
@@ -14339,12 +14457,24 @@ int recvx_monitor_game_tick(void)
         const unsigned merc_action = merc_title_session && !(player_passes & PLAYER_PASS_SCRIPT) &&
             (input.pad_press & 0x200u) && !(input.pad_on & 0x10u) ? merc_title_examine() : 0u;
         if (merc_action) input.pad_press &= ~0x200u;
+        /* Share this accepted forward sample with type 7 only. WallEx
+         * counts ordinary movable faces instead, so let act_run hand those
+         * to act_wlk without changing either run preference or the real Pad. */
+        const int push_forward=!(player_passes&PLAYER_PASS_SCRIPT) && !local_controls_blocked &&
+            sys->p1per && player_gameplay_input_active() && !options_active && !retry_loading &&
+            !title_return_owner.active && !(sys->ss_flg&0x400000u) && player_actor.mode[0]==1u &&
+            !player_actor.mode[1] && !input.shoulder.aim && (input.pad_on&0x11u)==1u &&
+            (!shoulder_enabled || input.shoulder.steer);
+        if(push_forward && player_push_count>0 && player_actor.mode[2]>=3u && player_actor.mode[2]<=6u) {
+            input.push_walk=1;
+            input.pad_on&=~0x400u;
+        }
         const int player_result = recvx_player_basic_frame(player_host, &player_actor,
             &staged_action_work, &room_runtime.player_state, &player_collision_probe,
             &player_push_count, &staged_player_state, &input, player_error, sizeof(player_error));
         if (player_result == RECVX_PLAYER_WAITING) {
             /* Retry consumes the same edge, before the next accepted action. */
-            run_latched=previous_run_latched;
+            run_modes=previous_run_modes;
             if(game_sound_context.source_sound_prefix) {
                 monitor_failure="player.sound task cannot wait after source sound publication";
                 return monitor_source_sound_task_result(0);
@@ -14423,6 +14553,7 @@ int recvx_monitor_game_tick(void)
             fire_mode_notice=60u;
         } else if(!crossbow && weapon!=5u)fire_mode_notice=0;
         else if(fire_mode_notice)--fire_mode_notice;
+        classic_direction=staged_direction;
         if (shoulder_enabled) shoulder_commit(&staged_shoulder);
         if (ammo_before && weapon == staged_action_work.weapon_number &&
             ammo_slot == input.weapon_inventory[0] && recvx_inventory_weapon_matches(input.weapon_inventory, weapon)) {
@@ -14498,6 +14629,7 @@ int recvx_monitor_game_tick(void)
                 room_runtime.player_state.position[0],room_runtime.player_state.position[1],room_runtime.player_state.position[2]);
         player_control_executed = 1;
         player_passes |= PLAYER_PASS_BASIC;
+        if(!shoulder_enabled && push_forward)player_passes |= PLAYER_PASS_PUSH_FORWARD;
         if (!(before_callback & 0x10u) && (sys->cb_flg & 0x10u)) {
             axe_pickup=player_interaction_item_id==RECVX_AXE_TYPE;
             if(axe_pickup)player_interaction_item_id=8u;
@@ -14561,7 +14693,8 @@ int recvx_monitor_game_tick(void)
         }
         recvx_system_frame_log("Monitor player basic frame: pad_on=0x%08x pad_old=0x%08x "
                 "pad_dx=%d pad_ax=%d mode2=%u mode3=%u flags=0x%08x stflg=0x%08x motion=%u frame=%d hokan_count=%u hokan_rate=%d position=%.4f,%.4f,%.4f "
-                "delta=%.4f,%.4f,%.4f angle_y=%d floor=%d push=%d\n",
+                "delta=%.4f,%.4f,%.4f angle_y=%d floor=%d push=%d "
+                "local_pad=0x%08x classic_3d=%u push_walk=%d\n",
                 sys->pad_on, sys->pad_old, sys->pad_dx, sys->pad_ax,
                 (unsigned)player_actor.mode[2], (unsigned)player_actor.mode[3],
                 player_action_work.flags, player_stflg,
@@ -14573,7 +14706,8 @@ int recvx_monitor_game_tick(void)
                 room_runtime.player_state.position[1] - before_position[1],
                 room_runtime.player_state.position[2] - before_position[2],
                 room_runtime.player_state.angles[1],
-                player_actor.floor, player_push_count);
+                player_actor.floor, player_push_count, input.pad_on,
+                (unsigned)(staged_direction.generation!=0), input.push_walk);
         if (player_actor.mode[2] == 3u || player_actor.mode[2] == 6u) {
             const int frame = before_frame / 65536;
             const int run = player_actor.mode[2] == 6u;
@@ -14910,6 +15044,15 @@ int recvx_monitor_game_tick(void)
                  * handlers reject at dispatch, never silently skip to tail. */
                 RecvxActorGraphFrameInput input;
                 result=monitor_actor_graph_input(&input)?RECVX_ROOM_OK:RECVX_ROOM_REQUIRED;
+                if(!result && type==7u && (player_passes&PLAYER_PASS_PUSH_FORWARD) && input.game_mode<3u &&
+                   player_actor.mode[0]==1u && !player_actor.mode[1]) {
+                    /* Classic 3D uses the spare axes. SYS deliberately kept
+                     * the physical Pad, including on item-box resumption. */
+                    input.run_push=1;
+                    if(classic_direction.generation && classic_direction.generation==room_resource_generation &&
+                       classic_direction.forward)
+                        input.pad_on|=1u;
+                }
                 if(!result)result=recvx_room_actor_graph_live_object_index(&room_runtime,&input,index,
                     (unsigned)sleep_count,0,error,sizeof(error));
             }
@@ -15054,6 +15197,7 @@ int recvx_monitor_game_tick(void)
         return monitor_source_sound_task_result(0);
     }
     if(!(player_passes&PLAYER_PASS_BASIC)) {
+        classic_direction.generation=0;
         pending_reload_weapon=0;
         rifle_toggle_pending=0;
     }

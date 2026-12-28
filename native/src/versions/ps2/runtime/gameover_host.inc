@@ -31,17 +31,24 @@ static void gvo_timer_clear(void)
     /* Source display timer fields are distinct from Event_T_timer. */
     sys->evt_tmd=0;sys->evt_tim=0;
 }
-/* Original bhClearEffect zeroes the 512 effect works.  The native owner is
- * the bound instance pool; slot/image bindings stay installed. */
-static void gvo_clear_effects(void)
+/* The explosion scene uses the current room. Clear real actor work before
+ * reusing its slots, but keep the live effect request and texture owners. */
+static int gvo_clear_effects(void)
 {
-    effect_instances.bg_opaque_count=0;effect_instances.bg_opaque_generation=0;
-    memset(effect_instances.bg_opaque_slots,0,sizeof(effect_instances.bg_opaque_slots));
-    effect_instances.trs2d_count=0;effect_instances.trs2d_generation=0;
-    memset(effect_instances.trs2d_slots,0,sizeof(effect_instances.trs2d_slots));
-    effect_instances.trs3d_count=0;effect_instances.trs3d_generation=0;
-    memset(effect_instances.trs3d_slots,0,sizeof(effect_instances.trs3d_slots));
-    memset(effect_instances.instances,0,sizeof(effect_instances.instances));
+    RecvxActorGraphRoomOwner *owner=room_runtime.actor_graph_owner;
+    if(!owner || owner!=room_actor_graph_active || owner->room_generation!=room_resource_generation ||
+       recvx_room_actor_graph_event_effect_pool(&room_runtime,&effect_instances) ||
+       recvx_actor_source_effect_pool_sync(&owner->source) ||
+       recvx_actor_source_effect_pool_clear(&owner->source)) {
+        fprintf(stderr,"Native boundary failure: boundary=gameover.effect-clear caller=bhClearEffect "
+            "room=%d/%d/%d generation=%llu frame=%d task=%d script_pc=0x%x\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room_resource_generation,
+            sys->eor_ct,event_runtime.task,event_runtime.pc);
+        gvo_failed=1;
+        return 0;
+    }
+    monitor_clear_native_effect_work();
+    return 1;
 }
 /* Explosion death case10: original CallPlayerActionSe routes through the live
  * game sound context (no actor source session exists in this task). */
@@ -71,10 +78,17 @@ static void gvo_player_death_matrix(void)
 static void gvo_player_motion_step(void)
 {
     char error[192]={0};
-    if (!player_host || recvx_player_body_step(player_host,&player_actor,
-        player_actor.motion_add,room_runtime.player_state.matrix,error,sizeof(error))) {
-        fprintf(stderr,"Monitor boundary=gameover.explosion-motion reason=%s\n",error);gvo_failed=1;
+    RecvxRoomActorState staged=player_actor;
+    /* bhSetMotion is called with mode 0 even if the interrupted action used a blend. */
+    staged.motion_mode=0;
+    if (!player_host || recvx_player_body_step(player_host,&staged,
+        staged.motion_add,room_runtime.player_state.matrix,error,sizeof(error))) {
+        fprintf(stderr,"Native boundary failure: boundary=gameover.explosion-motion reason=%s\n",error);
+        gvo_failed=1;
+        return;
     }
+    staged.motion_mode=player_actor.motion_mode;
+    player_actor=staged;
 }
 static void gvo_dead_voice(int player)
 {
