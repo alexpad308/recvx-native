@@ -2,17 +2,19 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · **Čeština** · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.9 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.19 · Windows x64
 
 Vraťte se na ostrov Rockfort ve verzi pro Windows. Prozkoumejte ho s klasickými pevnými kamerami nebo přepněte na pohled přes rameno a miřte podle sebe.
 
-[Stáhnout pro Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [Volitelné balíčky](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Herní příručka ↗](https://alexpad308.github.io/recvx-native/?lang=cs#features)
+[Stáhnout pro Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Volitelné balíčky](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Herní příručka ↗](https://recvx.com/?lang=cs#features)
 
 > 187 MB · Vyžaduje obraz ISO vlastního disku americké verze pro PS2 (`SLUS-20184`)
 
+**[Poznámky k vydání · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　Opravili jsme chyby při vypršení odpočtu plynu nebo autodestrukce, zobrazení anglické nabídky bezpečnostního monitoru a přebytečný text na prázdných stránkách inventáře. Každé zbrani stejného typu lze přiřadit vlastní zkratku. Textový balíček v1.0.18 zůstává kompatibilní.
+
 ## Od americké verze pro PS2 k nativní verzi pro Windows
 
-Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.9. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.
+Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.19. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.
 
 ## Obraz a zvuk
 
@@ -36,7 +38,7 @@ Balíček `movies` nabízí videa v 1080p při zhruba 59,94 snímku za sekundu s
 
 ### Klasické a moderní ovládání
 
-V příběhu přepnete pohled klávesou `F10`. Při klasickém ovládání jde postava vpřed ve směru, kterým se dívá, i při změně záběru. V moderním režimu se pohybujte pomocí `WASD` nebo levé páčky. Kameru otáčejte myší nebo pravou páčkou. Držte pravé tlačítko myši pro míření a levým střílejte. Na ovladači použijte `LT/RT` nebo `L2/R2`. Při míření můžete změnit rameno, abyste viděli za roh. Puškohled `MR-7` umožňuje přiblížení.
+V příběhu přepnete pohled klávesou `F10`. V klasickém režimu se levou páčkou a klávesami 8, 5, 4 a 6 na numerické klávesnici pohybujete podle obrazu. Směrový kříž a WASD zachovávají původní ovládání podle natočení postavy. V moderním režimu se pohybujte pomocí `WASD` nebo levé páčky. Kameru otáčejte myší nebo pravou páčkou. Držte pravé tlačítko myši pro míření a levým střílejte. Na ovladači použijte `LT/RT` nebo `L2/R2`. Při míření můžete změnit rameno, abyste viděli za roh. Puškohled `MR-7` umožňuje přiblížení.
 
 ### Rychlá volba zbraní a průzkum
 
@@ -94,7 +96,7 @@ Při spuštění nové hry zvolte těžkou obtížnost. Oproti normální mají 
 
 ### Bojový režim a Žoldáci
 
-V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Režim Žoldáci je ve vývoji. Ve v1.0.9 po jeho výběru pouze zazní zvuk a režim se nespustí.
+V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.19 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí.
 
 ### Náhodné zásahy do hlavy
 
@@ -140,19 +142,19 @@ Disk 1 přidává původní účes a portréty Steva i Weskerovy fotografie z bo
 
 Doporučujeme Windows 10 nebo 11 x64, Direct3D 11 s úrovní funkcí 11_0 a Visual C++ v14 x64. Vyhraďte si 20 GB volného místa a další dočasný prostor pro převod.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Uložte soubor EXE a oba níže uvedené ověřovací soubory do stejné složky. Spusťte `Verify-SHA256.cmd` a zkontrolujte, zda se zobrazí „SHA-256 OK“.
 2. Spusťte instalátor. Vyberte složku s právem zápisu a obraz ISO, který jste v souladu se zákonem vytvořili z vlastního disku americké verze pro PS2. Ostatní disky jsou volitelné.
 3. Vyberte si balíčky. Otevřete spouštěč pomocí zástupce na ploše nebo souboru `NativeLauncher.exe`, nastavte jazyk a rozlišení a spusťte hru.
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Stáhněte obě části a ověřovací soubory. Po ověření rozbalte první část pomocí programu 7-Zip.
+[Starší verze · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Stáhněte obě části a ověřovací soubory. Po ověření rozbalte první část pomocí programu 7-Zip.
 
 ## Volitelné balíčky
 
 [Otevřít Disk Google](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Zaškrtněte požadované funkce a stáhněte uvedené archivy ZIP z Disku Google. Zachovejte původní názvy a soubory nerozbalujte. Balíčky můžete přidat i později ve spouštěči.
 
-- **Překlady a titulky**  `recvx-text-v1.0.9.zip`
+- **Překlady a titulky**  `recvx-text-v1.0.18.zip`
 - **Širokoúhlý obraz 16:9 a nabídky v HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Filmové scény v HD**  `recvx-movies-v1.0.0.zip`
 - **Japonské namluvení názvu hry**  `recvx-audio-v1.0.0.zip`

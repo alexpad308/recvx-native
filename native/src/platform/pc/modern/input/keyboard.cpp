@@ -306,7 +306,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
     bool audio_seen=false;
     bool sections[20] = {}, shoulder_seen[18] = {}, seen[18] = {}, display_seen[8] = {}, language_seen = false,
          subtitles_seen = false;
-    bool host_seen[host_count] = {}, option_seen[21] = {}, shadow_lighting_seen = false;
+    bool host_seen[host_count] = {}, option_seen[26] = {}, shadow_lighting_seen = false;
     bool graphics_seen[10] = {}, character_shadows_seen = false, reduced_fog_seen = false;
     bool lighting_seen=false, quality_lights_seen=false;
     std::set<std::string> post_seen, texture_seen, font_seen, controller_seen, overlay_seen, state_seen;
@@ -648,7 +648,12 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 section == 5 && name == "quick_weapons" ? 17u :
                 section == 5 && name == "speedrun_timer" ? 18u :
                 section == 5 && name == "dc_steve" ? 19u :
-                section == 5 && name == "dc_wesker" ? 20u : 21u;
+                section == 5 && name == "dc_wesker" ? 20u :
+                section == 5 && name == "classic_default_run" ? 21u :
+                section == 5 && name == "modern_default_run" ? 22u :
+                section == 5 && name == "infinite_healing" ? 23u :
+                section == 5 && name == "classic_3d_default_run" ? 24u :
+                section == 5 && name == "classic_3d_run_toggle" ? 25u : 26u;
             if(option==6) {
                 if(option_seen[option])return false;
                 if(value=="off" || value=="false")parsed.lock_hp=RECVX_HP_OFF;
@@ -677,13 +682,15 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 option_seen[option] = true;
                 continue;
             }
-            if (option == 21 || option_seen[option] || (value != "true" && value != "false")) return false;
+            if (option == 26 || option_seen[option] || (value != "true" && value != "false")) return false;
             bool *options[] = {&parsed.head_gore, nullptr,
                 &parsed.fps_overlay, &parsed.handgun_random_headshot, &parsed.hunter_decapitation,
                 &parsed.invincible, nullptr, &parsed.infinite_ammo, &parsed.shoulder_view,
                 &parsed.classic_run_toggle,&parsed.modern_run_toggle,&parsed.modern_saves,nullptr,&parsed.adaptive_triggers,
                 &parsed.terminal_keyboard,&parsed.auto_skip_cutscenes,&parsed.skip_intro,
-                &parsed.quick_weapons,&parsed.speedrun_timer,&parsed.dc_steve,&parsed.dc_wesker};
+                &parsed.quick_weapons,&parsed.speedrun_timer,&parsed.dc_steve,&parsed.dc_wesker,
+                &parsed.classic_default_run,&parsed.modern_default_run,&parsed.infinite_healing,
+                &parsed.classic_3d_default_run,&parsed.classic_3d_run_toggle};
             static_assert(sizeof(options)/sizeof(*options)==sizeof(option_seen)/sizeof(*option_seen));
             *options[option] = value == "true";
             option_seen[option] = true;
@@ -954,6 +961,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
     };
     const A look[]={A::LookUp,A::LookRight,A::LookDown,A::LookLeft};
     const A direction[]={A::Forward,A::Right,A::Back,A::Left};
+    const A free_move[]={A::MoveUp,A::MoveRight,A::MoveDown,A::MoveLeft};
     const A menu[]={A::MenuUp,A::MenuRight,A::MenuDown,A::MenuLeft};
     for(unsigned j=0;j<4;++j) {
         const unsigned slot=j+12;
@@ -966,8 +974,9 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
             const unsigned axis=half_axis(1u-j%2u,j==0 || j==3);
             for(A action:{direction[j],menu[j]}) {
                 auto &row=parsed.controls[p+2][unsigned(action)];
-                row={recvx_pad_code(parsed.controller.bindings[slot]),axis,0};
+                row={recvx_pad_code(parsed.controller.bindings[slot]),p || action==menu[j]?axis:0u,0};
             }
+            if(!p)parsed.controls[2][unsigned(free_move[j])]={axis,0,0};
             if(!p && !(j%2u))parsed.controls[2][unsigned(j?A::AimDown:A::AimUp)][1]=axis;
             if(p)parsed.controls[3][unsigned(look[j])][0]=half_axis(3u-j%2u,j==0 || j==3);
         }
@@ -1040,7 +1049,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
             parsed.custom_controls[p][n]=false;
         } else if(!value.empty()) {
             parsed.custom_controls[p][n]=true;
-            if(!recvx_control_parse(parsed,p>=2,value,slots)) {
+            if(!recvx_control_parse_row(parsed,p,n,value,slots)) {
                 error="Invalid bindings or reserved host key for "+recvx_control_key(p,n);
                 return false;
             }
@@ -1050,6 +1059,34 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 (p>=2 && recvx_control_button(slots[j])==recvx_control_button(slots[k])))slots[j]=0;
         }
         if(value.empty() && slots!=defaults)parsed.custom_controls[p][n]=true;
+    }
+    // Preserve existing bindings when an older layout inherits the keypad.
+    // Mark a displaced default so the editor can explicitly restore it.
+    for(A action:free_move) {
+        const unsigned n=unsigned(action);
+        auto &slots=parsed.controls[0][n];
+        if(parsed.custom_controls[0][n] || !slots[0])continue;
+        for(unsigned j=0;j<recvx_control_count;++j) {
+            const auto &saved=parsed.controls[0][j];
+            if(parsed.custom_controls[0][j] && std::find(saved.begin(),saved.end(),slots[0])!=saved.end()) {
+                slots={};
+                parsed.custom_controls[0][n]=true;
+                break;
+            }
+        }
+    }
+    // A saved tank direction has priority over the inherited stick default.
+    for (A action : free_move) {
+        if (parsed.custom_controls[2][unsigned(action)])continue;
+        auto &slots=parsed.controls[2][unsigned(action)];
+        for (A tank : direction) {
+            const auto &saved=parsed.controls[2][unsigned(tank)];
+            if (std::find(saved.begin(),saved.end(),slots[0])!=saved.end()) {
+                slots={};
+                parsed.custom_controls[2][unsigned(action)]=true;
+                break;
+            }
+        }
     }
     if(!recvx_pad_region(parsed,parsed.pad_region)) {
         error="Custom pad rows leave no separate button for Confirm, Back or Change map";

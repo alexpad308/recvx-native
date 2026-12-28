@@ -57,14 +57,7 @@
             name+=L" · ";
             name+=mix[id-24u];
         }
-        unsigned ammo=0;
-        if(id==6u) {
-            switch((word>>16)&0x7000u) {
-            case 0x1000:ammo=16;break;
-            case 0x2000:ammo=17;break;
-            case 0x4000:ammo=37;break;
-            }
-        } else if(id==7u && (word&0x20000000u))ammo=36;
+        const unsigned ammo=QuickWeapons::special_ammo(word);
         if(ammo) {
             auto suffix=recvx_game_item_label(ammo);
             if(suffix.empty())suffix=L"#"+std::to_wstring(ammo);
@@ -367,6 +360,7 @@
     std::wstring bag_quantity(unsigned word) const {
         const unsigned id=bag_id(word);
         if(!id || id==8u || id==55u)return {};
+        if(state_.keyboard.infinite_healing && recvx_inventory_recovery_item(id))return QuickWeapons::infinite_label();
         if((word&0x08000000u) || (state_.keyboard.infinite_ammo && (bag_type(word)&1u)))return QuickWeapons::infinite_label();
         if(!(bag_type(word)&0x1800u))return {};
         RecvxInventoryQuantity value{};

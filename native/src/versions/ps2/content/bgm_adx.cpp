@@ -40,9 +40,10 @@ struct Runtime
 
 Runtime runtime;
 bool music_cover = false;
+bool gallery_muted = false;
 float music_gain(int volume)
 {
-    return music_cover ? 0.0f : volume_gain(volume);
+    return music_cover || gallery_muted ? 0.0f : volume_gain(volume);
 }
 
 void prepare_bgm_fade_in(RecvxAdxSourceState *source, int rate, int volume)
@@ -150,27 +151,39 @@ float volume_gain(int volume)
 }
 } // namespace recvx
 
-extern "C" int recvx_bgm_runtime_cover(int covered)
+extern "C" int recvx_bgm_runtime_covered(void) { return recvx::music_cover ? 1 : 0; }
+
+// Hosts own independent requests. Only the combined transition touches the
+// current BGM voice. Release a request even if a lost device cannot restore
+// gain, so the next room's voice does not inherit stale suppression.
+static int change_bgm_mute(bool &request, bool next, bool other)
 {
-    const bool next = covered != 0;
-    if (recvx::music_cover == next) return 0;
+    if (request == next) return 0;
     auto &state = recvx::runtime;
-    recvx::music_cover = next;
-    if (state.voice) {
+    if (!other && state.voice) {
         std::string error;
         const float v = state.source[0].Volume;
         if (!std::isfinite(v) || v <= -128.0f || v >= 1.0f ||
-            !state.voice->set_volume(recvx::music_gain(static_cast<int>(v)),error)) {
-            if (next) recvx::music_cover = false;
+            !state.voice->set_volume(next ? 0.0f : recvx::volume_gain(static_cast<int>(v)),error)) {
+            request = false;
             return -1;
         }
     }
+    request = next;
     return 0;
+}
+extern "C" int recvx_bgm_runtime_cover(int covered)
+{
+    return change_bgm_mute(recvx::music_cover,covered != 0,recvx::gallery_muted);
+}
+extern "C" int recvx_bgm_runtime_gallery_mute(int muted)
+{
+    return change_bgm_mute(recvx::gallery_muted,muted != 0,recvx::music_cover);
 }
 
 bool recvx::bgm2_subtitle_clock(uint32_t entry, BgmSubtitleClock &clock)
 {
-    if (!runtime.bgm2 || runtime.entry!=entry || music_cover || !runtime.play_flag ||
+    if (!runtime.bgm2 || runtime.entry!=entry || music_cover || gallery_muted || !runtime.play_flag ||
         !runtime.voice || recvx_adx_runtime_sleeping() || !runtime.voice->healthy()) return false;
     clock = {runtime.entry,runtime.rate,runtime.total_frames,runtime.voice->played_samples()};
     return clock.played < clock.samples;

@@ -50,7 +50,7 @@ let choice = requested === 'auto' ? null : matchLocale(requested) || savedLocale
 let language, text;
 let verified = '';
 const packs = [['text'], ['ui', 'textures'], ['movies'], ['audio'], ['dc-hd']];
-const sizes = {text: 5004025, ui: 320519843, textures: 33327221, movies: 4724944989, audio: 191883, 'dc-hd': 4250713};
+const sizes = {text: 5003978, ui: 320519843, textures: 33327221, movies: 4724944989, audio: 191883, 'dc-hd': 4250713};
 const checked = new Set();
 
 function size(bytes) {
@@ -68,7 +68,7 @@ function el(tag, value = '') {
 function pick() {
   const files = [...checked].flatMap(i => packs[i]);
   $('total').textContent = size(files.reduce((s, k) => s + sizes[k], 0));
-  const names = files.map(n => 'recvx-' + n + '-v1.0.' + (n === 'text' ? 9 : 0) + '.zip');
+  const names = files.map(n => 'recvx-' + n + '-v1.0.' + (n === 'text' ? 18 : 0) + '.zip');
   $('selected').replaceChildren();
   if (names.length) {
     const list = el('div', names.join('\n'));
@@ -221,7 +221,7 @@ $('input').onchange = async e => {
   $('status').textContent = text.checking;
   try {
     let matches = false;
-    if (file.size === 186943586) {
+    if (file.size === 187007317) {
       const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
       matches = hex === document.querySelector('#install code').textContent;
@@ -281,7 +281,7 @@ function metric(name, channel) {
     }
     if (name) {
       payload.name = name;
-      payload.data = {version:'1.0.9', locale:language};
+      payload.data = {version:channel === 'Gitee' || name === 'download_gitee_002' ? '1.0.9' : '1.0.19', locale:language};
       if (channel) payload.data.channel = channel;
     }
     fetch('https://gateway.umami.is/api/send', {
@@ -312,7 +312,9 @@ function followEvent(e) {
   const a = e.target.closest('a');
   if (!a) return;
   const eventName = a.dataset.event;
-  if (eventName === 'download_installer' || eventName === 'download_gitee') {
+  if (eventName === 'download_drive') {
+    metric('download_installer', 'Google Drive');
+  } else if (eventName === 'download_installer' || eventName === 'download_gitee') {
     metric('download_installer', eventName === 'download_gitee' ? 'Gitee' : 'GitHub');
   } else if (eventName) metric(eventName);
   else if (a.id === 'guide' || a.id === 'read-guide') metric('open_player_guide');
@@ -331,7 +333,7 @@ function drawStats() {
   $('stars').textContent = starTotal === undefined ? '' : '★ ' + starTotal.toLocaleString(language);
 }
 async function loadStat(kind) {
-  const key = 'recvx.109.' + kind;
+  const key = 'recvx.119.' + kind;
   let cached;
   try { cached = JSON.parse(localStorage.getItem(key)); } catch { /* Missing cache. */ }
   const show = n => {
@@ -345,12 +347,12 @@ async function loadStat(kind) {
   }
   const abort = new AbortController(), timeout = setTimeout(()=>abort.abort(),6000);
   try {
-    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.9' : '';
+    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.19' : '';
     const response = await fetch('https://api.github.com/repos/alexpad308/recvx-native' + suffix,
       {signal:abort.signal, credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) return;
     const data = await response.json();
-    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-109-setup.exe' && x.size === 186943586);
+    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-119-setup.exe' && x.size === 187007317);
     const n = suffix ? asset?.download_count : data.stargazers_count;
     if (!Number.isSafeInteger(n) || n < 0) return;
     show(n);
@@ -671,7 +673,7 @@ function renderExtra() {
   $('search').setAttribute('aria-label',copy.search);
   $('menu').setAttribute('aria-label',copy.menu);
   $('empty').textContent=copy.empty;
-  $('release').querySelector('time').textContent=new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date('2026-12-27'));
+  $('release').querySelector('time').textContent=new Intl.DateTimeFormat(language,{dateStyle:'long',timeZone:'UTC'}).format(new Date($('release').querySelector('time').dateTime));
   const guide=typeof playerGuides==='undefined'?null:playerGuides[language];
   if(guide) {
     const speed=$('field-guide').querySelectorAll('details')[4];

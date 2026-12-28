@@ -71,6 +71,8 @@ typedef struct RecvxActorUfoBorrow {
 enum { RECVX_ACTOR_UFO_SP, RECVX_ACTOR_UFO_GM,
        RECVX_ACTOR_UFO_ST, RECVX_ACTOR_UFO_CB, RECVX_ACTOR_UFO_PT };
 
+enum { RECVX_ZOMBIE_NORMAL, RECVX_ZOMBIE_STRONG, RECVX_ZOMBIE_AGILE };
+
 /* Original ID1 scalar offsets remain unchanged. Native children never share
  * the 4-byte PS2 slots. Child-controller work has a different layout. */
 typedef struct RecvxZombieSourceExpansion {
@@ -86,6 +88,7 @@ typedef struct RecvxZombieSourceExpansion {
     /* Allocation-local combat facts, outside the original EXP0 image. */
     uint8_t impact_weapon, impact_volley, damage_weapon, damage_volley;
     uint8_t lethal_weapon, lethal_volley;
+    uint8_t hard_role; /* Fixed by the authored room record, never by spawn order. */
     uint64_t death_order;
 } RecvxZombieSourceExpansion;
 
@@ -527,6 +530,8 @@ typedef struct RecvxActorSourceState {
     uint64_t enemy_deaths; /* Source confirmation sequence shared by ID1 and ID4. */
     RecvxZombieSourceExpansion zombie[128];
     RecvxActorChildExpansion child_work[128];
+    /* Only the source grab that reached 1 HP can protect its later ticks. */
+    RecvxActorSourceRef hard_grab_survivor;
     RecvxSteveFinish steve_finish;
     unsigned steve_stop_bgm;
     RecvxSpiderWork spider[128];
@@ -672,7 +677,9 @@ int recvx_actor_source_clear_casings(RecvxActorSourceState *state);
 int recvx_actor_source_clear_event_effects(RecvxActorSourceState *state,
     struct RecvxEffectInstancePool *pool, RecvxActorExternalEffectClear clear, void *context);
 void recvx_actor_raw_delete_casings(void);
-/* Room retirement: clears owned source work, queues and native reservations. */
+/* Clear source work and reservations while keeping the live room bound. */
+int recvx_actor_source_effect_pool_clear(RecvxActorSourceState *state);
+/* Room retirement also detaches the pool. */
 int recvx_actor_source_effect_pool_release(RecvxActorSourceState *state);
 int recvx_actor_effect_claim(O_WRK *work);
 #define ene (recvx_actor_source_active->actors)
@@ -1244,7 +1251,11 @@ int recvx_raw_npCollisionCheckSC(NJS_SPHERE *sphere,NJS_CAPSULE *capsule);
 int npCollisionCheckCC(NJS_CAPSULE *first,NJS_CAPSULE *second);
 void recvx_actor_player_gun_validate(GA_WORK *shot);
 void recvx_actor_gun_target_capsule(const BH_PWORK *target);
-void recvx_actor_shoulder_shot(GA_WORK *shot);
+NJS_POINT3 recvx_actor_muzzle_offset(unsigned weapon);
+void recvx_actor_shoulder_shot(GA_WORK *shot,int node);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+void recvx_actor_trace_wall(const NJS_POINT3 *position);
+#endif
 int recvx_actor_player_line_wall(NJS_LINE *line, unsigned int flags, float *distance);
 int recvx_actor_shoulder_wall(RecvxActorSourceState *state, const float from[3],
     const float delta[3], float *fraction);
@@ -1284,7 +1295,7 @@ int bhCheckC2WallN(NJS_CAPSULE *capsule,unsigned flags);
 int bhSearchNearEnemyB(NJS_POINT3 *position,int angle,int range,float length);
 void bhCPM1_act_atk(void);
 void recvx_raw_player_firearm_entry(void);
-int recvx_actor_source_player_firearm(RecvxActorSourceState *state, int manual_reload);
+int recvx_actor_source_player_firearm(RecvxActorSourceState *state, int manual_reload, unsigned held_weapon);
 void recvx_raw_bhCheckKnifeAtari(GA_WORK *shot);
 void recvx_actor_knife_target_capsule(const BH_PWORK *target);
 int recvx_actor_knife_target_damage(const BH_PWORK *target,int joint);
@@ -1365,6 +1376,8 @@ void bhEne01_ExpHeadEffect2(BH_PWORK *actor, int type);
 void recvx_raw_bhEne01_ExpHeadEffect2(BH_PWORK *actor, int type);
 void bhEne01_CutHead(BH_PWORK *actor, int type);
 void recvx_raw_bhEne01_CutHead(BH_PWORK *actor, int type);
+int recvx_actor_zombie_strong(BH_PWORK *actor);
+int recvx_actor_zombie_fast_walk(BH_PWORK *actor);
 int recvx_actor_headshot_test(BH_PWORK *actor);
 int recvx_actor_grenade_leg(BH_PWORK *actor);
 int recvx_actor_handgun_damage(BH_PWORK *actor, int damage);
@@ -1372,8 +1385,10 @@ int recvx_actor_adult_albinoid_handgun_damage(BH_PWORK *actor);
 int recvx_actor_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_clear_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_bullet_critical(BH_PWORK *actor, int damage);
+void recvx_actor_normal_bolt_damage(BH_PWORK *actor, int joint, const O_WRK *bolt);
 void recvx_actor_effect_link_actor(int effect, BH_PWORK *actor);
 void recvx_actor_effect_texture_actor(int effect, BH_PWORK *actor);
+int recvx_actor_smoke_texture(unsigned actor_id, unsigned type);
 void recvx_actor_effect_texture_copy(int effect, O_WRK *parent);
 void bhEne01_NikuhenEffect(BH_PWORK *actor, NJS_POINT3 *position, int count);
 void bhEne01_NeckBloodEffect2(BH_PWORK *actor, int type);
@@ -1558,6 +1573,8 @@ int recvx_actor_source_player_non_action(RecvxActorSourceState *state);
 void recvx_raw_player_death_entry(void);
 int recvx_actor_source_player_death(RecvxActorSourceState *state);
 int recvx_actor_source_player_damage(RecvxActorSourceState *state);
+void recvx_actor_begin_player_grab(void);
+int recvx_actor_contact_hp(int before, int after, BH_PWORK *grab);
 int recvx_actor_player_invincible(void);
 int recvx_actor_infinite_ammo(void);
 int recvx_actor_source_cylinder_effect(RecvxActorSourceState *state, ATR_WORK *wall, float dx, float dz);

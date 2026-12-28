@@ -8,7 +8,7 @@
 
 <div dir="rtl">
 
-**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.9 · Windows x64
+**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.19 · Windows x64
 
 </div>
 
@@ -18,7 +18,7 @@
 
 </div>
 
-[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://alexpad308.github.io/recvx-native/?lang=ar#features)
+[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
 
 <div dir="rtl">
 
@@ -28,13 +28,15 @@
 
 <div dir="rtl">
 
+**[ملاحظات الإصدار · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　عالجنا أخطاء قد تحدث عند انتهاء العد التنازلي للغاز أو التدمير الذاتي، وصححنا عرض خيارات شاشة المراقبة بالإنجليزية وأزلنا النص الزائد من صفحات الجرد الفارغة. يمكنك تخصيص اختصار مستقل لكل نسخة من السلاح نفسه. تظل حزمة النصوص v1.0.18 متوافقة.
+
 ## من نسخة PS2 الأمريكية إلى نسخة Windows الأصلية
 
 </div>
 
 <div dir="rtl">
 
-يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.9، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
+يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.19، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
 
 </div>
 
@@ -106,7 +108,7 @@
 
 <div dir="rtl">
 
-اضغط `F10` للتبديل في طور القصة. في النمط الكلاسيكي تتقدم الشخصية في اتجاه نظرها، لذا يمكنك إبقاء زر التقدم مضغوطًا عند تغيّر الكاميرا. في النمط الحديث تحرّك بمفاتيح `WASD` أو العصا اليسرى وحرّك الكاميرا بالماوس أو العصا اليمنى. اضغط باستمرار على زر الماوس الأيمن للتصويب وأطلق النار بالأيسر، أو استخدم `LT/RT` أو `L2/R2`. بدّل الكتف عند التصويب إذا حجبت الزاوية الرؤية. يمكنك ضبط تكبير منظار `MR-7`.
+اضغط `F10` للتبديل في طور القصة. في النمط الكلاسيكي تتحرك الشخصية وفق اتجاهات الشاشة بالعصا اليسرى أو مفاتيح 8 و5 و4 و6 على لوحة الأرقام. وتظل أزرار الاتجاهات ومفاتيح WASD مرتبطة باتجاه الشخصية. في النمط الحديث تحرّك بمفاتيح `WASD` أو العصا اليسرى وحرّك الكاميرا بالماوس أو العصا اليمنى. اضغط باستمرار على زر الماوس الأيمن للتصويب وأطلق النار بالأيسر، أو استخدم `LT/RT` أو `L2/R2`. بدّل الكتف عند التصويب إذا حجبت الزاوية الرؤية. يمكنك ضبط تكبير منظار `MR-7`.
 
 </div>
 
@@ -244,7 +246,7 @@
 
 <div dir="rtl">
 
-في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. طور المرتزقة قيد التطوير، واختياره في v1.0.9 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
+في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.19 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
 
 </div>
 
@@ -380,7 +382,7 @@
 
 </div>
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 <div dir="rtl">
 
@@ -390,7 +392,7 @@
 
 </div>
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · نزّل الجزأين وملفّي التحقق معًا. بعد التحقق، فك ضغط الجزء الأول باستخدام 7-Zip.
+[إصدار سابق · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · نزّل الجزأين وملفّي التحقق معًا. بعد التحقق، فك ضغط الجزء الأول باستخدام 7-Zip.
 
 <div dir="rtl">
 
@@ -402,7 +404,7 @@
 
 <div dir="rtl">
 
-- **ترجمة النصوص والحوارات**  `recvx-text-v1.0.9.zip`
+- **ترجمة النصوص والحوارات**  `recvx-text-v1.0.18.zip`
 - **شاشة عريضة بنسبة 16:9 وقوائم عالية الدقة**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **مشاهد سينمائية عالية الدقة**  `recvx-movies-v1.0.0.zip`
 - **النطق الياباني لاسم اللعبة في شاشة العنوان**  `recvx-audio-v1.0.0.zip`

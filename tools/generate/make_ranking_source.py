@@ -126,7 +126,16 @@ def main():
                 body=re.sub(r'bhFlagCk\(8, (\w+), 0\)',r'gvo_check_flag(sys->map_flags, \1)',body)
             if name in ('bhDispTimeEx','DispTime'):
                 body=re.sub(r'\btime\b','elapsed',body)
-            if name=='DispRank': body=change(body,'code = color;','code = (int)color;')
+            if name=='DispRank':
+                # Share the Japanese letter order with the records screen. The
+                # active US font page stores the printable ASCII range at zero.
+                mapping=body[body.index('int code;'):body.index('bhDispFontEx(')]
+                if re.findall(r'case (\d+):\s*code = (\d+);\s*break;',mapping)!=[
+                        (str(1<<i),str(33+i)) for i in range(6)]:
+                    raise ValueError('Review PS2 DispRank mapping')
+                body=change(body,mapping,'const int letter = recvx_monitor_rank_letter(rank);\n'
+                    '    if (!letter) { ranking_reject("ranking.grade"); return; }\n'
+                    "    const int code = letter - ' ';\n    ")
             if name=='DispNumber': body=change(body,'{','{\n    if (num < 0 || num > 99) { ranking_reject("ranking.decimal-range"); return; }')
             if name=='ControlRanking':
                 table=src[src.index('RankingMode_proc RankingMode[6]'):src.index('};',src.index('RankingMode_proc RankingMode[6]'))+2]

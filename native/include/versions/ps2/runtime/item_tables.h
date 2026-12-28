@@ -14,6 +14,12 @@ extern const uint16_t recvx_source_idsettbl[16];
 extern const uint16_t recvx_source_getmestbl[16];
 extern const uint16_t recvx_source_inventory_item_types[156];
 extern const uint16_t recvx_source_inventory_item_max[156];
+/* Use_00 curedata rows with healing or antidote effects. Red herb
+ * (22) is a mixing ingredient and has a zero cure mask. */
+static inline int recvx_inventory_recovery_item(unsigned id)
+{
+    return id>=20u && id<30u && id!=22u && (recvx_source_inventory_item_types[id]&0x5fu)==8u;
+}
 /* Source ItemModelCheck directional tables from item.c. */
 extern const int16_t recvx_source_item_check_angles[14][6];
 extern const uint16_t recvx_source_item_check_messages[14];

@@ -2,17 +2,19 @@
 
 **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**生化危机 代号：维罗妮卡 完全版** · v1.0.9 · Windows x64
+**生化危机 代号：维罗妮卡 完全版** · v1.0.19 · Windows x64
 
 重返洛克福特岛。在 Windows 上用经典固定镜头探索，或切换到越肩视角，亲自控制瞄准方向。
 
-[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://alexpad308.github.io/recvx-native/?lang=zh-CN#features)
+[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
 
 > 187 MB · 需自备美版 PS2 ISO（`SLUS-20184`）
 
+**[版本说明 · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　修复毒气和自爆倒计时结束时可能出现的报错、英文监视器选项的显示问题和空白道具页上的多余文字。快捷装备可以分别登记同款武器。已有的 v1.0.18 文字包可继续使用。
+
 ## 从美版 PS2 到 Windows 原生版
 
-从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.9 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
+从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.19 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
 
 ## 画面与声音
 
@@ -36,7 +38,7 @@
 
 ### 经典与现代
 
-剧情模式按 `F10` 切换。经典模式下前进方向取决于角色朝向，固定镜头切换时可继续向前走。现代模式用 `WASD` 或左摇杆移动，鼠标或右摇杆转动镜头。按住右键瞄准，左键射击，手柄用 `LT/RT` 或 `L2/R2`。瞄准时按 Shift 换肩避开墙角遮挡，`MR-7` 可开镜变焦。
+剧情模式按 `F10` 切换。经典模式下，左摇杆和数字小键盘 8、5、4、6 可按画面方向移动，十字键和 WASD 仍按角色朝向操作。现代模式用 `WASD` 或左摇杆移动，鼠标或右摇杆转动镜头。按住右键瞄准，左键射击，手柄用 `LT/RT` 或 `L2/R2`。瞄准时按 Shift 换肩避开墙角遮挡，`MR-7` 可开镜变焦。
 
 ### 快捷武器与探索
 
@@ -94,7 +96,7 @@
 
 ### 战斗模式与佣兵模式
 
-战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。佣兵模式仍在开发中，v1.0.9 的入口只播放提示音，无法进入。
+战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.19 中选择佣兵模式时只播放提示音，无法进入。
 
 ### 枪械与随机爆头
 
@@ -140,19 +142,19 @@
 
 建议 Windows 10/11 x64、Direct3D 11 功能级别 11_0、Visual C++ v14 x64。预留 20 GB 及临时转换空间。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 下载 EXE 和下方两份校验文件，放在同一目录。运行 `Verify-SHA256.cmd`，确认显示 SHA-256 OK。
 2. 运行安装器，选择可写目录和合法取得的 PS2 美版 ISO。其他镜像可以留空。
 3. 按需选择增强包。通过桌面快捷方式或 `NativeLauncher.exe` 选择语言与分辨率，启动游戏。
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 两个分卷和校验文件请放在同一目录。校验通过后，用 7-Zip 解压第一卷。
+[旧版 · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 两个分卷和校验文件请放在同一目录。校验通过后，用 7-Zip 解压第一卷。
 
 ## 可选增强包
 
 [打开 Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 勾选想要的功能，按清单从 Google Drive 下载对应 ZIP。保留原名，无需解压。也可在启动器中补装。
 
-- **译文与字幕**  `recvx-text-v1.0.9.zip`
+- **译文与字幕**  `recvx-text-v1.0.18.zip`
 - **16:9 宽屏与高清界面**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **高清 CG 影片**  `recvx-movies-v1.0.0.zip`
 - **日版标题语音**  `recvx-audio-v1.0.0.zip`

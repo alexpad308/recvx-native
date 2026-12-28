@@ -2,17 +2,19 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**바이오하자드 코드: 베로니카 X** · v1.0.9 · Windows x64
+**바이오하자드 코드: 베로니카 X** · v1.0.19 · Windows x64
 
 록포트섬으로 돌아오세요. Windows에서 클래식한 고정 시점으로 섬을 탐험하거나 어깨너머 시점으로 전환해 직접 조준해 보세요.
 
-[Windows용 다운로드](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [선택 팩](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [플레이 가이드 ↗](https://alexpad308.github.io/recvx-native/?lang=ko#features)
+[Windows용 다운로드](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [선택 팩](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [플레이 가이드 ↗](https://recvx.com/?lang=ko#features)
 
 > 187 MB · 미국판 PS2 ISO(`SLUS-20184`)를 직접 준비해야 합니다.
 
+**[릴리스 노트 · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　독가스 또는 자폭 카운트다운이 끝날 때 발생할 수 있는 오류와 영어판 감시 모니터 선택지 표시 문제, 빈 소지품 화면에 글자가 남는 현상을 수정했습니다. 같은 종류의 무기도 각각 단축키에 등록할 수 있습니다. v1.0.18 텍스트 팩은 그대로 사용하세요.
+
 ## 북미 PS2판에서 Windows 네이티브 버전으로
 
-고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.9의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.
+고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.19의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.
 
 ## 화면과 사운드
 
@@ -36,7 +38,7 @@
 
 ### 클래식과 모던
 
-스토리 모드에서 `F10`으로 전환합니다. 클래식은 캐릭터가 바라보는 쪽으로 전진하므로 고정 카메라가 바뀌어도 전진 키를 계속 누르면 됩니다. 모던은 `WASD`나 왼쪽 스틱으로 이동하고 마우스나 오른쪽 스틱으로 시점을 돌립니다. 마우스 오른쪽 버튼을 누른 채 왼쪽 버튼으로 사격하세요. 컨트롤러는 `LT/RT` 또는 `L2/R2`를 씁니다. 조준할 때 어깨 방향을 바꿔 벽을 피할 수 있고 `MR-7`은 스코프 배율도 조절됩니다.
+스토리 모드에서 `F10`으로 전환합니다. 클래식 모드에서 왼쪽 스틱과 숫자 키패드의 8, 5, 4, 6으로 화면 기준 이동이 가능합니다. 방향키와 WASD는 기존처럼 캐릭터가 바라보는 방향을 기준으로 합니다. 모던은 `WASD`나 왼쪽 스틱으로 이동하고 마우스나 오른쪽 스틱으로 시점을 돌립니다. 마우스 오른쪽 버튼을 누른 채 왼쪽 버튼으로 사격하세요. 컨트롤러는 `LT/RT` 또는 `L2/R2`를 씁니다. 조준할 때 어깨 방향을 바꿔 벽을 피할 수 있고 `MR-7`은 스코프 배율도 조절됩니다.
 
 ### 무기 슬롯과 탐색
 
@@ -94,7 +96,7 @@
 
 ### 배틀 모드와 머서너리즈
 
-배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. 머서너리즈는 개발 중이며 v1.0.9에서 선택하면 알림음만 울리고 시작되지 않습니다.
+배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.19에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다.
 
 ### 총기와 확률 헤드샷
 
@@ -140,19 +142,19 @@ livesplit-core 기반으로 게임 시간, 실제 경과 시간, 연습 시간�
 
 Windows 10 또는 11 x64, Direct3D 11 기능 수준 11_0을 지원하는 그래픽 카드, Visual C++ v14 x64를 권장합니다. 20 GB의 여유 공간 외에 변환용 임시 공간이 필요합니다.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. EXE 파일과 아래 검증 파일 두 개를 같은 폴더에 저장하세요. `Verify-SHA256.cmd`를 실행하고 ‘SHA-256 OK’가 표시되는지 확인하세요.
 2. 설치 프로그램을 실행하고 쓰기 권한이 있는 폴더를 선택하세요. 법적으로 허용되는 범위에서 직접 소유한 미국판 PS2 디스크로 만든 ISO 파일을 지정하세요. 다른 디스크는 선택 사항입니다.
 3. 원하는 팩을 선택하세요. 바탕 화면 바로 가기나 `NativeLauncher.exe`를 열어 언어와 해상도를 설정하고 게임을 시작하세요.
 
-[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 분할 파일 두 개와 검증 파일을 함께 받으세요. 검증 후 7-Zip으로 첫 번째 파일의 압축을 푸세요.
+[이전 버전 · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 분할 파일 두 개와 검증 파일을 함께 받으세요. 검증 후 7-Zip으로 첫 번째 파일의 압축을 푸세요.
 
 ## 선택 팩
 
 [Google Drive 열기](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 원하는 기능을 선택하고 목록에 표시된 ZIP 파일을 Google Drive에서 다운로드하세요. 파일 이름을 그대로 두고 압축을 풀지 마세요. 나중에 런처에서 추가할 수도 있습니다.
 
-- **번역 및 자막**  `recvx-text-v1.0.9.zip`
+- **번역 및 자막**  `recvx-text-v1.0.18.zip`
 - **16:9 와이드스크린 및 HD 메뉴**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD CG 영상**  `recvx-movies-v1.0.0.zip`
 - **일본판 타이틀 음성**  `recvx-audio-v1.0.0.zip`

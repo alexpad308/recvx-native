@@ -222,7 +222,7 @@ extern "C"
         unsigned item_quantity;
         unsigned list_cursor;
         unsigned command_cursor, command_max;
-        unsigned main_command_active;
+        unsigned main_command_active, item_prompt_active;
         /* Read-only source PARTS/atlas projections; frontend does not derive styles. */
         RecvxInventoryShutterDraw main_backings[4], main_labels[4];
         unsigned combination_active;
@@ -444,6 +444,9 @@ extern "C"
         uint8_t shoulder_health, shoulder_poisoned;
         uint8_t fire_mode_count, fire_mode_bolts;
         uint8_t shoulder_view, shoulder_aim, shoulder_hud, shoulder_unlimited;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+        RecvxShoulderTrace shoulder_trace;
+#endif
         RecvxRoomCameraView camera;
         /* Bounded full uses512x480/1984,2048 and camera D-prime; ordinary
          * stays640x480/2048,2048. camera.source_view is always the original
@@ -585,14 +588,18 @@ extern "C"
     int recvx_monitor_apply_player_appearance(RecvxPlayerAppearance appearance,
         char *error, size_t error_size);
     uint64_t recvx_monitor_player_appearance_revision(void);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    void recvx_monitor_set_aim_debug(int enabled);
+#endif
     void recvx_monitor_set_shoulder_view(int enabled);
     int recvx_monitor_scope_active(void);
     int recvx_monitor_cinematic_input(void);
     int recvx_monitor_player_control_available(void);
     /* A single host sample. Only the next ordinary player scan may use it. */
     unsigned recvx_monitor_aim_weapon(void);
+    unsigned recvx_monitor_raise_weapon(void);
     void recvx_monitor_weapon_input(unsigned fire_weapon,int swap,int reload,int scope,int zoom,int turn);
-    void recvx_monitor_run_mode(int toggle);
+    void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d);
     void recvx_monitor_release_shoulder_input(void);
     float recvx_monitor_inventory_offset(unsigned center,float side);
     void recvx_monitor_inventory_mouse_view(float x,float y,int moved,int click,float side);
@@ -774,6 +781,19 @@ extern "C"
         RecvxMessageTextOrigin origins[RECVX_MESSAGE_MAX_GLYPHS];
         uint32_t count,notice_start,fade_argb;
     } RecvxRankingFrame;
+    /* SLPM-650.22 display order. Save and result values retain the original bits. */
+    static inline int recvx_monitor_rank_letter(int rank)
+    {
+        switch (rank) {
+        case 1:  return 'S';
+        case 2:  return 'A';
+        case 4:  return 'B';
+        case 8:  return 'C';
+        case 16: return 'D';
+        case 32: return 'E';
+        default: return 0;
+        }
+    }
     int recvx_monitor_ranking_tick(void);
     int recvx_monitor_ranking_frame(const RecvxRankingFrame **frame);
     int recvx_monitor_options_title_begin(void);

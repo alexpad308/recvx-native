@@ -7,6 +7,7 @@
 // Local, user-generated catalog. Empty path permits source-English Unicode;
 // an explicitly configured malformed/missing catalog is an initialization error.
 bool recvx_game_text_load(const std::filesystem::path &path);
+std::wstring recvx_music_lyric(bool movie,unsigned number,unsigned frames,unsigned played,int relative);
 std::wstring recvx_game_item_label(unsigned id,bool axe=false);
 struct RecvxGameTextPresenter {
     RecvxUiTextTexture texture, subtitle_texture, clock_face, results, unlocks;

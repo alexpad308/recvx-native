@@ -31,24 +31,26 @@ def main():
  * table indexes and remap the frame through bhGetFrameNum (same as injury). */
 static void gvo_player_death_motion(uint8_t weapon_type, uint8_t damage_level)
 {
-    const RecvxRoomMotionBank *bank=player_actor.motion_bank;
+    const RecvxRoomMotionBank *interrupted=player_actor.motion_bank;
+    const RecvxRoomMotionBank *bank=player_actor.previous_motion_bank;
     const unsigned old=player_actor.motion_number;
     if (weapon_type>1u || damage_level>2u) {
         fprintf(stderr,"Monitor boundary=gameover.explosion-motion-index weapon=%u damage=%u\\n",
             (unsigned)weapon_type,(unsigned)damage_level);gvo_failed=1;return;
     }
     const unsigned motion=PlMtnAct[weapon_type][damage_level][3];
-    if (!bank || old>=bank->slot_count || motion>=bank->slot_count ||
-        !bank->slots[old].data || !bank->slots[motion].data) {
+    if (!interrupted || !bank || old>=interrupted->slot_count || motion>=bank->slot_count ||
+        !interrupted->slots[old].data || !bank->slots[motion].data) {
         fprintf(stderr,"Monitor boundary=gameover.explosion-motion-bank old=%u new=%u\\n",
             old,motion);gvo_failed=1;return;
     }
     int32_t remapped=0;
-    if (recvx_player_frame_remap(bank->slots[old].frame_count,
+    if (recvx_player_frame_remap(interrupted->slots[old].frame_count,
             bank->slots[motion].frame_count,player_actor.frame,&remapped)) {
         fprintf(stderr,"Monitor boundary=gameover.explosion-motion-remap old=%u new=%u frame=%d\\n",
             old,motion,(int)player_actor.frame);gvo_failed=1;return;
     }
+    monitor_bind_player_motion_bank(bank);
     player_actor.frame=remapped;
     player_actor.motion_number=motion;
 }''']
@@ -80,13 +82,13 @@ static void gvo_player_death_motion(uint8_t weapon_type, uint8_t damage_level)
                 ('plp->py = 0;','room_runtime.player_state.position[1] = 0.0f;'),
                 ('plp->pz = 0;','room_runtime.player_state.position[2] = 0.0f;'),
                 ('plp->ay = 35499;','room_runtime.player_state.angles[1] = 35499;\n                gvo_player_death_matrix();'),
-                ('plp->mnwP = plp->mnwPb;','/* Source selects the body motion work; the native actor keeps its installed motion bank owner. */'),
-                ('plp->mtn_no = PlMtnAct[((EXP_WORK*)plp->exp0)->wpntp][((EXP_WORK*)plp->exp0)->dmlvl][3];','gvo_player_death_motion(player_action_work.weapon_type, player_action_work.damage_level);'),
+                ('plp->mnwP = plp->mnwPb;','/* Restore mnwPb after sampling the interrupted clip for frame remapping. */'),
+                ('plp->mtn_no = PlMtnAct[((EXP_WORK*)plp->exp0)->wpntp][((EXP_WORK*)plp->exp0)->dmlvl][3];','gvo_player_death_motion(player_action_work.weapon_type, player_action_work.damage_level);\n                if (gvo_failed) return;'),
                 ('plp->hokan_rate  = 0;','player_actor.interpolation_rate = 0;'),
                 ('plp->hokan_count = 0;','player_actor.interpolation_count = 0;'),
                 ('plp->mtn_add = 65536;','player_actor.motion_add = 65536;'),
                 ('plp->mlwP->texP = plp->txp[0];','/* Source restores the default player texture; the native texture owner retains the installed set. */'),
-                ('bhClearEffect();','gvo_clear_effects();'),
+                ('bhClearEffect();','if (!gvo_clear_effects()) return;'),
             ]:
                 if old not in explosion: raise ValueError('explosion source drift: '+old)
                 explosion=explosion.replace(old,new)
@@ -98,7 +100,7 @@ static void gvo_player_death_motion(uint8_t weapon_type, uint8_t damage_level)
             a=body.index('    case 10:');b=body.index('\n    }',a)
             case10=body[a:b]
             for old,new in [
-                ('bhSetMotion(plp, plp->mtn_add, 0, NULL);','gvo_player_motion_step();'),
+                ('bhSetMotion(plp, plp->mtn_add, 0, NULL);','gvo_player_motion_step();\n        if (gvo_failed) return;'),
                 ('bhCalcModel(plp);','/* Motion clock/pose/tree publication is atomic in gvo_player_motion_step. */'),
                 ('(plp->mtn_no == 25) && ((plp->frm_no / 65536) == 0)','(player_actor.motion_number == 25u) && ((player_actor.frame / 65536) == 0)'),
                 ('plp->mtn_no = 26;','player_actor.motion_number = 26u;'),

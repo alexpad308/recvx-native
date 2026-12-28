@@ -276,9 +276,50 @@ bool actor_parts(recvx::QuadRenderer &renderer,const RecvxRoomRuntimeView &room,
 // WCV2 hands are rigid. Read the existing attachment owners once per draw,
 // including the displayed actor's slot, never the last character submitted.
 enum class Grip { Free, Point, Lighter, Pistol, ScenePistol, Other };
-struct Hands { Grip right=Grip::Free; bool left=false; };
+struct HandFit {
+    bool valid=false;
+    float shift[3]{};
+};
+struct Hands {
+    Grip right=Grip::Free;
+    bool left=false;
+    HandFit fit[2]{};
+    bool support=false;
+};
 
-static Hands hand_pose(const RecvxRoomRuntimeView &room,unsigned slot,bool stored) {
+// Compare wrist-local palm centers with the hidden retail equipment hand.
+// A muzzle, magazine or flame is never part of the reference mesh.
+static HandFit hand_fit(unsigned id,unsigned side,const RecvxWeaponHand &hand) {
+    static constexpr float palms[slots][2][3]={
+        {{0.70f,-0.16f,0.00f},{-0.74f,-0.15f,-0.11f}},
+        {{0.72f,-0.13f,-0.01f},{-0.74f,-0.11f,-0.12f}},
+        {{0.91f,-0.19f,-0.08f},{-0.96f,-0.25f,-0.09f}},
+        {{0.93f,-0.20f,-0.08f},{-0.98f,-0.26f,-0.09f}},
+        {{0.87f,-0.18f,-0.08f},{-0.80f,-0.20f,-0.08f}},
+        {{0.87f,-0.18f,-0.08f},{-0.80f,-0.20f,-0.08f}},
+        {{0.88f,0.03f,-0.09f},{-0.88f,0.04f,-0.08f}},
+        {{0.86f,0.03f,-0.09f},{-0.86f,0.04f,-0.08f}},
+        {{1.02f,0.04f,-0.12f},{-1.02f,0.04f,-0.12f}}
+    };
+    if(!hand.geometry || !hand.model.object_count)return {};
+    const auto &mesh=hand.geometry[0];
+    if(!mesh.vertex_count || mesh.vertex_count>RECVX_ROOM_GEOMETRY_MAX_VERTICES)return {};
+    float center[3]{};
+    for(unsigned i=0;i<mesh.vertex_count;++i) {
+        const auto &v=mesh.vertices[i];
+        center[0]+=v.x;center[1]+=v.y;center[2]+=v.z;
+    }
+    HandFit result{};
+    for(unsigned k=0;k<3u;++k) {
+        const float delta=center[k]/float(mesh.vertex_count)-palms[id][side][k];
+        if(!std::isfinite(delta) || std::abs(delta)>0.42f)return {};
+        result.shift[k]=std::clamp(delta,-0.23f,0.23f);
+    }
+    result.valid=true;
+    return result;
+}
+
+static Hands hand_pose(const RecvxRoomRuntimeView &room,unsigned slot,bool stored,unsigned id) {
     const bool player=slot==UINT32_MAX;
     if(!player && (slot>=room.enemy_pool_count || slot>=RECVX_ROOM_RUNTIME_MAX_ENEMIES))
         return {Grip::Other,true};
@@ -310,12 +351,16 @@ static Hands hand_pose(const RecvxRoomRuntimeView &room,unsigned slot,bool store
                !obj.enemy_identity_valid ||
                !recvx_room_actor_graph_link_parent_valid(&room,obj.enemy_identity,slot))continue;
             const unsigned nodes=obj.hand->model.object_count;
+            const unsigned weapon=state->installed_weapon;
+            if(player && weapon>=3u && weapon<=22u && (nodes>1u || (i && weapon>=10u && weapon<=20u)))
+                result.fit[i]=hand_fit(id,i,*obj.hand);
             if(i)result.left=nodes>1u;
-            else if(state->installed_weapon==1u && nodes==4u)result.right=Grip::Lighter;
-            else if(state->installed_weapon==3u && nodes==3u)result.right=Grip::Pistol;
+            else if(weapon==1u && nodes==4u)result.right=Grip::Lighter;
+            else if(weapon>=3u && weapon<=6u && nodes>1u)result.right=Grip::Pistol;
             else if(state->installed_weapon || nodes>1u)result.right=Grip::Other;
         }
     }
+    result.support=result.fit[0].valid && result.fit[1].valid && !result.left;
     for(unsigned pos=stored?0u:4u;pos<(stored?used:room.object_count);++pos) {
         const unsigned i=stored?entries[pos]:pos;
         const auto &obj=room.object_state[i];
@@ -335,7 +380,9 @@ static Hands hand_pose(const RecvxRoomRuntimeView &room,unsigned slot,bool store
         if(part.model_object_count==1u && part.id==1100u && obj.link_node==wrist &&
            result.right==Grip::Free)result.right=Grip::Point;
         if(part.model_object_count<=1u)continue;
-        if(obj.link_node!=wrist) {result.left=true;continue;}
+        result.support=false;
+        if(obj.link_node!=wrist) {result.left=true;result.fit[1]={};continue;}
+        result.fit[0]={};
         if(part.id==1012u && part.model_object_count==4u)result.right=Grip::Lighter;
         else if(part.id==1032u && part.model_object_count==3u)result.right=Grip::ScenePistol;
         else result.right=Grip::Other;
@@ -348,17 +395,85 @@ static float smooth_hand(float t) {
     return t*t*(3.0f-2.0f*t);
 }
 
+static void turn_digit(float &u,float &v,float &nu,float &nv,float cu,float cv,float degrees) {
+    const float angle=degrees*0.01745329252f;
+    const float c=std::cos(angle),s=std::sin(angle),du=u-cu,dv=v-cv,old=nu;
+    u=cu+c*du-s*dv;v=cv+s*du+c*dv;
+    nu=c*old-s*nv;nv=s*old+c*nv;
+}
+
+// WCV2 folds the open finger chains of PAF1, PAX1 and EAX1 into each
+// wrist. Use their bind offsets and scales to share PAF1 joint pivots.
+static void curl_grip(unsigned id,bool left,float &x,float &y,float &z,float &nx,float &ny,float &nz) {
+    const bool form=id==first[FirstForm];
+    const float scale=form?1.01138f:(id==first[Dress]?1.00433f:1.0f);
+    const float sign=left?-1.0f:1.0f;
+    const float base=form?0.100f:0.0f,depth=form?-0.025f:0.0f;
+    const float along=(sign*x-base)/scale;
+    if(along<=0.18f)return;
+    const float across=(z-depth)/scale;
+    float u=along,nu=sign*nx;
+    if(across<-0.40f) {
+        // Oppose the thumb in the palm plane. Its left pivots sit closer to the wrist.
+        const float offset=left?0.014f:0.0f;
+        const float reach=along+offset;
+        if(reach<=0.36f)return;
+        float w=across;
+        turn_digit(u,w,nu,nz,0.668f-offset,left?-0.547f:-0.557f,18.0f*smooth_hand((reach-0.60f)/0.14f));
+        turn_digit(u,w,nu,nz,0.434f-offset,left?-0.458f:-0.467f,25.0f*smooth_hand((reach-0.36f)/0.15f));
+        z=depth+scale*w;
+    } else {
+        // Classify once in bind space. The middle and ring fingers nearly
+        // touch at their staggered middle knuckles. Bend tip to root.
+        float v=y/scale;
+        if(along>0.56f) {
+            struct Chain { float root,middle,tip,height; };
+            const bool trigger=across<-0.187f;
+            const bool middle=across<-0.007f || (across<0.0f && along>1.01f);
+            const Chain finger=trigger?Chain{0.718f,0.972f,1.223f,0.086f}:
+                middle?Chain{0.743f,1.040f,1.286f,0.121f}:
+                across<0.185f?Chain{0.703f,0.984f,1.230f,0.095f}:
+                Chain{0.658f,left?0.895f:0.907f,left?1.099f:1.122f,0.054f};
+            const auto bend_joint=[&](float pivot,float degrees) {
+                const float weight=smooth_hand((along-pivot+0.10f)/0.20f);
+                if(weight>0.0f)turn_digit(u,v,nu,ny,pivot,finger.height,-degrees*weight);
+            };
+            bend_joint(finger.tip,trigger?25.0f:48.0f);
+            bend_joint(finger.middle,trigger?20.0f:75.0f);
+            bend_joint(finger.root,trigger?3.0f:7.0f);
+        }
+        // Keep the palm outside the grip. Fade out at the thumb web and wrist.
+        const float web=smooth_hand((across+0.40f)/0.12f);
+        const float palm=smooth_hand((along-0.18f)/0.59f)*(web+(1.0f-web)*smooth_hand((along-0.48f)/0.21f));
+        u+=0.17f*palm;
+        y=scale*(v+0.15f*palm);
+    }
+    x=sign*(base+scale*u);
+    nx=sign*nu;
+}
+
 // Only fit an active grip or an explicit gesture. The free hand keeps
 // its imported bind vertices and normals, including the base of the glove.
 static void fingers(unsigned id,unsigned joint,const Hands &pose,float support_weight,
     float &x,float &y,float &z,float &nx,float &ny,float &nz) {
     const auto bend=[&](float cx,float cy,float degrees) {
-        const float angle=degrees*0.01745329252f;
-        const float c=std::cos(angle),s=std::sin(angle),dx=x-cx,dy=y-cy,old=nx;
-        x=cx+c*dx-s*dy;y=cy+s*dx+c*dy;
-        nx=c*old-s*ny;ny=s*old+c*ny;
+        turn_digit(x,y,nx,ny,cx,cy,degrees);
     };
-    if(joint==13u) {
+    const bool left=joint==13u;
+    const HandFit &fit=pose.fit[left?1:0];
+    if(fit.valid && (left?pose.left || pose.support:!(id<2u && pose.right==Grip::Pistol))) {
+        const float t=smooth_hand(((left?-x:x)+0.03f)/0.76f);
+        // A long gun's support hand does not hold a second grip.
+        if((!left || pose.left) && (id==first[Alfred] || id==first[Dress] || id==first[FirstForm]))
+            curl_grip(id,left,x,y,z,nx,ny,nz);
+        x+=t*fit.shift[0];y+=t*fit.shift[1];z+=t*fit.shift[2];
+        if(id<2u && !pose.support && (left?-x:x)>1.08f) {
+            const float sign=left?-1.0f:1.0f;
+            bend(sign*1.18f,-0.06f,-sign*27.0f*smooth_hand((sign*x-1.08f)/0.17f));
+        }
+        return;
+    }
+    if(left) {
         if(support_weight<=0.0f)return;
         const float spread=smooth_hand((-x-0.52f)/0.34f)*smooth_hand((z+0.54f)/0.16f);
         const float support=support_weight*smooth_hand((-z-0.32f)/0.24f);
@@ -381,7 +496,7 @@ static void fingers(unsigned id,unsigned joint,const Hands &pose,float support_w
     }
     const float along=x;
     const bool lighter=pose.right==Grip::Lighter;
-    if(pose.right==Grip::Point && id>=4u && x>1.01f && z<-0.21f &&
+    if(pose.right==Grip::Point && id>=4u && id<6u && x>1.01f && z<-0.21f &&
        (x>1.20f || y>-0.34f)) {
         bend(1.34f,-0.09f,21.0f*smooth_hand((along-1.25f)/0.18f));
         bend(1.06f,0.04f,31.0f*smooth_hand((along-0.97f)/0.18f));
@@ -609,7 +724,7 @@ static bool pose_model(const Model &model,unsigned id,const RecvxRoomSkinView &s
                 }
             } else if(model.uniform && (b==9u || b==13u)) {
                 const float grip=b==9u?right_fit:left_fit;
-                if(id<6u && grip>0.0f)fingers(id,b,hands,support_weight,x,y,z,nx,ny,nz);
+                if(grip>0.0f && (id<6u || hands.fit[b==9u?0:1].valid))fingers(id,b,hands,support_weight,x,y,z,nx,ny,nz);
                 // Both rotations share the original wrist origin.
                 const float t=w*grip*(1.0f-smooth_hand(((b==9u?x:-x)+0.24f)/0.68f));
                 if(t>0.0f)for(unsigned a=0;a<3u;++a) {
@@ -652,8 +767,8 @@ static bool draw_model(SteveMesh *cut,recvx::QuadRenderer &renderer,Role role,co
     const Model &model=models[id];
     if(model.pixels.empty())return false;
     static std::vector<recvx::RoomVertex> points,corners;
-    const Hands hands=!cut && model.uniform && id<6u?
-        hand_pose(*runtime,actor_slot,renderer.source_ot_active()):Hands{};
+    const Hands hands=!cut && model.uniform && (id<6u || actor_slot==UINT32_MAX)?
+        hand_pose(*runtime,actor_slot,renderer.source_ot_active(),id):Hands{};
     if(!pose_model(model,id,skin,work,count,face,hands,camera,fog,fog_state,points,
                    cut?&cut->draw:nullptr))return false;
     if(cut) {

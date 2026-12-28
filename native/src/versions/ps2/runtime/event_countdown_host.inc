@@ -26,7 +26,16 @@ static int monitor_countdown_check(void)
        (sys->ts_flg&0x80u) || (sys->ts_flg&tasks)!=tasks || (sys->cb_flg&1u))return 1;
     /* The expiry markers are also consulted on reload. Retire the expired
      * timers before entering either irreversible death transition. */
-    if(recvx_actor_player_protected() && (sys->event_flags[2]&0x16000000u)) {
+    const uint32_t expired=sys->event_flags[2]&0x16000000u;
+    if(!expired)return 1;
+    const int protected_player=recvx_actor_player_protected();
+    fprintf(stderr,"Native boundary context: boundary=countdown.expire caller=bhCheckEvtTimer "
+        "room=%d/%d/%d generation=%llu frame=%d tick=%u task=%d script_pc=0x%x "
+        "mode=%d flags=0x%x weapon=%u protected=%d\n",
+        sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room_resource_generation,
+        sys->eor_ct,event_runtime.timer,event_runtime.task,event_runtime.pc,
+        sys->evt_tmd,expired,(unsigned)player_action_work.weapon_type,protected_player);
+    if(protected_player) {
         sys->event_flags[2]&=~0x16000000u; /* ev67, ev69, ev70 */
         sys->evt_tmd=0;
         return 1;

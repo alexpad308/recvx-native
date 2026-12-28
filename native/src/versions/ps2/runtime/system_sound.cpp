@@ -461,13 +461,15 @@ int recvx_system_midi_output_drain(RecvxMidiHostDriver *driver, unsigned port,
     return RECVX_SOUND_SEQUENCE_OK;
 }
 
-int recvx_system_midi_output_submit(const RecvxMidiOutputCommand *commands, unsigned count)
+int recvx_system_midi_output_submit(const RecvxMidiOutputCommand *commands, unsigned count,
+    const RecvxMidiEffectBusOpaque *bus)
 {
-    if (!commands || !count || count > RECVX_MIDI_BATCH_CAPACITY) return RECVX_SOUND_SEQUENCE_INVALID;
+    if (!commands || !bus || !count || count > RECVX_MIDI_BATCH_CAPACITY) return RECVX_SOUND_SEQUENCE_INVALID;
     if (!room_midi_output) return RECVX_SOUND_SEQUENCE_REQUIRED;
     auto &output = *room_midi_output;
-    {
-        std::lock_guard<std::mutex> guard(output.commands);
+    // Keep the pending PCM group intact. Only dispatch attaches a new
+    // participant, immediately after the retained group has been accepted.
+    auto publish_locked = [&]() -> int {
         if (output.submitted) return RECVX_SOUND_SEQUENCE_INVALID;
         const int failure = output.failure.load();
         if (failure) return failure;
@@ -483,8 +485,35 @@ int recvx_system_midi_output_submit(const RecvxMidiOutputCommand *commands, unsi
             // Check route ownership when each command reaches the driver.
             // A conflict on a later port cannot cancel an earlier command.
         }
+        const auto &first = commands[0];
+        if (!output.prepared[first.port]) return RECVX_SOUND_SEQUENCE_REQUIRED;
+        if (output.drivers[first.port] && output.drivers[first.port] != first.driver)
+            return RECVX_SOUND_SEQUENCE_INVALID;
+        output.bus = *bus;
         std::copy_n(commands,count,output.batch.begin());
         output.submitted = count;
+        return RECVX_SOUND_SEQUENCE_OK;
+    };
+    // Identical profiles were validated at prepare, including the first
+    // command when the output has no attached drivers yet.
+    bool changed;
+    {
+        std::lock_guard<std::mutex> guard(output.commands);
+        changed = std::memcmp(bus,&output.bus,sizeof(*bus)) != 0;
+        if (!changed) {
+            const int result = publish_locked();
+            if (result) return result;
+        }
+    }
+    if (changed) {
+        auto lock = output.service.acquire();
+        const int failure = room_midi_failure_locked(output);
+        if (failure) return failure;
+        const int validated = room_midi_validate_bus(output,*bus);
+        if (validated) return validated;
+        std::lock_guard<std::mutex> guard(output.commands);
+        const int result = publish_locked();
+        if (result) return result;
     }
     output.service.notify();
     return RECVX_SOUND_SEQUENCE_OK;
@@ -1169,10 +1198,11 @@ static int system_sound_play_shot_batch(const RecvxShotSubmission *requests,
     frames[i]=pcm.size()/2u;staged[i]=std::move(voice);
     fprintf(stderr, "SHOT native delivery prepared: bank=%u program=%u slot=%u "
         "request_volume=%u effective_volume=%u registers=pan:%u volume:%u/%u pitch:%u pcm_frames=%zu nonzero_frames=%zu peak=%u "
-        "request_pitch=%u key=%u group=%u cadence=%u channel_owner=fresh-bounded "
+        "request_pitch=%u key=%u group=%u cadence=%u positioned_lr=%u/%u pcm_cache=%s channel_owner=fresh-bounded "
         "device_submission=paused source_commit=pending lifecycle=bounded-one-shot parity=pending\n",
         bank, program, slot, volume, effective_volume, pan, registers.left, registers.right, registers.pitch,
-        pcm.size() / 2u, nonzero_frames, peak, pitch, source->program(program)->view().base_note, group, cadence);
+        pcm.size() / 2u, nonzero_frames, peak, pitch, source->program(program)->view().base_note, group, cadence,
+        unsigned(positioned.left), unsigned(positioned.right), cache_hit ? "hit" : "miss");
     }
     for(unsigned i=0;i<count;++i) {
         std::string error;

@@ -1486,6 +1486,7 @@ add_custom_command(OUTPUT "${RECVX_WORKSPACE}/source/build/generated/file_view.i
     deps/sources/recvx-decomp/src/ps2/veronica/prog/ps2_NaMatrix.c
     deps/sources/recvx-decomp/src/ps2/veronica/prog/ranking.c
     tools/generate/make_file_view.py tools/generate/make_pad_source.py
+      tools/generate/make_inventory_context_use.py tools/generate/make_inventory_combine.py
       tools/generate/make_title_state.py deps/sources/recvx-decomp/src/ps2/veronica/prog/fileview.c
       deps/sources/recvx-decomp/src/ps2/veronica/prog/ps2_NinjaCnk.c
       deps/sources/recvx-decomp/src/ps2/veronica/prog/ps2_NaSystem.c

@@ -44,7 +44,7 @@ struct Key {
     }
 };
 struct Entry { std::wstring text[recvx_ui_columns]; };
-enum class SubtitleStyle { Dialogue, Announcement, CreditsLyrics, MonitorLyrics };
+enum class SubtitleStyle { Dialogue, Announcement, MonitorLyrics };
 struct SubtitleSegment {
     uint32_t start, end;
     std::wstring text;
@@ -69,6 +69,51 @@ struct AudioSubtitle {
     std::vector<SubtitleSegment> languages[recvx_ui_columns];
 };
 std::vector<AudioSubtitle> audio_subtitles;
+// Pack rows are positional. Index only after all language columns have been
+// bound and validated. The sorted bank owns the tracks across reloads.
+auto subtitle_key(const SubtitleTrack &track) {
+    return std::make_tuple(track.archive, track.event, track.pc, track.voice);
+}
+auto subtitle_key(const MessageSubtitle &track) {
+    return std::make_pair(track.archive, track.index);
+}
+auto subtitle_key(const AudioSubtitle &track) {
+    return std::make_tuple(track.kind, track.archive, track.number);
+}
+template<class Track>
+void publish_subtitles(std::vector<Track> &bank, std::vector<Track> &&staged) {
+    std::stable_sort(staged.begin(), staged.end(), [](const Track &left, const Track &right) {
+        return subtitle_key(left) < subtitle_key(right);
+    });
+    bank = std::move(staged);
+}
+template<class Track, class Key>
+const Track *find_subtitle(const std::vector<Track> &bank, const Key &key) {
+    const auto it = std::lower_bound(bank.begin(), bank.end(), key,
+        [](const Track &track, const Key &wanted) { return subtitle_key(track) < wanted; });
+    return it != bank.end() && subtitle_key(*it) == key ? &*it : nullptr;
+}
+// Multiple script sites can play one recording. Preserve their file order for
+// the gallery and require an exact event and PC match during story playback.
+template<class Match>
+const AudioSubtitle *media_track(uint32_t kind, uint32_t archive, uint32_t number, Match matches) {
+    const auto key = std::make_tuple(kind, archive, number);
+    auto it = std::lower_bound(audio_subtitles.begin(), audio_subtitles.end(), key,
+        [](const AudioSubtitle &track, const auto &wanted) { return subtitle_key(track) < wanted; });
+    for (; it != audio_subtitles.end() && subtitle_key(*it) == key; ++it)
+        if (matches(*it)) return &*it;
+    return nullptr;
+}
+const AudioSubtitle *audio_track(uint32_t kind, uint32_t archive, uint32_t event,
+                                 uint32_t pc, uint32_t number) {
+    return media_track(kind, archive, number, [event, pc](const AudioSubtitle &track) {
+        return track.event == event && track.pc == pc;
+    });
+}
+const MessageSubtitle *message_by_id(uint32_t archive, uint32_t index) {
+    return find_subtitle(message_subtitles, std::make_pair(archive, index));
+}
+
 // Measure the complete utterance once at the selected fixed size, then retire
 // two-row pages against its existing media clock. Never drop a third row or
 // shrink text to fit. Weight page durations by displayed UTF-16 text length.
@@ -76,8 +121,8 @@ bool subtitle_page(const std::wstring &text,float density,uint64_t elapsed,
     uint64_t duration,std::vector<RecvxUiLine> &lines,bool audio_aligned=false,
     SubtitleStyle style=SubtitleStyle::Dialogue) {
     if(!duration || elapsed>=duration)return false;
-    const bool lyric=style==SubtitleStyle::CreditsLyrics || style==SubtitleStyle::MonitorLyrics;
     const bool monitor=style==SubtitleStyle::MonitorLyrics;
+    const bool lyric=monitor;
     const unsigned pixels=monitor?18u:24u;
     RecvxUiLine box={text,40,0,560,1048576,pixels,0xffffffffu};
     box.region=RecvxUiRegion::Message;box.centered=true;
@@ -328,7 +373,7 @@ bool load_subtitles(const std::filesystem::path &path,LanguagePack &pack) {
         staged.push_back(std::move(track));
     }
     if(file.peek()!=std::char_traits<char>::eof())return false;
-    subtitle_tracks=std::move(staged);
+    publish_subtitles(subtitle_tracks, std::move(staged));
 #ifndef RECVX_DISTRIBUTION
     std::fprintf(stderr,"Native subtitle companion: tracks=%zu path=%ls format=RXSUB001\n",
         subtitle_tracks.size(),path.c_str());
@@ -377,7 +422,7 @@ bool load_message_subtitles(const std::filesystem::path &path,LanguagePack &pack
         staged.push_back(std::move(track));
     }
     if(file.peek()!=std::char_traits<char>::eof())return false;
-    message_subtitles=std::move(staged);
+    publish_subtitles(message_subtitles, std::move(staged));
 #ifndef RECVX_DISTRIBUTION
     std::fprintf(stderr,"Native message subtitles: tracks=%zu path=%ls format=RXMSUB01\n",
         message_subtitles.size(),path.c_str());
@@ -491,7 +536,7 @@ bool load_audio_subtitles(const std::filesystem::path &path,LanguagePack &pack) 
         staged.push_back(std::move(track));
     }
     if(file.peek()!=std::char_traits<char>::eof())return false;
-    audio_subtitles=std::move(staged);
+    publish_subtitles(audio_subtitles, std::move(staged));
 #ifndef RECVX_DISTRIBUTION
     std::fprintf(stderr,"Native audio subtitles: tracks=%zu path=%ls format=RXASUB01\n",
         audio_subtitles.size(),path.c_str());
@@ -500,18 +545,13 @@ bool load_audio_subtitles(const std::filesystem::path &path,LanguagePack &pack) 
 }
 const MessageSubtitle *message_track(uint32_t archive,uint32_t index,
     const unsigned char *bytes,size_t size) {
-    for(const auto &track:message_subtitles) {
-        if(track.archive!=archive || track.index!=index || size<track.words.size()*2u)continue;
-        bool same=true;
-        for(size_t i=0;i<track.words.size();++i)
-            if(word(bytes+2u*i)!=track.words[i]){same=false;break;}
-        if(!same)continue;
-        // The full original stream, including its terminator, is the key.
-        const size_t at=track.words.size()*2u;
-        if(size>=at+2u && word(bytes+at)!=0xffffu)continue;
-        return &track;
-    }
-    return nullptr;
+    const auto *track = message_by_id(archive, index);
+    if (!track || size < track->words.size() * 2u) return nullptr;
+    for (size_t i = 0; i < track->words.size(); ++i)
+        if (word(bytes + 2u * i) != track->words[i]) return nullptr;
+    const size_t at = track->words.size() * 2u;
+    if (size >= at + 2u && word(bytes + at) != 0xffffu) return nullptr;
+    return track;
 }
 wchar_t english(uint16_t code) {
     if((code>=0x21u && code<=0x3au) || (code>=0x41u && code<=0x5au))return wchar_t(code+32u);
@@ -672,6 +712,78 @@ bool mixed_body_colors(const Key &key,unsigned initial_color) {
 }
 }
 
+// This recording joins the monitor verses around a different middle passage.
+// Its timing is in source frames, independent of movie and story clocks.
+static std::wstring gallery_berceuse(unsigned column,unsigned played,int relative)
+{
+    static constexpr const wchar_t *middle[][4]={
+        {L"She had a secret kept from the King",L"who ruled the kingdom As her own",L"The King knew not",L"His bride seemed as good as gold"},
+        {L"王后有个秘密，一直瞒着国王",L"她把整个王国当成自己的领地",L"国王却浑然不知",L"在他眼中，新娘善良如天使"},
+        {L"王妃には王に隠した秘密があった",L"王国を我が物として治めていたのだ",L"王は知る由もなかった",L"王妃はまるで天使のように見えた"},
+        {L"王后有個秘密，一直瞞著國王",L"她把整個王國當成自己的領地",L"國王卻渾然不知",L"在他眼中，新娘善良如天使"},
+        {L"Elle cachait un secret au roi",L"Elle régnait comme si tout était à elle",L"Le roi n’en savait rien",L"Sa belle semblait si vertueuse"},
+        {L"Sie verbarg ein Geheimnis vor dem König",L"Sie regierte, als wär’s ihr eigenes Reich",L"Der König ahnte nichts",L"Seine Braut schien gut wie Gold"},
+        {L"Le ocultaba un secreto al rey",L"Gobernaba como si el reino fuera suyo",L"El rey nada sabía",L"Su esposa parecía un alma de Dios"},
+        {L"От короля она скрывала тайну",L"Правила страной как своей",L"Король и не подозревал",L"Его невеста казалась добродетельной"},
+        {L"왕비는 왕에게 비밀을 숨겼네",L"제 나라인 양 왕국을 다스렸지",L"왕은 알지 못했네",L"신부는 한없이 착해 보였으니"},
+        {L"Al re nascondeva un segreto",L"Regnava come se il regno fosse suo",L"Il re non lo sapeva",L"La sua sposa pareva un angelo"},
+        {L"Ela escondia um segredo do rei",L"Governava como se o reino fosse seu",L"O rei de nada sabia",L"Sua noiva parecia um anjo"},
+        {L"Skrywała przed królem tajemnicę",L"Rządziła królestwem jak własnym",L"Król o niczym nie wiedział",L"Jego wybranka zdała się aniołem"},
+        {L"Kraldan sakladığı bir sır vardı",L"Krallığı kendi malı gibi yönetirdi",L"Kralın haberi yoktu",L"Gelini melek gibi görünürdü"},
+        {L"Від короля вона ховала таємницю",L"Правила королівством, наче своїм",L"Король і не здогадувався",L"Його наречена здавалася янголом"},
+        {L"Le ocultaba un secreto al rey",L"Gobernaba como si el reino fuera suyo",L"El rey no lo sabía",L"Su esposa parecía un ángel"},
+        {L"Ela escondia um segredo do rei",L"Governava como se o reino fosse seu",L"O rei nada sabia",L"A sua noiva parecia um anjo"},
+        {L"Před králem skrývala tajemství",L"Vládla království jako vlastnímu",L"Král nic netušil",L"Jeho nevěsta se zdála být andělem"},
+        {L"أخفت عن الملك سرا",L"وحكمت المملكة كأنها ملك لها",L"ولم يعلم الملك شيئا",L"فقد بدت عروسه في غاية الطيبة"},
+    };
+    static_assert(std::size(middle)==recvx_ui_columns);
+    struct Cue {unsigned start,end;};
+    static constexpr Cue cues[]={
+        {0,223680},{223680,391680},{391680,717120},
+        {717120,962880},{962880,1144320},{1144320,1205760},{1205760,1540860},
+        {1540860,1788540},{1788540,1933500},{1933500,2095740},{2095740,2314000}
+    };
+    for(size_t i=0;i<std::size(cues);++i) {
+        if(played<cues[i].start || played>=cues[i].end)continue;
+        const int line=int(i)+relative;
+        if(line<0 || line>=int(std::size(cues)))return {};
+        if(line>=3 && line<7)return middle[column][line-3];
+        const bool opening=line<3;
+        const size_t index=size_t(opening?line:line-7);
+        const auto *song = media_track(2u, opening ? 128u : 162u, opening ? 85u : 116u,
+            [opening, column](const AudioSubtitle &track) {
+                return track.rate == 48000u && track.samples == (opening ? 749974u : 805768u) &&
+                       track.languages[column].size() == (opening ? 3u : 4u);
+            });
+        return song ? song->languages[column][index].text : std::wstring{};
+    }
+    return {};
+}
+
+// The gallery reads the existing localized song intervals by media
+// identity. It never creates a story cue or advances the movie clock.
+std::wstring recvx_music_lyric(bool movie,unsigned number,unsigned frames,unsigned played,int relative)
+{
+    const unsigned column=game_column();
+    if(column>=recvx_ui_columns || (relative!=0 && relative!=1))return {};
+    if(!movie && number==113u && frames==2314000u)return gallery_berceuse(column,played,relative);
+    if(movie ? number!=15u : (number!=85u && number!=116u))return {};
+    const unsigned archive = movie ? 204u : number == 85u ? 128u : 162u;
+    std::wstring result;
+    media_track(movie ? 1u : 2u, archive, number, [&](const AudioSubtitle &track) {
+        if (track.rate != 48000u || track.samples != frames) return false;
+        const auto &lines = track.languages[column];
+        for (size_t i = 0; i < lines.size(); ++i) {
+            if (played < lines[i].start || played >= lines[i].end) continue;
+            const size_t index = i + size_t(relative);
+            if (index < lines.size()) result = lines[index].text;
+            return true;
+        }
+        return false;
+    });
+    return result;
+}
+
 bool recvx_game_text_load(const std::filesystem::path &path) {
     catalog.clear();names.clear();missing.clear();subtitle_tracks.clear();message_subtitles.clear();
     audio_subtitles.clear();
@@ -759,20 +871,23 @@ bool recvx_game_text_load(const std::filesystem::path &path) {
 static bool subtitle_dialogue(recvx::QuadRenderer &renderer,
     RecvxGameTextPresenter &presenter,const RecvxEventRuntime *event,bool movie,uint64_t movie_samples,
     std::vector<RecvxUiLine> &lines) {
+    // STAFF owns its entire silent subtitle interval, including the song.
+    // Never fall through to a previous escape movie or a message cue.
+    if (movie && event->movie_number == 15u) return true;
     // A whole-media timeline owns its silent intervals too. Message changes
     // cannot reset its sample origin or reintroduce the Japanese wait fallback.
-    for(const auto &track:audio_subtitles) {
-        if(track.kind!=unsigned(movie))continue;
-        const auto &voice_cue=event->voice_cue;
-        const auto &movie_cue=event->movie_cue;
-        const bool valid=movie?movie_cue.valid!=0:voice_cue.valid!=0;
-        const uint64_t room=movie?movie_cue.room_generation:voice_cue.room_generation;
-        const uint32_t archive=movie?movie_cue.archive:voice_cue.archive;
-        const uint32_t id=movie?movie_cue.event_id:voice_cue.event_id;
-        const uint32_t pc=movie?movie_cue.script_pc:voice_cue.script_pc;
-        const uint32_t number=movie?movie_cue.number:voice_cue.voice_number;
-        if(!valid || room!=event->room->actor_graph_generation || track.archive!=archive ||
-           archive!=event->text_archive_entry || track.event!=id || track.pc!=pc || track.number!=number)continue;
+    const auto &voice_cue = event->voice_cue;
+    const auto &movie_cue = event->movie_cue;
+    const bool valid = movie ? movie_cue.valid != 0 : voice_cue.valid != 0;
+    const uint64_t room = movie ? movie_cue.room_generation : voice_cue.room_generation;
+    const uint32_t archive = movie ? movie_cue.archive : voice_cue.archive;
+    const uint32_t id = movie ? movie_cue.event_id : voice_cue.event_id;
+    const uint32_t pc = movie ? movie_cue.script_pc : voice_cue.script_pc;
+    const uint32_t number = movie ? movie_cue.number : voice_cue.voice_number;
+    const auto *media = valid && room == event->room->actor_graph_generation &&
+        archive == event->text_archive_entry ? audio_track(unsigned(movie), archive, id, pc, number) : nullptr;
+    if (media) {
+        const auto &track = *media;
         if(!event->data || track.script_start>event->size ||
            track.script.size()>event->size-track.script_start ||
            memcmp(event->data+track.script_start,track.script.data(),track.script.size()))return true;
@@ -798,8 +913,7 @@ static bool subtitle_dialogue(recvx::QuadRenderer &renderer,
             if(elapsed<segment.start)break;
             if(elapsed>=segment.end)continue;
             if(!subtitle_page(segment.text,renderer.ui_pixel_density(),elapsed-segment.start,
-                             segment.end-segment.start,lines,true,
-                             movie && number==15u?SubtitleStyle::CreditsLyrics:segment.style))return false;
+                             segment.end-segment.start,lines,true,segment.style))return false;
         }
         return true;
     }
@@ -827,6 +941,14 @@ static bool subtitle_dialogue(recvx::QuadRenderer &renderer,
                 if(!event->voice_snapshot || event->voice_snapshot(event->voice_snapshot_context,&voice) ||
                    voice.generation!=message.voice_generation || !voice.started || !voice.active ||
                    voice.ended || !voice.sample_rate || voice.played_samples<message.voice_sample_origin)return true;
+                // Message 8 spans a lead-in and a reply. The reviewed voice 60
+                // timeline owns the complete line in every language.
+                if(message.archive==7u && message.event_id==4u && message.message_index==8u &&
+                   message.script_pc==0x6ceu && voice.voice_number==59u &&
+                   voice.sample_rate==48000u && voice.total_samples==49528u &&
+                   event->voice_cue.valid && event->voice_cue.script_pc==0x6d2u &&
+                   event->voice_cue.voice_generation==voice.generation &&
+                   audio_track(0u, 7u, 4u, 0x6ecu, 60u))return true;
                 numerator=(voice.played_samples-message.voice_sample_origin)*30u;
                 denominator=voice.sample_rate;
             } else if(!event->flags[5].words || !event->flags[5].count ||
@@ -868,9 +990,10 @@ static bool subtitle_dialogue(recvx::QuadRenderer &renderer,
        !voice.active || !voice.started || voice.ended)return true;
     const bool report=presenter.subtitle_observed_generation!=voice.generation;
     presenter.subtitle_observed_generation=voice.generation;
-    for(const auto &track:subtitle_tracks) {
-        if(track.archive!=cue.archive || track.event!=cue.event_id ||
-           track.pc!=cue.script_pc || track.voice!=cue.voice_number)continue;
+    const auto voice_key = std::make_tuple(uint32_t(cue.archive), uint32_t(cue.event_id),
+                                           uint32_t(cue.script_pc), uint32_t(cue.voice_number));
+    if (const auto *matched = find_subtitle(subtitle_tracks, voice_key)) {
+        const auto &track = *matched;
         // Same event bytes and PCM shape as the two locally reviewed discs.
         // No index-only admission and no fallback to a different voice clock.
         if(!event->data || track.script_start>event->size ||
@@ -919,14 +1042,14 @@ bool recvx_game_subtitle_draw(recvx::QuadRenderer &renderer,
     const auto &cue=event->bgm_cue;
     if(!movie && bgm_reader && cue.valid && event->data &&
        cue.room_generation==event->room->actor_graph_generation && cue.archive==event->text_archive_entry) {
-        for(const auto &track:audio_subtitles) {
-            if(track.kind!=2u || track.archive!=cue.archive || track.number!=cue.number ||
-               track.event!=cue.event_id || track.pc!=cue.script_pc)continue;
-            recvx::BgmSubtitleClock clock{};
-            if(track.script_start>event->size || track.script.size()>event->size-track.script_start ||
-               memcmp(event->data+track.script_start,track.script.data(),track.script.size()) ||
-               !bgm_reader(cue.number,clock) || clock.entry!=track.number ||
-               clock.rate!=track.rate || clock.samples!=track.samples)break;
+        const auto *song = audio_track(2u, cue.archive, cue.event_id, cue.script_pc, cue.number);
+        recvx::BgmSubtitleClock clock{};
+        if (song && song->script_start <= event->size &&
+            song->script.size() <= event->size - song->script_start &&
+            !memcmp(event->data + song->script_start, song->script.data(), song->script.size()) &&
+            bgm_reader(cue.number, clock) && clock.entry == song->number &&
+            clock.rate == song->rate && clock.samples == song->samples) {
+            const auto &track = *song;
             const unsigned language=game_column();
             if(language>=recvx_ui_columns)return false;
             for(const auto &segment:track.languages[language]) {
@@ -935,7 +1058,6 @@ bool recvx_game_subtitle_draw(recvx::QuadRenderer &renderer,
                                   segment.end-segment.start,lines,true,SubtitleStyle::MonitorLyrics))return false;
                 break;
             }
-            break;
         }
     }
     // Upload all active subtitle lines together, including overlapping voices.
@@ -992,6 +1114,19 @@ bool recvx_game_computer_caption_draw(recvx::QuadRenderer &renderer,
     handled=true;return true;
 }
 
+// Only exact source pages at an authored FE08 or zero-wait boundary
+// belong to the subtitle overlay.
+static bool subtitle_page_matches(const MessageSubtitle &track, const RecvxMessageTextOrigin &origin) {
+    const auto page = key_for(origin).words;
+    for (size_t at = 0; at < track.words.size(); ++at) {
+        if (at && track.words[at - 1] != 0xfe08u &&
+            !(at >= 2 && track.words[at - 2] == 0xff02u && !track.words[at - 1])) continue;
+        if (page.size() <= track.words.size() - at &&
+            std::equal(page.begin(), page.end(), track.words.begin() + at)) return true;
+    }
+    return false;
+}
+
 bool recvx_game_text_draw(recvx::QuadRenderer &renderer,RecvxGameTextPresenter &presenter,
     const RecvxMessageDrawList &draw,float offset_x,bool clip_canvas,
     bool (&replaced)[RECVX_MESSAGE_MAX_GLYPHS],RecvxGameTextLayout layout,float document_scroll_x) {
@@ -1023,22 +1158,12 @@ bool recvx_game_text_draw(recvx::QuadRenderer &renderer,RecvxGameTextPresenter &
         // old source-glyph lane even when subtitles are disabled; ordinary
         // examination, item, document and menu records keep their existing path.
         if(layout==RecvxGameTextLayout::Examination && !origin.names && origin.bytes) {
-            const auto subtitle=std::find_if(message_subtitles.begin(),message_subtitles.end(),
-                [&](const MessageSubtitle &track) {
-                    if(track.archive!=origin.archive_entry || track.index!=origin.index)return false;
-                    const auto page=key_for(origin).words;
-                    // Origin is a frame-local source page, not necessarily the
-                    // whole timed message. Require an exact page at an authored
-                    // FE08/zero-wait boundary before replacing any glyph.
-                    for(size_t at=0;at<track.words.size();++at) {
-                        if(at && track.words[at-1]!=0xfe08u &&
-                           !(at>=2 && track.words[at-2]==0xff02u && track.words[at-1]==0))continue;
-                        if(page.size()<=track.words.size()-at &&
-                           std::equal(page.begin(),page.end(),track.words.begin()+at))return true;
-                    }
-                    return false;
-                });
-            if(subtitle!=message_subtitles.end()) {staged[i]=true;++i;continue;}
+            const auto *subtitle = message_by_id(origin.archive_entry, origin.index);
+            if (subtitle && subtitle_page_matches(*subtitle, origin)) {
+                staged[i] = true;
+                ++i;
+                continue;
+            }
         }
         if(g.color>=5u || !std::isfinite(g.x) || !std::isfinite(g.y))return false;
         if(staged[i]){++i;continue;}
@@ -1322,10 +1447,12 @@ bool recvx_game_text_draw(recvx::QuadRenderer &renderer,RecvxGameTextPresenter &
             // Preserve every original English advance, including deliberate gaps.
             RecvxUiLine line={L"",int(std::lround(g.x)),int(std::lround(g.y)),
                 (std::max)(8,int(std::ceil(draw.glyphs[end-1].x-g.x+32))),32,24,colors[g.color]};
+            int previous=0;
             for(unsigned j=i;j<end;++j) {
-                const auto &glyph=draw.glyphs[j];
-                line.text+=english(glyph.code);
-                line.advances.push_back(j+1<end?int(std::lround(draw.glyphs[j+1].x-glyph.x)):24);
+                const int next=j+1<end?int(std::lround(draw.glyphs[j+1].x-g.x)):previous+24;
+                line.text+=english(draw.glyphs[j].code);
+                line.advances.push_back(next-previous);
+                previous=next;
             }
             line.region=origin.names?RecvxUiRegion::Inventory:RecvxUiRegion::Message;
             lines.push_back(std::move(line));
