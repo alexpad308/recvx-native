@@ -45,11 +45,6 @@ static void fire_mode_toggle(unsigned item) {
 static signed char fire_mode_tile(unsigned item) {
     return (signed char)(fire_mode_single(item) ? 12 : 11);
 }
-static unsigned file_command_index(const MonitorInventoryWork *st) {
-    /* Keep the original Use handler and the handgun order intact. */
-    if(st->itemid==7u && st->maincsr>=3u)return 7u-st->maincsr;
-    return st->maincsr;
-}
 static void file_sound(int bank,int program) {
     CallSystemSe(bank,program);
     if(!recvx_system_sound_healthy())
@@ -1573,8 +1568,7 @@ static int file_combination_weapon(MonitorInventoryWork *st,unsigned slot) {
         file_source_failure="ItemCombination WeaponSet slot malformed";return 0;
     }
     unsigned char modes[4] = {0,0,0,0};
-    /* WeaponSet also runs outside ItemCommand. Never let the last bow
-     * menu's Use tile or an old menu image overwrite live handgun bit 74. */
+    /* WeaponSet can run outside the menu. Refresh the handgun tile from bit 74. */
     if(((st->pip[slot]>>16)&255u)==10u)parts_06b[17].anim=fire_mode_tile(10u);
     fv_WeaponSet(st,slot,slot,&sys->gm_flg,sys->event_flags,
         (unsigned char *)&player_weapon,&player_actor.mode[3],modes);
@@ -2271,13 +2265,11 @@ static int file_command_use(MonitorInventoryWork *st)
             }
         }
     }
-    fprintf(stderr,"Native boundary failure: boundary=%s caller=ItemCommand/ItemUse "
+    fprintf(stderr,"Native boundary failure: boundary=inventory.use.source caller=ItemCommand/ItemUse "
         "room=%d/%d frame=%d tick=%u task=%d script_pc=0x%x generation=%llu "
         "item=%u slot=%u floor=%u hp=%d player_status=0x%08x status=0x%08x "
         "callback=0x%08x state=0x%08x pad_ps=0x%08x load_serial=%llu "
         "partial_writes=retained reason=%s\n",
-        !strcmp(file_source_failure,"Use_00 defined return required")?
-            "inventory.use.source-return":"inventory.use.source",
         sys->stg_no,sys->rom_no,sys->eor_ct,event_runtime.timer,event_runtime.task,event_runtime.pc,
         (unsigned long long)room_resource_generation,id,st->listcsr_0,event_runtime.floor_index,
         player_hp,player_stflg,st->statusflg,sys->cb_flg,sys->state_flags,sys->pad_ps,

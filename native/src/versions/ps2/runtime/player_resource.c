@@ -2841,10 +2841,9 @@ static int player_basic_frame(RecvxPlayerResource *resource, RecvxRoomActorState
         input->walls,input->wall_count,input->dynamic_walls,input->dynamic_count,
         input->room_height,input->ground,input->ground_count,previous,input->radius,input->height,input->floor_records,input->dynamic_floor_records,
         input->floor_state ? &prepared_floor : NULL,&interaction,error,error_size);
-    /* WallEx can leave the previous count untouched on a miss. A shoulder
-     * walk must not keep suppressing run after leaving a movable face.
-     * Preserve act_run's one stationary transition tick into mode 3. */
-    if(!result && input->shoulder.steer && !input->shoulder.aim &&
+    /* WallEx can leave the previous count untouched on a miss. Retire
+     * stale contact on a stable walk only, never on act_run's 6 -> 3 tick. */
+    if(!result && (input->push_walk || (input->shoulder.steer && !input->shoulder.aim)) &&
        actor->mode[2]==3u && staged.mode[2]==3u && prior_push>0 && pushing==prior_push)
         pushing=0;
     const int head_entered=input->interaction_room &&

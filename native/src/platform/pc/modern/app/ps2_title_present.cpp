@@ -123,6 +123,7 @@ bool recvx_native_title_present(recvx::QuadRenderer &renderer,const RecvxTitleFr
     presenter.targets.clear();
     if (!recvx::plan_title(layout,plan)) return false;
     const float black[4]={0,0,0,0};if (!renderer.clear(black) || !renderer.finish_scene()) return false;
+    const auto artwork=presenter.artwork(renderer);
     for (size_t i=0;i<plan.count;++i) {
         const auto &submission=plan.draws[i];
         const auto &source_command=frame.commands[submission.source];
@@ -132,8 +133,9 @@ bool recvx_native_title_present(recvx::QuadRenderer &renderer,const RecvxTitleFr
         bool primary=false;
         constexpr unsigned art=recvx::QuadRenderer::title_art_slot;
         if(!c.solid && !c.transparent && c.texture==0u && q.x1==0 && q.y1==0 &&
-           q.x2==1023 && q.y2==511 && c.color==0xffffffffu && renderer.artwork_available(art)) {
-            const bool japan=presenter.japanese();
+           q.x2==1023 && q.y2==511 && c.color==0xffffffffu &&
+           artwork!=RecvxNativeTitlePresenter::Artwork::Original) {
+            const bool japan=artwork==RecvxNativeTitlePresenter::Artwork::JP;
             const unsigned logo=art+(japan?2u:1u);
             // Match the visible PS2 wordmark edges, excluding transparent padding.
             const float left=japan?57.0f:62.0f;

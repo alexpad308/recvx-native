@@ -99,8 +99,8 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         memory.wheel=0;
     }
     if(memory.menu!=modal) {
-        // A pointer click to dismiss a menu must never start firing. Only
-        // resume a trigger that was already held before entering the menu.
+        // Preserve movement levels. Fire additionally requires an
+        // uninterrupted trigger hold on the same live weapon.
         if(modal) {
             // Take this snapshot once, at the gameplay-to-modal boundary.
             // Updating it on every modal frame would allow a new hold made
@@ -138,6 +138,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         memory.previous=physical;
         for(unsigned j=1;j<256;++j)memory.held[j]=held[j] && state.key_down[j];
     };
+    if(modal || state.binding_capture)memory.fire_weapon=0;
     if(state.binding_capture) {
         if(state.capture_pad && has_pad) {
             unsigned pressed=0;
@@ -167,8 +168,9 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         // quarantine their edge, but it must not discard a level still held
         // when gameplay resumes. Confirm and one-shot actions stay guarded.
         switch(action) {
-        case A::Aim: case A::Fire: case A::Interact: case A::Run:
+        case A::Aim: case A::Interact: case A::Run:
         case A::Forward: case A::Back: case A::Left: case A::Right:
+        case A::MoveUp: case A::MoveDown: case A::MoveLeft: case A::MoveRight:
         case A::AimUp: case A::AimDown: case A::LookUp: case A::LookDown:
         case A::LookLeft: case A::LookRight: case A::ZoomIn: case A::ZoomOut:
             return true;
@@ -184,7 +186,9 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         // Preserve held levels across modal input. Edge actions remain
         // quarantined so closing a menu cannot synthesize a fresh command.
         const bool continuous=!modal && !press && continuous_action(action);
-        const bool needs_prior_hold=action==A::Fire || action==A::Interact;
+        // In classic layouts Run also closes menus. A new Cancel held
+        // across the return to gameplay must not toggle a movement speed.
+        const bool needs_prior_hold=action==A::Interact || (!shoulder && action==A::Run);
         int strength=0;
         for(unsigned code:pad[unsigned(action)]) {
             if(reserve_pov && code>=129 && code<=132)continue;
@@ -323,6 +327,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
     } else quick.hide();
     memory.aiming=false;
     if(quick_modal || (gameplay && !modal && recvx_monitor_quick_busy())) {
+        memory.fire_weapon=0;
         // 隔离仍按住的按键直到松开，避免编辑操作传给角色或背包。
         for(unsigned j=1;j<=148;++j)if(physical.pressure[j]) {
             block_pad(j);memory.pre_menu_pad[j]=false;
@@ -405,8 +410,18 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         }
         const bool reload=weapon && read(A::Reload,0,true,true);
         if(lamp && lamp_active)*lamp=read(A::Light,0,true,true)!=0;
+        // The physical press is still available to struggle actions
+        // during damage/grabs. Never carry it into the next ready pose.
+        const auto room=recvx_monitor_room_generation();
+        const unsigned trigger=weapon?weapon:recvx_monitor_raise_weapon();
+        const bool same_hold=trigger && memory.fire_weapon==trigger && memory.fire_room==room;
+        memory.fire_weapon=0;
         if(aiming) {
-            read(A::Fire,bit(8));
+            const bool fire=read(A::Fire,bit(8),trigger && !same_hold)!=0;
+            if(fire && trigger) {
+                memory.fire_weapon=trigger;
+                memory.fire_room=room;
+            }
             if(!shoulder && !scoped)axis_pair(A::AimUp,A::AimDown,7,0x1000,0x4000);
         } else {
             const unsigned target=scoped?0u:wardrobe_target(state);
@@ -419,6 +434,18 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
             // D-pad zoom owns the vertical pair in scope. Keep left-stick aim.
             directions(false,false);
             if(!zoom)axis_pair(A::AimUp,A::AimDown,7,0x1000,0x4000);
+        }
+        if(!shoulder && !aiming && !scoped && !state.playing_title_demo) {
+            // Keep digital tank inputs on the original lanes. Classic
+            // free movement uses the spare pair on this same pad sample.
+            axis_pair(A::MoveLeft,A::MoveRight,4,0,0);
+            axis_pair(A::MoveUp,A::MoveDown,5,0,0);
+        } else if(!shoulder && aiming) {
+            // Keep analog horizontal aim with the factory split stick.
+            int left=0,right=0;
+            read(A::MoveLeft,0,false,false,&left);
+            read(A::MoveRight,0,false,false,&right);
+            if(left || right)packet[6]=uint8_t(std::clamp(128+right-left,0,255));
         }
         if(shoulder) {
             axis_pair(A::LookLeft,A::LookRight,4,0,0);

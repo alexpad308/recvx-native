@@ -3376,7 +3376,7 @@ Quad QuadRenderer::artwork_rect(float top,float bottom) const
 
 bool QuadRenderer::artwork_available(unsigned slot) const
 {
-    return wide_scene() && texture_available(slot) && impl->texture_width[slot]==1920u && impl->texture_height[slot]==1080u;
+    return texture_available(slot) && impl->texture_width[slot]==1920u && impl->texture_height[slot]==1080u;
 }
 
 bool QuadRenderer::supports_scene_msaa(unsigned samples) const
@@ -5344,7 +5344,6 @@ bool QuadRenderer::recreate_menu_device()
     inventory_cache.reset();
     inventory_art={};
     manual_art={};
-    dc_result=false;
     impl=std::move(replacement);
     impl->present_stamp.serial=serial;
     return configure(options) && initialize(warp,debug) && target(width,height);

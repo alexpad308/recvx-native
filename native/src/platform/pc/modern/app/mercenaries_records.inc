@@ -20,7 +20,7 @@ struct MercRecords {
 
     void observe(const RecvxKeyboardConfig &config,bool quick=false) {
         // Outfit and camera are part of the selected course, not assists.
-        assists|=recvx_run_rules(config,0)&unsigned(RecvxRunGod|RecvxRunHealth|RecvxRunAmmo|
+        assists|=recvx_run_rules(config,0)&unsigned(RecvxRunGod|RecvxRunHealth|RecvxRunAmmo|RecvxRunHealing|
                                                     RecvxRunBoost|RecvxRunCrit);
         if(recvx_actor_handgun_kills_all())assists|=RecvxRunBoost;
         if(quick)assists|=RecvxRunQuick;

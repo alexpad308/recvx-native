@@ -43,7 +43,8 @@ extern "C"
         unsigned port, length, change_length;
         uint8_t bytes[9], change[9];
     } RecvxMidiOutputCommand;
-    int recvx_system_midi_output_submit(const RecvxMidiOutputCommand *commands, unsigned count);
+    int recvx_system_midi_output_submit(const RecvxMidiOutputCommand *commands, unsigned count,
+        const RecvxMidiEffectBusOpaque *bus);
     /* A terminal failure can follow a successful prefix. Consume returned
      * snapshots first. Only slot 2 bank 2 supplies a nonzero budget. */
     int recvx_system_midi_output_collect(RecvxMidiHostDriverSnapshot *snapshots,

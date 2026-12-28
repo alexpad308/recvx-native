@@ -41,30 +41,58 @@ typedef struct ShoulderView {
     float walk_weight,leg_yaw;
     uint32_t walk_frame,walk_clip;
     RecvxRoomCameraView pose;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    RecvxShoulderTrace trace;
+#endif
 } ShoulderView;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+static int shoulder_debug;
+void recvx_monitor_set_aim_debug(int enabled) { shoulder_debug=enabled!=0; }
+#endif
 static ShoulderView shoulder_view;
-static int run_toggle,run_latched;
+typedef struct ClassicDirection {
+    uint64_t generation;
+    float camera, anchor;
+    unsigned forward;
+} ClassicDirection;
+static ClassicDirection classic_direction;
+typedef struct PlayerRunMode {
+    int toggle, default_run, latched;
+} PlayerRunMode;
+typedef struct PlayerRunModes {
+    PlayerRunMode primary, classic_3d;
+} PlayerRunModes;
+static PlayerRunModes run_modes;
 static struct {int swap,reload,scope,zoom,turn;} weapon_input;
 static int local_controls_blocked;
 
-void recvx_monitor_run_mode(int toggle)
+static void configure_run_mode(PlayerRunMode *mode,int toggle,int default_run)
+{
+    if(local_controls_blocked || mode->toggle!=(toggle!=0) || mode->default_run!=(default_run!=0))
+        mode->latched=0;
+    mode->default_run=default_run!=0;
+    if(toggle>=0)mode->toggle=toggle!=0;
+}
+
+void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d)
 {
     local_controls_blocked=toggle<0;
     if(local_controls_blocked) {
+        classic_direction.generation=0;
         pending_reload_weapon=fire_mode_request=0;
         rifle_toggle_pending=0;
     }
-    if(toggle<0 || run_toggle!=(toggle!=0))run_latched=0;
-    if(toggle>=0)run_toggle=toggle!=0;
+    configure_run_mode(&run_modes.primary,toggle,default_run);
+    configure_run_mode(&run_modes.classic_3d,toggle_3d,default_run_3d);
 }
 
 /* Only change the movement level in the local player snapshot. Never
  * synthesize a cancel or quick-turn edge in SYS, Pad or a modal. */
-static void player_run_input(RecvxPlayerBasicFrameInput *input)
+static void player_run_input(RecvxPlayerBasicFrameInput *input,PlayerRunMode *mode)
 {
-    if(!sys->p1per || inventory_active || message_pad.valid || options_active ||
+    if(local_controls_blocked || !sys->p1per || inventory_active || message_pad.valid || options_active ||
        (sys->ss_flg&0x400000u) || !(sys->sp_flg&0x20u)) {
-        run_latched=0;
+        run_modes.primary.latched=run_modes.classic_3d.latched=0;
         return;
     }
     if(player_actor.mode[0]!=1u || player_actor.mode[1] ||
@@ -79,9 +107,15 @@ static void player_run_input(RecvxPlayerBasicFrameInput *input)
         }
         return;
     }
-    if(!run_toggle)return;
-    if(input->pad_press&0x400u)run_latched=!run_latched;
-    input->pad_on=(input->pad_on&~0x400u)|(run_latched?0x400u:0u);
+    if(!mode->toggle && !mode->default_run)return;
+    if(mode->toggle && (input->pad_press&0x400u) && player_actor.mode[2]!=12u &&
+       !(sys->player_flags&0x4000000u))mode->latched=!mode->latched;
+    const int invert=mode->toggle ? mode->latched : (input->pad_on&0x400u)!=0;
+    const int running=mode->default_run!=invert;
+    input->pad_on=(input->pad_on&~0x400u)|(running?0x400u:0u);
+    /* Leaving reverse can still execute a backward action this tick. */
+    if(running && player_actor.mode[2]>=9u && player_actor.mode[2]<=12u)
+        input->pad_old|=0x400u;
 }
 
 static struct {float dx,dy;} shoulder_mouse;
@@ -110,7 +144,8 @@ void recvx_monitor_release_shoulder_input(void)
 
 static void shoulder_retire(void)
 {
-    run_latched=0;
+    run_modes.primary.latched=run_modes.classic_3d.latched=0;
+    classic_direction.generation=0;
     memset(&shoulder_view,0,sizeof(shoulder_view));
     recvx_monitor_release_shoulder_input();
 }
@@ -430,7 +465,7 @@ static unsigned player_reload_input(RecvxPlayerBasicFrameInput *input,unsigned p
 /* Read the current weapon before routing a physical Triangle away
  * from its configured menu slot. Recheck after the next Game scan's
  * event, damage and trigger translation, before publishing a change. */
-unsigned recvx_monitor_aim_weapon(void)
+static unsigned live_trigger_weapon(void)
 {
     const unsigned weapon=player_action_work.weapon_number;
     if(!sys || !player_host || !room_runtime.player_placement.valid || !player_weapons.initialized ||
@@ -440,8 +475,25 @@ unsigned recvx_monitor_aim_weapon(void)
        room_runtime.event_camera_active || retry_loading || (sys->cb_flg&4u) ||
        (sys->state_flags&1u) || (sys->ss_flg&0x400000u) || (sys->player_flags&0x4000000u) ||
        (shoulder_enabled && shoulder_camera_mode()!=SHOULDER_FOLLOW && !recvx_monitor_scope_active()))return 0;
+    return weapon;
+}
+
+unsigned recvx_monitor_aim_weapon(void)
+{
+    const unsigned weapon=live_trigger_weapon();
+    if(!weapon)return 0u;
     if(player_actor.mode[1]==1u)return weapon;
     return player_can_ready() && player_actor.mode[2]<=13u ? weapon : 0u;
+}
+
+/* A fresh physical press during ground-to-raise may precede the ready
+ * flag. It may sustain a hold, never arm a shot across damage or swaps. */
+unsigned recvx_monitor_raise_weapon(void)
+{
+    const unsigned weapon=live_trigger_weapon();
+    if(!weapon || quick_generation || local_controls_blocked || player_actor.mode[1] ||
+       player_actor.mode[2]>13u || (player_stflg&0x10480u))return 0u;
+    return weapon;
 }
 
 static unsigned player_fire_mode_item(unsigned weapon)
@@ -461,6 +513,67 @@ static unsigned player_fire_mode_input(const RecvxPlayerBasicFrameInput *input)
     const unsigned item=player_fire_mode_item(fire_mode_request);
     if(!item || !slot || slot>=12u || ((input->weapon_inventory[slot]>>16)&255u)!=item)return 0;
     return item;
+}
+
+static int free_move_ground(void)
+{
+    return player_actor.mode[0]==1u && !player_actor.mode[1] &&
+        player_actor.mode[2]<=13u && player_actor.mode[2]!=12u &&
+        !(sys->player_flags&0x4000000u) && !(player_stflg&0x10480u) &&
+        (!(sys->player_flags&0x10000u) || player_actor.mode[2]==6u || player_actor.mode[2]==13u);
+}
+
+static float free_move_turn(float diff)
+{
+    return fabsf(diff)<96.0f ? diff : fmaxf(-4650.0f,fminf(4650.0f,0.38f*diff));
+}
+
+/* Hold the view basis across fixed camera cuts until a release or a
+ * deliberate change in direction. Only steer the local ground action. */
+static ClassicDirection classic_move(RecvxPlayerBasicFrameInput *input)
+{
+    ClassicDirection next={0};
+    const int pushing=player_actor.mode[0]==1u && !player_actor.mode[1] &&
+        (player_actor.mode[2]==18u || player_actor.mode[2]==22u) && (player_stflg&0x80u);
+    if(local_controls_blocked || !sys->p1per || !player_gameplay_input_active() ||
+       options_active || inventory_active || room_runtime.event_camera_active ||
+       !room_runtime.camera.valid || retry_loading || title_return_owner.active ||
+       (sys->ss_flg&0x400000u) || (input->pad_on&0x10u) || (!pushing && !free_move_ground()))return next;
+    const PAD_WORK *raw=recvx_pad_raw();
+    if(!raw || recvx_pad_directions())return next;
+    const float x=shoulder_axis((127.5f-raw->rh)/127.5f);
+    const float z=shoulder_axis((raw->rv-127.5f)/127.5f);
+    if(x*x+z*z<0.055f*0.055f)return next;
+    const float angle=atan2f(x,z)*10430.378f;
+    const int held=classic_direction.generation && classic_direction.generation==room_resource_generation;
+    const int aligned=held && fabsf(shoulder_wrap(angle-classic_direction.anchor))<6000.0f;
+    /* The source push clip owns yaw, including both directions of a rotating
+     * push. Only carry the same held forward sample across the handoff. */
+    if(pushing && (!aligned || !classic_direction.forward))return next;
+    next.generation=room_resource_generation;
+    if(aligned) {
+        next.camera=classic_direction.camera;
+        next.anchor=classic_direction.anchor;
+    } else {
+        next.camera=-(float)room_runtime.camera.ay;
+        next.anchor=angle;
+    }
+    const float facing=(float)((uint32_t)room_runtime.player_state.angles[1]&65535u);
+    const float diff=shoulder_wrap(next.camera-angle-facing);
+    const float turn=pushing ? 0.0f : free_move_turn(diff);
+    input->shoulder.steer=1;
+    input->shoulder.yaw=pushing ? room_runtime.player_state.angles[1] : ((int32_t)roundf(facing+turn)&65535);
+    const unsigned previous=held ? classic_direction.forward : 0u;
+    input->pad_old=(input->pad_old&~0x6fu)|previous;
+    input->pad_on&=~0x6fu;
+    input->pad_press&=~0x6fu;
+    input->pad_dx=input->pad_dy=input->pad_ax=input->pad_ay=0;
+    if(pushing || fabsf(diff-turn)<10100.0f) {
+        next.forward=0x21u;
+        input->pad_on|=next.forward;
+        input->pad_press|=next.forward&~previous;
+    }
+    return next;
 }
 
 /* The game axes include last tick's digital stick emulation. Use the two
@@ -484,10 +597,7 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
     const float magnitude=stick_length>0.0f ? stick_length : sqrtf(x*x+z*z);
     if (magnitude>1.0f) { x/=magnitude;z/=magnitude; }
     const float facing=(float)((uint32_t)room_runtime.player_state.angles[1]&65535u);
-    const int ordinary=player_actor.mode[0]==1u && !player_actor.mode[1] &&
-        player_actor.mode[2]<=13u && player_actor.mode[2]!=12u &&
-        !(sys->player_flags&0x4000000u) && !(player_stflg&0x10480u) &&
-        (!(sys->player_flags&0x10000u) || player_actor.mode[2]==6u || player_actor.mode[2]==13u);
+    const int ordinary=free_move_ground();
     const int can_ready=player_can_ready();
     /* Aim/fire are already translated through the active Pad table. The
      * scope action retains ownership of fire, recoil, ammo and reload. */
@@ -523,7 +633,7 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
     RecvxShoulderCommand *cmd=&input->shoulder;
     cmd->steer=1;
     cmd->aim=v->aim;
-    if(!aim_weapon)player_run_input(input);
+    if(!aim_weapon)player_run_input(input,&run_modes.primary);
     cmd->pitch=(int32_t)roundf(v->pitch);
     cmd->bend=(int32_t)roundf(v->pitch*v->blend);
     cmd->yaw=(int32_t)facing;
@@ -534,9 +644,7 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
     if (aiming || (!aim_weapon && magnitude>0.055f)) {
         const float desired=aiming ? v->yaw : v->yaw-atan2f(x,z)*10430.378f;
         const float diff=shoulder_wrap(desired-facing);
-        const float rate=0.38f;
-        const float turn=fabsf(diff)<96.0f ? diff :
-            fmaxf(-4650.0f,fminf(4650.0f,rate*diff));
+        const float turn=free_move_turn(diff);
         cmd->yaw=(int32_t)roundf(facing+turn)&65535;
         if (aiming) {
             cmd->yaw=(int32_t)roundf(v->yaw)&65535;
@@ -548,11 +656,6 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
             v->previous_move=0x21u;
             input->pad_on|=v->previous_move;
             input->pad_press|=v->previous_move&~previous;
-            /* WallEx counted a pushable face on the preceding step. Let
-             * act_run release to walk, then let act_wlk own the original
-             * threshold and push entry. Do not consume the run preference. */
-            if(player_push_count>0 && (player_actor.mode[2]==6u || player_actor.mode[2]==3u))
-                input->pad_on&=~0x400u;
         }
     }
     return 0;
@@ -622,6 +725,11 @@ static int shoulder_pose(ShoulderView *v,RecvxShoulderCommand *cmd,const float p
     pose->valid=1;pose->ax=-pitch;pose->ay=-yaw;
     pose->perspective=(int32_t)roundf(12743.0f-3277.0f*blend);
     pose->clip_near=1.0f;pose->clip_far=20000.0f;
+    /* Publish the eye after boom collision. Camera control adds shake
+     * back to the zero-lens draw pose. The pivot is not the near plane. */
+    cmd->origin[0]=pose->px+shake[0];
+    cmd->origin[1]=pose->py+shake[1];
+    cmd->origin[2]=pose->pz+shake[2];
     return 0;
 }
 
@@ -761,6 +869,14 @@ static int shoulder_prepare(ShoulderView *v,RecvxPlayerBasicFrameInput *input,un
             (unsigned)player_action_work.weapon_number,error[0]?error:"walk motion owner");
         return -1;
     }
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if(!input->shoulder.aim || v->trace.weapon!=player_action_work.weapon_number)
+        v->trace.weapon=0;
+    if(shoulder_debug && input->shoulder.aim) {
+        input->shoulder.trace=&v->trace;
+        input->shoulder.frame=sys->gfrm_ct;
+    }
+#endif
     v->following_stair=0;
     return shoulder_follow(v,&input->shoulder,room_runtime.player_state.position,
         input->height,initial,error,error_size);
@@ -812,6 +928,9 @@ static int shoulder_stair_tick(char *error,size_t error_size)
     }
     shoulder_lens(&next,0);
     next.aim=0;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    next.trace.weapon=0;
+#endif
     next.previous_move=next.target_slot=0;
     next.walk_weight=0.0f;
     RecvxShoulderCommand ray={0};
@@ -820,12 +939,42 @@ static int shoulder_stair_tick(char *error,size_t error_size)
     return 0;
 }
 
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+/* Signed offsets from the reticle in the original 640x480 view. Use the
+ * published camera, not the earlier aim command or a later Present. */
+static void shoulder_trace_point(const RecvxMonitorDrawViewContext *view,
+    const char *kind,const float point[3])
+{
+    const float *m=view->camera.view_projection;
+    float clip[4];
+    for(unsigned i=0;i<4u;++i)
+        clip[i]=point[0]*m[i]+point[1]*m[4u+i]+point[2]*m[8u+i]+m[12u+i];
+    if(clip[3]<=0.0f || !isfinite(clip[3]))return;
+    fprintf(stderr,"Native aim screen: room=%u/%u/%u generation=%llu frame=%u task=%d pc=0x%x "
+        "point=%s delta640=(%.2f,%.2f) depth=%.3f\n",view->stage,view->room,view->room_case,
+        (unsigned long long)view->generation,view->game_frame,view->task,view->script_pc,
+        kind,320.0f*clip[0]/clip[3],-240.0f*clip[1]/clip[3],clip[3]);
+}
+#endif
+
 static void shoulder_hud(RecvxMonitorDrawViewContext *view)
 {
     view->shoulder_view=1;
     if (!player_gameplay_input_active()) return;
     view->shoulder_hud=1;
     view->shoulder_aim=(uint8_t)(shoulder_view.aim && player_actor.mode[1]==1u);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    const RecvxShoulderTrace *trace=&shoulder_view.trace;
+    if(shoulder_debug && view->shoulder_aim && !view->event_camera_active &&
+       view->generation==shoulder_view.generation && trace->weapon &&
+       trace->weapon==player_action_work.weapon_number && view->game_frame-trace->frame<12u) {
+        view->shoulder_trace=*trace;
+        if(view->game_frame==trace->frame) {
+            shoulder_trace_point(view,"focus",trace->focus);
+            if(trace->hits)shoulder_trace_point(view,"contact",trace->impact);
+        }
+    }
+#endif
     view->shoulder_hp=player_hp;
     view->shoulder_max_hp=shoulder_max_hp();
     unsigned level=0;
