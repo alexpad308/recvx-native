@@ -89,14 +89,15 @@ static void check_motion_read_for(const BH_PWORK *actor, const unsigned char *da
 static int handgun_kill_all=1, head_gore_enabled=1, random_headshots_enabled=1;
 static int hunter_decapitation_enabled=1;
 /* Process settings, sampled on the game thread. Never written to SYS or inventory. */
-static int player_invincible, player_lock_hp, player_infinite_ammo;
-void recvx_actor_set_player_tests(int invincible, int lock_hp, int infinite_ammo)
+static int player_invincible, player_lock_hp, player_infinite_ammo, player_infinite_healing;
+void recvx_actor_set_player_tests(int invincible, int lock_hp, int infinite_ammo, int infinite_healing)
 {
     player_invincible=invincible!=0;
     player_lock_hp=lock_hp>=RECVX_HP_OFF && lock_hp<=RECVX_HP_ONE ? lock_hp : RECVX_HP_OFF;
     player_infinite_ammo=infinite_ammo!=0;
-    fprintf(stderr,"Native player tests: invincible=%d lock_hp=%d infinite_ammo=%d\n",
-        player_invincible,player_lock_hp,player_infinite_ammo);
+    player_infinite_healing=infinite_healing!=0;
+    fprintf(stderr,"Native player tests: invincible=%d lock_hp=%d infinite_ammo=%d infinite_healing=%d\n",
+        player_invincible,player_lock_hp,player_infinite_ammo,player_infinite_healing);
 }
 int recvx_actor_player_protected(void) { return player_invincible || player_lock_hp; }
 int recvx_actor_player_full_hp(void) { return player_lock_hp==RECVX_HP_FULL; }
@@ -120,6 +121,7 @@ int recvx_actor_player_damage_hp(int before, int after, int game_mode)
     return recvx_actor_player_health(after<0 ? 0 : after,game_mode);
 }
 int recvx_actor_player_invincible(void) { return player_invincible; }
+int recvx_actor_infinite_healing(void) { return player_infinite_healing; }
 int recvx_actor_infinite_ammo(void) { return player_infinite_ammo; }
 static unsigned handgun_kill_enemies=0;
 static uint64_t handgun_test_epoch=1;
@@ -692,7 +694,7 @@ void recvx_actor_player_scope_vibration(int attribute, int pattern)
         recvx_actor_source_require("player.firearm.scope-vibration");
 }
 
-int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reload)
+int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reload, unsigned held_weapon)
 {
     if (!s || !s->player_expansion || !s->player.exp1 || !s->player.exp2 ||
         !s->player.mlwP || s->player.mlwP->obj_num <= 21 || !s->player.mnwP ||
@@ -751,6 +753,22 @@ int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reloa
             (ready_mode==71u && s->player.ct0>5 && aim_bits==2u) :
             ((ready_mode==65u && aim_bits==2u) || (ready_mode==66u && aim_bits==4u) ||
              (ready_mode==67u && aim_bits==8u));
+        /* Scope case 3 stops checking release on the recoil return tick.
+         * Case 1 only clears frm_mode, so also retire the trigger latch
+         * when the player releases there, including a staged reload. */
+        if((weapon_flags&0x20u) && ready_mode==71u && s->player.mode3==1u &&
+           (s->system.pad_on&0x110u)==0x10u)
+            s->player.at_flg&=~0x40u;
+        /* Only release the source trigger latch. Let act_atk finish the
+         * entire slash, burst or delayed left shot before act_wpn runs
+         * again. Scope owns its recoil and six-tick settling interval.
+         * Empty clicks and reload searches still require a real edge. */
+        if(!manual_reload && held_weapon==(unsigned)s->player.wpnr_no &&
+           s->player.mode0==1u && ready_pose && s->player.mode3<=1u &&
+           (ready_mode!=71u || s->player.mode3==1u) &&
+           (s->system.pad_on&0x110u)==0x110u && (s->player.at_flg&0x40u) &&
+           recvx_inventory_weapon_matches(s->player_inventory,held_weapon))
+            s->player.at_flg&=~0x40u;
         if(manual_reload && ready_pose && s->player.wpnr_no>=3 &&
            recvx_inventory_weapon_matches(s->player_inventory,(unsigned)s->player.wpnr_no) &&
            (s->system.pad_on&0x10u) && s->player.mode3==1u &&
@@ -1000,7 +1018,7 @@ void recvx_actor_player_gun_validate(GA_WORK *shot)
     /* act_scp emits from joint 5 directly, outside act_atk's normal ray
      * adapter. Only an unscoped MR-7 has a live shoulder command here. */
     if(shot->wpn_no==13 && s->player.mode2==71u && s->shoulder_aim)
-        recvx_actor_shoulder_shot(shot);
+        recvx_actor_shoulder_shot(shot,9);
 }
 
 // 触手的受击槽在首次姿态计算后才借用本体模型。碰撞只读胶囊，
@@ -1302,6 +1320,37 @@ static RecvxActorSourceRef reference(RecvxActorSourceState *s, BH_PWORK *actor)
     return (RecvxActorSourceRef){s->room_generation, s->slot_generation[slot], slot};
 }
 
+/* These four Nage controllers claim the player in case 0. A new claim,
+ * even by the same attacker, always starts a separate attack. */
+void recvx_actor_begin_player_grab(void)
+{
+    recvx_actor_source_active->hard_grab_survivor=(RecvxActorSourceRef){0};
+}
+
+int recvx_actor_contact_hp(int before, int after, BH_PWORK *grab)
+{
+    RecvxActorSourceState *s=recvx_actor_source_active;
+    const int hp=recvx_actor_player_damage_hp(before,after,(int)s->system.gm_mode);
+    if(!s->system.hard_story || recvx_actor_player_protected() || before<=0 || hp>1)
+        return hp;
+
+    /* Zero is still live in most PS2 controllers. Normalize an exact hit
+     * too, so one HP always separates survival from the next lethal hit. */
+    if(before>1) {
+        if(grab) {
+            if(slot_of(s,grab)<0)recvx_actor_source_invalid("player.grab.attacker");
+            s->hard_grab_survivor=reference(s,grab);
+        }
+        if(hp<=0)
+            fprintf(stderr,"Hard survival: room=%d/%d generation=%llu frame=%u hp=%d after=%d grab=%d\n",
+                s->system.stg_no,s->system.rom_no,(unsigned long long)s->room_generation,
+                s->system.gfrm_ct,before,hp,grab ? slot_of(s,grab) : -1);
+        return 1;
+    }
+    if(grab && recvx_actor_source_resolve(s,s->hard_grab_survivor)==grab)return 1;
+    return hp==0 ? -1 : hp;
+}
+
 /* Effects can link to the one source-owned player as well as enemy slots.
  * Keep this tag private to effect_parent: enemy references still admit only
  * slots0..127. The player's lifetime is this room generation, not an enemy's. */
@@ -1498,6 +1547,7 @@ void recvx_actor_room_enemy_project(RecvxActorSourceState *s)
     memset(s->handgun_kill_hits,0,sizeof(s->handgun_kill_hits));
     memset(s->linked_parent, 0, sizeof(s->linked_parent));
     memset(s->primary_child, 0, sizeof(s->primary_child));
+    s->hard_grab_survivor=(RecvxActorSourceRef){0};
     memset(s->zombie, 0, sizeof(s->zombie));
     s->enemy_deaths=0;
     memset(s->wounds,0,sizeof(s->wounds));
@@ -3181,9 +3231,23 @@ void bhEne05(BH_PWORK *actor)
         s->player.exp0 != (unsigned char *)s->player_expansion ||
         !s->player.exp1 || !s->player.txp[2] || s->system.ply_id < 0 || s->system.ply_id >= 4)
         stop(RECVX_ACTOR_SOURCE_REQUIRED, "hunter.model-player-owner");
+    const unsigned prior_mode=actor->mode2, prior_state=actor->mode0;
+    const int prior_hp=s->player.hp;
     s->hunter_prefix_failed = 1;
     recvx_raw_bhEne05(actor);
     s->hunter_prefix_failed = 0;
+    if (actor->mode0==1u && (actor->mode2==3u || actor->mode2==15u || actor->mode2==17u) &&
+        (prior_mode!=actor->mode2 || prior_state!=actor->mode0 || prior_hp!=s->player.hp)) {
+        const int slot=slot_of(s,actor);
+        int cooldown=0;
+        if(actor->exp0)memcpy(&cooldown,hunter_work(actor)->scalar.bytes+0x78,sizeof(cooldown));
+        fprintf(stderr,"Hunter claw: room=%d/%d generation=%llu slot=%d owner=%llu frame=%u modern=%u "
+            "move=%u->%u motion=%u cursor=%d cooldown=%d hunter_hp=%d player_hp=%d->%d\n",
+            s->system.stg_no,s->system.rom_no,(unsigned long long)s->room_generation,
+            slot,(unsigned long long)s->slot_generation[slot],s->system.gfrm_ct,(unsigned)s->modern_controls,
+            prior_mode,(unsigned)actor->mode2,actor->mtn_no,actor->frm_no/65536,cooldown,
+            actor->hp,prior_hp,s->player.hp);
+    }
 }
 
 void bhEne05s(BH_PWORK *actor)
@@ -5961,6 +6025,7 @@ static void zombie_drag_step(RecvxActorSourceState *s,BH_PWORK *actor,RecvxEnemy
 static void zombie_acid_death(BH_PWORK *actor)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
+    if(recvx_actor_zombie_strong(actor))return;
     s->wounds[slot_of(s,actor)].acid_head=1;
     zombie_work(actor)->head_severed=1;
     zombie_leg_cut(actor,0,1);zombie_leg_cut(actor,1,1);
@@ -6001,7 +6066,8 @@ void bhEne01_DamageAdd(BH_PWORK *actor)
     const int crawling=actor->type==2 || actor->type==3 || actor->type==6 ||
         actor->type==7 || actor->type==9;
     /* Type02 has its own damage controller and never enters Type00. */
-    const int critical=(acid || crawling) && recvx_actor_headshot_test(actor) &&
+    const int critical=(acid || crawling) && !recvx_actor_zombie_strong(actor) &&
+        recvx_actor_headshot_test(actor) &&
         actor->mdlver!=31 && actor->mdlver!=42 && actor->type!=4 && actor->type!=5 &&
         actor->mode0==1 && !(*(unsigned *)(actor->exp0+0x40)&0x440000u);
     if(critical) {
@@ -6058,6 +6124,30 @@ void bhEne01_CutHead(BH_PWORK *actor,int type)
     recvx_raw_bhEne01_CutHead(actor,type);
     work->head_severed=1;
 }
+int recvx_actor_zombie_strong(BH_PWORK *actor)
+{
+    return recvx_actor_source_active->system.hard_story &&
+        zombie_work(actor)->hard_role==RECVX_ZOMBIE_STRONG;
+}
+
+int recvx_actor_zombie_fast_walk(BH_PWORK *actor)
+{
+    /* Consume exactly the original draw, at the original short-circuit point.
+     * The room, animation and single-pursuer gates still belong to MV02. */
+    const int roll=recvx_actor_source_rand();
+    const RecvxActorSourceState *s=recvx_actor_source_active;
+    if(s->system.hard_story) {
+        const unsigned role=zombie_work(actor)->hard_role;
+        if(role==RECVX_ZOMBIE_STRONG)return roll%20==1;
+        if(role==RECVX_ZOMBIE_AGILE) {
+            const unsigned stage=(unsigned char)s->system.stg_no;
+            const int chance=stage==9u ? 25 : stage>=7u ? 20 : 12;
+            return roll%100<chance;
+        }
+    }
+    return roll%10==1;
+}
+
 int recvx_actor_headshot_test(BH_PWORK *actor)
 {
     /* A source hit rolls once; both zombie eligibility/check reads use the
@@ -6097,6 +6187,25 @@ void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
     RecvxActorSourceState *s=recvx_actor_source_active;
     const int slot=slot_of(s,actor);
     if(slot<0)stop(RECVX_ACTOR_SOURCE_INVALID,"bullet critical actor invalid");
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if(s->shoulder_aim && s->shoulder_aim->trace) {
+        RecvxShoulderTrace *trace=s->shoulder_aim->trace;
+        if(trace->weapon && trace->weapon==(unsigned)actor->wpnr_no &&
+           trace->frame==s->shoulder_aim->frame) {
+            /* Capture the first contact for display, log all piercing contacts. */
+            if(!trace->hits++) {
+                trace->impact[0]=actor->dpx;
+                trace->impact[1]=actor->dpy;
+                trace->impact[2]=actor->dpz;
+            }
+            fprintf(stderr,"Native aim hit: generation=%llu frame=%u weapon=%u contact=%u slot=%d "
+                "epoch=%llu id=%u joint=%d position=(%.3f,%.3f,%.3f) base_damage=%d\n",
+                (unsigned long long)s->room_generation,trace->frame,trace->weapon,trace->hits,slot,
+                (unsigned long long)s->slot_generation[slot],(unsigned)actor->id,(int)actor->djnt_no,
+                actor->dpx,actor->dpy,actor->dpz,damage);
+        }
+    }
+#endif
     s->aimed_weapon[slot]=(uint8_t)(s->shoulder_aim && damage>0 ? actor->wpnr_no+1 : 0);
     handgun_test_sync(s);
     if(actor->wpnr_no==13 && (actor->id==17u || actor->id==31u || actor->id==32u))
@@ -6145,6 +6254,24 @@ void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
             (unsigned long long)s->slot_generation[slot],actor->id,weapon,rate,roll,forced);
     }
 }
+/* EN01 only. Use the projectile origin and the accepted world hit, not
+ * the moving player or the short segment used for this collision step. */
+void recvx_actor_normal_bolt_damage(BH_PWORK *actor,int joint,const O_WRK *bolt)
+{
+    const float dx=actor->dpx-bolt->gpx,dy=actor->dpy-bolt->gpy,dz=actor->dpz-bolt->gpz;
+    const float distance2=dx*dx+dy*dy+dz*dz;
+    if(!isfinite(distance2) || joint<0 || joint>=64)
+        recvx_actor_source_invalid("crossbow.direct-hit.range");
+    const unsigned range=distance2<15.0f*15.0f ? 0u : distance2<40.0f*40.0f ? 1u : 2u;
+    const short (*table)[22]=range==0u ? EneDamNear : range==1u ? EneDamMid : EneDamFar;
+    const int bonus=range==0u ? 6 : range==1u ? 4 : 2;
+    const int damage=recvx_actor_gun_damage_row(actor,table)[10]+bonus;
+    if(actor->dam[joint]>INT_MAX-damage)recvx_actor_source_invalid("crossbow.damage.overflow");
+    actor->dam[joint]+=damage;
+    recvx_actor_bullet_critical(actor,damage);
+    actor->comb_flg|=0x10u<<range;
+}
+
 int recvx_actor_handgun_damage(BH_PWORK *actor,int damage)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
@@ -6209,6 +6336,14 @@ void recvx_actor_effect_link_actor(int index,BH_PWORK *actor)
         stop(RECVX_ACTOR_SOURCE_INVALID,"effect actor link index invalid");
     recvx_actor_source_active->effect_parent[index]=reference(recvx_actor_source_active,actor);
 }
+/* bhEff_Sub369 shares its animation, but each emitter owns a different atlas. */
+int recvx_actor_smoke_texture(unsigned actor_id, unsigned type)
+{
+    if (actor_id == 9u && type == 1u) return 10;
+    if (actor_id == 17u && type <= 1u) return 7;
+    return -1;
+}
+
 void recvx_actor_effect_texture_actor(int index,BH_PWORK *actor)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
@@ -6317,7 +6452,8 @@ int bhSetEffectTb(EF_WORK *request, NJS_POINT3 *offset, unsigned char *parent, i
     EF_WORK aimed_projectile;
     NJS_POINT3 aimed_velocity;
     if(s->shoulder_aim && request->id==130u && offset && !parent && !node &&
-       s->player.wpnr_no>=14 && s->player.wpnr_no<=18) {
+       ((s->player.wpnr_no>=14 && s->player.wpnr_no<=18) ||
+        (s->player.wpnr_no==20 && request->type==6u))) {
         // Keep the four slower satellite grenades on their source spread.
         const float speed2=offset->x*offset->x+offset->y*offset->y+offset->z*offset->z;
         if(speed2>3.9f) {
@@ -6334,9 +6470,13 @@ int bhSetEffectTb(EF_WORK *request, NJS_POINT3 *offset, unsigned char *parent, i
              (s->actors[slot].id==17u && request->type==0u)) || !s->slot_generation[slot])
             stop(RECVX_ACTOR_SOURCE_REQUIRED,"effect364.request-owner");
     }
-    if(request->id==369u && (s->dispatch_slot<0 || s->dispatch_slot>=128 ||
-       s->actors[s->dispatch_slot].id!=17u || request->type>1u || parent || offset || node))
-        stop(RECVX_ACTOR_SOURCE_REQUIRED,"steve.smoke-emitter");
+    if (request->id == 369u) {
+        const int slot = s->dispatch_slot;
+        if (request != &s->system.ef || request->flg != 1u || request->mdlver != 0u ||
+            parent || offset || node || slot < 0 || slot >= 128 || !s->slot_generation[slot] ||
+            recvx_actor_smoke_texture(s->actors[slot].id, request->type) < 0)
+            stop(RECVX_ACTOR_SOURCE_REQUIRED, "actor.smoke-emitter");
+    }
     if(request->id==269u && (request!=&s->system.ef || !s->spider_prefix_failed ||
        request->type!=1u || request->flg!=1u || offset || parent || node))
         stop(RECVX_ACTOR_SOURCE_REQUIRED,"alexia.final.fire-request");
@@ -7187,7 +7327,8 @@ int recvx_actor_source_player_stair(RecvxActorSourceState *s,int begin,unsigned 
                 record-base>=(size_t)s->room.etc_n*sizeof(ATR_WORK) ||
                 (record-base)%sizeof(ATR_WORK) || a->kdnp!=(unsigned char*)s->system.pl_htp)))
                 stop(RECVX_ACTOR_SOURCE_REQUIRED,"player stair continuous owner required");
-            if(a->hp<0 || (a->stflg&0x281000u) || (a->flg&0x20100000u))
+            /* Poison has already ticked in the common player pass. */
+            if(a->hp<0 || (a->stflg&0x1000u) || (a->flg&0x20100000u))
                 stop(RECVX_ACTOR_SOURCE_REQUIRED,"player stair overlapping health/turn/recoil owner required");
             /* bhCPM1_act_bas sets rtspd before dispatch even when input is
              * locked by stairs. Ordinary host turns never owned this field. */
@@ -9708,7 +9849,7 @@ int recvx_actor_source_fire_tick(RecvxActorSourceState *s, uint32_t point_flags,
         if(effect->id==369u) {
             if(effect->type>1u || effect->mode0>2u || effect->mtx!=(NJS_MATRIX *)effect->mtxbuf ||
                effect->ct1<0 || effect->ct1>=(effect->type?16:12) || s->system.ef_trsn>=512u)
-                stop(RECVX_ACTOR_SOURCE_REQUIRED,"steve.smoke-owner");
+                stop(RECVX_ACTOR_SOURCE_REQUIRED,"actor.smoke-owner");
             bhEff_Sub369(effect);
             njUnitMatrix(effect->mtx);
             njTranslate(effect->mtx,effect->px,effect->py,effect->pz);
@@ -10210,9 +10351,29 @@ int recvx_actor_source_fire_tick(RecvxActorSourceState *s, uint32_t point_flags,
                    effect->ct0>50 || effect->ct3<0 || effect->ct2< -1 || effect->ct2>=128)
                     stop(RECVX_ACTOR_SOURCE_INVALID,"grenade.projectile.state");
                 const int flame_impact = effect->type == 2u && effect->mode0 == 2u && !effect->mode1;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+                const int flying=effect->mode0<2u;
+#endif
                 bhEff130(effect);
-                /* bhEff130 falls through 0 -> 1 -> 2 on the first hit only.
-                 * Match the first bhEff019 rise without making a second source effect. */
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+                if(flying && effect->mode0==2u) {
+                    /* The wall branch already backed the sprite up by three units.
+                     * ct2 is the slot returned by the direct pass, before splash damage. */
+                    const int wall=effect->ct1>=0;
+                    const char *contact=wall?"wall":effect->ct2>=0?"actor":
+                        effect->ct3<=0?"expiry":(effect->stflg&0x100000u)?"water":"unknown";
+                    fprintf(stderr,"Native projectile flight end: room=%d/%d generation=%llu frame=%u "
+                        "slot=%u epoch=%llu weapon=%u reason=%s enemy=%d wall_type=%d "
+                        "origin=%.3f,%.3f,%.3f position=%.3f,%.3f,%.3f\n",
+                        s->system.stg_no,s->system.rom_no,(unsigned long long)s->room_generation,
+                        (unsigned)s->system.gfrm_ct,(unsigned)i,(unsigned long long)s->effect_epoch[i],
+                        (unsigned)effect->type+14u,contact,(int)effect->ct2,(int)effect->ct1,
+                        effect->gpx,effect->gpy,effect->gpz,wall?s->system.apos.x:effect->px,
+                        wall?s->system.apos.y:effect->py,wall?s->system.apos.z:effect->pz);
+                }
+#endif
+                /* Match the first bhEff019 rise on the next impact tick
+                 * without making a second source effect. */
                 if (flame_impact && effect->mode1 == 2u) {
                     *flash = (RecvxFlameFlash){{effect->px, effect->py + 1.0f, effect->pz}, 0.9f, 1u};
                     fprintf(stderr,"Native flame impact flash: room=%d/%d generation=%llu frame=%u "
@@ -11376,10 +11537,12 @@ int recvx_actor_source_items_ordered(RecvxActorSourceState *s)
     return result;
 }
 
-int recvx_actor_modern_run_turntable(void)
+int recvx_actor_run_turntable(void)
 {
     const RecvxActorSourceState *s=recvx_actor_source_active;
-    return s && s->entered && s->modern_controls && s->player.mode2==6u;
+    if(!s || !s->entered || !s->object_player_bound || s->player.mode2!=6u)return 0;
+    const RecvxActorGraphFrameInput *input=s->clpn_input;
+    return input && (input->modern_controls || input->run_push);
 }
 
 /* Room motion is installed once with the room generation. Validate at the

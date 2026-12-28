@@ -678,6 +678,20 @@ int recvx_game_sound_stop_enemies_atomic(void)
     return result;
 }
 
+/* Only the unconsumed body lane belongs to the pre-scenario footstep.
+ * A submitted port, voice lane or replacement command has its own lifetime. */
+void recvx_game_sound_retire_dog_step(RecvxGameSoundContext *sound,unsigned enemy_number,
+    uint64_t generation)
+{
+    if(!sound || !generation || enemy_number>=128u || sound->occlusion_generation!=generation ||
+       enemy_sound_request_generation[enemy_number][0]!=generation)return;
+    Enemy *request=&EnemyInfo[enemy_number];
+    if(!request->ReqFlag || request->CallFlag!=1 || request->SeNo!=0x12300)return;
+    request->ReqFlag=0;
+    fprintf(stderr,"Enemy start step retired: generation=%llu slot=%u se=0x12300 reason=hidden-after-scd0\n",
+        (unsigned long long)generation,enemy_number);
+}
+
 int recvx_game_sound_stop_scanner(void *context,unsigned enemy_number)
 {
     RecvxGameSoundContext *sound=context;
@@ -980,7 +994,7 @@ _Static_assert(sizeof(RecvxMidiCommand) == 8, "SNDQUE host value must be eight b
 typedef struct RecvxMidiStartPair {
     unsigned valid, ring_index, source_slot, source_work;
     int object;
-    uint64_t bank_generation, room_generation, session;
+    uint64_t bank_generation, room_generation, session, accepted_tick;
     RecvxDisc *disc;
     unsigned archive, key;
     RecvxMidiHostDriver *driver;
@@ -1672,12 +1686,50 @@ static void destroy_door_bank(RecvxDoorSoundBank *bank)
     free(bank->common); free(bank->index); free(bank->pack); free(bank);
 }
 
+static int background_change_matches(const RecvxMidiDelivery *entry,
+    const RecvxMidiCommand *cmd, RecvxMidiHostDriver *owner, unsigned port)
+{
+    return entry->valid && entry->stage == 4u && entry->queued_control == 1u &&
+        entry->driver == owner && entry->source_port == port &&
+        !memcmp(cmd, &entry->queued_command, sizeof(*cmd));
+}
+
+/* A continuously resampled background can leave a fresh CHG in the FIFO
+ * on every loader tick. Bank 3 owns its own copy of the pack and drivers.
+ * Admit only its standalone controls, including outstanding receipts. */
+static int bank_commands_pending(const RecvxMidiBankCache *bank)
+{
+    if (midi_commands.count || !midi_queue_valid(&midi_control_commands) ||
+        midi_batch_read > midi_batch_count || midi_batch_count > RECVX_MIDI_BATCH_CAPACITY) return 1;
+    const unsigned pending_batch_count = midi_batch_count - midi_batch_read;
+    if (pending_batch_count > midi_control_commands.count ||
+        (pending_batch_count != 0) != (midi_delivery.valid && midi_delivery.stage != 2)) return 1;
+    if (!midi_control_commands.count) return 0;
+    if (bank != &room_bank || !background_bank.valid || background_stop_pending) return 1;
+    for (unsigned i = 0; i < midi_control_commands.count; ++i) {
+        const unsigned at = (midi_control_commands.read + i) % RECVX_MIDI_COMMAND_CAPACITY;
+        const RecvxMidiCommand *cmd = &midi_control_commands.entries[at];
+        const unsigned port = (cmd->command >> 16) & 255u;
+        if (port >= 2u || cmd->command != (0x27000000u | (port << 16)) ||
+            midi_queue_pair_at(&midi_control_commands, at) || midi_typing_commands[at] ||
+            bank->port_drivers[port] || (bank->driver && bank->driver_port == port)) return 1;
+        RecvxMidiHostDriver *owner = midi_driver_for_port(port);
+        if (!owner || (owner != background_bank.port_drivers[port] &&
+            !(owner == background_bank.driver && background_bank.driver_port == port)) ||
+            !recvx_midi_driver_prepared(owner) || owner == bank->driver) return 1;
+        for (unsigned j = 0; j < 10u; ++j)
+            if (bank->port_drivers[j] == owner) return 1;
+        if (i < pending_batch_count && (!background_change_matches(&midi_batch[midi_batch_read + i], cmd, owner, port) ||
+            (!i && !background_change_matches(&midi_delivery, cmd, owner, port)))) return 1;
+    }
+    return 0;
+}
+
 static int retire_room_drivers(RecvxMidiBankCache *bank)
 {
     RecvxMidiOutputBorrow borrows[10];
     unsigned count = 0, retired_mask = 0;
-    if (midi_commands.count || midi_control_commands.count ||
-        (midi_delivery.valid && midi_delivery.stage != 2)) return RECVX_GAME_SOUND_WAITING;
+    if (bank_commands_pending(bank)) return RECVX_GAME_SOUND_WAITING;
     /* Even an idle source slot can still issue a future Stop or pan command.
      * Do not let old-room controls run against the replacement bank. */
     for (unsigned slot = 0; slot < 8; ++slot) {
@@ -2351,8 +2403,7 @@ int recvx_game_sound_prepare_room(RecvxGameSoundContext *context)
     }
     /* A queued command owns this bank until completion or sound shutdown.
        Replacing it here would strand the follow-up against a different driver. */
-    if (midi_commands.count || midi_control_commands.count ||
-        (midi_delivery.valid && midi_delivery.stage != 2)) {
+    if (bank_commands_pending(&room_bank)) {
         if (room_case_request.active && room_case_request.command_waits < UINT_MAX)
             ++room_case_request.command_waits;
         const unsigned waits = room_case_request.active ? room_case_request.command_waits : 0u;
@@ -3583,11 +3634,9 @@ static int submit_midi_batch(void)
         offset += next.queued_control;
     }
     if (!count) return RECVX_SOUND_SEQUENCE_INVALID;
-    /* Bind the first route before publication, including the first Vsync
-     * after a room FX change. Later routes attach at their own FIFO head. */
-    const int bound = recvx_system_midi_output_drain(wire[0].driver,wire[0].port,&effect_bus_state);
-    if (bound) return bound;
-    const int result = recvx_system_midi_output_submit(wire,count);
+    /* The immutable batch owns these routes until collection. The service
+     * binds the first driver at the next accepted PCM boundary. */
+    const int result = recvx_system_midi_output_submit(wire,count,&effect_bus_state);
     if (result) return result;
     midi_batch_count = count;
     midi_batch_read = 0;
@@ -3615,6 +3664,14 @@ static int collect_midi_batch(unsigned wait_us)
             const RecvxMidiStartPair *pair = NULL;
             if (stage != 1u || midi_start_pair_at(&midi_control_commands,0,&pair) ||
                 !midi_start_pair_same(pair,&midi_delivery.queued_start_pair)) return RECVX_SOUND_SEQUENCE_INVALID;
+            const uint64_t age = sound_control_vsync_tick - pair->accepted_tick;
+            if (age >= 6u)
+                fprintf(stderr, "Event MIDI delayed start receipt: port=%u slot=%u bank=%d key=%u "
+                    "sequence=%d object=%d ticks=%llu queue=%u room_generation=%llu bank_generation=%llu "
+                    "boundary=source-accept-to-receipt device_playback=unverified\n",
+                    port, pair->source_slot, (int)pair->staged.bank, pair->key, (int)pair->staged.sequence,
+                    pair->object, (unsigned long long)age, midi_control_commands.count,
+                    (unsigned long long)pair->room_generation, (unsigned long long)pair->bank_generation);
             midi_info = (unsigned short)(midi_info | (1u << port));
         } else {
             if (midi_delivery.queued_control != 1u || (stage != 3u && stage != 4u) ||
@@ -4269,6 +4326,7 @@ static int begin_midi_play(unsigned slot,int work_index,char bank,char list,char
     if (output) return midi_play_refuse(slot,5,output == RECVX_SOUND_SEQUENCE_INVALID ? -2 : -1);
     RecvxMidiCommandQueue next = midi_control_commands;
     pair.ring_index=next.write;
+    pair.accepted_tick=sound_control_vsync_tick;
     pair.staged=*port; pair.staged.request=255;
     pair.request=midi_bgm_request(route,(unsigned)port->bank,(unsigned)port->volume,(unsigned)port->sequence);
     pair.change=midi_bgm_change(route,port->volume,port->pan,port->pitch);

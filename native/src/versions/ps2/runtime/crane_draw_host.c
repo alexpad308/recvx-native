@@ -186,7 +186,14 @@ int recvx_crane_draw_source(RecvxActorSourceState *state,unsigned slot,unsigned 
         const CAM_WORK *camera=state->ufo_borrow.monitor_camera;
         if(!camera || camera->pers<1820 || camera->pers>14563 ||
            !isfinite(work->xn) || !isfinite(work->yn) || work->xn<1.0f || work->xn>43.0f ||
-           work->yn<186.0f || work->yn>266.0f)return -1;
+           work->yn<186.0f || work->yn>266.0f) {
+            fprintf(stderr,"Native boundary failure: boundary=effect.monitor137.input caller=bhDraw137 "
+                "generation=%llu slot=%u epoch=%llu view=%llu draw=%llu mode=%u pers=%d x=%.5f y=%.5f\n",
+                (unsigned long long)state->room_generation,slot,(unsigned long long)epoch,
+                (unsigned long long)view_serial,(unsigned long long)draw_serial,
+                (unsigned)work->mode0,camera?(int)camera->pers:-1,(double)work->xn,(double)work->yn);
+            return -1;
+        }
         capture.perspective=camera->pers;
         capture.subdraw_count=32u+(work->xn<22.0f?1u:0u)+(work->yn<226.0f?1u:0u);
     }

@@ -33,7 +33,8 @@ static unsigned inventory_pointer_file(const MonitorInventoryWork *st,unsigned c
         /* Match the visible parts_22b[4] before the broad page-right zone. */
         const RecvxInventoryShutterDraw *exit_draw=&file_parts_frame.parts[3];
         const float x=st->pointer_x-roundf(st->pointer_side*0.625f);
-        if(file_view_active && file_parts_frame.generation==file_resource_generation &&
+        if(file_view_active && file_page_visible && !ViewCnt && file_gpu_count && file_resource &&
+           !(st->statusflg&0x80000u) && file_parts_frame.generation==file_resource_generation &&
            exit_draw->submitted && x>=exit_draw->x && x<exit_draw->x+exit_draw->width &&
            st->pointer_y>=exit_draw->y && st->pointer_y<exit_draw->y+exit_draw->height)return 0x1000u;
         if(st->pointer_x<160.0f)return 4u;
