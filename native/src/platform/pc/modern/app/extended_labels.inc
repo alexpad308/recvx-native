@@ -258,6 +258,8 @@
     {L"Assists", {
         L"Aides", L"Spielhilfen", L"Ayudas", L"Помощь", L"플레이 지원", L"Aiuti", L"Assistência",
         L"Ułatwienia", L"Yardımlar", L"Допомога", L"Ayudas", L"Assistência", L"Asistence", L"المساعدات"}},
+    {L"Audio unavailable", {
+        L"Audio indisponible", L"Audio nicht verfügbar", L"Audio no disponible", L"Звук недоступен", L"오디오를 재생할 수 없습니다", L"Audio non disponibile", L"Áudio indisponível", L"Dźwięk niedostępny", L"Ses kullanılamıyor", L"Звук недоступний", L"Audio no disponible", L"Áudio indisponível", L"Zvuk není k dispozici", L"الصوت غير متاح"}},
     {L"Auto", {
         L"Auto", L"Automatisch", L"Auto", L"Авто", L"자동", L"Auto", L"Auto",
         L"Auto", L"Otomatik", L"Авто", L"Auto", L"Auto", L"Auto", L"تلقائي"}},
@@ -540,18 +542,33 @@
     {L"Classic", {
         L"Classique", L"Klassisch", L"Clásico", L"Классика", L"클래식", L"Classica", L"Clássico",
         L"Klasyczny", L"Klasik", L"Класичний", L"Clásico", L"Clássico", L"Klasický", L"كلاسيكي"}},
+    {L"Classic 3D movement", {
+        L"Déplacement 3D classique", L"Bewegung (klassisch 3D)", L"Movimiento 3D clásico", L"Движение 3D · классика", L"클래식 3D 기본 이동", L"Movimento 3D classico", L"Movimento 3D clássico",
+        L"Klasyczny ruch 3D", L"Klasik 3B hareket", L"Класичний рух у 3D", L"Movimiento 3D clásico", L"Movimento 3D clássico", L"Klasický pohyb 3D", L"الحركة الكلاسيكية ثلاثية الأبعاد"}},
+    {L"Classic 3D movement. Choose walk or run for the left stick and keypad.", {
+        L"En vue classique, choisissez la marche ou la course pour le stick gauche et le pavé numérique.", L"Klassische Ansicht. Gehen oder Rennen für den linken Stick und den Ziffernblock wählen.", L"En vista clásica, elige caminar o correr con la palanca izquierda y el teclado numérico.", L"Выберите ходьбу или бег для левого стика и цифрового блока в классическом режиме.", L"클래식 시점에서 왼쪽 스틱과 숫자 키패드의 기본 이동을 걷기 또는 달리기로 설정합니다.", L"In modalità classica, scegli se camminare o correre con la levetta sinistra e il tastierino numerico.", L"Na visão clássica, escolha andar ou correr com o analógico esquerdo e o teclado numérico.",
+        L"W widoku klasycznym wybierz chód lub bieg dla lewej gałki i klawiatury numerycznej.", L"Klasik görünümde sol çubuk ve sayı tuş takımı için yürümeyi veya koşmayı seç.", L"У класичному режимі виберіть ходьбу або біг для лівого стіка й цифрового блока.", L"En vista clásica, elige caminar o correr con la palanca izquierda y el teclado numérico.", L"Na vista clássica, escolhe andar ou correr com o manípulo esquerdo e o teclado numérico.", L"V klasickém zobrazení vyber chůzi nebo běh pro levou páčku a numerickou klávesnici.", L"اختر المشي أو الركض للعصا اليسرى ولوحة الأرقام في العرض الكلاسيكي."}},
+    {L"Classic 3D run", {
+        L"Course 3D classique", L"Rennen (klassisch 3D)", L"Carrera 3D clásica", L"Бег 3D · классика", L"클래식 3D 달리기", L"Corsa 3D classica", L"Corrida 3D clássica",
+        L"Klasyczny bieg 3D", L"Klasik 3B koşu", L"Класичний біг у 3D", L"Carrera 3D clásica", L"Corrida 3D clássica", L"Klasický běh 3D", L"الركض الكلاسيكي ثلاثي الأبعاد"}},
+    {L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.", {
+        L"En 3D classique, appuyez sur Courir pour changer de vitesse ou maintenez pour un changement temporaire.", L"Bei klassischer 3D-Steuerung zum Wechseln die Renntaste antippen oder nur kurzzeitig gedrückt halten.", L"En 3D clásico, pulsa Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"В классическом 3D нажмите кнопку бега для смены скорости или удерживайте её для временной смены.", L"클래식 3D 이동 중 달리기 버튼을 눌러 속도를 전환하거나 누르는 동안만 변경합니다.", L"In 3D classico, premi Corsa per cambiare velocità o tieni premuto per cambiarla solo per un momento.", L"No 3D clássico, pressione Correr para trocar de velocidade ou segure para mudar só enquanto pressiona.",
+        L"W klasycznym 3D naciśnij przycisk biegu, aby zmienić prędkość, lub przytrzymaj go na chwilę.", L"Klasik 3B harekette hızı değiştirmek için koşu tuşuna dokun ya da geçici olarak değiştirmek için basılı tut.", L"У класичному 3D натисніть кнопку бігу для зміни швидкості або утримуйте її для тимчасової зміни.", L"En 3D clásico, oprime Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"No 3D clássico, prime Correr para mudar de velocidade ou mantém o botão premido para uma alteração temporária.", L"V klasickém 3D stiskni tlačítko běhu pro změnu rychlosti nebo ho podrž pro dočasnou změnu.", L"في الحركة الكلاسيكية ثلاثية الأبعاد اضغط زر الركض لتبديل السرعة أو استمر بالضغط لتغييرها مؤقتا."}},
     {L"Classic controller", {
         L"Manette classique", L"Gamepad klassisch", L"Mando clásico", L"Классический геймпад", L"클래식 게임패드", L"Gamepad classico", L"Controle clássico",
         L"Klasyczny pad", L"Klasik oyun kolu", L"Класичний геймпад", L"Control clásico", L"Comando clássico", L"Klasický gamepad", L"يد التحكم الكلاسيكية"}},
     {L"Classic keys / mouse", {
         L"Clavier/souris classique", L"Tasten/Maus klassisch", L"Teclado/ratón clásico", L"Клавиши/мышь · классика", L"클래식 키보드/마우스", L"Tasti/mouse classici", L"Teclas/mouse clássicos",
         L"Klawisze/mysz · klasyczne", L"Klasik tuşlar/fare", L"Клавіші/миша · класика", L"Teclado/mouse clásico", L"Teclas/rato clássicos", L"Klasické klávesy/myš", L"لوحة المفاتيح والفأرة الكلاسيكية"}},
-    {L"Classic run", {
-        L"Course classique", L"Rennen klassisch", L"Correr clásico", L"Бег · классика", L"클래식 달리기", L"Corsa classica", L"Corrida clássica",
-        L"Bieg klasyczny", L"Klasik koşu", L"Класичний біг", L"Correr clásico", L"Corrida clássica", L"Klasický běh", L"الركض الكلاسيكي"}},
     {L"Classic run toggle instead of hold", {
         L"Course classique · true/false", L"Rennen klassisch · true/false", L"Correr clásico · true/false", L"Бег · классика · true/false", L"클래식 달리기 · true/false", L"Corsa classica · true/false", L"Corrida clássica · true/false",
         L"Bieg klasyczny · true/false", L"Klasik koşu · true/false", L"Класичний біг · true/false", L"Correr clásico · true/false", L"Corrida clássica · true/false", L"Klasický běh · true/false", L"الركض الكلاسيكي · true/false"}},
+    {L"Classic tank movement", {
+        L"Déplacement classique (tank)", L"Panzersteuerung", L"Movimiento tipo tanque", L"Движение · танк", L"클래식 탱크 이동", L"Movimento tank", L"Movimento tipo tanque",
+        L"Ruch jak czołg", L"Tank hareketi", L"Рух · танк", L"Movimiento tipo tanque", L"Movimento tipo tanque", L"Tankový pohyb", L"حركة الدبابة"}},
+    {L"Classic tank run", {
+        L"Course classique (tank)", L"Rennen (Panzersteuerung)", L"Carrera tipo tanque", L"Бег · танк", L"클래식 탱크 달리기", L"Corsa tank", L"Corrida tipo tanque",
+        L"Bieg w trybie czołgu", L"Tank modunda koşu", L"Біг · танк", L"Carrera tipo tanque", L"Corrida tipo tanque", L"Tankový běh", L"الركض بتحكم الدبابة"}},
     {L"Clear", {
         L"Effacer", L"Löschen", L"Borrar", L"Стереть", L"지우기", L"Cancella", L"Limpar",
         L"Wyczyść", L"Temizle", L"Очистити", L"Borrar", L"Limpar", L"Vymazat", L"مسح"}},
@@ -713,6 +730,12 @@
     {L"Default", {
         L"Par défaut", L"Standard", L"Predeterminado", L"По умолчанию", L"기본", L"Predefinito", L"Padrão",
         L"Domyślny", L"Varsayılan", L"Типовий", L"Predeterminado", L"Padrão", L"Výchozí", L"افتراضي"}},
+    {L"Default movement in classic view. Run switches speeds.", {
+        L"Allure par défaut en vue classique. Courir change l’allure.", L"Tempo in klassischer Ansicht. Die Renntaste wechselt das Tempo.", L"Velocidad inicial en vista clásica. Usa Correr para cambiarla.", L"Темп по умолчанию в классическом режиме. Кнопка бега меняет темп.", L"클래식 시점의 기본 이동 방식입니다. 달리기 버튼으로 전환합니다.", L"Andatura in visuale classica. Usa Corsa per cambiarla.", L"Velocidade padrão na visão clássica. Use Correr para alternar.",
+        L"Tempo w trybie klasycznym. Przycisk biegu zmienia tempo.", L"Klasik görünümde varsayılan hız. Koş tuşuyla değiştir.", L"Темп у класичному режимі. Кнопка бігу змінює темп.", L"Velocidad inicial en vista clásica. Usa Correr para cambiarla.", L"Velocidade inicial na vista clássica. Usa Correr para alternar.", L"Výchozí tempo v klasickém režimu. Změníš ho tlačítkem běhu.", L"سرعة الحركة الافتراضية في المنظور الكلاسيكي. بدّلها بزر الركض."}},
+    {L"Default movement in modern view. Run switches speeds.", {
+        L"Allure par défaut en vue moderne. Courir change l’allure.", L"Tempo in moderner Ansicht. Die Renntaste wechselt das Tempo.", L"Velocidad inicial en vista moderna. Usa Correr para cambiarla.", L"Темп по умолчанию в новом режиме. Кнопка бега меняет темп.", L"모던 시점의 기본 이동 방식입니다. 달리기 버튼으로 전환합니다.", L"Andatura in visuale moderna. Usa Corsa per cambiarla.", L"Velocidade padrão na visão moderna. Use Correr para alternar.",
+        L"Tempo w trybie nowoczesnym. Przycisk biegu zmienia tempo.", L"Modern görünümde varsayılan hız. Koş tuşuyla değiştir.", L"Темп у сучасному режимі. Кнопка бігу змінює темп.", L"Velocidad inicial en vista moderna. Usa Correr para cambiarla.", L"Velocidade inicial na vista moderna. Usa Correr para alternar.", L"Výchozí tempo v moderním režimu. Změníš ho tlačítkem běhu.", L"سرعة الحركة الافتراضية في المنظور الحديث. بدّلها بزر الركض."}},
     {L"Defaults at room entry · RCtrl + 0–9 to load, RAlt + 1–7 to save.", {
         L"RCtrl + 0–9 · Charger (moderne) · RAlt + 1–7 · Sauvegarder à l’entrée", L"RCtrl + 0–9 · Modernen Spielstand laden · RAlt + 1–7 · Raumeintritt speichern", L"RCtrl + 0–9 · Cargar guardado moderno · RAlt + 1–7 · Guardar entrada a la sala", L"RCtrl + 0–9 · Загрузить новое сохранение · RAlt + 1–7 · Сохранить вход в комнату", L"RCtrl + 0–9 · 모던 저장 불러오기 · RAlt + 1–7 · 방 입장 시점 저장", L"RCtrl + 0–9 · Carica salvataggio moderno · RAlt + 1–7 · Salva ingresso nella stanza", L"RCtrl + 0–9 · Carregar salvamento moderno · RAlt + 1–7 · Salvar entrada na sala",
         L"RCtrl + 0–9 · Wczytaj nowoczesny zapis · RAlt + 1–7 · Zapisz wejście do lokacji", L"RCtrl + 0–9 · Modern kaydı yükle · RAlt + 1–7 · Oda girişini kaydet", L"RCtrl + 0–9 · Завантажити сучасне збереження · RAlt + 1–7 · Зберегти вхід до кімнати", L"RCtrl + 0–9 · Cargar guardado moderno · RAlt + 1–7 · Guardar entrada a la sala", L"RCtrl + 0–9 · Carregar gravação moderno · RAlt + 1–7 · Guardar entrada na sala", L"RCtrl + 0–9 · Načíst moderní pozici · RAlt + 1–7 · Uložit vstup do místnosti", L"RCtrl + 0–9 · تحميل حفظ حديث · RAlt + 1–7 · حفظ لحظة دخول الغرفة"}},
@@ -1154,6 +1177,9 @@
     {L"Infinite ammo", {
         L"Munitions infinies", L"Unendlich Munition", L"Munición infinita", L"Бесконечные патроны", L"무한 탄약", L"Munizioni infinite", L"Munição infinita",
         L"Nielimitowana amunicja", L"Sınırsız mermi", L"Нескінченні набої", L"Munición infinita", L"Munição infinita", L"Nekonečná munice", L"ذخيرة لا نهائية"}},
+    {L"Infinite healing items", {
+        L"Soins illimités", L"Unendlich Heilmittel", L"Curación ilimitada", L"Бесконечные лекарства", L"회복 아이템 무제한", L"Cure infinite", L"Cura infinita",
+        L"Leki bez limitu", L"Sınırsız ilaç", L"Нескінченні ліки", L"Curación ilimitada", L"Cura infinita", L"Nekonečné léky", L"علاجات غير محدودة"}},
     {L"Infirmary", {
         L"Infirmerie", L"Krankenstation", L"Enfermería", L"лазарет", L"의무실", L"Infermeria", L"Enfermaria",
         L"Szpital", L"Revir", L"Лазарет", L"Enfermería", L"Enfermaria", L"Ošetřovna", L"العيادة"}},
@@ -1223,6 +1249,9 @@
     {L"Keep editing", {
         L"Continuer à modifier", L"Weiter bearbeiten", L"Seguir editando", L"Продолжить настройку", L"계속 편집", L"Continua a modificare", L"Continuar editando",
         L"Edytuj dalej", L"Düzenlemeye dön", L"Продовжити зміни", L"Seguir editando", L"Continuar editando", L"Pokračovat v úpravách", L"متابعة التعديل"}},
+    {L"Keep healing items after use. Mixing still consumes ingredients.", {
+        L"Les soins restent après usage. Les mélanges consomment les ingrédients.", L"Heilmittel bleiben nach Gebrauch erhalten. Mischen verbraucht Zutaten.", L"Los objetos curativos se conservan al usarlos. Mezclar consume ingredientes.", L"Лекарства сохраняются после применения. Смешивание расходует ингредиенты.", L"회복 아이템은 사용해도 사라지지 않습니다. 조합 시 재료는 소모됩니다.", L"Gli oggetti curativi restano dopo l’uso. Le combinazioni consumano ingredienti.", L"Itens de cura não acabam com o uso. Combinar consome ingredientes.",
+        L"Leki nie znikają po użyciu. Mieszanie zużywa składniki.", L"İlaçlar kullanınca tükenmez. Karışımlar malzeme tüketir.", L"Ліки залишаються після використання. Змішування витрачає складники.", L"Los objetos curativos se conservan al usarlos. Mezclar consume ingredientes.", L"Os itens de cura mantêm-se após o uso. Combinar gasta ingredientes.", L"Léky po použití zůstanou. Míchání spotřebuje přísady.", L"تبقى أدوات العلاج بعد استخدامها. يستهلك الخلط المكونات."}},
     {L"Key items", {
         L"Objets clés", L"Schlüsselobjekte", L"Objetos clave", L"Ключевые предметы", L"중요 아이템", L"Oggetti chiave", L"Itens-chave",
         L"Kluczowe przedmioty", L"Önemli eşyalar", L"Ключові предмети", L"Objetos clave", L"Itens-chave", L"Klíčové předměty", L"أغراض أساسية"}},
@@ -1430,6 +1459,9 @@
     {L"Modern controls. Tap 1–4 or D-pad to equip, empty to unequip. Hold to edit. Left stick moves.", {
         L"1–4 ou croix pour équiper, case vide pour retirer. Maintenir pour modifier. Stick gauche pour bouger.", L"1–4 oder Steuerkreuz zum Ausrüsten, leer zum Ablegen. Halten zum Bearbeiten. Bewegung mit linkem Stick.", L"1–4 o cruceta para equipar, casilla vacía para retirar. Mantén para editar. Mueve con la palanca izquierda.", L"1–4 или крестовина для выбора, пустая ячейка снимает оружие. Удерживайте для правки. Движение левым стиком.", L"1–4 또는 방향키로 장착, 빈칸으로 해제, 길게 눌러 편집합니다. 왼쪽 스틱으로 이동합니다.", L"1–4 o croce per equipaggiare, slot vuoto per riporre. Tieni premuto per modificare. Muoviti con la levetta sinistra.", L"1–4 ou direcional para equipar, espaço vazio para remover. Segure para editar. Analógico esquerdo para mover.",
         L"1–4 lub krzyżak wybiera broń, puste pole ją chowa. Przytrzymaj, aby edytować. Ruch lewą gałką.", L"1–4 veya yön tuşlarıyla kuşan, boş yuvayla çıkar. Düzenlemek için basılı tut. Sol çubukla hareket et.", L"1–4 або хрестовина для зброї, порожня комірка знімає. Утримуйте для змін. Рух лівим стіком.", L"1–4 o cruceta para equipar, casilla vacía para retirar. Mantén para editar. Mueve con la palanca izquierda.", L"1–4 ou direcional para equipar, espaço vazio para remover. Mantenha premido para editar. Manípulo esquerdo para mover.", L"1–4 nebo kříž pro zbraň, prázdný slot ji odloží. Podržením upravíte. Levá páčka pro pohyb.", L"اضغط 1–4 أو الاتجاهات للتجهيز وخانة فارغة للنزع. اضغط مطولًا للتعديل. الحركة بالعصا اليسرى."}},
+    {L"Modern default movement", {
+        L"Déplacement moderne", L"Bewegung modern", L"Movimiento moderno", L"Движение · новый", L"모던 기본 이동", L"Movimento moderno", L"Movimento moderno",
+        L"Ruch nowoczesny", L"Modern hareket", L"Сучасний рух", L"Movimiento moderno", L"Movimento moderno", L"Moderní pohyb", L"الحركة الحديثة"}},
     {L"Modern keys / mouse", {
         L"Clavier/souris moderne", L"Tasten/Maus modern", L"Teclado/ratón moderno", L"Клавиши/мышь · новые", L"모던 키보드/마우스", L"Tasti/mouse moderni", L"Teclas/mouse modernos",
         L"Klawisze/mysz · nowe", L"Modern tuşlar/fare", L"Клавіші/миша · нові", L"Teclado/mouse moderno", L"Teclas/rato modernos", L"Moderní klávesy/myš", L"لوحة المفاتيح والفأرة الحديثة"}},
@@ -1469,6 +1501,8 @@
     {L"Movie focus", {
         L"Focus vidéo", L"Videofokus", L"Enfoque del vídeo", L"Фокус видео", L"영상 초점", L"Fuoco filmati", L"Foco do vídeo",
         L"Ostrość filmów", L"Video odağı", L"Фокус відео", L"Enfoque del video", L"Foco do vídeo", L"Zaostření videa", L"تركيز الفيديو"}},
+    {L"Music gallery", {
+        L"Musique", L"Musik", L"Música", L"Музыка", L"음악 감상", L"Musica", L"Música", L"Muzyka", L"Müzik", L"Музика", L"Música", L"Música", L"Hudba", L"الموسيقى"}},
     {L"Mutant Steve", {
         L"Steve mutant", L"Mutant Steve", L"Steve mutante", L"Стив-мутант", L"변이 스티브", L"Steve mutante", L"Steve mutante",
         L"Steve mutant", L"Mutant Steve", L"Стів-мутант", L"Steve mutante", L"Steve mutante", L"Mutant Steve", L"ستيف المتحول"}},
@@ -1538,6 +1572,8 @@
     {L"OK", {
         L"Valider", L"Bestätigen", L"Aceptar", L"Принять", L"확인", L"Conferma", L"Confirmar",
         L"Zatwierdź", L"Onayla", L"Прийняти", L"Aceptar", L"Confirmar", L"Potvrdit", L"تأكيد"}},
+    {L"OK  Play / Pause     Left / Right  10 s     Page  Previous / Next", {
+        L"OK  Lecture / Pause    Gauche / Droite  10 s    Page  Piste", L"OK  Start / Pause    Links / Rechts  10 s    Seite  Titel", L"OK  Reproducir / Pausa    Izq. / Der.  10 s    Página  Pista", L"ОК  Пуск / Пауза    Влево / Вправо  10 с    Страница  Трек", L"확인  재생 / 일시 정지    좌우  10초    페이지  이전 / 다음", L"OK  Riproduci / Pausa    Sin. / Des.  10 s    Pagina  Brano", L"OK  Tocar / Pausar    Esq. / Dir.  10 s    Página  Faixa", L"OK  Odtwórz / Pauza    Lewo / Prawo  10 s    Strona  Utwór", L"OK  Çal / Duraklat    Sol / Sağ  10 sn    Sayfa  Parça", L"ОК  Пуск / Пауза    Ліворуч / Праворуч  10 с    Сторінка  Трек", L"OK  Reproducir / Pausa    Izq. / Der.  10 s    Página  Pista", L"OK  Reproduzir / Pausa    Esq. / Dir.  10 s    Página  Faixa", L"OK  Přehrát / Pauza    Vlevo / Vpravo  10 s    Strana  Skladba", L"موافق  تشغيل / إيقاف مؤقت    يسار / يمين  10 ث    الصفحة  المقطع"}},
     {L"OK previews a link. Map axes show direction where known. Doors may be locked.", {
         L"OK affiche le passage. Les axes indiquent la direction connue. Une porte peut être verrouillée.", L"OK zeigt den Weg. Achsen zeigen bekannte Richtungen. Türen können verschlossen sein.", L"OK muestra el enlace. Los ejes indican la dirección conocida. Puede haber puertas cerradas.", L"OK покажет переход. Оси указывают известное направление. Двери могут быть заперты.", L"확인으로 연결을 봅니다. 알려진 방향만 표시하며 문이 잠겨 있을 수 있습니다.", L"OK mostra il passaggio. Gli assi indicano la direzione nota. Le porte possono essere chiuse.", L"OK mostra a passagem. Os eixos indicam a direção conhecida. Portas podem estar trancadas.",
         L"OK pokazuje przejście. Osie pokazują znany kierunek. Drzwi mogą być zamknięte.", L"Bağlantı için onaylayın. Harita eksenleri yönü gösterir. Kapılar kilitli olabilir.", L"Підтвердьте для перегляду. Осі мапи показують напрямок. Двері можуть бути замкнені.", L"OK muestra el enlace. Los ejes indican la dirección conocida. Puede haber puertas cerradas.", L"OK mostra a passagem. Os eixos indicam a direção conhecida. Portas podem estar trancadas.", L"Potvrzení zobrazí přechod. Směr ukazují osy mapy. Dveře mohou být zamčené.", L"أكّد لمعاينة الممر. تبيّن المحاور الاتجاه إن عُرف. قد تكون الأبواب مقفلة."}},
@@ -1940,6 +1976,9 @@
     {L"Ruins and caverns", {
         L"Ruines et grottes", L"Ruinen und Höhlen", L"Ruinas y cuevas", L"Руины и пещеры", L"폐허와 동굴", L"Rovine e grotte", L"Ruínas e cavernas",
         L"Ruiny i jaskinie", L"Harabeler ve mağaralar", L"Руїни й печери", L"Ruinas y cuevas", L"Ruínas e cavernas", L"Ruiny a jeskyně", L"الأطلال والكهوف"}},
+    {L"Run", {
+        L"Courir", L"Rennen", L"Correr", L"Бег", L"달리기", L"Corsa", L"Correr",
+        L"Bieg", L"Koş", L"Біг", L"Correr", L"Correr", L"Běh", L"ركض"}},
     {L"S-Rank", {
         L"Rang S", L"S-Rang", L"Rango S", L"Ранг S", L"S 등급", L"Grado S", L"Classe S",
         L"Ranga S", L"S rütbesi", L"Ранг S", L"Rango S", L"Classe S", L"Hodnost S", L"رتبة S"}},
@@ -2491,6 +2530,9 @@
     {L"Vibrance", {
         L"Vibrance", L"Dynamik", L"Intensidad", L"Красочность", L"생동감", L"Vividezza", L"Vivacidade",
         L"Intensywność", L"Canlılık", L"Соковитість", L"Intensidad", L"Vivacidade", L"Živost", L"حيوية الألوان"}},
+    {L"View changed", {
+        L"Vue modifiée", L"Kamera gewechselt", L"Cambio de cámara", L"Смена камеры", L"시점 변경", L"Cambio visuale", L"Câmera alterada",
+        L"Zmiana kamery", L"Kamera değişti", L"Зміна камери", L"Cambio de cámara", L"Câmara alterada", L"Změna kamery", L"تغيير المنظور"}},
     {L"View shortcut", {
         L"Raccourci de vue", L"Kamera-Taste", L"Tecla de vista", L"Смена камеры", L"시점 전환 키", L"Tasto visuale", L"Atalho de câmera",
         L"Klawisz widoku", L"Kamera kısayolu", L"Зміна камери", L"Tecla de vista", L"Atalho de câmera", L"Zkratka pohledu", L"اختصار المنظور"}},
@@ -2515,6 +2557,9 @@
     {L"Waiting for first split", {
         L"En attente du premier segment", L"Warten auf ersten Abschnitt", L"Esperando el primer parcial", L"Ожидание первого отрезка", L"첫 구간 대기 중", L"In attesa del primo parziale", L"Aguardando a primeira parcial",
         L"Oczekiwanie na pierwszy odcinek", L"İlk bölüm bekleniyor", L"Очікування першого етапу", L"Esperando el primer parcial", L"Aguardando a primeira parcial", L"Čekání na první úsek", L"بانتظار المرحلة الأولى"}},
+    {L"Walk", {
+        L"Marcher", L"Gehen", L"Caminar", L"Ходьба", L"걷기", L"Camminata", L"Andar",
+        L"Chód", L"Yürü", L"Ходьба", L"Caminar", L"Andar", L"Chůze", L"مشي"}},
     {L"Wall", {
         L"Mur", L"Wandwand", L"Muro", L"стена", L"벽", L"Parete", L"Parede",
         L"Ściana", L"Duvar", L"Стіна", L"Muro", L"Parede", L"Zeď", L"الجدار"}},

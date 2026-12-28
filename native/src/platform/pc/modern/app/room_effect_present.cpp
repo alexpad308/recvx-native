@@ -554,7 +554,7 @@ bool recvx_native_screen_cut_present(recvx::QuadRenderer &renderer,
 }
 
 bool recvx_native_screen_surface_present(recvx::QuadRenderer &renderer,
-    const RecvxEffectInstance &surface,const RecvxRoomCameraView &camera)
+    const RecvxEffectInstance &surface,const RecvxRoomCameraView &camera,bool depth_write)
 {
     if(!surface.draw_enabled || (surface.flags&0x1000000u) || (surface.status_flags&0x1000000u))return true;
     const auto generation=recvx_monitor_room_generation();
@@ -612,7 +612,7 @@ bool recvx_native_screen_surface_present(recvx::QuadRenderer &renderer,
     recvx::ScreenMaterial material{};
     for(unsigned c=0;c<3;++c)material.offset[c]=float((surface.screen_vertices[0].ocol>>(16-c*8))&255u)/255.0f;
     return renderer.draw_room(vertices,4,indices,6,camera.view_projection,white,
-        recvx::QuadRenderer::render_small_texture_slot,false,true,nullptr,nullptr,false,
+        recvx::QuadRenderer::render_small_texture_slot,false,true,nullptr,nullptr,depth_write,
         recvx::QuadRenderer::TextureAlphaRange::Byte255,false,false,nullptr,&material);
 }
 
@@ -828,14 +828,16 @@ try {
             t.address_mode,t.info.global_index};
         recvx::art::Image wide;
         const bool desk=id==1920u && recvx::art::battle_background(image,wide);
-        if(!recvx::art::atlas(intro?"intro":"battle",image,storage))continue;
+        // The full desk and the card atlas are independent optional images.
+        const bool atlas=recvx::art::atlas(intro?"intro":"battle",image,storage);
+        if(!atlas && !desk)continue;
         RecvxNativeRoomEffectPresenter::Plate plate{generation,{stream,i,{}},{}};
         if(desk) {
             auto pixels=wide.view();
             pixels.source_global_index=t.info.global_index;
             if(!owner.renderer->texture_lease_create(pixels,plate.desk))return -1;
         }
-        if(!owner.renderer->texture_lease_create(image,plate.texture.lease))return -1;
+        if(atlas && !owner.renderer->texture_lease_create(image,plate.texture.lease))return -1;
         pending.push_back(std::move(plate));
     }
     owner.plates.reserve(owner.plates.size()+pending.size());
@@ -886,7 +888,7 @@ static const recvx::TextureLease &sprite_lease(const RecvxNativeRoomEffectPresen
                plate.texture.slot!=source.slot)continue;
             // RM5500 script 28, EffUVSet at 0x57f6. The adjacent Wesker
             // card (0x5828) samples the same TIM2 with a different rectangle.
-            if(battle && owner.renderer->wide_scene() && plate.desk && view.screen_width==640.0f) {
+            if(battle && plate.desk && view.screen_width==640.0f) {
                 desk=true;
                 for(unsigned i=0;i<4;++i) {
                     if(draw.position[i][0]!=((i&1u)?640.0f:0.0f) ||
@@ -896,7 +898,7 @@ static const recvx::TextureLease &sprite_lease(const RecvxNativeRoomEffectPresen
                 }
                 if(desk)return plate.desk;
             }
-            return plate.texture.lease;
+            return plate.texture.lease ? plate.texture.lease : source.lease;
         }
     }
     return source.lease;
@@ -1041,12 +1043,20 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
     recvx::RoomFog batch_fog{};
     float batch_color[4]={1,1,1,1};
     const auto reject=[&](const char *reason,const RecvxEffect3DDraw *effect) {
-        std::fprintf(stderr,"Native boundary failure: boundary=renderer.room-effect.%s generation=%llu effect=%u type=%u stream=%u local_slot=%u blend=%u/%u cached_textures=%u\n",
+        std::fprintf(stderr,"Native boundary failure: boundary=renderer.room-effect.%s generation=%llu "
+            "effect=%u type=%u stream=%u local_slot=%u blend=%u/%u cached_textures=%u "
+            "room=%u/%u/%u view_serial=%llu draw_serial=%llu game_frame=%u tick=%u task=%d script_pc=0x%x "
+            "cut=%u event=%u camera=%u key=%u ot=%u\n",
             reason,static_cast<unsigned long long>(generation),
             effect?unsigned(effect->id):UINT32_MAX,effect?unsigned(effect->type):UINT32_MAX,
             effect?effect->texture_stream:UINT32_MAX,effect?unsigned(effect->texture_slot):UINT32_MAX,
             effect?unsigned(effect->blend_source):0u,effect?unsigned(effect->blend_destination):0u,
-            owner.texture_count);
+            owner.texture_count,draw_view.stage,draw_view.room,draw_view.room_case,
+            static_cast<unsigned long long>(draw_view_serial),
+            static_cast<unsigned long long>(recvx_monitor_effect_packet_serial(&draw_view)),
+            draw_view.game_frame,draw_view.event_tick,draw_view.task,draw_view.script_pc,
+            draw_view.cut,unsigned(draw_view.event_camera_active),draw_view.event_camera_number,
+            draw_view.event_camera_key,renderer.source_ot_active()?1u:0u);
         return false;
     };
     const auto flush=[&]() {
@@ -1086,8 +1096,9 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
             effect.id==143u;
         const bool mince_sprite=effect.id==250u;
         const bool rap_blood=effect.id==309u || effect.id==311u;
+        // bhEff_Sub398 also publishes world-space strips with ordinary 8/3 alpha.
+        const bool scripted_sprite=effect.id==147u || effect.id==148u || effect.id==239u || effect.id==398u;
         // The zombie blood sprites use bhDrawTrsEffect3D and njDrawTextureSub3D.
-        const bool scripted_sprite=effect.id==147u || effect.id==148u || effect.id==239u;
         const bool zombie_blood_sprite=effect.id==362u || effect.id==363u ||
             effect.id==371u || effect.id==372u || effect.id==373u;
         const bool blood_sprite=effect.id==5u || effect.id==296u || mince_sprite || rap_blood ||
@@ -1099,10 +1110,18 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
         const bool launcher_flash=effect.id==27u;
         const bool launcher_fragment=effect.id==22u;
         const bool grenade_sprite=effect.id==18u || effect.id==130u || effect.id==131u || launcher_trail;
-        const bool grenade_blast_smoke=effect.id==19u && (effect.type==1u || effect.type==3u);
+        // bhEff019 and bhEff023, the bhDraw024/025 callbacks and room
+        // explosions (158/164/165 -> 159) all emit njDrawTexture3DEx strips.
+        // Order each layer with the room, including the grenade's ID2 puffs.
+        const bool blast_sprite=effect.id==19u || effect.id==23u || effect.id==24u ||
+            effect.id==25u || effect.id==159u ||
+            (effect.id==2u && (effect.type==7u || effect.type==8u));
+        const bool blast_smoke=(effect.id==19u || effect.id==24u) && effect.blend_source==11u;
         const bool shotgun_muzzle=effect.id==14u || (effect.id==3u && effect.type==3u);
         const bool world_fog=!source_packet && (effect.id==300u || effect.id==397u || effect.id==225u || gas_sheet ||
-            scripted_sprite || room_dust_sprite || snow || blood_sprite || particle_sprite || albinoid_light || shotgun_muzzle || grenade_muzzle || grenade_sprite || grenade_blast_smoke || launcher_flash || launcher_fragment || effect.id==207u) && !effect.fog_override;
+            scripted_sprite || room_dust_sprite || snow || blood_sprite || particle_sprite || albinoid_light ||
+            shotgun_muzzle || grenade_muzzle || grenade_sprite || blast_sprite || launcher_flash ||
+            launcher_fragment || effect.id==207u) && !effect.fog_override;
         if(world_fog && (!draw_view.valid || !draw_view_serial ||
             draw_view_generation!=generation))return reject("world-effect-fog-context",&effect);
         const bool fog_enabled=effect.fog_override || (world_fog && draw_view.movie_fog>0);
@@ -1326,7 +1345,7 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
         const bool aircraft_exhaust=effect.id==248u && effect.blend_source==8u && effect.blend_destination==3u;
         const bool source_alpha=source_packet || effect.id==253u || effect.id==267u || gas_sheet || effect.id==191u || effect.id==203u || effect.id==207u || effect.id==260u ||
             scripted_sprite || aircraft_exhaust || attack_sprite || room_dust_sprite || mince_sprite || zombie_blood_sprite ||
-            grenade_muzzle || grenade_sprite || grenade_blast_smoke;
+            grenade_muzzle || grenade_sprite || blast_sprite;
         const bool additive=effect.blend_destination==10u || (!source_alpha && effect.blend_destination==3u);
         if(snow) {
             // The source custom draw uses nearest filtering and ordinary 3D
@@ -1396,13 +1415,13 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
         if((effect.id==301u || mince_sprite || effect.id==256u || effect.id==267u || gas_sheet || effect.id==191u || effect.id==203u || effect.id==207u ||
             effect.id==303u || effect.id==305u || effect.id==306u || effect.id==307u || effect.id==260u || effect.id==225u ||
             scripted_sprite || attack_sprite || room_dust_sprite || shotgun_muzzle || rap_blood ||
-            grenade_muzzle || grenade_sprite || grenade_blast_smoke || launcher_flash || launcher_fragment ||
+            grenade_muzzle || grenade_sprite || blast_sprite || launcher_flash || launcher_fragment ||
             (albinoid_arc && renderer.source_ot_active())) && !source_packet) {
             /* Actor-owned quads use the room texture and the same OT as
              * room geometry. Immediate draws would precede that geometry.
              * The original 8/3 blend is straight alpha. */
             if(!flush())return false;
-            if((effect.blend_source!=8u && !grenade_muzzle && !grenade_blast_smoke && !launcher_trail) ||
+            if((effect.blend_source!=8u && !grenade_muzzle && !blast_smoke && !launcher_trail) ||
                (effect.blend_destination!=3u && effect.blend_destination!=6u && effect.blend_destination!=10u) ||
                !draw_view.valid || draw_view_generation!=generation || !draw_view_serial)
                 return reject("jet-material-view-owner",&effect);
@@ -1454,8 +1473,9 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
             const auto *geometry=crossed?flame:vertices;
             const auto *topology=crossed?crossed_indices:indices;
             const unsigned vertex_count=crossed?12u:4u,index_count=crossed?18u:6u;
-            const bool linear=rap_blood ? effect.source_filter!=0u : effect.id!=260u && !launcher_flash;
-            const auto source_blend=grenade_blast_smoke && effect.blend_source==11u ?
+            const bool linear=rap_blood ? effect.source_filter!=0u :
+                effect.id!=260u && effect.id!=25u && !launcher_flash;
+            const auto source_blend=blast_smoke ?
                 recvx::QuadRenderer::SourceBlend::DestinationAttenuate : recvx::QuadRenderer::SourceBlend::Existing;
             if(renderer.source_ot_active()) {
                 RecvxCnkPacketVertex corners[4]{};

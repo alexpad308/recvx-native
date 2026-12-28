@@ -519,9 +519,9 @@ bool wallpaper(const char *group,const TexturePixels *pair,Image &storage)
        !recvx_sha256_bytes((left+right).data(),128u,digest))return false;
     if(!std::strcmp(group,"ranking")) {
         if(!std::strcmp(digest,"f099e2d9759996ff3ae9ccc52bccb0e79c1b75da27afe6759714f47cd3ea1db4") &&
-            dc_picture(RECVX_DC_STEVE_RESULT,storage,1920,1080)) {storage.kind=ImageKind::DcResult;return true;}
+            dc_picture(RECVX_DC_STEVE_RESULT,storage,1920,1080))return true;
         if(!std::strcmp(digest,"a5f8fa46936816856abf728a647192f0b9b1a6bcb0a2c47ba78d9c393da6f47a") &&
-            dc_picture(RECVX_DC_WESKER_RESULT,storage,1920,1080)) {storage.kind=ImageKind::DcResult;return true;}
+            dc_picture(RECVX_DC_WESKER_RESULT,storage,1920,1080))return true;
     }
     return load("wide",group,digest,storage,1920,1080);
 }

@@ -367,6 +367,7 @@
     std::wstring bag_quantity(unsigned word) const {
         const unsigned id=bag_id(word);
         if(!id || id==8u || id==55u)return {};
+        if(state_.keyboard.infinite_healing && recvx_inventory_recovery_item(id))return QuickWeapons::infinite_label();
         if((word&0x08000000u) || (state_.keyboard.infinite_ammo && (bag_type(word)&1u)))return QuickWeapons::infinite_label();
         if(!(bag_type(word)&0x1800u))return {};
         RecvxInventoryQuantity value{};
