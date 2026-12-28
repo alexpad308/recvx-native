@@ -18,7 +18,7 @@ const archiveUI = {
     "watch": "Watch the introduction",
     "count": "GitHub · installer downloads",
     "split": "Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.",
-    "notes": "Play with fixed cameras or switch to over-the-shoulder aiming with F10. Use the launcher to add the v1.0.9 text pack for translations and subtitles.",
+    "notes": "Fixed errors that could occur when the gas or self-destruct timer expired, a display issue with the English security monitor prompt and stray text on empty inventory pages. You can now assign separate shortcuts to copies of the same weapon. Keep your v1.0.18 text pack.",
     "search": "Search help",
     "empty": "No matches",
     "credits": "About & credits",
@@ -51,9 +51,11 @@ const archiveUI = {
       ],
       [
         "Missing translations or widescreen",
-        "Keep the original ZIP names. Import text v1.0.9 for translations, or both ui and textures for widescreen, in the launcher."
+        "Keep the original ZIP names. Import text v1.0.18 for translations, or both ui and textures for widescreen, in the launcher."
       ]
-    ]
+    ],
+    "legacy": "Previous version",
+    "movement": "In Classic mode, the left stick and numpad 8, 5, 4 and 6 move you relative to the screen. The D-pad and WASD keep the original tank controls."
   },
   "zh-CN": {
     "media": "画面展示",
@@ -64,7 +66,7 @@ const archiveUI = {
     "watch": "观看项目介绍",
     "count": "GitHub 安装器下载次数",
     "split": "把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。",
-    "notes": "按 F10 在固定镜头与越肩瞄准间切换。用启动器导入 v1.0.9 文字包，即可使用中文文本与字幕。",
+    "notes": "修复毒气和自爆倒计时结束时可能出现的报错、英文监视器选项的显示问题和空白道具页上的多余文字。快捷装备可以分别登记同款武器。已有的 v1.0.18 文字包可继续使用。",
     "search": "搜索常见问题",
     "empty": "没有匹配的内容",
     "credits": "关于与致谢",
@@ -97,9 +99,11 @@ const archiveUI = {
       ],
       [
         "为什么没有中文字幕或宽屏？",
-        "保留 ZIP 原名，在启动器中补装 text v1.0.9 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
+        "保留 ZIP 原名，在启动器中补装 text v1.0.18 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
       ]
-    ]
+    ],
+    "legacy": "旧版",
+    "movement": "经典模式下，左摇杆和数字小键盘 8、5、4、6 可按画面方向移动，十字键和 WASD 仍按角色朝向操作。"
   },
   "zh-TW": {
     "media": "遊戲畫面",
@@ -110,7 +114,7 @@ const archiveUI = {
     "watch": "觀看專案介紹",
     "count": "GitHub 安裝程式下載次數",
     "split": "將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。",
-    "notes": "按 F10 切換固定鏡頭與越肩瞄準。使用啟動器匯入 v1.0.9 文字包，即可使用中文文字與字幕。",
+    "notes": "修正毒氣與自爆倒數結束時可能發生的錯誤、英文版監視器選項顯示異常，以及空白道具頁上多出的文字。快捷裝備可分別登錄同款武器。原有的 v1.0.18 文字包可繼續使用。",
     "search": "搜尋常見問題",
     "empty": "找不到相符的內容",
     "credits": "關於與致謝",
@@ -143,9 +147,11 @@ const archiveUI = {
       ],
       [
         "為何沒有中文字幕或寬螢幕？",
-        "請保留 ZIP 原名。用啟動器補裝 text v1.0.9 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
+        "請保留 ZIP 原名。用啟動器補裝 text v1.0.18 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
       ]
-    ]
+    ],
+    "legacy": "舊版",
+    "movement": "經典模式下，可用左搖桿或數字鍵盤的 8、5、4、6 依畫面方向移動。方向鍵和 WASD 仍以角色面向為準。"
   },
   "ja": {
     "media": "ギャラリー",
@@ -156,7 +162,7 @@ const archiveUI = {
     "watch": "紹介動画を見る",
     "count": "GitHub でのインストーラーのダウンロード数",
     "split": "Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。",
-    "notes": "F10 で固定カメラと肩越し視点を切り替えられます。日本語のテキストと字幕を使うには、ランチャーから v1.0.9 のテキストパックを追加してください。",
+    "notes": "毒ガスや自爆のカウントダウン終了時に発生することがあるエラー、英語版の監視モニターの選択肢の表示、空のアイテム欄に文字が残る不具合を修正しました。同じ種類の武器も個別にショートカットに登録できます。テキストパックは v1.0.18 を引き続き使えます。",
     "search": "よくある質問を検索",
     "empty": "該当する項目はありません",
     "credits": "プロジェクトと謝辞",
@@ -189,9 +195,11 @@ const archiveUI = {
       ],
       [
         "日本語字幕やワイド画面が表示されない",
-        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.9、ワイド画面には ui と textures の両方を追加してください。"
+        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.18、ワイド画面には ui と textures の両方を追加してください。"
       ]
-    ]
+    ],
+    "legacy": "旧バージョン",
+    "movement": "クラシック操作では、左スティックとテンキーの 8・5・4・6 で画面の上下左右に移動できます。方向キーと WASD は従来のラジコン操作です。"
   },
   "ko": {
     "media": "갤러리",
@@ -202,7 +210,7 @@ const archiveUI = {
     "watch": "소개 영상 보기",
     "count": "GitHub 설치 파일 다운로드 수",
     "split": "Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.",
-    "notes": "F10으로 고정 시점과 숄더 뷰를 전환할 수 있습니다. 한국어 텍스트와 자막을 사용하려면 런처에서 v1.0.9 텍스트 팩을 추가하세요.",
+    "notes": "독가스 또는 자폭 카운트다운이 끝날 때 발생할 수 있는 오류와 영어판 감시 모니터 선택지 표시 문제, 빈 소지품 화면에 글자가 남는 현상을 수정했습니다. 같은 종류의 무기도 각각 단축키에 등록할 수 있습니다. v1.0.18 텍스트 팩은 그대로 사용하세요.",
     "search": "도움말 검색",
     "empty": "검색 결과가 없습니다",
     "credits": "프로젝트 소개 및 감사의 말",
@@ -235,9 +243,11 @@ const archiveUI = {
       ],
       [
         "자막이나 와이드 화면이 보이지 않아요",
-        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.9를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
+        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.18를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
       ]
-    ]
+    ],
+    "legacy": "이전 버전",
+    "movement": "클래식 모드에서 왼쪽 스틱과 숫자 키패드의 8, 5, 4, 6으로 화면 기준 이동이 가능합니다. 방향키와 WASD는 기존처럼 캐릭터가 바라보는 방향을 기준으로 합니다."
   },
   "ar": {
     "media": "المعرض",
@@ -248,7 +258,7 @@ const archiveUI = {
     "watch": "شاهد الفيديو التعريفي",
     "count": "مرات تنزيل برنامج التثبيت من GitHub",
     "split": "احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.",
-    "notes": "اضغط F10 للتبديل بين الكاميرا الثابتة والتصويب من فوق الكتف. أضف حزمة النصوص v1.0.9 من المشغّل لتفعيل النصوص والترجمة.",
+    "notes": "عالجنا أخطاء قد تحدث عند انتهاء العد التنازلي للغاز أو التدمير الذاتي، وصححنا عرض خيارات شاشة المراقبة بالإنجليزية وأزلنا النص الزائد من صفحات الجرد الفارغة. يمكنك تخصيص اختصار مستقل لكل نسخة من السلاح نفسه. تظل حزمة النصوص v1.0.18 متوافقة.",
     "search": "البحث في المساعدة",
     "empty": "لا توجد نتائج",
     "credits": "عن المشروع وشكر وتقدير",
@@ -281,9 +291,11 @@ const archiveUI = {
       ],
       [
         "الترجمة أو الشاشة العريضة لا تظهر",
-        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.9 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
+        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.18 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
       ]
-    ]
+    ],
+    "legacy": "إصدار سابق",
+    "movement": "في النمط الكلاسيكي تتحرك الشخصية وفق اتجاهات الشاشة بالعصا اليسرى أو مفاتيح 8 و5 و4 و6 على لوحة الأرقام. وتظل أزرار الاتجاهات ومفاتيح WASD مرتبطة باتجاه الشخصية."
   },
   "de": {
     "media": "Galerie",
@@ -294,7 +306,7 @@ const archiveUI = {
     "watch": "Zum Vorstellungsvideo",
     "count": "Installer-Downloads auf GitHub",
     "split": "Speichere beide Teile und beide Prüfdateien von Gitee im selben Ordner. Starte Verify-SHA256.cmd. Wenn SHA-256 OK angezeigt wird, entpacke .001 mit 7-Zip.",
-    "notes": "Wechsle mit F10 zwischen festen Kameras und Schulterperspektive. Für Übersetzungen und Untertitel füge im Launcher das Textpaket v1.0.9 hinzu.",
+    "notes": "Fehler beim Ablauf des Gas- oder Selbstzerstörungs-Countdowns, die englische Abfrage am Überwachungsmonitor und überflüssiger Text auf leeren Inventarseiten wurden korrigiert. Gleiche Waffen lassen sich nun getrennt der Schnellauswahl zuweisen. Das Textpaket v1.0.18 bleibt kompatibel.",
     "search": "Hilfe durchsuchen",
     "empty": "Keine Treffer",
     "credits": "Projekt und Danksagung",
@@ -327,9 +339,11 @@ const archiveUI = {
       ],
       [
         "Übersetzung oder Breitbild fehlt",
-        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.9 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
+        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.18 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
       ]
-    ]
+    ],
+    "legacy": "Ältere Version",
+    "movement": "Im klassischen Modus bewegst du dich mit dem linken Stick oder den Tasten 8, 5, 4 und 6 des Ziffernblocks in Bildschirmrichtung. Steuerkreuz und WASD richten sich weiter nach der Blickrichtung der Figur."
   },
   "fr": {
     "media": "Galerie",
@@ -340,7 +354,7 @@ const archiveUI = {
     "watch": "Voir la présentation",
     "count": "Téléchargements de l’installeur sur GitHub",
     "split": "Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.",
-    "notes": "Passez de la caméra fixe à la vue à l’épaule avec F10. Pour les traductions et les sous-titres, ajoutez le pack de textes v1.0.9 dans le lanceur.",
+    "notes": "Correction des erreurs possibles à la fin du compte à rebours du gaz ou de l’autodestruction, de l’affichage des choix en anglais sur le moniteur de surveillance et du texte parasite dans l’inventaire vide. Chaque exemplaire d’une arme peut avoir son propre raccourci. Le pack de textes v1.0.18 reste compatible.",
     "search": "Rechercher dans l’aide",
     "empty": "Aucun résultat",
     "credits": "À propos et remerciements",
@@ -373,9 +387,11 @@ const archiveUI = {
       ],
       [
         "Traduction ou écran large indisponible",
-        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.9 pour la traduction et les deux packs ui et textures pour le 16:9."
+        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.18 pour la traduction et les deux packs ui et textures pour le 16:9."
       ]
-    ]
+    ],
+    "legacy": "Ancienne version",
+    "movement": "En mode classique, le stick gauche et les touches 8, 5, 4 et 6 du pavé numérique suivent les directions à l’écran. La croix directionnelle et WASD conservent les commandes d’origine."
   },
   "es": {
     "media": "Galería",
@@ -386,7 +402,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando aparezca SHA-256 OK, extrae el archivo .001 con 7-Zip.",
-    "notes": "Pulsa F10 para alternar entre la cámara fija y la vista al hombro. Añade el paquete de textos v1.0.9 en el lanzador para ver las traducciones y los subtítulos.",
+    "notes": "Se han corregido posibles errores al terminar la cuenta atrás del gas o de la autodestrucción, el texto en inglés del monitor de seguridad y los textos sobrantes en páginas vacías del inventario. Puedes asignar un acceso rápido distinto a cada copia de un arma. El paquete de textos v1.0.18 sigue siendo compatible.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -419,9 +435,11 @@ const archiveUI = {
       ],
       [
         "Faltan los subtítulos o la pantalla panorámica",
-        "Conserva los nombres de los ZIP. Añade text v1.0.9 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
+        "Conserva los nombres de los ZIP. Añade text v1.0.18 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
       ]
-    ]
+    ],
+    "legacy": "Versión anterior",
+    "movement": "En el modo clásico, el stick izquierdo y las teclas 8, 5, 4 y 6 del teclado numérico mueven al personaje según la pantalla. La cruceta y WASD mantienen los controles originales."
   },
   "es-419": {
     "media": "Galería",
@@ -432,7 +450,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.",
-    "notes": "Presiona F10 para cambiar entre la cámara fija y la vista sobre el hombro. Agrega el paquete de textos v1.0.9 en el iniciador para usar las traducciones y los subtítulos.",
+    "notes": "Se corrigieron errores que podían ocurrir al terminar la cuenta regresiva del gas o de la autodestrucción, un problema con las opciones en inglés del monitor de seguridad y texto sobrante en páginas vacías del inventario. Puedes asignar accesos directos distintos a armas del mismo tipo. El paquete de texto v1.0.18 sigue siendo compatible.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -465,9 +483,11 @@ const archiveUI = {
       ],
       [
         "No aparecen los subtítulos o la pantalla ancha",
-        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.9 para la traducción, y ui junto con textures para la pantalla ancha."
+        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.18 para la traducción, y ui junto con textures para la pantalla ancha."
       ]
-    ]
+    ],
+    "legacy": "Versión anterior",
+    "movement": "En el modo clásico, mueve al personaje según la pantalla con la palanca izquierda o las teclas 8, 5, 4 y 6 del teclado numérico. La cruceta y WASD conservan los controles originales."
   },
   "it": {
     "media": "Galleria",
@@ -478,7 +498,7 @@ const archiveUI = {
     "watch": "Guarda la presentazione",
     "count": "Download del programma di installazione su GitHub",
     "split": "Salva le due parti e i due file di verifica di Gitee nella stessa cartella. Esegui Verify-SHA256.cmd e, quando compare SHA-256 OK, estrai il file .001 con 7-Zip.",
-    "notes": "Premi F10 per passare dalla telecamera fissa alla visuale da sopra la spalla. Aggiungi il pacchetto di testi v1.0.9 dal programma di avvio per le traduzioni e i sottotitoli.",
+    "notes": "Corretti i possibili errori allo scadere del conto alla rovescia del gas o dell’autodistruzione, le opzioni in inglese sul monitor di sorveglianza e il testo in eccesso nelle pagine vuote dell’inventario. Puoi assegnare una scorciatoia diversa a ogni esemplare della stessa arma. Il pacchetto di testi v1.0.18 resta compatibile.",
     "search": "Cerca nella guida",
     "empty": "Nessun risultato",
     "credits": "Progetto e ringraziamenti",
@@ -511,9 +531,11 @@ const archiveUI = {
       ],
       [
         "Mancano sottotitoli o formato panoramico",
-        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.9 per la traduzione e sia ui sia textures per il formato panoramico."
+        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.18 per la traduzione e sia ui sia textures per il formato panoramico."
       ]
-    ]
+    ],
+    "legacy": "Versione precedente",
+    "movement": "In modalità classica la levetta sinistra e i tasti 8, 5, 4 e 6 del tastierino numerico seguono le direzioni sullo schermo. La croce direzionale e WASD mantengono i comandi originali."
   },
   "pt-BR": {
     "media": "Galeria",
@@ -524,7 +546,7 @@ const archiveUI = {
     "watch": "Assistir à apresentação",
     "count": "Downloads do instalador no GitHub",
     "split": "Salve as duas partes e os dois arquivos de verificação do Gitee na mesma pasta. Execute Verify-SHA256.cmd e, quando aparecer SHA-256 OK, extraia o arquivo .001 com o 7-Zip.",
-    "notes": "Pressione F10 para alternar entre a câmera fixa e a visão sobre o ombro. Adicione o pacote de textos v1.0.9 pelo inicializador para usar as traduções e legendas.",
+    "notes": "Corrigimos falhas que podiam ocorrer no fim da contagem regressiva do gás ou da autodestruição, a exibição das opções em inglês no monitor de segurança e textos indevidos em páginas vazias do inventário. Cada arma do mesmo modelo pode ter um atalho próprio. O pacote de textos v1.0.18 continua compatível.",
     "search": "Buscar na ajuda",
     "empty": "Nenhum resultado",
     "credits": "Sobre o projeto e agradecimentos",
@@ -557,9 +579,11 @@ const archiveUI = {
       ],
       [
         "Não aparecem legendas ou tela ampla",
-        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.9 para a tradução e os dois pacotes ui e textures para 16:9."
+        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.18 para a tradução e os dois pacotes ui e textures para 16:9."
       ]
-    ]
+    ],
+    "legacy": "Versão anterior",
+    "movement": "No modo clássico, use o analógico esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para seguir as direções da tela. O direcional e WASD mantêm os controles originais."
   },
   "pt-PT": {
     "media": "Galeria",
@@ -570,7 +594,7 @@ const archiveUI = {
     "watch": "Ver apresentação",
     "count": "Transferências do instalador no GitHub",
     "split": "Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.",
-    "notes": "Prime F10 para alternar entre a câmara fixa e a vista sobre o ombro. Adiciona o pacote de textos v1.0.9 no programa de arranque para usares as traduções e legendas.",
+    "notes": "Corrigimos erros que podiam ocorrer no fim da contagem decrescente do gás ou da autodestruição, a apresentação das opções em inglês no monitor de vigilância e texto a mais em páginas vazias do inventário. Podes atribuir atalhos diferentes a armas do mesmo modelo. O pacote de texto v1.0.18 continua compatível.",
     "search": "Pesquisar na ajuda",
     "empty": "Sem resultados",
     "credits": "Sobre o projeto e agradecimentos",
@@ -603,9 +627,11 @@ const archiveUI = {
       ],
       [
         "Faltam legendas ou ecrã panorâmico",
-        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.9 para a tradução e os pacotes ui e textures para 16:9."
+        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.18 para a tradução e os pacotes ui e textures para 16:9."
       ]
-    ]
+    ],
+    "legacy": "Versão anterior",
+    "movement": "No modo clássico, usa o manípulo esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para te moveres segundo as direções do ecrã. Os botões direcionais e WASD mantêm os controlos originais."
   },
   "cs": {
     "media": "Galerie",
@@ -616,7 +642,7 @@ const archiveUI = {
     "watch": "Přehrát úvodní video",
     "count": "Počet stažení instalátoru z GitHubu",
     "split": "Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.",
-    "notes": "Klávesou F10 přepnete mezi pevnou kamerou a pohledem přes rameno. Překlady a titulky získáte přidáním balíčku textů v1.0.9 ve spouštěči.",
+    "notes": "Opravili jsme chyby při vypršení odpočtu plynu nebo autodestrukce, zobrazení anglické nabídky bezpečnostního monitoru a přebytečný text na prázdných stránkách inventáře. Každé zbrani stejného typu lze přiřadit vlastní zkratku. Textový balíček v1.0.18 zůstává kompatibilní.",
     "search": "Hledat v nápovědě",
     "empty": "Žádné výsledky",
     "credits": "O projektu a poděkování",
@@ -649,9 +675,11 @@ const archiveUI = {
       ],
       [
         "Chybí překlad nebo širokoúhlý obraz",
-        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.9 pro překlad a oba balíčky ui a textures pro 16:9."
+        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.18 pro překlad a oba balíčky ui a textures pro 16:9."
       ]
-    ]
+    ],
+    "legacy": "Starší verze",
+    "movement": "V klasickém režimu se levou páčkou a klávesami 8, 5, 4 a 6 na numerické klávesnici pohybujete podle obrazu. Směrový kříž a WASD zachovávají původní ovládání podle natočení postavy."
   },
   "pl": {
     "media": "Galeria",
@@ -662,7 +690,7 @@ const archiveUI = {
     "watch": "Obejrzyj prezentację",
     "count": "Pobrania instalatora z GitHub",
     "split": "Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.",
-    "notes": "Klawiszem F10 przełączysz się między stałą kamerą i widokiem zza ramienia. Aby korzystać z tłumaczeń i napisów, dodaj pakiet tekstowy v1.0.9 w programie uruchamiającym.",
+    "notes": "Usunięto błędy występujące po zakończeniu odliczania gazu lub samozniszczenia, poprawiono angielski tekst na monitorze ochrony i usunięto zbędne napisy z pustych stron ekwipunku. Każdemu egzemplarzowi tej samej broni można przypisać osobny skrót. Pakiet tekstowy v1.0.18 nadal działa.",
     "search": "Szukaj w pomocy",
     "empty": "Brak wyników",
     "credits": "O projekcie i podziękowania",
@@ -695,9 +723,11 @@ const archiveUI = {
       ],
       [
         "Brak tłumaczenia lub obrazu panoramicznego",
-        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.9 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
+        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.18 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
       ]
-    ]
+    ],
+    "legacy": "Starsza wersja",
+    "movement": "W trybie klasycznym lewy drążek i klawisze 8, 5, 4 i 6 na klawiaturze numerycznej pozwalają poruszać się względem ekranu. Krzyżak i WASD zachowują oryginalne sterowanie."
   },
   "ru": {
     "media": "Галерея",
@@ -708,7 +738,7 @@ const archiveUI = {
     "watch": "Смотреть обзор",
     "count": "Загрузки установщика с GitHub",
     "split": "Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.",
-    "notes": "Нажмите F10 для переключения между фиксированной камерой и видом из-за плеча. Для перевода и субтитров добавьте текстовый пакет v1.0.9 в программе запуска.",
+    "notes": "Исправлены возможные ошибки при завершении отсчёта до выпуска газа или самоуничтожения, отображение английского текста на мониторе охраны и лишние надписи на пустых страницах инвентаря. Каждому экземпляру одного оружия можно назначить отдельную клавишу. Пакет текстов v1.0.18 по-прежнему подходит.",
     "search": "Поиск в справке",
     "empty": "Ничего не найдено",
     "credits": "О проекте и благодарности",
@@ -741,9 +771,11 @@ const archiveUI = {
       ],
       [
         "Нет перевода или широкоформатного режима",
-        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.9 для перевода, а для 16:9 оба пакета ui и textures."
+        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.18 для перевода, а для 16:9 оба пакета ui и textures."
       ]
-    ]
+    ],
+    "legacy": "Предыдущая версия",
+    "movement": "В классическом режиме левый стик и клавиши 8, 5, 4 и 6 на цифровом блоке задают направление относительно экрана. Крестовина и WASD сохраняют исходное управление относительно персонажа."
   },
   "uk": {
     "media": "Галерея",
@@ -754,7 +786,7 @@ const archiveUI = {
     "watch": "Переглянути огляд",
     "count": "Завантаження інсталятора з GitHub",
     "split": "Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.",
-    "notes": "Натисніть F10 для перемикання між нерухомою камерою та оглядом з-за плеча. Для перекладу й субтитрів додайте текстовий пакет v1.0.9 у програмі запуску.",
+    "notes": "Виправлено можливі помилки після завершення відліку до випуску газу або самознищення, відображення англомовних опцій на моніторі охорони та зайві написи на порожніх сторінках інвентарю. Кожному екземпляру однакової зброї можна призначити окрему клавішу. Текстовий пакет v1.0.18 залишається сумісним.",
     "search": "Пошук у довідці",
     "empty": "Нічого не знайдено",
     "credits": "Про проєкт і подяки",
@@ -787,9 +819,11 @@ const archiveUI = {
       ],
       [
         "Немає перекладу або широкоформатного режиму",
-        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.9 для перекладу, а для 16:9 обидва пакети ui й textures."
+        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.18 для перекладу, а для 16:9 обидва пакети ui й textures."
       ]
-    ]
+    ],
+    "legacy": "Попередня версія",
+    "movement": "У класичному режимі лівий стік і клавіші 8, 5, 4 та 6 цифрового блока задають напрямок руху відносно екрана. Хрестовина й WASD зберігають керування відносно персонажа."
   },
   "tr": {
     "media": "Galeri",
@@ -800,7 +834,7 @@ const archiveUI = {
     "watch": "Tanıtımı izle",
     "count": "GitHub yükleyici indirme sayısı",
     "split": "Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.",
-    "notes": "F10 ile sabit kamera ve omuz üstü görüş arasında geçiş yapın. Çeviriler ve altyazılar için başlatıcıdan v1.0.9 metin paketini ekleyin.",
+    "notes": "Gaz veya kendini imha geri sayımı sona erdiğinde oluşabilen hatalar, güvenlik monitöründeki İngilizce seçeneklerin görünümü ve boş envanter sayfalarındaki fazladan yazılar düzeltildi. Aynı türdeki silahlara ayrı kısayollar atayabilirsiniz. v1.0.18 metin paketini kullanmaya devam edebilirsiniz.",
     "search": "Yardımda ara",
     "empty": "Sonuç bulunamadı",
     "credits": "Proje hakkında ve teşekkürler",
@@ -833,8 +867,10 @@ const archiveUI = {
       ],
       [
         "Çeviri veya geniş ekran görünmüyor",
-        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.9, geniş ekran için hem ui hem de textures paketini ekleyin."
+        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.18, geniş ekran için hem ui hem de textures paketini ekleyin."
       ]
-    ]
+    ],
+    "legacy": "Önceki sürüm",
+    "movement": "Klasik modda sol çubukla veya sayısal tuş takımındaki 8, 5, 4 ve 6 tuşlarıyla ekrana göre hareket edebilirsiniz. Yön tuşları ve WASD karakterin baktığı yönü temel alır."
   }
 };
