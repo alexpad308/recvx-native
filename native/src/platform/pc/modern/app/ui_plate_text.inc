@@ -1,6 +1,6 @@
 // Same language order as RecvxUiLanguage and the PC menu catalog.
 enum class Word {
-    Exit, File, Map, Item, Equip, Use, Check, Combine, Auto, Multi, Manual, Equipment, Standard, Condition, List, Command, Storage, Security, Fine, Caution, Danger, Poison, Height, Weight, Blood, Data, Status, Change, SavePoint, Zoom, Redfield, Burnside, Albert, Count
+    Exit, File, Map, Item, Equip, Use, Check, Combine, Auto, Manual, Equipment, Standard, Condition, List, Command, Storage, Security, Fine, Caution, Danger, Poison, Height, Weight, Blood, Data, Status, Change, SavePoint, Zoom, Redfield, Burnside, Albert, Count
 };
 
 const wchar_t *word(Word id)
@@ -15,7 +15,6 @@ const wchar_t *word(Word id)
         /* Check */ {L"CHECK",L"调查",L"調べる",L"調查",L"EXAMINER",L"PRÜFEN",L"EXAMINAR",L"ОСМОТР",L"조사",L"ESAMINA",L"EXAMINAR",L"ZBADAJ",L"İNCELE",L"ОГЛЯНУТИ",L"EXAMINAR",L"EXAMINAR",L"PROHLÉD.",L"فحص"},
         /* Combine */ {L"COMBINE",L"组合",L"組合せ",L"組合",L"COMBINER",L"KOMBIN.",L"COMBINAR",L"СОЕДИНИТЬ",L"조합",L"COMBINA",L"COMBINAR",L"POŁĄCZ",L"BİRLEŞTİR",L"ПОЄДНАТИ",L"COMBINAR",L"COMBINAR",L"SPOJIT",L"دمج"},
         /* Auto */ {L"BURST",L"连发",L"連射",L"連發",L"RAFALE",L"FEUERSTOSS",L"RÁFAGA",L"ОЧЕРЕДЬ",L"연사",L"RAFFICA",L"RAJADA",L"SERIA",L"SERİ",L"ЧЕРГА",L"RÁFAGA",L"RAJADA",L"DÁVKA",L"دفعة"},
-        /* Multi */ {L"MULTI",L"多发",L"同時射撃",L"多發",L"SALVE",L"SALVE",L"SALVA",L"ЗАЛП",L"동시 발사",L"SALVA",L"SALVA",L"SALWA",L"ÇOKLU",L"ЗАЛП",L"SALVA",L"SALVA",L"SALVA",L"متعدد"},
         /* Manual */ {L"SINGLE",L"单发",L"単発",L"單發",L"COUP PAR COUP",L"EINZEL",L"TIRO ÚNICO",L"ОДИНОЧНЫЙ",L"단발",L"SINGOLO",L"TIRO ÚNICO",L"POJEDYNCZY",L"TEK",L"ОДИНОЧНИЙ",L"TIRO ÚNICO",L"TIRO ÚNICO",L"JEDNOTLIVĚ",L"مفرد"},
         /* Equipment */ {L"EQUIPMENT",L"当前装备",L"装備品",L"目前裝備",L"ÉQUIPEMENT",L"AUSRÜSTUNG",L"EQUIPO",L"СНАРЯЖЕНИЕ",L"장비",L"EQUIPAGGIO",L"EQUIPAMENTO",L"WYPOSAŻENIE",L"EKİPMAN",L"СПОРЯДЖЕННЯ",L"EQUIPO",L"EQUIPAMENTO",L"VÝBAVA",L"المعدات"},
         /* Standard */ {L"STANDARD",L"固定道具",L"標準装備",L"固定道具",L"STANDARD",L"STANDARD",L"ESTÁNDAR",L"ОСНОВНОЕ",L"기본 장비",L"STANDARD",L"PADRÃO",L"PODSTAWA",L"STANDART",L"БАЗОВЕ",L"ESTÁNDAR",L"PADRÃO",L"ZÁKLAD",L"أساسي"},

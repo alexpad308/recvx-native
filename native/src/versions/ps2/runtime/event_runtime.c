@@ -2797,11 +2797,7 @@ static int compare_value(RecvxEventRuntime *r, unsigned value_selector, unsigned
     case 1: *value = r->room_number; return 0; /* sys->rom_no */
     case 2:
         if (!r->room) return -2;
-        /* CmpB reads cam.ncut. An event camera can replace the view without
-         * changing the ordinary cut used by the room's continuous script. */
-        *value = (int32_t)((r->room->event_camera_active &&
-            r->room->camera.cut_index == UINT32_MAX && r->room->static_camera.valid) ?
-            r->room->static_camera.cut_index : r->room->camera.cut_index);
+        *value = (int32_t)r->room->camera.cut_index;
         return 0;
     case 8:
         if (!r->interaction_item_id) return -2;
@@ -3110,89 +3106,6 @@ static int event_shoulder_bandersnatch_entry(const RecvxEventRuntime *r)
         (enemy->flags & 3u) == 1u && (enemy->status_flags & 0x1000000u);
 }
 
-/* Only scd0 can opt an existing standing enemy into a larger wave.
- * Keep the EGG, controller, death bit and original save lifetime together. */
-static int event_hard_zombie(const RecvxEventRuntime *r, unsigned record, unsigned model,
-    unsigned bit, uint32_t entry, uint32_t death)
-{
-    uint32_t slot;
-    if (event_enemy_link_slot(r, record, &slot) || !r->room->actor_source_valid[record] ||
-        !recvx_room_actor_graph_link_parent_valid(r->room, r->room->actor_source_identity[record], slot))
-        return 0;
-    const RecvxRoomEntityView *egg = &r->room->enemies[record];
-    const RecvxRoomActorState *actor = &r->room->actor_state[slot];
-    return egg->id == 1u && !egg->type && egg->model_version == model && egg->work_number == slot &&
-        actor->pool_slot == slot && actor->id == 1u && !actor->type &&
-        (r->room->enemy_state[slot].flags & 3u) == 1u &&
-        fits(r, entry, 4u) && fits(r, death, 4u) &&
-        read16(r->data + entry) == (0x22u | (record << 8)) && read16(r->data + entry + 2u) == bit &&
-        read16(r->data + death) == (0x0du | (record << 8)) && read16(r->data + death + 2u) == bit;
-}
-
-static int event_hard_flag(const RecvxEventRuntime *r, unsigned bank, unsigned bit, int expected)
-{
-    int set;
-    const RecvxEventFlags *flags = &r->flags[bank];
-    return !recvx_game_bit_flag_check(flags->words, flags->count, bit, &set) && set == expected;
-}
-
-/* The forecourt resets its own group when ev109 is armed on another route.
- * Only change the one exclusion in that reset, never an ordinary re-entry,
- * first reveal, DieCk write, or a death restored from an unarmed save. */
-static int event_hard_forecourt(const RecvxEventRuntime *r)
-{
-    static const unsigned char wave[] = {
-        1,0x3c, 4,1,109,0,0,0, 0x63,3, 1,0x12, 6,17,0,2,
-        5,3,6,0,0,1, 5,3,9,0,0,0, 2,14, 5,3,6,0,0,0, 5,3,9,0,0,1,
-        5,3,7,0,0,1, 5,3,8,0,0,1, 5,1,109,0,0,1, 3,0
-    };
-    return r->hard_story && r->task == -1 && !r->stage && r->room_number == 3u &&
-        r->room_case == 1u && (r->pc == 0x96u || r->pc == 0x9eu) &&
-        r->scenario[0] == 0x1cu && r->scenario[1] == 0x574u &&
-        fits(r, 0x80u, sizeof(wave)) && !memcmp(r->data + 0x80u, wave, sizeof(wave)) &&
-        event_hard_flag(r, 1, 108, 1) && event_hard_flag(r, 1, 109, 1) &&
-        event_hard_zombie(r, 2, 2, 6, 0x330, 0x574) &&
-        event_hard_zombie(r, 5, 10, 9, 0x33c, 0x580);
-}
-
-/* Feed bhInitModelSet a show operand only for a surviving record.
- * Never undo the source hide after it has already retired the enemy. */
-static int event_hard_survivor(const RecvxEventRuntime *r)
-{
-    if (!r->hard_story || r->task != -1 || !r->room || r->pc >= r->scenario[1]) return 0;
-    if (!r->stage && r->room_number == 16u && !r->room_case && r->pc == 0x374u) {
-        /* Medical passage. Avoid the opposite entrance's disabled hitboxes. */
-        static const unsigned char gate[] = {
-            0x24,2,14,1, 0x24,1,0,0, 0x24,1,1,0, 1,12, 4,1,138,0,0,1, 0x24,1,2,0
-        };
-        return r->scenario[0] == 8u && r->scenario[1] == 0x48eu &&
-            fits(r, 0x36cu, sizeof(gate)) && !memcmp(r->data + 0x36cu, gate, sizeof(gate)) &&
-            event_hard_flag(r, 1, 138, 1) && event_hard_flag(r, 4, 1, 0) &&
-            event_hard_flag(r, 3, 52, 0) && event_hard_zombie(r, 1, 0, 52, 0x18c, 0x4a4);
-    }
-    if (r->stage == 3u && r->room_number == 17u && !r->room_case && r->pc == 0x114u) {
-        /* Ventilation room. Leave the initial mechanism sequence alone. */
-        static const unsigned char gate[] = {
-            1,24, 4,1,231,0,0,1, 0x24,1,0,0, 0x24,1,1,0, 0x24,1,2,0, 0x24,1,3,0, 3,0
-        };
-        return r->scenario[0] == 0x24u && r->scenario[1] == 0x124u &&
-            fits(r, 0x108u, sizeof(gate)) && !memcmp(r->data + 0x108u, gate, sizeof(gate)) &&
-            event_hard_flag(r, 1, 34, 1) && event_hard_flag(r, 3, 149, 0) &&
-            event_hard_zombie(r, 1, 3, 149, 0xf4, 0x128);
-    }
-    if (r->stage == 7u && r->room_number == 3u && r->room_case == 1u && r->pc == 0x28u) {
-        /* Chris's command room. The later ev349 wave shares ed208. */
-        static const unsigned char gate[] = {
-            1,16, 4,1,93,1,0,1, 0x24,1,0,0, 0x24,1,1,0, 2,18,
-            0x24,1,0,1, 0x24,1,1,1, 0x22,0,208,0, 0x22,1,209,0
-        };
-        return r->scenario[0] == 8u && r->scenario[1] == 0x70u &&
-            fits(r, 0x20u, sizeof(gate)) && !memcmp(r->data + 0x20u, gate, sizeof(gate)) &&
-            event_hard_flag(r, 3, 208, 0) && event_hard_zombie(r, 0, 8, 208, 0x3a, 0x88);
-    }
-    return 0;
-}
-
 static int execute(RecvxEventRuntime *r)
 {
     const unsigned char *p = r->data+r->pc;
@@ -3251,16 +3164,9 @@ static int execute(RecvxEventRuntime *r)
             return -1;
         }
         const unsigned char *cursor = p;
-        const int extra = p[1] == 3u && !p[5] && event_hard_forecourt(r);
         const int result = source_bhSet(r, &cursor);
         r->pc = (uint32_t)(cursor - r->data);
         if (result < 0) return result;
-        if (extra && result > 0) {
-            const unsigned bit = read16(p + 2u);
-            if (recvx_game_bit_flag_clear(r->flags[3].words, r->flags[3].count, bit)) return -1;
-            fprintf(stderr, "Hard wave: room=0031 generation=%llu scd0=0x%x ed=%u ev109=1\n",
-                (unsigned long long)r->room->actor_graph_generation, r->pc - 6u, bit);
-        }
         if (p[1] == 13u && !(read16(p + 2u) & 0x3e0u)) {
             const int published = event_player_work_flags_publish(r, r->flags[13].words[0]);
             if (published) return published;
@@ -3641,15 +3547,6 @@ static int execute(RecvxEventRuntime *r)
         if (!fits(r, r->pc, 4)) return -1;
         EventModelSetCall call = {0};
         call.runtime = r;
-        unsigned char show[4];
-        if (p[1] == 1u && !p[3] && event_hard_survivor(r)) {
-            memcpy(show, p, sizeof(show));
-            show[3] = 1u;
-            p = show;
-            fprintf(stderr, "Hard wave: room=%u/%u/%u generation=%llu scd0=0x%x record=%u\n",
-                (unsigned)r->stage, (unsigned)r->room_number, (unsigned)r->room_case,
-                (unsigned long long)r->room->actor_graph_generation, r->pc, (unsigned)p[2]);
-        }
         const unsigned char *cursor = p;
         int result = source_bhInitModelSet(&call, event_model_set_field, &cursor,
             r->player_sleep_count, r->stage, r->room_number, r->room_case);

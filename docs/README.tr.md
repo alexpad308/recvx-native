@@ -2,19 +2,17 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · **Türkçe** · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.18 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.9 · Windows x64
 
 Windows’ta Rockfort Adası’na geri dönün. Adayı klasik sabit kameralarla keşfedin veya omuz üstü görüşe geçerek nişan alın.
 
-[Windows için indir](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Ek paketler](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Oyuncu rehberi ↗](https://recvx.com/?lang=tr#features)
+[Windows için indir](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [Ek paketler](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Oyuncu rehberi ↗](https://alexpad308.github.io/recvx-native/?lang=tr#features)
 
 > 187 MB · Kendi ABD sürümü PS2 diskinizin ISO dosyası gerekir (`SLUS-20184`)
 
-**[Sürüm notları · v1.0.18](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18)**　Müzik galerisinde içe aktardığınız parçaları dinleyin. Nişan alırken ateş tuşunu basılı tutarak saldırmayı sürdürebilirsiniz. Bandersnatch karakteri yakaladığında oyunun kapanmasına yol açabilen bir hata giderildi. Çeviri ve altyazılar için metin paketini v1.0.18 sürümüne güncelleyin.
-
 ## ABD PS2 sürümünden Windows’a özel sürüme
 
-Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.18’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.
+Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.9’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.
 
 ## Görüntü ve ses
 
@@ -38,7 +36,7 @@ Varsayılan olarak Direct3D 11 kullanılır. Anizotropik filtreleme dâhil doku 
 
 ### Klasik ve modern
 
-Hikâyede `F10` ile mod değiştirin. Klasik modda sol çubukla veya sayısal tuş takımındaki 8, 5, 4 ve 6 tuşlarıyla ekrana göre hareket edebilirsiniz. Yön tuşları ve WASD karakterin baktığı yönü temel alır. Kamera değişse bile ileri tuşunu basılı tutabilirsiniz. Modern modda `WASD` veya sol çubukla hareket edin, fare veya sağ çubukla kamerayı döndürün. Sağ fare tuşunu basılı tutarak nişan alın, sol tuşla ateş edin. Kumandada `LT/RT` veya `L2/R2` kullanın. Köşelerde görüş açmak için nişan alırken omuz değiştirin. `MR-7` dürbünüyle yakınlaştırma yapabilirsiniz.
+Hikâyede `F10` ile mod değiştirin. Klasik modda karakter baktığı yöne ilerler. Kamera değişse bile ileri tuşunu basılı tutabilirsiniz. Modern modda `WASD` veya sol çubukla hareket edin, fare veya sağ çubukla kamerayı döndürün. Sağ fare tuşunu basılı tutarak nişan alın, sol tuşla ateş edin. Kumandada `LT/RT` veya `L2/R2` kullanın. Köşelerde görüş açmak için nişan alırken omuz değiştirin. `MR-7` dürbünüyle yakınlaştırma yapabilirsiniz.
 
 ### Hızlı silah seçimi ve keşif
 
@@ -96,7 +94,7 @@ Yeni oyunda Zor’u seçin. Normal moda göre zombiler yaklaşık 1,7 kat canla 
 
 ### Savaş modu ve Paralı Askerler
 
-Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. Paralı Askerler geliştirme aşamasındadır. v1.0.18’da seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz.
+Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. Paralı Askerler geliştirme aşamasındadır. v1.0.9’da seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz.
 
 ### Ateşli silahlar ve rastgele kafadan vuruşlar
 
@@ -142,19 +140,19 @@ The Darkside Chronicles’ın ABD sürümünün RVZ dosyasını (`SBDE08 Rev 0`)
 
 Windows 10/11 x64, Direct3D 11 (özellik düzeyi 11_0) ve Visual C++ v14 x64 önerilir. 20 GB boş alana ek olarak dönüştürme işlemi için geçici alan ayırın.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.18) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.18/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.9) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.9/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. EXE dosyasını ve aşağıdaki iki doğrulama dosyasını aynı klasöre kaydedin. `Verify-SHA256.cmd` dosyasını çalıştırın ve “SHA-256 OK” mesajının göründüğünü doğrulayın.
 2. Kurulumu başlatın. Yazma izniniz olan bir klasör seçin ve yasaların izin verdiği ölçüde kendi ABD sürümü PS2 diskinizden oluşturduğunuz ISO dosyasını belirtin. Diğer diskler isteğe bağlıdır.
 3. İstediğiniz paketleri seçin. Masaüstü kısayolunu veya `NativeLauncher.exe` dosyasını açın, dili ve çözünürlüğü ayarlayıp oyunu başlatın.
 
-[Önceki sürüm · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · İki parçayı ve doğrulama dosyalarını indirin. Doğruladıktan sonra ilk parçayı 7-Zip ile açın.
+[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · İki parçayı ve doğrulama dosyalarını indirin. Doğruladıktan sonra ilk parçayı 7-Zip ile açın.
 
 ## Ek paketler
 
 [Google Drive’ı aç](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · İstediğiniz özellikleri işaretleyin ve listedeki ZIP dosyalarını Google Drive’dan indirin. Dosyaların adını değiştirmeyin ve arşivleri açmayın. Paketleri daha sonra başlatıcıdan da ekleyebilirsiniz.
 
-- **Çeviriler ve altyazılar**  `recvx-text-v1.0.18.zip`
+- **Çeviriler ve altyazılar**  `recvx-text-v1.0.9.zip`
 - **16:9 geniş ekran ve HD menüler**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD videolar**  `recvx-movies-v1.0.0.zip`
 - **Başlık ekranında Japonca ses**  `recvx-audio-v1.0.0.zip`

@@ -374,16 +374,6 @@ typedef uint32_t *(*RecvxPlayerWeaponActionFlags)(void *context);
 typedef uint8_t *(*RecvxPlayerWeaponActionMode)(void *context);
 typedef uint32_t *(*RecvxPlayerWeaponActionNodeFlags)(void *context, unsigned node);
 
-#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
-/* Plain shot evidence. The camera stages it with the current player tick. */
-typedef struct RecvxShoulderTrace {
-    unsigned weapon, hits;
-    uint32_t frame;
-    float eye[3], muzzle[3], focus[3], end[3], impact[3];
-    float from[3], to[3], radius;
-} RecvxShoulderTrace;
-#endif
-
 /* Optional 30 Hz host command. World-space center ray, no retained device,
  * actor or room borrows. Only the basic player slot can supply one. */
 typedef struct RecvxShoulderCommand {
@@ -394,16 +384,11 @@ typedef struct RecvxShoulderCommand {
     int32_t leg_yaw,bend;
     float walk_weight;
     unsigned foot;
-    float origin[3], direction[3]; /* Final eye and normalized center ray. */
-#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
-    RecvxShoulderTrace *trace; /* Borrowed during this basic frame only. */
-    uint32_t frame;
-#endif
+    float origin[3], direction[3];
 } RecvxShoulderCommand;
 
 typedef struct RecvxPlayerBasicFrameInput {
     RecvxShoulderCommand shoulder;
-    int push_walk; /* WallEx contact on an ordinary local forward step. */
     int crossbow_triple;
     int manual_reload; /* One accepted firearm invocation, independent of camera. */
     int scope_look; /* Mouse/right stick replaces directions for act_scp only. */
@@ -471,7 +456,6 @@ typedef struct RecvxPlayerBasicFrameInput {
     /* A bounded game mode may own examine instead of the room ATRs.
      * Movement, weapon Pad, floor contact and Head still use the live room. */
     int mode_owns_examine;
-    unsigned held_fire_weapon; /* Live local aim and trigger, never a synthetic Pad press. */
 } RecvxPlayerBasicFrameInput;
 /* The frame staged all motion locally, but a device-owned footstep/effect
  * request is still retiring.  The caller must retain the published player

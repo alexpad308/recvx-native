@@ -902,8 +902,7 @@ int recvx_monitor_map_tick(void)
         const int entering=!monitor_map.ticks || monitor_map.page_entered;
         if (entering) {
             monitor_map.page_entered=0;
-            /* First entry already has its opening cue. Keep page and zoom feedback. */
-            if (monitor_map.ticks && monitor_map.code && monitor_actor_system_sound(NULL,0,5))
+            if (monitor_map.code && monitor_actor_system_sound(NULL,0,5))
                 return map_fail("map view sound required");
         }
         /* Bind the single source-mapped Pad sample to this modal owner.

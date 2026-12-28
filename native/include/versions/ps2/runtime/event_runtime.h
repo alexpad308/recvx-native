@@ -428,7 +428,6 @@ typedef struct RecvxEventRuntime {
     uint8_t *saved_event_positions; /* Borrow SYS evt_posno[4], SAVEFILE0x820. */
     size_t saved_event_position_count;
     int32_t game_mode, message_selection;
-    uint8_t hard_story; /* Monitor projection, separate from PS2 Normal tables. */
     int (*battle_service)(unsigned opcode, unsigned operand);
     int (*begin_ranking)(void); /* Checked at opcode, consumed after the active scan. */
     uint8_t ranking_pending;

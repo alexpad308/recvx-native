@@ -102,8 +102,6 @@ extern "C"
     int recvx_game_sound_user_control(void *context,unsigned operation,
         int type,int slot,int first,int last,int frames);
     void recvx_game_sound_user_task_result(void *context,int accepted);
-    void recvx_game_sound_retire_dog_step(RecvxGameSoundContext *sound, unsigned enemy_number,
-        uint64_t generation);
     int recvx_game_sound_stop_scanner(void *context, unsigned enemy_number);
     int recvx_game_sound_enemy_check(void *context, unsigned enemy_number, int sound_number);
     int recvx_game_sound_request_enemy_basic(void *context,unsigned enemy_number,const float position[3],int sound_number,int flag,int fade);

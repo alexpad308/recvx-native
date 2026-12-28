@@ -310,6 +310,7 @@ class QuadRenderer
         unsigned localized=0,baked_hd=0;
     } inventory_art,manual_art;
     std::shared_ptr<art::InventoryCache> inventory_cache;
+    bool dc_result=false; // Group 7 owns the ranking wallpaper until the next batch.
     // Source coordinates stay logical. Complete scene AA before messages/UI.
     bool finish_scene();
     // Active only between main room submission and its final OT flush.
@@ -450,8 +451,7 @@ class QuadRenderer
     bool select_texture(unsigned slot);
     bool texture_available(unsigned slot) const;
     bool supports_scene_msaa(unsigned samples) const;
-    // Artwork availability depends on the uploaded image. Only the draw
-    // rectangle depends on aspect: 4:3 takes the central 1440x1080 pixels.
+    // Keep the 640x480 safe area centered. Only optional artwork uses the extra edges.
     Quad artwork_rect(float top=0,float bottom=480) const;
     bool artwork_available(unsigned slot) const;
     bool release_texture(unsigned slot);

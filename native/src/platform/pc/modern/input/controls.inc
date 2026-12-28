@@ -17,14 +17,10 @@ const RecvxControlInfo recvx_controls[]={
     {"map",L"Map",L"地图",L"地圖",L"マップ",{"Tab,I","M","button4","button9"}},
     {"options",L"Options / Pause",L"设置／暂停菜单",L"設定／暫停選單",L"設定／ポーズ",{"LCtrl,Esc,Pause","Esc,LCtrl,Pause","button9","button10"}},
     {"skip",L"Skip scene",L"跳过剧情",L"跳過劇情",L"スキップ",{"LCtrl,Z","Esc,Space","button9,button10","button10"}},
-    {"forward",L"Forward",L"前进",L"前進",L"前進",{"W,Up","W,Up","pov_up","pov_up,y-"}},
-    {"back",L"Back",L"后退",L"後退",L"後退",{"S,Down","S,Down","pov_down","pov_down,y+"}},
-    {"left",L"Left",L"向左",L"向左",L"左",{"A,Left","A,Left","pov_left","pov_left,x-"}},
-    {"right",L"Right",L"向右",L"向右",L"右",{"D,Right","D,Right","pov_right","pov_right,x+"}},
-    {"move_3d_up",L"3D Up",L"3D 向上",L"3D 向上",L"3D 上",{"Num8","None","y-","none"}},
-    {"move_3d_down",L"3D Down",L"3D 向下",L"3D 向下",L"3D 下",{"Num5","None","y+","none"}},
-    {"move_3d_left",L"3D Left",L"3D 向左",L"3D 向左",L"3D 左",{"Num4","None","x-","none"}},
-    {"move_3d_right",L"3D Right",L"3D 向右",L"3D 向右",L"3D 右",{"Num6","None","x+","none"}},
+    {"forward",L"Forward",L"前进",L"前進",L"前進",{"W,Up","W,Up","pov_up,y-","pov_up,y-"}},
+    {"back",L"Back",L"后退",L"後退",L"後退",{"S,Down","S,Down","pov_down,y+","pov_down,y+"}},
+    {"left",L"Left",L"向左",L"向左",L"左",{"A,Left","A,Left","pov_left,x-","pov_left,x-"}},
+    {"right",L"Right",L"向右",L"向右",L"右",{"D,Right","D,Right","pov_right,x+","pov_right,x+"}},
     {"aim_up",L"Aim + Raise",L"瞄准 + 上举",L"瞄準 + 上舉",L"構え + 上",{"W,Up","None","pov_up,y-","none"}},
     {"aim_down",L"Aim + Lower",L"瞄准 + 下压",L"瞄準 + 下壓",L"構え + 下",{"S,Down","None","pov_down,y+","none"}},
     {"quick_turn",L"Back + Quick turn",L"后退 + 快速转身",L"後退 + 快速轉身",L"後退 + クイックターン",{"V","None","button3","none"}},
@@ -124,17 +120,6 @@ bool recvx_control_parse(const RecvxKeyboardConfig &config,bool pad,const std::s
     slots=parsed;
     return true;
 }
-bool recvx_control_parse_row(const RecvxKeyboardConfig &config,unsigned profile,unsigned action,
-    const std::string &text,RecvxSlots &slots) {
-    RecvxSlots parsed{};
-    if(!recvx_control_parse(config,profile>=2,text,parsed))return false;
-    // Even if all state chords are cleared, reserve the number row for
-    // shortcuts. Num0..Num9 are distinct VKs, not aliases for these digits.
-    if(profile==0 && action>=unsigned(RecvxControl::MoveUp) && action<=unsigned(RecvxControl::MoveRight))
-        for(unsigned key:parsed)if(key>='0' && key<='9')return false;
-    slots=parsed;
-    return true;
-}
 bool recvx_japanese_buttons(const std::string &region) {
     if(region!="auto")return region=="jp";
     const auto language=PRIMARYLANGID(GetUserDefaultUILanguage());
@@ -214,7 +199,7 @@ bool recvx_bind(RecvxKeyboardConfig &config,const std::wstring &assignment) {
     const auto split=text.find('=');
     unsigned p=0,n=0;
     if(split==std::string::npos || !control_index(clean(text.substr(0,split)),p,n) ||
-       !recvx_control_parse_row(config,p,n,text.substr(split+1),config.controls[p][n]))return false;
+       !recvx_control_parse(config,p>=2,text.substr(split+1),config.controls[p][n]))return false;
     config.custom_controls[p][n]=true;
     return true;
 }

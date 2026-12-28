@@ -50,7 +50,7 @@ class TitleOptions {
         default:return L"Resident Evil CODE: Veronica X - Native+ (PC Port)";
         }
     }
-    enum class Kind { Toggle, Subtitles, Advanced, Axis, Costume, Jacket, Cast, WiiClaire, WiiChris, WiiSteve, WiiSingle, Appearance, Position, Device, Number, GraphicsApi, ViewKey, Run, DefaultMove, Speed, Door, Health, TimerLayout, TimerRoute, TimerCorner, TimerAlpha, Aspect, Language, Size, Rate, Shadow, Lighting, Filter, Aniso, Samples,
+    enum class Kind { Toggle, Subtitles, Advanced, Axis, Costume, Jacket, Cast, WiiClaire, WiiChris, WiiSteve, WiiSingle, Appearance, Position, Device, Number, GraphicsApi, ViewKey, Run, Speed, Door, Health, TimerLayout, TimerRoute, TimerCorner, TimerAlpha, Aspect, Language, Size, Rate, Shadow, Lighting, Filter, Aniso, Samples,
         Temporal, Upscale, Grade, Exposure, Percent, Gamma, Quality, SpatialQuality, Deadzone, Trigger, Driver, Region, Audio, Offset, Vibration, ClassicKeys, ShoulderKeys, PadKeys, ModernPad,
     };
     struct Row {const char *key;Label label;Kind kind=Kind::Toggle;};
@@ -175,12 +175,8 @@ class TitleOptions {
                 {"states.load_current",localized(SettingText::LoadShortcut),Kind::ViewKey},
                 {"keyboard.soft_reset",{L"Soft reset",L"软复位快捷键",L"軟重設快捷鍵",L"ソフトリセット"},Kind::ViewKey},
                 {"gameplay.mouse_sensitivity",{L"Mouse speed",L"鼠标灵敏度",L"滑鼠靈敏度",L"マウス感度"},Kind::Speed},
-                {"gameplay.modern_default_run",{L"Modern default movement",L"现代默认移动",L"現代預設移動",L"モダンの通常移動"},Kind::DefaultMove},
                 {"gameplay.modern_run_toggle",{L"Modern run",L"现代模式跑步",L"現代模式跑步",L"モダン走行"},Kind::Run},
-                {"gameplay.classic_default_run",{L"Classic tank movement",L"经典坦克式默认移动",L"經典坦克式預設移動",L"従来のラジコン移動"},Kind::DefaultMove},
-                {"gameplay.classic_run_toggle",{L"Classic tank run",L"经典坦克式跑步",L"經典坦克式跑步",L"従来のラジコン走行"},Kind::Run},
-                {"gameplay.classic_3d_default_run",{L"Classic 3D movement",L"经典 3D 默认移动",L"經典 3D 預設移動",L"クラシック3Dの通常移動"},Kind::DefaultMove},
-                {"gameplay.classic_3d_run_toggle",{L"Classic 3D run",L"经典 3D 跑步",L"經典 3D 跑步",L"クラシック3Dの走行"},Kind::Run},
+                {"gameplay.classic_run_toggle",{L"Classic run",L"经典模式跑步",L"經典模式跑步",L"従来の走行"},Kind::Run},
                 {"controller.vibration",localized(SettingText::Vibration),Kind::Vibration},
                 {"gameplay.adaptive_triggers",{L"Adaptive triggers",L"自适应扳机",L"自適應扳機",L"アダプティブトリガー"}},
                 {"controller.deadzone",{L"Stick dead zone",L"摇杆死区",L"搖桿死區",L"スティック遊び"},Kind::Deadzone},
@@ -200,7 +196,6 @@ class TitleOptions {
                 {"gameplay.invincible",{L"Invincibility",L"无敌",L"無敵",L"無敵"}},
                 {"gameplay.lock_hp",{L"HP protection",L"生命保护",L"生命保護",L"HP 保護"},Kind::Health},
                 {"gameplay.infinite_ammo",{L"Infinite ammo",L"无限弹药",L"無限彈藥",L"弾数無限"}},
-                {"gameplay.infinite_healing",{L"Infinite healing items",L"无限恢复药品",L"無限恢復藥品",L"回復アイテム無限"}},
                 {"gameplay.handgun_random_headshot",{L"Random crits",L"随机爆头",L"隨機爆頭",L"確率即死"}},
                 {"handgun_kills.all",{L"Handgun boost",L"全局手枪强化",L"全域手槍強化",L"ハンドガン強化"}},
                 {"handgun_kills.zombie",{L"Zombie",L"丧尸",L"喪屍",L"ゾンビ"}},
@@ -290,7 +285,6 @@ class TitleOptions {
             for(int i=kind==Kind::Device?0:-1;i<=(kind==Kind::Device?
                     (get("controller.backend")=="xinput"?3:15):31);++i)v.push_back(std::to_string(i));
             return v;
-        case Kind::DefaultMove:
         case Kind::Run:
         case Kind::Vibration:case Kind::Toggle:return {"false","true"};
         case Kind::TimerLayout:return {std::begin(recvx_speedrun_layout_values),std::end(recvx_speedrun_layout_values)};
@@ -438,8 +432,6 @@ class TitleOptions {
             if(v=="one")return Label{L"1 HP minimum",L"1 血保底",L"1 血保底",L"最低 HP 1"}.get();
             return Label{L"Off",L"关闭",L"關閉",L"オフ"}.get();
         }
-        if(kind==Kind::DefaultMove)return (v=="true"?Label{L"Run",L"跑步",L"跑步",L"走る"}:
-            Label{L"Walk",L"走路",L"走路",L"歩く"}).get();
         if(kind==Kind::Run)return (v=="true"?Label{L"Toggle",L"切换",L"切換",L"切替"}:
             Label{L"Hold",L"长按",L"長按",L"長押し"}).get();
         if(kind==Kind::Door && v=="manual")return Label{L"Manual skip",L"手动跳过",L"手動略過",L"手動スキップ"}.get();
@@ -627,13 +619,8 @@ class TitleOptions {
             {"ui.subtitles",{L"Auto hides subtitles in English and shows them in other languages.",L"自动模式下，英文关闭字幕，其他语言开启字幕。",L"自動模式下，英文關閉字幕，其他語言開啟字幕。",L"自動では英語のときだけ字幕を非表示にします。"}},
             {"controller.switch_hint",{L"Show a notice when the active input device changes.",L"切换键盘或手柄时显示提示。",L"切換鍵盤或控制器時顯示提示。",L"入力機器の切り替え時に通知を表示します。"}},
             {"gameplay.mouse_sensitivity",{L"Adjust free look and aim speed.",L"调整转动镜头和瞄准时的鼠标速度。",L"調整轉動鏡頭和瞄準時的滑鼠速度。",L"視点と照準の速度を調整します。"}},
-            {"gameplay.modern_default_run",{L"Default movement in modern view. Run switches speeds.",L"现代视角下的默认移动方式。用跑步键切换走跑。",L"現代視角下的預設移動方式。用跑步鍵切換走跑。",L"モダン視点の通常移動。走行ボタンで歩きと走りを切り替えます。"}},
-            {"gameplay.classic_default_run",{L"Default movement in classic view. Run switches speeds.",L"经典视角下的默认移动方式。用跑步键切换走跑。",L"經典視角下的預設移動方式。用跑步鍵切換走跑。",L"従来視点の通常移動。走行ボタンで歩きと走りを切り替えます。"}},
-            {"gameplay.infinite_healing",{L"Keep healing items after use. Mixing still consumes ingredients.",L"使用恢复药品时不消耗，合成仍消耗材料。",L"使用恢復藥品時不消耗，合成仍消耗材料。",L"回復アイテムは使用しても減りません。調合時は材料を消費します。"}},
             {"gameplay.modern_run_toggle",{L"Hold Run or press it to toggle. Swap shoulder is separate.",L"长按或点按跑步键。瞄准时的换肩键可单独设置。",L"長按或點按跑步鍵。瞄準時的換肩鍵可單獨設定。",L"走行の長押しと切替。肩切替は個別に設定できます。"}},
             {"gameplay.classic_run_toggle",{L"Hold Run or press it to toggle. Quick turn is separate.",L"长按或点按跑步键。后退时的快速转身键可单独设置。",L"長按或點按跑步鍵。後退時的快速轉身鍵可單獨設定。",L"走行の長押しと切替。クイックターンは個別に設定できます。"}},
-            {"gameplay.classic_3d_default_run",{L"Classic 3D movement. Choose walk or run for the left stick and keypad.",L"设置经典视角下左摇杆和小键盘 3D 移动的默认速度。",L"設定經典視角下左搖桿和數字鍵盤 3D 移動的預設速度。",L"左スティックとテンキーでの3D移動時に歩くか走るかを選びます。"}},
-            {"gameplay.classic_3d_run_toggle",{L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.",L"经典 3D 移动时，点按跑步键切换走跑，或仅在按住时改变速度。",L"經典 3D 移動時，點按跑步鍵切換走跑，或僅在按住時改變速度。",L"3D移動中に走行ボタンで切り替えるか、押している間だけ変更します。"}},
             {"gameplay.modern_saves",{L"Defaults at room entry · RCtrl + 0–9 to load, RAlt + 1–7 to save.",L"进房快照默认按右 Ctrl 加 0–9 读取，右 Alt 加 1–7 保存。",L"進房快照預設按右 Ctrl 加 0–9 讀取，右 Alt 加 1–7 儲存。",L"入室時の状態を右 Ctrl＋0–9 で読込、右 Alt＋1–7 で保存。"}},
             {"gameplay.terminal_keyboard",{L"Type A–Z or 0–9. Backspace deletes, Enter submits, Esc exits.",L"可输入字母和数字。退格删除，回车提交，Esc 退出电脑。",L"可輸入字母和數字。退格刪除，Enter 送出，Esc 退出電腦。",L"英数字を入力。Backspace で削除、Enter で決定、Esc で終了。"}},
             {"gameplay.auto_skip_cutscenes",{L"Skip movies and cutscenes. Other scripted scenes fast-forward until input is needed.",L"自动跳过影片和剧情。无法跳过时快进，遇到交互恢复。",L"自動略過影片和劇情。無法略過時快轉，遇到互動恢復。",L"動画とイベントを省略。省略できない場面は操作が必要になるまで早送りします。"}},
@@ -802,7 +789,7 @@ private:
         return true;
     }
     bool dragging_=false;
-    enum class List { None, Tabs, Settings, Bindings, Manual, Saves, Music,
+    enum class List { None, Tabs, Settings, Bindings, Manual, Saves,
     };
     List list_drag_=List::None;
     int list_grab_=0;
@@ -817,14 +804,7 @@ private:
         first_row_=(std::min)(first_row_,count>row_count?count-row_count:0u);
     }
     void stop_drag() {
-        if((dragging_ || music_drag_ || list_drag_!=List::None) && GetCapture()==window_) {
-            ReleaseCapture();
-            POINT point{};
-            if(list_drag_!=List::Saves && !state_.suspended && GetForegroundWindow()==window_ &&
-               GetCursorPos(&point) && ScreenToClient(window_,&point))
-                state_.menu_mouse.anchor(int(point.x),int(point.y));
-        }
-        music_drag_=false;
+        if((dragging_ || list_drag_!=List::None) && GetCapture()==window_)ReleaseCapture();
         list_drag_=List::None;
         dragging_=false;
     }
@@ -844,20 +824,9 @@ private:
             // Use the fitted viewport on its centre line, even outside the panel.
             if(renderer_.menu_point(state_.width,state_.height,x,int(state_.height/2),u,v))
                 pointer_x_=int(std::floor(u));
-            else pointer_x_=x<int(state_.width/2)?0:639;
+            else pointer_x_=x<int(state_.width/2)?scale_left:scale_left+scale_width;
         }
         const bool released=!state_.key_down[VK_LBUTTON];
-        if(music_drag_) {
-            if(!music_open() || music_track_!=gallery_.playing || pointer_x_<0)stop_drag();
-            else {
-                music_seek_=std::clamp(pointer_x_-music_left,0,music_width);
-                if(released) {
-                    gallery_.scrub(unsigned(music_seek_),music_width);
-                    stop_drag();
-                }
-            }
-            return RECVX_OPTIONS_STAY;
-        }
         const int result=pointer_x_<0?RECVX_OPTIONS_STAY:change_adjustment(visible_rows()[row_],true,true);
         if(released)stop_drag();
         return result;
@@ -884,11 +853,10 @@ private:
     size_t manual_page() const {return pages().size();}
     // 标签可见性先于目的地初始化。标题和佣兵模式不显示穿越页。
     bool travel_page_available() const {return in_game_ && !recvx_monitor_merc_session();}
-#include "options_music.inc"
-    size_t bag_page() const {return music_page()+1;}
+    size_t bag_page() const {return manual_page()+1;}
     bool is_bag_page() const {return travel_page_available() && page_==bag_page();}
     size_t travel_page() const {return bag_page()+1;}
-    size_t last_page() const {return travel_page_available()?travel_page()+1:music_page()+1;}
+    size_t last_page() const {return travel_page_available()?travel_page()+1:manual_page()+1;}
     size_t tab_count() const {return last_page()+1;}
 #include "options_travel.inc"
 #include "options_inventory.inc"
@@ -911,8 +879,6 @@ private:
         switch(list) {
         case List::Tabs:return {tab_track,tab_top,int(visible_tabs)*tab_step-2,
             int(tab_count()),int(visible_tabs),int(first_tab_)};
-        case List::Music:return {601,music_top,music_step*int(MusicGallery::rows)-1,
-            int(gallery_.count()),int(MusicGallery::rows),int(gallery_.first)};
         case List::Manual:return {426,body_top,track_height,guide_rows_,visible_lines,guide_scroll_};
         case List::Bindings:return {606,106,int(visible_keys)*25,int(rows_.size()),int(visible_keys),int(scroll_)};
         case List::Settings:return {606,row_top,row_step*int(row_count)-2,
@@ -955,20 +921,12 @@ private:
                 if(GetCapture()==window_)list_drag_=list;
             }
         }
-        // Thumb projection rounds to whole pixels. Inverting an unchanged
-        // position can otherwise move the selection on press or release.
-        const int index=(y-list_grab_==bar.start())?bar.first:bar.position(y,list_grab_);
+        const int index=bar.position(y,list_grab_);
         const size_t first=size_t(index);
         switch(list) {
         case List::Tabs:
             // Keep the selected category on the same visible line while dragging.
             scroll_tabs(first,first+(page_-first_tab_));
-            break;
-        case List::Music:
-            focus_=Focus::Rows;
-            music_tools_=false;
-            music_transport_=-1;
-            gallery_.scroll(first);
             break;
         case List::Manual:guide_scroll_=index;break;
         case List::Bindings:
@@ -1187,7 +1145,7 @@ private:
         visible_=true;
         if(travel_page_available() && !travel_generation_)travel_sync_current();
         if(action==RECVX_OPTIONS_PREVIEW) {stop_drag();return RECVX_OPTIONS_STAY;}
-        if(dragging_ || music_drag_) {
+        if(dragging_) {
             if(action==RECVX_OPTIONS_IDLE && !click_)return drag_input();
             stop_drag();
         }
@@ -1200,11 +1158,9 @@ private:
         else if(list_input(reading_?List::Manual:keys_open_?
                 (diagram_ || state_.binding_capture?List::None:List::Bindings):
                 focus_==Focus::Prompt?List::None:
-                music_open()?List::Music:page_<pages().size()?List::Settings:List::None))return RECVX_OPTIONS_STAY;
+                page_<pages().size()?List::Settings:List::None))return RECVX_OPTIONS_STAY;
         if(reading_)return read_input(action);
         if(keys_open_)return key_input(action);
-        if(music_open() && action==RECVX_OPTIONS_IDLE && pointer_x_>=197 && pointer_x_<605 &&
-           pointer_y_>=83 && pointer_y_<393 && (click_==1 || wheel_))return music_input(action);
         if(is_bag_page() && focus_!=Focus::Prompt) {
             bag_sync();
             if(action==RECVX_OPTIONS_IDLE && pointer_x_>=197 && pointer_x_<605 &&
@@ -1274,8 +1230,6 @@ private:
             }
             if(!up && !down && !left && !right)return RECVX_OPTIONS_STAY;
             choice_=cycle(choice_,3,down || right);
-        } else if(music_open() && focus_==Focus::Rows) {
-            return music_input(action);
         } else if(action==RECVX_OPTIONS_PREV || action==RECVX_OPTIONS_NEXT) {
             const bool forward=action==RECVX_OPTIONS_NEXT;
             page_=page_<last_page()?cycle(page_,last_page(),forward):(forward?0:last_page()-1);
@@ -1283,13 +1237,7 @@ private:
             row_=first_row_=0;
         } else if(focus_==Focus::Pages) {
             if(back)return finish();
-            if(right && (is_bag_page() || music_open())) {
-                if(music_open()) {
-                    gallery_.init();
-                    music_tools_=true;
-                    music_tool_=gallery_.count()?1u:0u;
-                    music_transport_=-1;
-                }
+            if(right && is_bag_page()) {
                 focus_=Focus::Rows;
                 return RECVX_OPTIONS_ACCEPT;
             }
@@ -1300,7 +1248,6 @@ private:
                     return RECVX_OPTIONS_ACCEPT;
                 }
                 if(!in_game_ && page_==last_page())return finish();
-                if(music_open()) {music_tools_=false;music_transport_=-1;}
                 focus_=Focus::Rows;return RECVX_OPTIONS_ACCEPT;
             } else return RECVX_OPTIONS_STAY;
         } else {
@@ -1324,25 +1271,19 @@ private:
         return RECVX_OPTIONS_MOVE;
     }
 public:
-    TitleOptions(HWND window,WindowState &state,recvx::QuadRenderer &renderer,MusicGallery &gallery,bool in_game=false)
-        :window_(window),state_(state),renderer_(renderer),in_game_(in_game),gallery_(gallery) {
+    TitleOptions(HWND window,WindowState &state,recvx::QuadRenderer &renderer,bool in_game=false)
+        :window_(window),state_(state),renderer_(renderer),in_game_(in_game) {
         state_.menu_mouse={};state_.wheel_remainder=0;
         if(in_game_)state_.options_panel=this;
         for(unsigned n:{2u,4u,8u})if(renderer.supports_scene_msaa(n))samples_.push_back(std::to_string(n));
     }
     ~TitleOptions() {
-        gallery_.leave();
         stop_drag();capture(false);
         if(state_.options_panel==this) {
             state_.options_panel=nullptr;
             release_shoulder_mouse(state_);
         }
         if(!release(renderer_))recvx_title_required("Options panel texture retirement");
-    }
-    void music_focus(bool gameplay) {
-        if((dragging_ || music_drag_ || list_drag_!=List::None) &&
-           MusicGallery::blocked(window_,state_,gameplay))stop_drag();
-        gallery_.service(window_,state_,gameplay);
     }
     void tick() {
         visible_=false;
@@ -1352,19 +1293,7 @@ public:
         const bool inspecting=inventory && recvx_monitor_inventory_controls()==RECVX_INVENTORY_INSPECT;
         const bool modal=in_game_ && !was_active && !map_open && !inventory && recvx_monitor_pointer_modal();
         const float side=inventory?inventory_side(renderer_):0.0f;
-        // Approximate eight logical pixels in the fitted menu. A captured
-        // slider reads the cursor directly and owns the whole gesture.
-        const int slop=(std::max)(6,(std::min)(int(state_.width)/80,int(state_.height)/60));
-        const bool anchored=state_.menu_mouse.anchored;
-        auto edge=state_.menu_mouse.take(was_active || modal || (inventory && !inspecting),
-                                         was_active?slop:0);
-        if(was_active && anchored && (edge.wheel || edge.moved) &&
-           (edge.x!=edge.anchor_x || edge.y!=edge.anchor_y))
-            state_.wheel_remainder=0;
-        if(was_active && (dragging_ || music_drag_ || list_drag_!=List::None)) {
-            edge.wheel=state_.wheel_remainder=0;
-            if(!edge.click)edge.moved=false;
-        }
+        const auto edge=state_.menu_mouse.take(was_active || modal || (inventory && !inspecting));
         const auto pointer=take_menu_pointer(window_,state_,renderer_,edge,side);
         const bool pointer_invalid=(edge.moved && !pointer.moved) || GetForegroundWindow()!=window_;
         if(pointer_invalid) {
@@ -1380,8 +1309,7 @@ public:
         pointer_x_=int(std::floor(x));pointer_y_=int(std::floor(y));
         if(was_active) {
             release_shoulder_mouse(state_);
-            if(moved_ || click_ || wheel_ || dragging_ || music_drag_ || list_drag_!=List::None)
-                recvx_monitor_options_activity();
+            if(moved_ || click_ || wheel_)recvx_monitor_options_activity();
         } else if(map_open) {
             release_shoulder_mouse(state_);
             recvx_monitor_map_mouse(x,y,click_,state_.controls.map_steps);
@@ -1415,7 +1343,6 @@ public:
             recvx_monitor_inventory_mouse(-1,-1,0,0);
         }
         recvx_monitor_options_page(nullptr,nullptr);
-        if(!visible_ || !music_open() || (in_game_ && !recvx_monitor_options_active()))gallery_.leave();
         if(!visible_ && (list_drag_!=List::Saves || !recvx_monitor_typewriter_menu()))stop_drag();
         if(in_game_ && was_active && !recvx_monitor_options_active()) {
             release_shoulder_mouse(state_);
@@ -1535,7 +1462,7 @@ public:
             const auto tab_end=(std::min)(tab_count(),first_tab_+visible_tabs);
             for(size_t i=first_tab_;i<tab_end;++i) {
                 const auto name=i<pages().size()?pages()[i].name.get():
-                    i==music_page()?music_name():i==manual_page()?manual_text(0):travel_page_available() && i==bag_page()?
+                    i==manual_page()?manual_text(0):travel_page_available() && i==bag_page()?
                         Label{L"Edit inventory",L"道具栏编辑",L"道具欄編輯",L"所持品の編集"}.get():
                     travel_page_available() && i==travel_page()?
                         Label{L"Room travel",L"房间穿越",L"房間穿越",L"部屋移動"}.get():leave.get();
@@ -1551,8 +1478,6 @@ public:
                     label(L"0"+std::to_wstring(n+1)+L"    "+manual_text(guide_offsets[n]),
                           215,guide_top+int(n)*guide_step,375,26,16,int(n)==guide_hover_?gold:ink);
                 recvx_ui_badge(lines,recvx_ui_prompt(ok_mask_),399,352,46,30);
-            } else if(music_open()) {
-                if(!music_draw(box,label,lines))return false;
             } else if(session_page()) {
                 const auto rows=session_rows();
                 for(size_t n=0;n<rows.size();++n) {
@@ -1689,7 +1614,7 @@ public:
         icon(adjusting?0x2000u:0x4000u,96);
         label(browsing?recvx_ui_text(RecvxUiText::MenuSelect):(adjusting?edit:move).get(),
               116,424,84,27,14,muted);
-        if(!editing || music_open() || session_page() || is_bag_page() || is_travel_page() || customize ||
+        if(!editing || session_page() || is_bag_page() || is_travel_page() || customize ||
            (page_<pages().size() && language_pending(visible_rows()[row_]))) {
             icon(ok_mask_,248);
             label(browsing?recvx_ui_text(RecvxUiText::MenuConfirm):select.get(),267,424,72,27,14,ink);

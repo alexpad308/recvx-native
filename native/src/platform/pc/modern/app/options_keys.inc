@@ -15,8 +15,7 @@
     static bool control_visible(Control action,bool modern) {
         if(!modern)return action!=Control::Light && action!=Control::Swap && action!=Control::Scope &&
             (action<Control::LookUp || action>Control::LookRight);
-        return (action<Control::MoveUp || action>Control::MoveRight) &&
-            action!=Control::AimUp && action!=Control::AimDown && action!=Control::QuickTurn;
+        return action!=Control::AimUp && action!=Control::AimDown && action!=Control::QuickTurn;
     }
     void prepare_keys() {
         rows_.clear();
@@ -33,7 +32,7 @@
         const auto it=edits_.find(recvx_control_key(p,n));
         if(it!=edits_.end() && it->second!="default") {
             RecvxSlots row{};
-            recvx_control_parse_row(config,p,n,it->second,row);
+            recvx_control_parse(config,p>=2,it->second,row);
             return row;
         }
         if(it==edits_.end() && (p<2 || config.custom_controls[p][n] || !edits_.count("controller.region")))
@@ -97,7 +96,6 @@
         // Match the mutually exclusive branches in control_sample.inc.
         constexpr unsigned walk=1,aim=2,scope=4,menu=8,inspect=16,box=32,map=64;
         switch(action) {
-        case Control::MoveUp: case Control::MoveDown: case Control::MoveLeft: case Control::MoveRight:
         case Control::Run: case Control::Interact: case Control::QuickTurn:return walk;
         case Control::Fire: case Control::Scope:return aim|scope;
         case Control::Swap: case Control::Target: case Control::FireMode:
@@ -200,7 +198,7 @@
         const auto text=recvx_control_text(pad_keys_,slots);
         RecvxSlots checked{};
         capture(false);
-        if(!recvx_control_parse_row(state_.keyboard,profile(),unsigned(action),text,checked) || checked!=slots) {
+        if(!recvx_control_parse(state_.keyboard,pad_keys_,text,checked) || checked!=slots) {
             message_=Label{L"Reserved, unsupported or duplicate input",L"系统保留键、暂不支持或本行已绑定",L"系統保留鍵、暫不支援或本行已綁定",L"予約済み、未対応または重複した入力"}.get();
             return RECVX_OPTIONS_BACK;
         }
@@ -556,7 +554,7 @@
         if(click_==2)return RECVX_OPTIONS_CANCEL;
         if(y>=424 && y<452 && click_==1) {
             if(x>=42 && x<116) {
-                if(focus_==Focus::Rows && (music_open() || session_page() || is_bag_page() || is_travel_page() ||
+                if(focus_==Focus::Rows && (session_page() || is_bag_page() || is_travel_page() ||
                    (page_<pages().size() && !submenu(visible_rows()[row_].kind) &&
                     !resources(visible_rows()[row_]).disabled())))
                     return x<79?RECVX_OPTIONS_LEFT:RECVX_OPTIONS_RIGHT;

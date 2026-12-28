@@ -409,7 +409,7 @@ struct MercMenu {
         }
     };
     RecvxExitDecision show(HWND window,WindowState &state,Renderer &renderer,MessageTextureCache &fonts,
-                           RecvxDisc &disc,MusicGallery &gallery,bool ending) {
+                           RecvxDisc &disc,bool ending) {
         page=ending?Page::Result:Page::Fighter;
         if(ending) {
             choice=result.hint==RECVX_MERC_HINT_STOPPED?unsigned(After::Title):unsigned(After::Retry);
@@ -430,7 +430,6 @@ struct MercMenu {
         Page next=page;
         bool leaving=false,first=true,opening=true;
         MenuAudio audio;
-        float music_level=0.0f,applied=0.0f;
         audio.start(disc,ending?(result.hint==RECVX_MERC_HINT_EXTRACTED?0x16u:0x20u):0x26u);
         using Clock=MercFade::Clock;
         Clock::duration elapsed{};
@@ -449,7 +448,6 @@ struct MercMenu {
         const unsigned confirm=action_mask(11,0x40u),back=action_mask(12,0x20u);
         for(;;) {
             if(!pump()) {decision=RecvxExitDecision::Quit;break;}
-            gallery.service(window,state,true);
             if(state.suspended || GetForegroundWindow()!=window || !state.width || !state.height) {
                 audio.pause(true);
                 clear_console_input(state);
@@ -512,10 +510,8 @@ struct MercMenu {
             const float t=MercFade::progress(elapsed);
             if(phase!=Phase::Ready) {
                 fade.alpha=phase==Phase::Out?t:1.0f-t;
-                if(leaving || opening)music_level=1.0f-fade.alpha;
+                if(leaving || opening)audio.volume(1.0f-fade.alpha);
             }
-            const float level=gallery.audible()?0.0f:music_level;
-            if(level!=applied) {audio.volume(level);applied=level;}
             bool occluded=false;
             if(!renderer.present(occluded) || renderer.debug_errors()) {ok=false;break;}
             if(!audio.voice.healthy() || !recvx_system_sound_healthy())recvx_title_required("merc.menu.output");
