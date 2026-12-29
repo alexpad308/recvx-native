@@ -42,12 +42,33 @@ select {color:#f4ede5; background:#131212; border:1px solid #ffffff40; padding:.
   .save-tool .st-row button, .save-tool .st-pick button {padding:7px 12px}
 }
 
+.st-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}
+.st-pair section {min-width:0;padding:14px;border:1px solid var(--line);background:#ffffff04;border-radius:5px}
+.st-pair strong {display:block;color:var(--gold);font-weight:500}
+.st-pair select {display:block;margin-top:12px;width:100%}
+.st-check {display:flex;gap:9px;align-items:baseline;margin:10px 0}
+.st-check input {flex:none;accent-color:var(--gold)}
+.st-map {display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,34%);align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.save-tool .st-map label {padding:6px 0;gap:4px 10px;grid-template-columns:20px 1fr}
+.save-tool .st-map label span {grid-column:2;font-size:.92em}
+.st-map select {min-width:0;width:100%}
+.st-map:hover {background:#ffffff04}
+.save-tool .st-pick {margin-top:10px}
+.save-tool .st-pick bdi {min-width:0}
+@media(max-width:560px) {
+  .st-map {grid-template-columns:minmax(0,1fr);gap:0}
+  .st-map select {margin:0 0 6px 30px;width:calc(100% - 30px)}
+  .save-tool .st-row {gap:6px}
+  .save-tool .st-row button {flex:1 1 44%;font-size:.9rem}
+}
+
+
 html{background:#0d0d0e}
 body{width:min(92%,960px);margin:5vh auto}
 h1{font-size:clamp(24px,4vw,42px);font-weight:500}
 a{color:var(--gold);text-underline-offset:4px}
 </style>
-<script defer src="save.js?v=109-archive1"></script>
+<script defer src="save.js?v=119-regions2"></script>
 </head>
 <body id="standalone-save"><a href="./#tools">RECVX Native ↗</a></body>
 </html>

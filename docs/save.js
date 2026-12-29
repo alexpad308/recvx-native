@@ -7,25 +7,6 @@
   // Localized game labels from the public Native UI tables.
   const words = {
     "en": {
-      "copy": [
-        "Save converter · PS2 ↔ Native",
-        "US typewriter saves only. Files stay in your browser. Back up your saves before replacing anything.",
-        "PS2 → Native",
-        "Native → PS2",
-        "Choose a PS2 memory card",
-        "Choose Native .bin files",
-        "Native slots",
-        "Open a card with a US save. Extract the ZIP into saves, including system.bin.",
-        "Select slot files to back them up as a ZIP. Add an existing US card to replace the matching slots in a new copy. PS2 resets countdowns and converts Hard to Normal. Select system.bin only to replace system data.",
-        "Download ZIP",
-        "Download card copy",
-        "Clear",
-        "Unsupported file or failed integrity check.",
-        "This card has no US save (BASLUS-20184).",
-        "Two files target the same PS2 slot. Select only one.",
-        "Selected slots",
-        "Reading files…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -58,28 +39,40 @@
         "304": "T. Facility: DR",
         "702": "T. Facility: DR",
         "207": "Residence: SR"
-      }
+      },
+      "copy": [
+        "Save converter · PS2 ↔ Native",
+        "PS2 → Native",
+        "Native → PS2",
+        "Choose a PS2 memory card",
+        "Choose Native .bin files",
+        "Native slots",
+        "Download ZIP",
+        "Download card copy",
+        "Clear",
+        "Unsupported file or failed integrity check.",
+        "Selected slots",
+        "Reading files…"
+      ],
+      "region": [
+        "US",
+        "Japan",
+        "Europe",
+        "Source",
+        "Destination",
+        "Use the same card",
+        "Typewriter saves stay in this browser. Back up your files first.",
+        "Include system.bin on first import. Leave it unchecked to keep existing settings and unlocks.",
+        "Choose a card with a save from the target edition. Only the downloaded copy changes.",
+        "No supported game directory found.",
+        "Choose a different target slot for each save.",
+        "Allow existing saves or system data to be replaced in the copy",
+        "PS2 resets countdowns and changes Hard to Normal.",
+        "European saves retain raw time values without frame rate conversion.",
+        "Occupied"
+      ]
     },
     "zh-CN": {
-      "copy": [
-        "存档转换器 · PS2 ↔ Native",
-        "仅支持美版打字机存档。文件只在浏览器本地处理，替换前请先备份。",
-        "PS2 转 Native",
-        "Native 转 PS2",
-        "选择 PS2 记忆卡镜像",
-        "选择 Native 存档（.bin）",
-        "Native 存档位",
-        "打开已有美版存档的记忆卡，选好存档位后将 ZIP 解压到 saves 文件夹，保留 system.bin。",
-        "选择存档可导出 ZIP 备份。再选一张已有美版存档的卡，即可替换副本中的对应存档位。转回 PS2 会重置倒计时，困难模式会变为普通。仅在需要替换系统数据时勾选 system.bin。",
-        "下载 ZIP",
-        "下载记忆卡副本",
-        "清空选择",
-        "文件格式不支持，或完整性校验失败。",
-        "记忆卡中没有美版存档（BASLUS-20184）。",
-        "两个文件指向同一 PS2 存档位，请只选一个。",
-        "已选存档位",
-        "正在读取文件…"
-      ],
       "players": [
         "克莱尔",
         "克里斯",
@@ -112,28 +105,40 @@
         "304": "训练所：模型展示室",
         "702": "训练所：模型展示室",
         "207": "宅邸：书房"
-      }
+      },
+      "copy": [
+        "存档转换器 · PS2 ↔ Native",
+        "PS2 转 Native",
+        "Native 转 PS2",
+        "选择 PS2 记忆卡镜像",
+        "选择 Native 存档（.bin）",
+        "Native 存档位",
+        "下载 ZIP",
+        "下载记忆卡副本",
+        "清空选择",
+        "文件格式不支持，或完整性校验失败。",
+        "已选存档位",
+        "正在读取文件…"
+      ],
+      "region": [
+        "美版",
+        "日版",
+        "欧版",
+        "来源",
+        "目标",
+        "使用同一张卡",
+        "打字机存档仅在浏览器本地处理。请先备份。",
+        "首次导入请勾选 system.bin。已有该文件时，取消勾选即可保留原设置与解锁记录。",
+        "请选择已有目标版本存档的记忆卡。只修改下载的副本。",
+        "未找到支持的游戏目录。",
+        "目标存档位重复，请重新选择。",
+        "允许替换副本中已有的存档或系统数据",
+        "转回 PS2 会重置倒计时，困难模式会变为普通。",
+        "欧版保留原始计时值，不换算帧率。",
+        "已占用"
+      ]
     },
     "ja": {
-      "copy": [
-        "セーブデータ変換 · PS2 ↔ Native",
-        "北米版のタイプライターのセーブデータに対応。処理はブラウザー内で完結します。上書きする前にバックアップを取ってください。",
-        "PS2 から Native へ",
-        "Native から PS2 へ",
-        "PS2 メモリーカードのイメージを選択",
-        "Native のセーブデータ（.bin）を選択",
-        "Native のスロット",
-        "北米版のセーブデータがあるカードを開き、スロットを選んでください。ZIP を system.bin ごと saves フォルダーに展開します。",
-        "セーブデータを選ぶと ZIP でバックアップできます。北米版のデータがあるカードを追加すると、カードのコピー上の該当スロットを置き換えます。PS2 用に変換するとカウントダウンはリセットされ、難易度ハードはノーマルになります。システムデータも置き換える場合のみ system.bin を選択してください。",
-        "ZIP をダウンロード",
-        "カードのコピーをダウンロード",
-        "選択を解除",
-        "未対応の形式か、整合性チェックに失敗しました。",
-        "北米版のセーブデータ（BASLUS-20184）がありません。",
-        "同じ PS2 スロットに対応するファイルは 1 つだけ選んでください。",
-        "選択中のスロット数",
-        "読み込み中…"
-      ],
       "players": [
         "クレア",
         "クリス",
@@ -166,28 +171,40 @@
         "304": "訓練所：DR",
         "702": "訓練所：DR",
         "207": "屋敷：SR"
-      }
+      },
+      "copy": [
+        "セーブデータ変換 · PS2 ↔ Native",
+        "PS2 から Native へ",
+        "Native から PS2 へ",
+        "PS2 メモリーカードのイメージを選択",
+        "Native のセーブデータ（.bin）を選択",
+        "Native のスロット",
+        "ZIP をダウンロード",
+        "カードのコピーをダウンロード",
+        "選択を解除",
+        "未対応の形式か、整合性チェックに失敗しました。",
+        "選択中のスロット数",
+        "読み込み中…"
+      ],
+      "region": [
+        "北米版",
+        "日本版",
+        "欧州版",
+        "変換元",
+        "変換先",
+        "同じカードを使う",
+        "タイプライターのセーブデータはブラウザー内で処理します。先にバックアップしてください。",
+        "初回は system.bin も選択してください。既存の設定と解放状況を残すにはチェックを外してください。",
+        "変換先のバージョンでセーブ済みのカードを選んでください。変更はダウンロードするコピーにのみ反映されます。",
+        "対応するゲームのフォルダーがありません。",
+        "変換先のスロットが重複しています。",
+        "コピー内のセーブデータまたはシステムデータの上書きを許可する",
+        "PS2 ではカウントダウンがリセットされ、難易度はハードからノーマルに変わります。",
+        "欧州版の時間データはフレームレート換算せずに保持します。",
+        "使用中"
+      ]
     },
     "zh-TW": {
-      "copy": [
-        "存檔轉換工具 · PS2 ↔ Native",
-        "僅支援美版打字機存檔。所有檔案只在瀏覽器內處理，取代前請先備份。",
-        "PS2 轉 Native",
-        "Native 轉 PS2",
-        "選擇 PS2 記憶卡映像檔",
-        "選擇 Native 存檔（.bin）",
-        "Native 存檔欄位",
-        "開啟含美版存檔的記憶卡，選好欄位後將 ZIP 解壓縮到 saves 資料夾，保留 system.bin。",
-        "選取存檔即可備份為 ZIP。再選一張含美版存檔的記憶卡，就能取代副本中的對應欄位。轉回 PS2 會重設倒數計時，困難模式會改為普通。若要取代系統資料，才勾選 system.bin。",
-        "下載 ZIP",
-        "下載記憶卡副本",
-        "清除選取項目",
-        "不支援此檔案格式，或完整性檢查失敗。",
-        "記憶卡上找不到美版存檔（BASLUS-20184）。",
-        "兩個檔案對應到同一個 PS2 存檔欄位，請擇一。",
-        "已選欄位",
-        "正在讀取檔案…"
-      ],
       "players": [
         "克蕾兒",
         "克里斯",
@@ -220,28 +237,40 @@
         "304": "訓練所：模型展示室",
         "702": "訓練所：模型展示室",
         "207": "宅邸：書房"
-      }
+      },
+      "copy": [
+        "存檔轉換工具 · PS2 ↔ Native",
+        "PS2 轉 Native",
+        "Native 轉 PS2",
+        "選擇 PS2 記憶卡映像檔",
+        "選擇 Native 存檔（.bin）",
+        "Native 存檔欄位",
+        "下載 ZIP",
+        "下載記憶卡副本",
+        "清除選取項目",
+        "不支援此檔案格式，或完整性檢查失敗。",
+        "已選欄位",
+        "正在讀取檔案…"
+      ],
+      "region": [
+        "美版",
+        "日版",
+        "歐版",
+        "來源",
+        "目標",
+        "使用同一張卡",
+        "打字機存檔僅在瀏覽器內處理。請先備份。",
+        "首次匯入請勾選 system.bin。若已有此檔案，取消勾選即可保留設定與解鎖紀錄。",
+        "請選擇已有目標版本存檔的記憶卡。只會修改下載的副本。",
+        "找不到支援的遊戲資料夾。",
+        "目標存檔欄位重複，請重新選擇。",
+        "允許覆寫副本中既有的存檔或系統資料",
+        "轉回 PS2 會重設倒數計時，困難模式會改為普通。",
+        "歐版保留原始計時值，不換算影格率。",
+        "已使用"
+      ]
     },
     "fr": {
-      "copy": [
-        "Convertisseur de sauvegardes · PS2 ↔ Native",
-        "Sauvegardes à la machine à écrire de la version américaine uniquement. Tout se fait dans le navigateur. Faites une copie de sécurité avant tout remplacement.",
-        "PS2 vers Native",
-        "Native vers PS2",
-        "Choisir une carte mémoire PS2",
-        "Choisir les fichiers .bin de Native",
-        "Emplacements Native",
-        "Ouvrez une carte contenant une sauvegarde américaine. Extrayez le ZIP dans le dossier saves, y compris system.bin.",
-        "Sélectionnez les sauvegardes à archiver en ZIP. Ajoutez une carte contenant une sauvegarde américaine pour remplacer les emplacements correspondants sur une copie. Sur PS2, le compte à rebours repart de zéro et le mode Difficile passe en Normal. Cochez system.bin uniquement pour remplacer les données système.",
-        "Télécharger le ZIP",
-        "Télécharger la copie de la carte",
-        "Effacer la sélection",
-        "Format non pris en charge ou échec du contrôle d’intégrité.",
-        "Cette carte ne contient pas de sauvegarde américaine (BASLUS-20184).",
-        "Deux fichiers visent le même emplacement PS2. Choisissez-en un seul.",
-        "Emplacements sélectionnés",
-        "Lecture des fichiers…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -274,28 +303,40 @@
         "304": "Centre : maquettes",
         "702": "Centre : maquettes",
         "207": "Résidence : bureau"
-      }
+      },
+      "copy": [
+        "Convertisseur de sauvegardes · PS2 ↔ Native",
+        "PS2 vers Native",
+        "Native vers PS2",
+        "Choisir une carte mémoire PS2",
+        "Choisir les fichiers .bin de Native",
+        "Emplacements Native",
+        "Télécharger le ZIP",
+        "Télécharger la copie de la carte",
+        "Effacer la sélection",
+        "Format non pris en charge ou échec du contrôle d’intégrité.",
+        "Emplacements sélectionnés",
+        "Lecture des fichiers…"
+      ],
+      "region": [
+        "États-Unis",
+        "Japon",
+        "Europe",
+        "Source",
+        "Destination",
+        "Utiliser la même carte",
+        "Les sauvegardes sur machine à écrire restent dans ce navigateur. Faites une copie de sécurité.",
+        "À la première importation, cochez system.bin. Décochez-le pour conserver vos réglages et contenus débloqués.",
+        "Choisissez une carte avec une sauvegarde de l’édition cible. Seule la copie téléchargée sera modifiée.",
+        "Aucun dossier de jeu compatible.",
+        "Choisissez un emplacement différent pour chaque sauvegarde.",
+        "Autoriser le remplacement des sauvegardes ou données système dans la copie",
+        "Sur PS2, les comptes à rebours sont réinitialisés et le mode Difficile passe en Normal.",
+        "Les temps de l’édition européenne sont conservés sans conversion de fréquence.",
+        "Occupé"
+      ]
     },
     "de": {
-      "copy": [
-        "Spielstände umwandeln · PS2 ↔ Native",
-        "Nur für Schreibmaschinen-Spielstände der US-Version. Alle Dateien bleiben im Browser. Vor dem Ersetzen bitte eine Sicherung anlegen.",
-        "PS2 zu Native",
-        "Native zu PS2",
-        "PS2-Speicherkartenabbild wählen",
-        "Native-Dateien (.bin) wählen",
-        "Native-Speicherplätze",
-        "Öffne eine Karte mit einem US-Spielstand. Entpacke die ZIP-Datei einschließlich system.bin in den Ordner saves.",
-        "Wähle Spielstände für eine ZIP-Sicherung aus. Füge eine Karte mit US-Spielstand hinzu, um die entsprechenden Plätze in einer Kopie zu ersetzen. Für PS2 wird der Countdown zurückgesetzt und Schwer zu Normal. Wähle system.bin nur, um die Systemdaten zu ersetzen.",
-        "ZIP herunterladen",
-        "Kartenkopie herunterladen",
-        "Auswahl löschen",
-        "Format nicht unterstützt oder Integritätsprüfung fehlgeschlagen.",
-        "Kein US-Spielstand (BASLUS-20184) auf dieser Karte.",
-        "Zwei Dateien belegen denselben PS2-Speicherplatz. Wähle nur eine aus.",
-        "Gewählte Speicherplätze",
-        "Dateien werden gelesen…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -328,28 +369,40 @@
         "304": "Übungsgelände: Modellraum",
         "702": "Übungsgelände: Modellraum",
         "207": "Residenz: Arbeitszimmer"
-      }
+      },
+      "copy": [
+        "Spielstände umwandeln · PS2 ↔ Native",
+        "PS2 zu Native",
+        "Native zu PS2",
+        "PS2-Speicherkartenabbild wählen",
+        "Native-Dateien (.bin) wählen",
+        "Native-Speicherplätze",
+        "ZIP herunterladen",
+        "Kartenkopie herunterladen",
+        "Auswahl löschen",
+        "Format nicht unterstützt oder Integritätsprüfung fehlgeschlagen.",
+        "Gewählte Speicherplätze",
+        "Dateien werden gelesen…"
+      ],
+      "region": [
+        "USA",
+        "Japan",
+        "Europa",
+        "Quelle",
+        "Ziel",
+        "Dieselbe Karte verwenden",
+        "Schreibmaschinen-Spielstände bleiben im Browser. Lege zuerst eine Sicherung an.",
+        "Wähle beim ersten Import system.bin aus. Ohne Häkchen bleiben Einstellungen und Freischaltungen erhalten.",
+        "Wähle eine Karte mit Spielstand der Zielversion. Nur die heruntergeladene Kopie wird geändert.",
+        "Kein unterstützter Spielordner gefunden.",
+        "Wähle für jeden Spielstand einen anderen Zielplatz.",
+        "Vorhandene Spielstände oder Systemdaten in der Kopie überschreiben",
+        "Auf PS2 werden Countdowns zurückgesetzt und Schwer wird zu Normal.",
+        "Zeitwerte der europäischen Version bleiben ohne Bildratenumrechnung erhalten.",
+        "Belegt"
+      ]
     },
     "es": {
-      "copy": [
-        "Conversor de partidas · PS2 ↔ Native",
-        "Solo partidas guardadas en la máquina de escribir de la versión estadounidense. Los archivos se procesan en el navegador. Haz una copia de seguridad antes de sustituirlos.",
-        "De PS2 a Native",
-        "De Native a PS2",
-        "Elegir tarjeta de memoria PS2",
-        "Elegir archivos .bin de Native",
-        "Ranuras de Native",
-        "Abre una tarjeta con una partida de la versión estadounidense. Extrae el ZIP en la carpeta saves, incluido system.bin.",
-        "Elige las partidas para guardarlas en un ZIP. Añade una tarjeta con una partida estadounidense para sustituir las ranuras correspondientes en una copia. Al pasar a PS2 se reinicia la cuenta atrás y la dificultad Difícil pasa a Normal. Marca system.bin solo si quieres sustituir los datos del sistema.",
-        "Descargar ZIP",
-        "Descargar copia de la tarjeta",
-        "Borrar selección",
-        "Formato no compatible o error de integridad.",
-        "No hay partidas de la versión estadounidense (BASLUS-20184) en la tarjeta.",
-        "Dos archivos ocupan la misma ranura de PS2. Elige solo uno.",
-        "Ranuras seleccionadas",
-        "Leyendo archivos…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -382,28 +435,40 @@
         "304": "Centro: maquetas",
         "702": "Centro: maquetas",
         "207": "Residencia: estudio"
-      }
+      },
+      "copy": [
+        "Conversor de partidas · PS2 ↔ Native",
+        "De PS2 a Native",
+        "De Native a PS2",
+        "Elegir tarjeta de memoria PS2",
+        "Elegir archivos .bin de Native",
+        "Ranuras de Native",
+        "Descargar ZIP",
+        "Descargar copia de la tarjeta",
+        "Borrar selección",
+        "Formato no compatible o error de integridad.",
+        "Ranuras seleccionadas",
+        "Leyendo archivos…"
+      ],
+      "region": [
+        "EE. UU.",
+        "Japón",
+        "Europa",
+        "Origen",
+        "Destino",
+        "Usar la misma tarjeta",
+        "Las partidas de máquina de escribir se procesan en el navegador. Haz una copia de seguridad.",
+        "En la primera importación, marca system.bin. Desmárcalo para conservar los ajustes y el contenido desbloqueado.",
+        "Elige una tarjeta con una partida de la edición de destino. Solo se modifica la copia descargada.",
+        "No se encontró ninguna carpeta de juego compatible.",
+        "Elige una ranura de destino distinta para cada partida.",
+        "Permitir sobrescribir partidas o datos del sistema en la copia",
+        "En PS2 se reinician las cuentas atrás y la dificultad Difícil pasa a Normal.",
+        "La edición europea conserva los tiempos sin ajustar la frecuencia de fotogramas.",
+        "Ocupada"
+      ]
     },
     "ru": {
-      "copy": [
-        "Конвертер сохранений · PS2 ↔ Native",
-        "Поддерживаются сохранения на печатной машинке из версии для США. Файлы остаются в браузере. Перед заменой сделайте резервную копию.",
-        "Из PS2 в Native",
-        "Из Native на PS2",
-        "Выбрать образ карты памяти PS2",
-        "Выбрать файлы .bin из Native",
-        "Ячейки Native",
-        "Откройте карту с сохранением из версии для США. Распакуйте ZIP вместе с system.bin в папку saves.",
-        "Выберите сохранения для архива ZIP. Добавьте карту с сохранением из версии для США, чтобы заменить соответствующие ячейки в её копии. На PS2 обратный отсчёт начнётся заново, а высокая сложность сменится на обычную. Отметьте system.bin только для замены системных данных.",
-        "Скачать ZIP",
-        "Скачать копию карты",
-        "Очистить выбор",
-        "Неподдерживаемый формат или ошибка проверки целостности.",
-        "На карте нет сохранения из версии для США (BASLUS-20184).",
-        "Два файла занимают одну ячейку PS2. Выберите только один.",
-        "Выбрано ячеек",
-        "Чтение файлов…"
-      ],
       "players": [
         "Клэр",
         "Крис",
@@ -436,28 +501,40 @@
         "304": "Центр: зал макетов",
         "702": "Центр: зал макетов",
         "207": "Особняк: кабинет"
-      }
+      },
+      "copy": [
+        "Конвертер сохранений · PS2 ↔ Native",
+        "Из PS2 в Native",
+        "Из Native на PS2",
+        "Выбрать образ карты памяти PS2",
+        "Выбрать файлы .bin из Native",
+        "Ячейки Native",
+        "Скачать ZIP",
+        "Скачать копию карты",
+        "Очистить выбор",
+        "Неподдерживаемый формат или ошибка проверки целостности.",
+        "Выбрано ячеек",
+        "Чтение файлов…"
+      ],
+      "region": [
+        "США",
+        "Япония",
+        "Европа",
+        "Источник",
+        "Назначение",
+        "Использовать ту же карту",
+        "Сохранения с пишущей машинки обрабатываются в браузере. Сначала сделайте резервную копию.",
+        "При первом импорте выберите system.bin. Снимите флажок, чтобы сохранить настройки и открытый контент.",
+        "Выберите карту с сохранением нужной версии. Меняется только скачанная копия.",
+        "Папка поддерживаемой версии не найдена.",
+        "Выберите разные ячейки для сохранений.",
+        "Разрешить замену сохранений или системных данных в копии",
+        "На PS2 таймеры сбрасываются, а высокая сложность меняется на обычную.",
+        "Время европейской версии сохраняется без пересчёта частоты кадров.",
+        "Занято"
+      ]
     },
     "ko": {
-      "copy": [
-        "저장 데이터 변환 · PS2 ↔ Native",
-        "북미판 타자기 저장 데이터만 지원합니다. 파일은 브라우저 안에서만 처리됩니다. 덮어쓰기 전에 백업하세요.",
-        "PS2에서 Native로",
-        "Native에서 PS2로",
-        "PS2 메모리 카드 이미지 선택",
-        "Native 저장 파일(.bin) 선택",
-        "Native 슬롯",
-        "북미판 저장 데이터가 있는 카드를 열고 슬롯을 선택하세요. ZIP 파일을 system.bin과 함께 saves 폴더에 압축 해제하세요.",
-        "저장 파일을 선택하면 ZIP으로 백업할 수 있습니다. 북미판 데이터가 있는 카드를 추가하면 카드 사본에서 해당 슬롯을 교체합니다. PS2로 변환하면 카운트다운이 초기화되고 어려움은 보통으로 바뀝니다. 시스템 데이터도 바꾸려면 system.bin을 선택하세요.",
-        "ZIP 다운로드",
-        "카드 사본 다운로드",
-        "선택 해제",
-        "지원하지 않는 형식이거나 무결성 검사에 실패했습니다.",
-        "이 카드에는 북미판 저장 데이터(BASLUS-20184)가 없습니다.",
-        "같은 PS2 슬롯에 해당하는 파일은 하나만 선택하세요.",
-        "선택한 슬롯 수",
-        "파일 읽는 중…"
-      ],
       "players": [
         "클레어",
         "크리스",
@@ -490,28 +567,40 @@
         "304": "훈련소 모형 전시실",
         "702": "훈련소 모형 전시실",
         "207": "저택 서재"
-      }
+      },
+      "copy": [
+        "저장 데이터 변환 · PS2 ↔ Native",
+        "PS2에서 Native로",
+        "Native에서 PS2로",
+        "PS2 메모리 카드 이미지 선택",
+        "Native 저장 파일(.bin) 선택",
+        "Native 슬롯",
+        "ZIP 다운로드",
+        "카드 사본 다운로드",
+        "선택 해제",
+        "지원하지 않는 형식이거나 무결성 검사에 실패했습니다.",
+        "선택한 슬롯 수",
+        "파일 읽는 중…"
+      ],
+      "region": [
+        "북미판",
+        "일본판",
+        "유럽판",
+        "원본",
+        "대상",
+        "같은 카드 사용",
+        "타자기 저장 데이터는 브라우저 안에서만 처리합니다. 먼저 백업하세요.",
+        "처음 가져올 때는 system.bin을 선택하세요. 기존 설정과 해금 내역을 유지하려면 선택을 해제하세요.",
+        "대상 버전의 저장 데이터가 있는 카드를 선택하세요. 다운로드한 사본만 바뀝니다.",
+        "지원하는 게임 폴더가 없습니다.",
+        "저장 데이터마다 다른 대상 슬롯을 선택하세요.",
+        "사본의 기존 저장 데이터 또는 시스템 데이터 덮어쓰기 허용",
+        "PS2에서는 카운트다운이 초기화되고 어려움이 보통으로 바뀝니다.",
+        "유럽판의 시간 값은 프레임 속도에 따라 변환하지 않고 유지합니다.",
+        "사용 중"
+      ]
     },
     "it": {
-      "copy": [
-        "Convertitore di salvataggi · PS2 ↔ Native",
-        "Solo salvataggi alla macchina da scrivere della versione USA. I file restano nel browser. Fai una copia di sicurezza prima di sostituirli.",
-        "Da PS2 a Native",
-        "Da Native a PS2",
-        "Seleziona una memory card PS2",
-        "Seleziona i file .bin di Native",
-        "Slot di Native",
-        "Apri una scheda con un salvataggio USA. Estrai lo ZIP nella cartella saves, incluso system.bin.",
-        "Scegli i salvataggi da archiviare in uno ZIP. Aggiungi una scheda con un salvataggio USA per sostituire gli slot corrispondenti in una copia. Su PS2 il conto alla rovescia riparte e la difficoltà passa da Difficile a Normale. Seleziona system.bin solo per sostituire i dati di sistema.",
-        "Scarica ZIP",
-        "Scarica copia della scheda",
-        "Cancella selezione",
-        "Formato non supportato o verifica di integrità non riuscita.",
-        "Nessun salvataggio USA (BASLUS-20184) sulla scheda.",
-        "Due file usano lo stesso slot PS2. Scegline uno solo.",
-        "Slot selezionati",
-        "Lettura dei file…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -544,28 +633,40 @@
         "304": "Centro: sala plastici",
         "702": "Centro: sala plastici",
         "207": "Villa: studio"
-      }
+      },
+      "copy": [
+        "Convertitore di salvataggi · PS2 ↔ Native",
+        "Da PS2 a Native",
+        "Da Native a PS2",
+        "Seleziona una memory card PS2",
+        "Seleziona i file .bin di Native",
+        "Slot di Native",
+        "Scarica ZIP",
+        "Scarica copia della scheda",
+        "Cancella selezione",
+        "Formato non supportato o verifica di integrità non riuscita.",
+        "Slot selezionati",
+        "Lettura dei file…"
+      ],
+      "region": [
+        "USA",
+        "Giappone",
+        "Europa",
+        "Origine",
+        "Destinazione",
+        "Usa la stessa scheda",
+        "I salvataggi alla macchina da scrivere restano nel browser. Fai prima un backup.",
+        "Per la prima importazione seleziona system.bin. Deselezionalo per conservare impostazioni e contenuti sbloccati.",
+        "Scegli una scheda con un salvataggio dell’edizione di destinazione. Cambia solo la copia scaricata.",
+        "Nessuna cartella di gioco compatibile.",
+        "Scegli uno slot diverso per ogni salvataggio.",
+        "Consenti di sostituire i salvataggi o i dati di sistema nella copia",
+        "Su PS2 i conti alla rovescia si azzerano e la difficoltà passa da Difficile a Normale.",
+        "I tempi della versione europea restano invariati senza conversione della frequenza dei fotogrammi.",
+        "Occupato"
+      ]
     },
     "pt-BR": {
-      "copy": [
-        "Conversor de saves · PS2 ↔ Native",
-        "Apenas saves da versão americana feitos na máquina de escrever. Todo o processamento ocorre no navegador. Faça um backup antes de substituir qualquer arquivo.",
-        "De PS2 para Native",
-        "De Native para PS2",
-        "Selecionar cartão de memória do PS2",
-        "Selecionar arquivos .bin do Native",
-        "Espaços do Native",
-        "Abra um cartão com um save da versão americana. Extraia o ZIP na pasta saves, incluindo system.bin.",
-        "Selecione os saves para criar um backup em ZIP. Adicione um cartão com um save americano para substituir os espaços correspondentes em uma cópia. No PS2, a contagem regressiva reinicia e a dificuldade muda de Difícil para Normal. Marque system.bin apenas para substituir os dados do sistema.",
-        "Baixar ZIP",
-        "Baixar cópia do cartão",
-        "Limpar seleção",
-        "Formato incompatível ou falha na verificação de integridade.",
-        "O cartão não contém saves americanos (BASLUS-20184).",
-        "Dois arquivos usam o mesmo espaço do PS2. Selecione apenas um.",
-        "Espaços selecionados",
-        "Lendo arquivos…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -598,28 +699,40 @@
         "304": "Centro: maquetes",
         "702": "Centro: maquetes",
         "207": "Mansão: escritório"
-      }
+      },
+      "copy": [
+        "Conversor de saves · PS2 ↔ Native",
+        "De PS2 para Native",
+        "De Native para PS2",
+        "Selecionar cartão de memória do PS2",
+        "Selecionar arquivos .bin do Native",
+        "Espaços do Native",
+        "Baixar ZIP",
+        "Baixar cópia do cartão",
+        "Limpar seleção",
+        "Formato incompatível ou falha na verificação de integridade.",
+        "Espaços selecionados",
+        "Lendo arquivos…"
+      ],
+      "region": [
+        "EUA",
+        "Japão",
+        "Europa",
+        "Origem",
+        "Destino",
+        "Usar o mesmo cartão",
+        "Os saves da máquina de escrever ficam no navegador. Faça um backup antes.",
+        "Na primeira importação, marque system.bin. Desmarque para manter as configurações e o conteúdo desbloqueado.",
+        "Escolha um cartão com um save da edição de destino. Só a cópia baixada será alterada.",
+        "Nenhuma pasta de jogo compatível encontrada.",
+        "Escolha um espaço de destino diferente para cada save.",
+        "Permitir substituir saves ou dados do sistema na cópia",
+        "No PS2, as contagens regressivas reiniciam e a dificuldade passa de Difícil para Normal.",
+        "Os tempos da edição europeia são mantidos sem conversão da taxa de quadros.",
+        "Ocupado"
+      ]
     },
     "pl": {
-      "copy": [
-        "Konwerter zapisów · PS2 ↔ Native",
-        "Tylko zapisy z maszyny do pisania w wersji amerykańskiej. Pliki pozostają w przeglądarce. Przed zastąpieniem plików zrób kopię zapasową.",
-        "Z PS2 do Native",
-        "Z Native na PS2",
-        "Wybierz obraz karty pamięci PS2",
-        "Wybierz pliki .bin z Native",
-        "Miejsca w Native",
-        "Otwórz kartę z zapisem z wersji amerykańskiej. Rozpakuj ZIP wraz z plikiem system.bin do folderu saves.",
-        "Wybierz zapisy do archiwum ZIP. Dodaj kartę z amerykańskim zapisem, aby zastąpić odpowiednie pozycje w kopii karty. Na PS2 odliczanie rozpoczyna się od nowa, a poziom trudny zmienia się na normalny. Zaznacz system.bin tylko w celu zastąpienia danych systemowych.",
-        "Pobierz ZIP",
-        "Pobierz kopię karty",
-        "Wyczyść wybór",
-        "Nieobsługiwany format lub błąd integralności pliku.",
-        "Na tej karcie nie ma zapisu wersji amerykańskiej (BASLUS-20184).",
-        "Dwa pliki zajmują to samo miejsce PS2. Wybierz tylko jeden.",
-        "Wybrane miejsca",
-        "Odczytywanie plików…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -652,28 +765,40 @@
         "304": "Ośrodek: sala makiet",
         "702": "Ośrodek: sala makiet",
         "207": "Rezydencja: gabinet"
-      }
+      },
+      "copy": [
+        "Konwerter zapisów · PS2 ↔ Native",
+        "Z PS2 do Native",
+        "Z Native na PS2",
+        "Wybierz obraz karty pamięci PS2",
+        "Wybierz pliki .bin z Native",
+        "Miejsca w Native",
+        "Pobierz ZIP",
+        "Pobierz kopię karty",
+        "Wyczyść wybór",
+        "Nieobsługiwany format lub błąd integralności pliku.",
+        "Wybrane miejsca",
+        "Odczytywanie plików…"
+      ],
+      "region": [
+        "USA",
+        "Japonia",
+        "Europa",
+        "Źródło",
+        "Cel",
+        "Użyj tej samej karty",
+        "Zapisy z maszyny do pisania są przetwarzane w przeglądarce. Najpierw utwórz kopię zapasową.",
+        "Przy pierwszym imporcie zaznacz system.bin. Odznacz, aby zachować ustawienia i odblokowaną zawartość.",
+        "Wybierz kartę z zapisem wersji docelowej. Zmieni się tylko pobrana kopia.",
+        "Nie znaleziono obsługiwanego folderu gry.",
+        "Wybierz inne miejsce docelowe dla każdego zapisu.",
+        "Zezwól na zastąpienie zapisów lub danych systemowych w kopii",
+        "Na PS2 odliczanie zaczyna się od nowa, a trudny poziom zmienia się na normalny.",
+        "Czas wersji europejskiej pozostaje bez przeliczania liczby klatek na sekundę.",
+        "Zajęte"
+      ]
     },
     "tr": {
-      "copy": [
-        "Kayıt dönüştürücü · PS2 ↔ Native",
-        "Yalnızca ABD sürümündeki daktilo kayıtları desteklenir. Dosyalar tarayıcıda işlenir. Üzerine yazmadan önce yedek alın.",
-        "PS2’den Native’e",
-        "Native’den PS2’ye",
-        "PS2 bellek kartı kalıbını seç",
-        "Native .bin dosyalarını seç",
-        "Native kayıt yuvaları",
-        "ABD sürümüne ait bir kayıt içeren kartı açın. ZIP dosyasını system.bin ile birlikte saves klasörüne çıkarın.",
-        "ZIP yedeği için kayıtları seçin. ABD kaydı içeren bir kart eklerseniz kartın kopyasındaki ilgili yuvalar değiştirilir. PS2’ye geçerken geri sayım sıfırlanır ve Zor düzeyi Normal olur. Sadece sistem verilerini değiştirmek istiyorsanız system.bin’i işaretleyin.",
-        "ZIP’i indir",
-        "Kart kopyasını indir",
-        "Seçimi temizle",
-        "Biçim desteklenmiyor veya bütünlük denetimi başarısız oldu.",
-        "Kartta ABD sürümüne ait kayıt yok (BASLUS-20184).",
-        "İki dosya aynı PS2 yuvasını kullanıyor. Yalnızca birini seçin.",
-        "Seçili yuvalar",
-        "Dosyalar okunuyor…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -706,28 +831,40 @@
         "304": "Merkez: maket odası",
         "702": "Merkez: maket odası",
         "207": "Konak: çalışma odası"
-      }
+      },
+      "copy": [
+        "Kayıt dönüştürücü · PS2 ↔ Native",
+        "PS2’den Native’e",
+        "Native’den PS2’ye",
+        "PS2 bellek kartı kalıbını seç",
+        "Native .bin dosyalarını seç",
+        "Native kayıt yuvaları",
+        "ZIP’i indir",
+        "Kart kopyasını indir",
+        "Seçimi temizle",
+        "Biçim desteklenmiyor veya bütünlük denetimi başarısız oldu.",
+        "Seçili yuvalar",
+        "Dosyalar okunuyor…"
+      ],
+      "region": [
+        "ABD",
+        "Japonya",
+        "Avrupa",
+        "Kaynak",
+        "Hedef",
+        "Aynı kartı kullan",
+        "Daktilo kayıtları tarayıcıda işlenir. Önce yedek alın.",
+        "İlk aktarımda system.bin dosyasını seçin. Ayarları ve açılan içerikleri korumak için işareti kaldırın.",
+        "Hedef sürüme ait bir kayıt içeren kart seçin. Yalnızca indirilen kopya değişir.",
+        "Desteklenen bir oyun klasörü bulunamadı.",
+        "Her kayıt için farklı bir hedef yuva seçin.",
+        "Kopyadaki kayıtların veya sistem verilerinin üzerine yazılmasına izin ver",
+        "PS2’de geri sayımlar sıfırlanır ve Zor modu Normal olur.",
+        "Avrupa sürümünün süreleri kare hızı dönüşümü yapılmadan korunur.",
+        "Dolu"
+      ]
     },
     "uk": {
-      "copy": [
-        "Конвертер збережень · PS2 ↔ Native",
-        "Підтримуються збереження на друкарській машинці з версії для США. Файли залишаються в браузері. Перед заміною створіть резервну копію.",
-        "З PS2 до Native",
-        "З Native на PS2",
-        "Вибрати образ карти пам’яті PS2",
-        "Вибрати файли .bin з Native",
-        "Комірки Native",
-        "Відкрийте карту зі збереженням із версії для США. Розпакуйте ZIP разом із system.bin до папки saves.",
-        "Виберіть збереження для архіву ZIP. Додайте карту зі збереженням із версії для США, щоб замінити відповідні комірки в копії карти. На PS2 зворотний відлік почнеться знову, а складність зміниться зі складної на звичайну. Вибирайте system.bin лише для заміни системних даних.",
-        "Завантажити ZIP",
-        "Завантажити копію карти",
-        "Очистити вибір",
-        "Непідтримуваний формат або помилка перевірки цілісності.",
-        "На карті немає збереження з версії для США (BASLUS-20184).",
-        "Два файли займають одну комірку PS2. Виберіть лише один.",
-        "Вибрано комірок",
-        "Читання файлів…"
-      ],
       "players": [
         "Клер",
         "Кріс",
@@ -760,28 +897,40 @@
         "304": "Центр: зала макетів",
         "702": "Центр: зала макетів",
         "207": "Маєток: кабінет"
-      }
+      },
+      "copy": [
+        "Конвертер збережень · PS2 ↔ Native",
+        "З PS2 до Native",
+        "З Native на PS2",
+        "Вибрати образ карти пам’яті PS2",
+        "Вибрати файли .bin з Native",
+        "Комірки Native",
+        "Завантажити ZIP",
+        "Завантажити копію карти",
+        "Очистити вибір",
+        "Непідтримуваний формат або помилка перевірки цілісності.",
+        "Вибрано комірок",
+        "Читання файлів…"
+      ],
+      "region": [
+        "США",
+        "Японія",
+        "Європа",
+        "Джерело",
+        "Призначення",
+        "Використати ту саму картку",
+        "Збереження з друкарської машинки обробляються в браузері. Спочатку створіть резервну копію.",
+        "Під час першого імпорту виберіть system.bin. Зніміть позначку, щоб зберегти налаштування й відкритий вміст.",
+        "Виберіть картку зі збереженням цільової версії. Зміниться лише завантажена копія.",
+        "Папки підтримуваної гри не знайдено.",
+        "Виберіть різні комірки для збережень.",
+        "Дозволити заміну збережень або системних даних у копії",
+        "На PS2 відлік починається заново, а складність змінюється з високої на звичайну.",
+        "Час європейської версії зберігається без перерахунку частоти кадрів.",
+        "Зайнято"
+      ]
     },
     "es-419": {
-      "copy": [
-        "Conversor de partidas · PS2 ↔ Native",
-        "Solo partidas guardadas en la máquina de escribir de la versión de EE. UU. Los archivos se procesan en el navegador. Crea un respaldo antes de reemplazarlos.",
-        "De PS2 a Native",
-        "De Native a PS2",
-        "Seleccionar tarjeta de memoria de PS2",
-        "Seleccionar archivos .bin de Native",
-        "Espacios de Native",
-        "Abre una tarjeta con una partida de la versión de EE. UU. Extrae el ZIP en la carpeta saves, incluido system.bin.",
-        "Selecciona las partidas que quieras respaldar en un ZIP. Agrega una tarjeta con una partida de EE. UU. para reemplazar los espacios correspondientes en una copia. Al pasar a PS2 se reinicia la cuenta regresiva y la dificultad Difícil cambia a Normal. Marca system.bin solo si quieres reemplazar los datos del sistema.",
-        "Descargar ZIP",
-        "Descargar copia de la tarjeta",
-        "Borrar selección",
-        "Formato no compatible o error de integridad.",
-        "La tarjeta no tiene partidas de la versión de EE. UU. (BASLUS-20184).",
-        "Dos archivos ocupan el mismo espacio de PS2. Selecciona solo uno.",
-        "Espacios seleccionados",
-        "Leyendo archivos…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -814,28 +963,40 @@
         "304": "Centro: sala de maquetas",
         "702": "Centro: sala de maquetas",
         "207": "Mansión: estudio"
-      }
+      },
+      "copy": [
+        "Conversor de partidas · PS2 ↔ Native",
+        "De PS2 a Native",
+        "De Native a PS2",
+        "Seleccionar tarjeta de memoria de PS2",
+        "Seleccionar archivos .bin de Native",
+        "Espacios de Native",
+        "Descargar ZIP",
+        "Descargar copia de la tarjeta",
+        "Borrar selección",
+        "Formato no compatible o error de integridad.",
+        "Espacios seleccionados",
+        "Leyendo archivos…"
+      ],
+      "region": [
+        "EE. UU.",
+        "Japón",
+        "Europa",
+        "Origen",
+        "Destino",
+        "Usar la misma tarjeta",
+        "Las partidas de máquina de escribir se procesan en el navegador. Haz un respaldo primero.",
+        "Al importar por primera vez, marca system.bin. Desmárcalo para conservar tu configuración y lo que desbloqueaste.",
+        "Elige una tarjeta con una partida de la edición de destino. Solo se modifica la copia descargada.",
+        "No se encontró una carpeta de juego compatible.",
+        "Elige un espacio de destino diferente para cada partida.",
+        "Permitir reemplazar partidas o datos del sistema en la copia",
+        "En PS2 se reinician las cuentas regresivas y la dificultad Difícil pasa a Normal.",
+        "La edición europea conserva los tiempos sin ajustar la tasa de cuadros.",
+        "Ocupado"
+      ]
     },
     "pt-PT": {
-      "copy": [
-        "Conversor de gravações · PS2 ↔ Native",
-        "Apenas gravações da versão americana feitas na máquina de escrever. Os ficheiros são processados no navegador. Faz uma cópia de segurança antes de os substituíres.",
-        "Da PS2 para o Native",
-        "Do Native para a PS2",
-        "Escolher cartão de memória da PS2",
-        "Escolher ficheiros .bin do Native",
-        "Espaços do Native",
-        "Abre um cartão com uma gravação da versão americana. Extrai o ZIP para a pasta saves, incluindo o ficheiro system.bin.",
-        "Seleciona as gravações a arquivar num ZIP. Adiciona um cartão com uma gravação americana para substituir os espaços correspondentes numa cópia. Na PS2, a contagem decrescente recomeça e a dificuldade passa de Difícil a Normal. Assinala system.bin apenas para substituir os dados do sistema.",
-        "Transferir ZIP",
-        "Transferir cópia do cartão",
-        "Limpar seleção",
-        "Formato não suportado ou falha na verificação de integridade.",
-        "Não há gravações americanas (BASLUS-20184) no cartão.",
-        "Dois ficheiros ocupam o mesmo espaço da PS2. Escolhe apenas um.",
-        "Espaços selecionados",
-        "A ler ficheiros…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -868,28 +1029,40 @@
         "304": "Centro: maquetas",
         "702": "Centro: maquetas",
         "207": "Mansão: escritório"
-      }
+      },
+      "copy": [
+        "Conversor de gravações · PS2 ↔ Native",
+        "Da PS2 para o Native",
+        "Do Native para a PS2",
+        "Escolher cartão de memória da PS2",
+        "Escolher ficheiros .bin do Native",
+        "Espaços do Native",
+        "Transferir ZIP",
+        "Transferir cópia do cartão",
+        "Limpar seleção",
+        "Formato não suportado ou falha na verificação de integridade.",
+        "Espaços selecionados",
+        "A ler ficheiros…"
+      ],
+      "region": [
+        "EUA",
+        "Japão",
+        "Europa",
+        "Origem",
+        "Destino",
+        "Usar o mesmo cartão",
+        "As gravações da máquina de escrever são processadas no navegador. Faz uma cópia de segurança.",
+        "Na primeira importação, seleciona system.bin. Desmarca para manteres as definições e os conteúdos desbloqueados.",
+        "Escolhe um cartão com uma gravação da edição de destino. Só a cópia transferida será alterada.",
+        "Não foi encontrada uma pasta de jogo compatível.",
+        "Escolhe uma posição diferente para cada gravação.",
+        "Permitir substituir gravações ou dados do sistema na cópia",
+        "Na PS2, as contagens decrescentes reiniciam e a dificuldade passa de Difícil para Normal.",
+        "Os tempos da edição europeia são mantidos sem conversão da taxa de fotogramas.",
+        "Ocupada"
+      ]
     },
     "cs": {
-      "copy": [
-        "Převod uložených pozic · PS2 ↔ Native",
-        "Pouze pozice uložené na psacím stroji v americké verzi. Soubory zůstávají v prohlížeči. Před přepsáním si vytvoř zálohu.",
-        "Z PS2 do Native",
-        "Z Native na PS2",
-        "Vybrat obraz paměťové karty PS2",
-        "Vybrat soubory .bin z Native",
-        "Pozice v Native",
-        "Otevři kartu s uloženou pozicí z americké verze. Rozbal ZIP včetně souboru system.bin do složky saves.",
-        "Vyber pozice pro zálohu ve formátu ZIP. Přidáním karty s americkým uložením nahradíš odpovídající pozice v kopii karty. Při převodu na PS2 se odpočet spustí znovu a těžká obtížnost se změní na normální. Soubor system.bin zaškrtni pouze pro nahrazení systémových dat.",
-        "Stáhnout ZIP",
-        "Stáhnout kopii karty",
-        "Zrušit výběr",
-        "Nepodporovaný formát nebo chyba při kontrole integrity.",
-        "Na kartě není uložená pozice z americké verze (BASLUS-20184).",
-        "Dva soubory používají stejnou pozici na PS2. Vyber jen jeden.",
-        "Vybrané pozice",
-        "Načítání souborů…"
-      ],
       "players": [
         "Claire",
         "Chris",
@@ -922,28 +1095,40 @@
         "304": "Středisko: modely",
         "702": "Středisko: modely",
         "207": "Sídlo: pracovna"
-      }
+      },
+      "copy": [
+        "Převod uložených pozic · PS2 ↔ Native",
+        "Z PS2 do Native",
+        "Z Native na PS2",
+        "Vybrat obraz paměťové karty PS2",
+        "Vybrat soubory .bin z Native",
+        "Pozice v Native",
+        "Stáhnout ZIP",
+        "Stáhnout kopii karty",
+        "Zrušit výběr",
+        "Nepodporovaný formát nebo chyba při kontrole integrity.",
+        "Vybrané pozice",
+        "Načítání souborů…"
+      ],
+      "region": [
+        "USA",
+        "Japonsko",
+        "Evropa",
+        "Zdroj",
+        "Cíl",
+        "Použít stejnou kartu",
+        "Pozice z psacího stroje se zpracují v prohlížeči. Nejdřív si je zazálohuj.",
+        "Při prvním importu zaškrtni system.bin. Bez zaškrtnutí zachováš nastavení i odemčený obsah.",
+        "Vyber kartu s uloženou pozicí cílové verze. Změní se jen stažená kopie.",
+        "Složka podporované hry nebyla nalezena.",
+        "Pro každou pozici vyber jiné cílové místo.",
+        "Povolit přepsání pozic nebo systémových dat v kopii",
+        "Na PS2 začne odpočet znovu a obtížnost se změní z těžké na normální.",
+        "Časy evropské verze se zachovají bez přepočtu snímkové frekvence.",
+        "Obsazeno"
+      ]
     },
     "ar": {
-      "copy": [
-        "تحويل ملفات الحفظ · PS2 ↔ Native",
-        "يدعم الحفظ بالآلة الكاتبة في النسخة الأمريكية فقط. تظل الملفات في متصفحك. احتفظ بنسخة احتياطية قبل استبدال أي ملف.",
-        "من PS2 إلى Native",
-        "من Native إلى PS2",
-        "اختر صورة بطاقة ذاكرة PS2",
-        "اختر ملفات ‎.bin من Native",
-        "خانات Native",
-        "افتح بطاقة تحتوي على حفظ من النسخة الأمريكية. فك ضغط ملف ZIP مع system.bin داخل مجلد saves.",
-        "اختر ملفات الحفظ لنسخها احتياطيًا بصيغة ZIP. أضف بطاقة تحتوي على حفظ أمريكي لاستبدال الخانات المقابلة في نسخة من البطاقة. على PS2 يبدأ العد التنازلي من جديد وتتغير الصعوبة من صعب إلى عادي. اختر system.bin فقط إذا أردت استبدال بيانات النظام.",
-        "تنزيل ملف ZIP",
-        "تنزيل نسخة من البطاقة",
-        "مسح التحديد",
-        "تنسيق غير مدعوم أو تعذر التحقق من سلامة الملف.",
-        "لا تحتوي البطاقة على حفظ للنسخة الأمريكية (BASLUS-20184).",
-        "يشير ملفان إلى خانة PS2 نفسها. اختر أحدهما فقط.",
-        "الخانات المحددة",
-        "جارٍ قراءة الملفات…"
-      ],
       "players": [
         "كلير",
         "كريس",
@@ -976,17 +1161,49 @@
         "304": "المركز: قاعة المجسمات",
         "702": "المركز: قاعة المجسمات",
         "207": "القصر الخاص: المكتب"
-      }
+      },
+      "copy": [
+        "تحويل ملفات الحفظ · PS2 ↔ Native",
+        "من PS2 إلى Native",
+        "من Native إلى PS2",
+        "اختر صورة بطاقة ذاكرة PS2",
+        "اختر ملفات ‎.bin من Native",
+        "خانات Native",
+        "تنزيل ملف ZIP",
+        "تنزيل نسخة من البطاقة",
+        "مسح التحديد",
+        "تنسيق غير مدعوم أو تعذر التحقق من سلامة الملف.",
+        "الخانات المحددة",
+        "جارٍ قراءة الملفات…"
+      ],
+      "region": [
+        "أمريكا الشمالية",
+        "اليابان",
+        "أوروبا",
+        "المصدر",
+        "الوجهة",
+        "استخدام البطاقة نفسها",
+        "تُعالج ملفات حفظ الآلة الكاتبة داخل المتصفح فقط. أنشئ نسخة احتياطية أولًا.",
+        "اختر system.bin عند الاستيراد للمرة الأولى. ألغِ تحديده للاحتفاظ بالإعدادات والمحتوى المفتوح.",
+        "اختر بطاقة فيها ملف حفظ للإصدار المطلوب. لن يتغير سوى النسخة التي تنزّلها.",
+        "لم يُعثر على مجلد لعبة مدعوم.",
+        "اختر خانة مختلفة لكل ملف حفظ.",
+        "السماح باستبدال ملفات الحفظ أو بيانات النظام في النسخة",
+        "على PS2 يبدأ العد التنازلي من جديد وتتحول الصعوبة من صعبة إلى عادية.",
+        "تُحفظ قيم الوقت للإصدار الأوروبي دون تحويل معدل الإطارات.",
+        "مستخدمة"
+      ]
     }
   };
 
   function localSave(dict) {
     'use strict';
     const SLOT_SIZE = 0x838, CONFIG_SIZE = 0x34, HEADER = 32;
-    const GAME = 'BASLUS-20184', SYSTEM = 'system.bin', CARD_MAX = 65536 * 1056;
+    const regions = ['BASLUS-20184', 'BISLPM-65022', 'BESLES-50306'];
+    const SYSTEM = 'system.bin', CARD_MAX = 65536 * 1056;
     const pad = n => String(n).padStart(2, '0');
     const filename = n => n === -1 ? SYSTEM : 'slot' + pad(n) + '.bin';
-    const title = n => n === -1 ? GAME : 'SAVEDATA-' + pad(n);
+    const title = (game, n) => n === -1 ? game : 'SAVEDATA-' + pad(n);
     const bytes = s => new TextEncoder().encode(s);
     const view = b => new DataView(b.buffer, b.byteOffset, b.length);
     const get = (b, at) => view(b).getUint32(at, true);
@@ -1101,8 +1318,7 @@
         check(dir ? blocks.length * 2 >= size : blocks.length === Math.ceil(size / 1024));
         return blocks;
       }
-      const files = new Map();
-      let found = false;
+      const folders = new Map();
       const dirs = [{start: root, count: get(physical(root + offset), 4), top: true}];
       while (dirs.length) {
         const {start, count, top, target} = dirs.pop();
@@ -1116,22 +1332,40 @@
           if (name === '.' || name === '..') continue;
           const length = get(b, 4), first = get(b, 16);
           if (flags & 0x20) {
-            const gameDir = top && name === GAME;
-            if (gameDir) { check(!found); found = true; }
-            dirs.push({start: first, count: length, target: gameDir});
-          } else if (length) {
-            const nodes = chain(first, length, false);
+            let folder;
+            if (top && regions.includes(name)) {
+              check(!folders.has(name));
+              folder = new Map();
+              folders.set(name, folder);
+            }
+            dirs.push({start: first, count: length, target: folder});
+          } else {
+            const nodes = length ? chain(first, length, false) : [];
             if (target) {
-              check(!files.has(name));
-              files.set(name, {nodes, length});
+              check(!target.has(name));
+              target.set(name, {nodes, length});
             }
           }
         }
       }
-      check(found, 'missing');
+      check(folders.size, 'missing');
+      // An invalid regional save must never substitute for a different region.
+      const games = new Map();
+      for (const [game, files] of folders) {
+        try {
+          games.set(game, readGame(game, files, physical));
+        } catch {
+          games.set(game, null);
+        }
+      }
+      check([...games.values()].some(Boolean));
+      return {games, stride, source};
+    }
+
+    function readGame(game, files, physical) {
       const entries = [];
       for (let index = -1; index < 15; ++index) {
-        const entry = files.get(title(index));
+        const entry = files.get(title(game, index));
         check(entry && entry.length === (index < 0 ? CONFIG_SIZE : SLOT_SIZE));
         const payload = new Uint8Array(entry.length);
         const pages = [];
@@ -1150,7 +1384,7 @@
           entries.push({index, pages, damaged: true});
         }
       }
-      return {entries, stride, source};
+      return entries;
     }
 
     // PS2 spare-area Hamming code, same parity masks as the desktop tool.
@@ -1165,18 +1399,22 @@
       return [c, lo, hi];
     }
 
-    function copyCard(card, selected) {
+    function copyCard(card, game, selected) {
+      const targets = card.games.get(game);
+      check(targets && selected.length);
       const out = card.source.slice(), writes = new Map();
-      for (const entry of selected) {
-        const index = entry.index % 15;
+      for (const {entry, index} of selected) {
+        check(Number.isInteger(index) && index >= -1 && index < 15);
+        check((entry.index < 0) === (index < 0));
         check(!writes.has(index) && !entry.damaged && !entry.empty);
+        check(!targets[index + 1].damaged);
         const payload = entry.payload.slice();
         if (index >= 0) {
           put(payload, 16, entry.mode === 4 ? 0 : entry.mode);
           put(payload, payload.length - 4, sum(payload));
         }
         writes.set(index, payload);
-        card.entries[index + 1].pages.forEach((page, k) => {
+        targets[index + 1].pages.forEach((page, k) => {
           const pos = page * card.stride;
           out.set(payload.subarray(k * 512, k * 512 + 512), pos);
           if (card.stride === 528) for (let b = 0; b < 4; ++b) {
@@ -1185,12 +1423,29 @@
           }
         });
       }
-      const verified = readCard(out);
+      const verified = readCard(out).games.get(game);
+      check(verified);
       for (const [index, payload] of writes) {
-        const read = verified.entries[index + 1].payload;
+        const read = verified[index + 1].payload;
         check(read && read.every((v, i) => payload[i] === v));
       }
       return out;
+    }
+
+    function makeZip(selected, backup) {
+      const seen = new Set();
+      check(selected.length);
+      const files = selected.map(({entry, index}) => {
+        check(!entry.damaged && !entry.empty && !seen.has(index));
+        check(Number.isInteger(index) && index >= -1 && index < 30);
+        check((entry.index < 0) === (index < 0));
+        seen.add(index);
+        const data = backup ? entry.original : pack(entry.payload, index);
+        const name = filename(index);
+        check(unpack(data, name).index === index);
+        return [name, data];
+      });
+      return archive(files);
     }
 
     // STORE-only archive. All paths are fixed names from filename(), never
@@ -1242,189 +1497,276 @@
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     }
 
-    {
-      const container = document.body;
-      const [, intro, from, to, chooseCard, chooseBin, target, backup,
-        normalNote, zip, newCard, clear, bad, missing, conflict, selected, loading] = dict.copy;
-      const panel = create('main', '', 'save-tool');
-
-
-      const tabs = create('div', '', 'st-row');
-      const cardArea = create('div', '', 'st-pick');
-      const nativeArea = create('div', '', 'st-pick');
-      const help = create('p');
-      const choices = create('div', '', 'st-files');
-      const legend = create('p', '', 'st-legend');
-      const notice = create('p', '', 'st-notice');
-      notice.setAttribute('role', 'status');
-      const actions = create('div', '', 'st-row');
-      const slots = create('select');
-      slots.dir = 'ltr';
-      slots.setAttribute('aria-label', target);
-      for (const limits of ['slot00.bin – slot14.bin', 'slot15.bin – slot29.bin']) slots.add(new Option(limits));
-      const group = create('div', '', 'st-range');
-      group.append(create('span', target), slots);
-      panel.append(create('p', intro), tabs, help, cardArea, nativeArea, group, legend, choices, notice, actions);
-      container.replaceChildren(panel);
-
-      let reverse = false, card = null, native = [], revision = 0, busy = false;
-      const button = (parent, label, handler) => {
-        const node = create('button', label);
-        node.type = 'button';
-        node.onclick = handler;
-        parent.append(node);
-        return node;
-      };
-      const forwardTab = button(tabs, from, () => switchMode(false));
-      const reverseTab = button(tabs, to, () => switchMode(true));
-      const submit = button(actions, zip, exportSelected);
-      const reset = button(actions, clear, () => {
-        revision++;
-        busy = false;
-        card = null;
-        native = [];
-        slots.selectedIndex = 0;
+    const [, forward, reverse, chooseCard, chooseBin, slotsLabel, zip, copy, clear, bad, selected, loading] = dict.copy;
+    const [us, jp, eu, sourceLabel, targetLabel, sameLabel, intro, firstImport, cardHint,
+      missing, conflict, overwrite, resetNote, palNote, occupied] = dict.region;
+    const names = [us, jp, eu];
+    const panel = create('main', '', 'save-tool');
+    document.body.replaceChildren(panel);
+    function add(parent, tag, text = '', cls = '') {
+      const el = create(tag, text, cls);
+      parent.append(el);
+      return el;
+    }
+    function button(parent, text, action) {
+      const b = add(parent, 'button', text);
+      b.type = 'button';
+      b.onclick = action;
+      return b;
+    }
+    function select(parent, label) {
+      const s = add(parent, 'select');
+      s.setAttribute('aria-label', label);
+      return s;
+    }
+    function tick(parent) {
+      const input = add(parent, 'input');
+      input.type = 'checkbox';
+      return input;
+    }
+    const tabs = add(panel, 'div', '', 'st-row');
+    const buttons = [forward, reverse, 'PS2 → PS2', 'Native → ZIP'].map((text, i) =>
+      button(tabs, text, () => {
+        if (busy || route === i) return;
+        route = i;
         redraw();
-      });
-      function fileInput(parent, label, accept, isCard) {
-        const input = create('input');
-        input.type = 'file';
-        input.hidden = true;
-        input.accept = accept;
-        input.multiple = !isCard;
-        const picker = button(parent, label, () => input.click());
-        const status = create('span');
-        parent.append(input, status);
-        input.onchange = async () => {
-          const list = Array.from(input.files);
-          input.value = '';
-          if (!list.length) return;
-          const token = ++revision;
-          if (isCard) card = null;
-          else native = [];
-          busy = true;
-          redraw(loading);
-          let message = '';
-          try {
-            if (isCard) {
-              check(list.length === 1 && list[0].size <= CARD_MAX);
-              const data = await list[0].arrayBuffer();
-              if (revision !== token || !container.contains(panel)) return;
-              card = readCard(new Uint8Array(data));
-            } else {
-              check(list.length <= 31 && list.every(f => [HEADER + CONFIG_SIZE, HEADER + SLOT_SIZE].includes(f.size)));
-              const rows = await Promise.all(list.map(async f => unpack(new Uint8Array(await f.arrayBuffer()), f.name)));
-              if (revision !== token || !container.contains(panel)) return;
-              check(new Set(rows.map(e => e.index)).size === rows.length);
-              native = rows.sort((a, b) => a.index - b.index);
-            }
-          } catch (error) {
-            message = error.message === 'missing' ? missing : bad;
-          }
-          if (revision !== token || !container.contains(panel)) return;
-          busy = false;
-          redraw(message);
-        };
-        return {picker, status};
+      }));
+    add(panel, 'p', intro + ' · ' + names.join(' / '));
+    const columns = add(panel, 'div', '', 'st-pair');
+    const from = add(columns, 'section');
+    add(from, 'strong', sourceLabel);
+    const to = add(columns, 'section');
+    add(to, 'strong', targetLabel);
+    const sameLine = add(to, 'label', '', 'st-check');
+    const same = tick(sameLine);
+    add(sameLine, 'span', sameLabel);
+    same.onchange = () => {
+      setRegions(dest, targetCard());
+      redraw('', true);
+    };
+    const source = picker(from, chooseCard);
+    const native = picker(from, chooseBin, true);
+    const dest = picker(to, chooseCard);
+    const bank = select(to, slotsLabel);
+    for (const range of ['slot00.bin – slot14.bin', 'slot15.bin – slot29.bin']) bank.add(new Option(range));
+    bank.onchange = () => {
+      for (const {entry, slot} of rows) if (slot) slot.value = String(entry.index + 15 * bank.selectedIndex);
+      update();
+    };
+    const help = add(panel, 'p');
+    const warning = add(panel, 'p', '', 'st-notice');
+    const legend = add(panel, 'p', '', 'st-legend');
+    const choices = add(panel, 'div', '', 'st-files');
+    const confirmLine = add(panel, 'label', '', 'st-check st-notice');
+    const allow = tick(confirmLine);
+    add(confirmLine, 'span', overwrite);
+    allow.onchange = () => update(false);
+    const notice = add(panel, 'p', '', 'st-notice');
+    notice.setAttribute('role', 'status');
+    const actions = add(panel, 'div', '', 'st-row');
+    const submit = button(actions, zip, exportSelected);
+    button(actions, clear, () => {
+      revision++;
+      busy = false;
+      for (const p of [source, native, dest]) {
+        p.data = null;
+        p.status.textContent = '';
+        p.input.value = '';
+        if (p.region) setRegions(p, null);
       }
-      const cardFile = fileInput(cardArea, chooseCard, '.ps2,.bin,.mc2,.mcd', true);
-      const nativeFile = fileInput(nativeArea, chooseBin, '.bin', false);
-      const labels = new Map();
-      slots.onchange = () => {
-        for (const [entry, row] of labels) row.label.textContent = mappedName(entry);
-      };
-
-      function mappedName(e) {
-        const index = e.index;
-        if (!reverse) return filename(index < 0 ? -1 : index + slots.selectedIndex * 15);
-        return filename(index) + ' → ' + title(index % 15);
-      }
-
-      function switchMode(next) {
-        if (next === reverse) return;
-        reverse = next;
-        redraw();
-      }
-
-      function description(e) {
-        if (e.damaged) return dict.bad;
-        if (e.empty) return dict.empty;
-        if (e.index < 0) return GAME;
-        return [dict.players[e.player], dict.rooms[e.room], e.roomId, dict.modes[e.mode], e.clock]
-          .filter(Boolean).join('  ·  ');
-      }
-
-      function redraw(message = '') {
-        forwardTab.setAttribute('aria-pressed', String(!reverse));
-        reverseTab.setAttribute('aria-pressed', String(reverse));
-        forwardTab.disabled = reverseTab.disabled = cardFile.picker.disabled = nativeFile.picker.disabled = busy;
-        cardFile.status.textContent = card ? '✓ ' + GAME : '';
-        nativeFile.status.textContent = native.length ? '✓ ' + native.length : '';
-        nativeArea.hidden = !reverse;
-        help.textContent = reverse ? normalNote : backup;
-        group.hidden = reverse || !card;
-        choices.replaceChildren();
-        labels.clear();
-        const rows = reverse ? native : card?.entries || [];
-        for (const entry of rows) {
-          const row = create('label');
-          const box = create('input');
-          box.type = 'checkbox';
-          box.disabled = !!(entry.damaged || entry.empty || (entry.index < 0 && !reverse));
-          box.checked = !entry.damaged && !entry.empty && (entry.index >= 0 || !reverse);
-          box.onchange = () => update();
-          const label = create('bdi', mappedName(entry));
-          label.dir = 'ltr';
-          const detail = create('span', description(entry));
-          row.append(box, label, detail);
-          if (entry.damaged || entry.empty) row.className = 'st-unavailable';
-          choices.append(row);
-          labels.set(entry, {box, label});
-        }
-        reset.disabled = !busy && !native.length && !card && !message;
-        update(message);
-      }
-
-      function activeRows() {
-        return [...labels.keys()].filter(e => labels.get(e).box.checked);
-      }
-      function update(message = '') {
-        const active = activeRows();
-        const repeated = reverse && card && new Set(active.map(e => e.index % 15)).size !== active.length;
-        const count = active.filter(e => e.index >= 0).length;
-        legend.textContent = labels.size ? selected + '  ·  ' + count : '';
-        notice.textContent = message || (repeated ? conflict : '');
-        submit.textContent = reverse && card ? newCard : zip;
-        submit.disabled = busy || !!repeated || (!reverse && !count) || !active.length;
-      }
-
-      function exportSelected() {
-        const active = activeRows();
-        if (submit.disabled || busy || !active.length) return;
-        try {
-          if (reverse && card) {
-            const copy = copyCard(card, active);
-            download(new Blob([copy], {type: 'application/octet-stream'}), 'BASLUS-20184-copy.ps2');
-          } else {
-            const files = active.map(e => {
-              const index = e.index < 0 || reverse ? e.index : e.index + 15 * slots.selectedIndex;
-              const data = reverse ? e.original : pack(e.payload, index);
-              unpack(data, filename(index));
-              return [filename(index), data];
-            });
-            download(archive(files), 'recvx-saves.zip');
-          }
-        } catch {
-          notice.textContent = bad;
-        }
-      }
+      same.checked = false;
+      bank.selectedIndex = 0;
       redraw();
-      const resize = () => parent.postMessage({savePanelHeight: Math.ceil(panel.getBoundingClientRect().height)}, '*');
-      if (window === parent) return;
-      new ResizeObserver(resize).observe(panel);
-      resize();
+    });
+
+    let route = 0, busy = false, revision = 0, rows = [];
+    const fromPS2 = () => route === 0 || route === 2;
+    const toPS2 = () => route === 1 || route === 2;
+    const targetCard = () => route === 2 && same.checked ? source.data : dest.data;
+    const targetEntries = () => targetCard()?.games.get(dest.region.value);
+    function setRegions(p, card) {
+      const s = p.region;
+      s.replaceChildren();
+      s.hidden = !card;
+      if (!card) return;
+      if (card.games.size > 1) s.add(new Option('— ' + (p === source ? sourceLabel : targetLabel) + ' —', ''));
+      for (const [id, entries] of card.games) {
+        const count = entries?.filter(e => e.index >= 0 && !e.empty && !e.damaged).length;
+        const label = names[regions.indexOf(id)] + ' · ' + id + ' · ' + (entries ? count + '/15' : bad);
+        const option = new Option(label, id);
+        option.disabled = !entries;
+        s.add(option);
+      }
+      s.selectedIndex = 0;
     }
 
+    function picker(parent, text, isNative = false) {
+      const area = add(parent, 'div', '', 'st-pick');
+      const input = add(area, 'input');
+      input.type = 'file';
+      input.hidden = true;
+      input.accept = isNative ? '.bin' : '.ps2,.bin,.mc2,.mcd';
+      input.multiple = isNative;
+      const pick = button(area, text, () => input.click());
+      const status = add(area, 'bdi');
+      const region = isNative ? null : select(parent, parent === from ? sourceLabel : targetLabel);
+      const p = {area, input, pick, status, region, data: null};
+      if (region) region.onchange = () => redraw('', p === dest);
+      input.onchange = async () => {
+        const files = Array.from(input.files);
+        input.value = '';
+        if (!files.length || busy) return;
+        const token = ++revision;
+        busy = true;
+        p.data = null;
+        status.textContent = '';
+        if (region) setRegions(p, null);
+        redraw(loading, p === dest);
+        let message = '';
+        try {
+          let result;
+          if (isNative) {
+            check(files.length <= 31 && files.every(f => [HEADER + CONFIG_SIZE, HEADER + SLOT_SIZE].includes(f.size)));
+            result = await Promise.all(files.map(async f => unpack(new Uint8Array(await f.arrayBuffer()), f.name)));
+            check(new Set(result.map(e => e.index)).size === result.length);
+            result.sort((a, b) => a.index - b.index);
+          } else {
+            check(files.length === 1 && files[0].size <= CARD_MAX);
+            result = readCard(new Uint8Array(await files[0].arrayBuffer()));
+          }
+          if (token !== revision) return;
+          p.data = result;
+          status.textContent = '✓ ' + (files.length === 1 ? files[0].name : files.length);
+          if (region) setRegions(p, result);
+        } catch (error) {
+          message = error.message === 'missing' ? missing : bad;
+        }
+        if (token !== revision) return;
+        if (p === source && route === 2 && same.checked) setRegions(dest, targetCard());
+        busy = false;
+        redraw(message, p === dest);
+      };
+      return p;
+    }
+
+    function description(e) {
+      if (e.damaged) return dict.bad;
+      if (e.empty) return dict.empty;
+      if (e.index < 0) return SYSTEM;
+      // PAL time units are not inferred from the video standard.
+      const showClock = !fromPS2() || source.region.value !== regions[2];
+      return [dict.players[e.player], dict.rooms[e.room], e.roomId, dict.modes[e.mode], showClock && e.clock]
+        .filter(Boolean).join(' · ');
+    }
+    function redraw(message = '', keepSelection = false) {
+      const previous = new Map();
+      if (keepSelection) {
+        for (const {entry, box, slot} of rows) previous.set(entry, {checked: box.checked, slot: slot?.selectedIndex});
+      }
+      buttons.forEach((b, i) => {
+        b.disabled = busy;
+        b.setAttribute('aria-pressed', String(route === i));
+      });
+      for (const p of [source, native, dest]) p.pick.disabled = busy;
+      source.area.hidden = !fromPS2();
+      native.area.hidden = fromPS2();
+      source.region.hidden = !fromPS2() || !source.data;
+      source.region.disabled = dest.region.disabled = same.disabled = bank.disabled = busy;
+      to.hidden = route === 3;
+      bank.hidden = route !== 0;
+      sameLine.hidden = route !== 2;
+      dest.area.hidden = !toPS2() || (route === 2 && same.checked);
+      const card = targetCard();
+      if (dest.shown !== card) setRegions(dest, card);
+      dest.shown = card;
+      dest.region.hidden = !toPS2() || !card;
+      help.textContent = route === 0 ? firstImport : toPS2() ? cardHint : '';
+      const pal = (fromPS2() && source.region.value === regions[2]) || (toPS2() && dest.region.value === regions[2]);
+      warning.textContent = [route === 1 && resetNote, pal && palNote].filter(Boolean).join(' ');
+      const inputs = fromPS2() ? source.data?.games.get(source.region.value) : native.data;
+      const outputs = toPS2() ? targetEntries() : null;
+      choices.replaceChildren();
+      rows = [];
+      for (const entry of inputs || []) {
+        const index = entry.index;
+        const system = index < 0;
+        const row = add(choices, 'div', '', 'st-map');
+        const label = add(row, 'label');
+        const box = tick(label);
+        box.disabled = busy || !!(entry.empty || entry.damaged);
+        const prior = previous.get(entry);
+        box.checked = !(entry.empty || entry.damaged) && (prior ? prior.checked : (!system || route === 3));
+        box.onchange = () => update();
+        const name = fromPS2() ? title(source.region.value, index) : filename(index);
+        add(label, 'bdi', name).dir = 'ltr';
+        const detail = add(label, 'span', system ? (route === 0 ? '→ ' + SYSTEM : '') : description(entry));
+        if (system && toPS2() && dest.region.value) detail.textContent = SYSTEM + ' → ' + dest.region.value;
+        if (system) detail.dir = 'ltr';
+        if (box.disabled) row.classList.add('st-unavailable');
+        let slot = null;
+        if (!box.disabled && route !== 3 && !system) {
+          slot = select(row, targetLabel + ' · ' + name);
+          slot.dir = 'ltr';
+          for (let i = 0; i < (toPS2() ? 15 : 30); i++) {
+            const existing = outputs?.[i + 1];
+            const state = !existing || existing.empty ? '' : ' · ' + (existing.damaged ? dict.bad : occupied);
+            const opt = new Option((toPS2() ? title(dest.region.value, i) : filename(i)) + state, String(i));
+            opt.disabled = !!existing?.damaged;
+            slot.add(opt);
+          }
+          slot.selectedIndex = prior?.slot ?? (toPS2() ? index % 15 : index + bank.selectedIndex * 15);
+          slot.disabled = busy;
+          if (slot.selectedOptions[0]?.disabled) slot.selectedIndex = -1;
+          slot.onchange = () => { box.checked = true; update(); };
+        }
+        rows.push({entry, box, slot});
+      }
+      submit.textContent = toPS2() ? copy : zip;
+      update();
+      if (message) notice.textContent = message;
+    }
+
+    function activeRows() {
+      return rows.filter(r => r.box.checked && !r.box.disabled).map(({entry, slot}) => ({
+        entry, index: slot ? (slot.value === '' ? NaN : Number(slot.value)) : entry.index
+      }));
+    }
+
+    function update(reset = true) {
+      if (reset) allow.checked = false;
+      const active = activeRows();
+      const count = active.filter(r => r.entry.index >= 0).length;
+      const outputs = toPS2() ? targetEntries() : null;
+      const repeated = new Set(active.map(r => r.index)).size !== active.length;
+      const invalid = active.some(r => !Number.isInteger(r.index) || outputs?.[r.index + 1]?.damaged);
+      const replace = outputs && !invalid && active.some(r => !outputs[r.index + 1].empty);
+      confirmLine.hidden = !replace;
+      legend.textContent = rows.length ? selected + ' · ' + count : '';
+      notice.textContent = invalid ? dict.bad : repeated ? conflict : '';
+      submit.disabled = busy || !active.length || invalid || repeated || (toPS2() && !outputs) ||
+        (replace && !allow.checked) || (route === 0 && !count);
+    }
+
+    function exportSelected() {
+      update(false);
+      if (submit.disabled) return;
+      const active = activeRows();
+      try {
+        if (toPS2()) {
+          const id = dest.region.value;
+          const bytes = copyCard(targetCard(), id, active);
+          download(new Blob([bytes], {type: 'application/octet-stream'}), id + '-copy.ps2');
+        } else {
+          download(makeZip(active, route === 3), 'recvx-saves.zip');
+        }
+      } catch {
+        notice.textContent = bad;
+      }
+    }
+    redraw();
+    if (window === parent) return;
+    const resize = () => parent.postMessage({savePanelHeight: Math.ceil(panel.getBoundingClientRect().height)}, '*');
+    new ResizeObserver(resize).observe(panel);
   }
   if (document.getElementById('standalone-save')) {
     const code = new URL(location.href).searchParams.get('lang');
@@ -1472,7 +1814,7 @@
     current.set(container, {lang, panel, listen});
     window.addEventListener('message', listen);
     const uiData = JSON.stringify(dict).replaceAll('<', '\\u003c');
-    const css = "html {color-scheme:dark; --gold:#dbb77b; --line:#ffffff25; overflow-wrap:anywhere; font:16px/1.65 \"Segoe UI\",\"Microsoft YaHei\",sans-serif; color:#c0bcb8}\n* {box-sizing:border-box}\nbody {margin:0}\nmain {display:flow-root; padding-block:2px 5px}\np {margin:12px 0 0; max-width:850px}\ninput {accent-color:#b83c30}\nlabel {cursor:pointer}\nlabel:hover {background:#ffffff08}\nbutton:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--gold); outline-offset:2px}\nselect {color:#f4ede5; background:#131212; border:1px solid #ffffff40; padding:.45em .6em; border-radius:3px; min-height:38px; cursor:pointer}\n.save-tool .st-row, .save-tool .st-pick, .save-tool .st-range {display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px}\n.save-tool [hidden], .save-tool .st-files:empty, .save-tool p:empty {display:none}\n.save-tool .st-row button, .save-tool .st-pick button {\n  font:inherit; font-weight:500; max-width:100%; padding:8px 16px; min-height:44px; border-radius:3px;\n  color:#f4ede5; background:#151517; border:1px solid #ffffff40; cursor:pointer;\n}\n.save-tool .st-row button[aria-pressed=true] {color:var(--gold); border-color:var(--gold); background:#dbb77b12}\n.save-tool .st-row:last-child button:first-child:not(:disabled) {background:#a82f27; color:white; border-color:#cf4a40}\n.save-tool button:hover:not(:disabled) {border-color:var(--gold)}\n.save-tool button:disabled {opacity:.6; cursor:default}\n.save-tool .st-pick span, .save-tool .st-legend {color:var(--gold)}\n.save-tool .st-range select {width:auto; max-width:100%}\n.save-tool .st-files {max-height:320px; overflow:auto; margin-top:10px; background:#ffffff04; border:1px solid var(--line); border-radius:4px}\n.save-tool .st-files label {display:grid; grid-template-columns:20px minmax(92px,auto) 1fr; align-items:center; gap:12px; padding:9px 16px; font-size:.93rem}\n.save-tool .st-files input {margin:0; width:18px; height:18px}\n.save-tool .st-files label:last-child {border-bottom:0}\n.save-tool bdi {font:14px/1.6 Consolas,monospace; color:#f4ede5}\n.save-tool .st-files .st-unavailable {opacity:.7; cursor:default}\n.save-tool .st-notice {color:#ffb2a6}\n@media(max-width:700px) {\n  .save-tool .st-files label {grid-template-columns:20px 1fr; gap:3px 10px; padding:10px}\n  .save-tool .st-files span {grid-column:2}\n  .save-tool .st-row button, .save-tool .st-pick button {padding:7px 12px}\n}\n";
+    const css = "html {color-scheme:dark; --gold:#dbb77b; --line:#ffffff25; overflow-wrap:anywhere; font:16px/1.65 \"Segoe UI\",\"Microsoft YaHei\",sans-serif; color:#c0bcb8}\n* {box-sizing:border-box}\nbody {margin:0}\nmain {display:flow-root; padding-block:2px 5px}\np {margin:12px 0 0; max-width:850px}\ninput {accent-color:#b83c30}\nlabel {cursor:pointer}\nlabel:hover {background:#ffffff08}\nbutton:focus-visible,select:focus-visible,input:focus-visible {outline:2px solid var(--gold); outline-offset:2px}\nselect {color:#f4ede5; background:#131212; border:1px solid #ffffff40; padding:.45em .6em; border-radius:3px; min-height:38px; cursor:pointer}\n.save-tool .st-row, .save-tool .st-pick, .save-tool .st-range {display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px}\n.save-tool [hidden], .save-tool .st-files:empty, .save-tool p:empty {display:none}\n.save-tool .st-row button, .save-tool .st-pick button {\n  font:inherit; font-weight:500; max-width:100%; padding:8px 16px; min-height:44px; border-radius:3px;\n  color:#f4ede5; background:#151517; border:1px solid #ffffff40; cursor:pointer;\n}\n.save-tool .st-row button[aria-pressed=true] {color:var(--gold); border-color:var(--gold); background:#dbb77b12}\n.save-tool .st-row:last-child button:first-child:not(:disabled) {background:#a82f27; color:white; border-color:#cf4a40}\n.save-tool button:hover:not(:disabled) {border-color:var(--gold)}\n.save-tool button:disabled {opacity:.6; cursor:default}\n.save-tool .st-pick span, .save-tool .st-legend {color:var(--gold)}\n.save-tool .st-range select {width:auto; max-width:100%}\n.save-tool .st-files {max-height:320px; overflow:auto; margin-top:10px; background:#ffffff04; border:1px solid var(--line); border-radius:4px}\n.save-tool .st-files label {display:grid; grid-template-columns:20px minmax(92px,auto) 1fr; align-items:center; gap:12px; padding:9px 16px; font-size:.93rem}\n.save-tool .st-files input {margin:0; width:18px; height:18px}\n.save-tool .st-files label:last-child {border-bottom:0}\n.save-tool bdi {font:14px/1.6 Consolas,monospace; color:#f4ede5}\n.save-tool .st-files .st-unavailable {opacity:.7; cursor:default}\n.save-tool .st-notice {color:#ffb2a6}\n@media(max-width:700px) {\n  .save-tool .st-files label {grid-template-columns:20px 1fr; gap:3px 10px; padding:10px}\n  .save-tool .st-files span {grid-column:2}\n  .save-tool .st-row button, .save-tool .st-pick button {padding:7px 12px}\n}\n\n.st-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:16px}\n.st-pair section {min-width:0;padding:14px;border:1px solid var(--line);background:#ffffff04;border-radius:5px}\n.st-pair strong {display:block;color:var(--gold);font-weight:500}\n.st-pair select {display:block;margin-top:12px;width:100%}\n.st-check {display:flex;gap:9px;align-items:baseline;margin:10px 0}\n.st-check input {flex:none;accent-color:var(--gold)}\n.st-map {display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,34%);align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--line)}\n.save-tool .st-map label {padding:6px 0;gap:4px 10px;grid-template-columns:20px 1fr}\n.save-tool .st-map label span {grid-column:2;font-size:.92em}\n.st-map select {min-width:0;width:100%}\n.st-map:hover {background:#ffffff04}\n.save-tool .st-pick {margin-top:10px}\n.save-tool .st-pick bdi {min-width:0}\n@media(max-width:560px) {\n  .st-map {grid-template-columns:minmax(0,1fr);gap:0}\n  .st-map select {margin:0 0 6px 30px;width:calc(100% - 30px)}\n  .save-tool .st-row {gap:6px}\n  .save-tool .st-row button {flex:1 1 44%;font-size:.9rem}\n}\n\n";
     frame.srcdoc = `<!doctype html><html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; form-action 'none'; base-uri 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <style>${css}</style><body><script>(${localSave})(${uiData})<\/script></body></html>`;
