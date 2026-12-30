@@ -83,6 +83,45 @@ def player_test_policy(name, base):
         once("if (bhEne09_PlyNageCheck(epw, pl, 15.0f) == 1)",
              f"if (!{protected} && bhEne09_PlyNageCheck(epw, pl, 15.0f) == 1)")
     elif name == "bhEne19_PlyMoveMain":
+        # ID19 type 1 drives the player after body contact. Keep the cargo
+        # lip solid during fast throws, including the first displacement.
+        # A committed fall owns its motion and must not be pulled back.
+        anchor = "    stsP = &fwP->ply_act.p_status;"
+        once(anchor, """    const int guard_cargo = recvx_actor_player_protected() && fwP->ewP->type == 1 &&
+        plP->hp >= 0 && !(plP->flg & 0x2u) &&
+        (plP->mode0 == 1 || (plP->mode0 == 5 && (fwP->ply_act.p_status & 1)));
+
+""" + anchor)
+        once("if (fwP->trw_spd > 0.8f) ", "if (!guard_cargo && fwP->trw_spd > 0.8f)")
+        action = "        tyrant_raw_bhEne_PlyActionMain(plP, &fwP->ply_act);\n    }"
+        once(action, action + """
+
+    /* The low wall and the fall floor share the inboard X edge. Use the
+     * live wall radius before publishing contact or throw displacement,
+     * even if an earlier protected hit left the player on the far side. */
+    if (guard_cargo && isfinite(plP->px) && isfinite(plP->pz) &&
+        isfinite(plP->pxb) && isfinite(plP->ar) && plP->ar > 0.0f)
+    {
+        for (int i = 0; i < rom->wal_n; ++i)
+        {
+            const ATR_WORK* wall = &rom->walp[i];
+            if (!(wall->flg & 1u) || wall->type != 1 || !(wall->attr & 2u) ||
+                wall->flr_no != plP->flr_no || plP->pz < wall->pz || plP->pz > wall->pz + wall->d)
+                continue;
+
+            const float limit = wall->px - plP->ar;
+            if (!isfinite(limit) || plP->px <= limit)
+                continue;
+            const ATR_WORK* edge = bhCheckFloorEnemy(plP->flr_no, wall->px, wall->pz + wall->d * 0.5f);
+            if (!edge || edge->prm0 != 19 || edge->prm1 != 6 || edge->px != wall->px)
+                continue;
+
+            plP->px = limit;
+            if (plP->pxb > limit) plP->pxb = limit;
+            PEXP0_F(72) = limit;
+            break;
+        }
+    }""")
         for prm in (1, 6):
             once(f"else if (htP->prm1 == {prm})", f"else if (!{protected} && htP->prm1 == {prm})")
     elif name == "bhEne01Worm_MV01":
@@ -523,7 +562,7 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
         # enemy searches, scoped shots and projectile updates source-owned.
         shoulder = []
         # A geometrically confirmed shoulder bullet may be consumed on a
-        # later enemy tick. Classic level-fire restrictions remain intact.
+        # later enemy tick. The same latch covers confirmed MV04 gun hits.
         if name in ("bhEne01_DmgCheck","bhEne04_DmgChk","bhEne09_DmgCheck","bhEne26_DmgCheck"):
             level="(plp->at_flg & " + ("0x2" if name=="bhEne26_DmgCheck" else "2") + ")"
             shoulder.append((level,"("+level+" && !recvx_actor_aimed_contact(epw))",1))
@@ -557,6 +596,66 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
             inverse_shoulder = inverse_shoulder.replace(changed_call, old_call)
         if inverse_shoulder != before_shoulder:
             raise ValueError("Shoulder firearm inverse drift: " + name)
+        # Restrict target selection, without advancing the source death flag.
+        combat = []
+        target = {
+            "bhCheckGunAtari": "pp", "bhCheckFlyAtari": "pp", "bhCheckKnifeAtari": "pp",
+            "bhCheckBombAtari": "pp", "bhSetBowDamage": "pp", "bhEff013": "ep",
+            "bhSearchNearEnemy": "epp", "bhSearchNextEnemy": "epp",
+            "bhSearchNearEnemyB": "epp", "bhSearchEnemy": "ewP",
+        }.get(name)
+        if target:
+            mask = "0x8002" if name == "bhSearchNearEnemyB" else "0x2"
+            gate = f"(!({target}->flg & {mask}))"
+            combat.append((gate, f"({gate} && !recvx_actor_terminal(recvx_actor_source_active, {target}))"))
+        if name == "bhSearchNearEnemy":
+            combat.append(("if ((njInnerProduct(&vc0, &vc1) < er) && (bhCheckC2WallN(&cap, 0x40000400) == 0) && ((ln < nr) || (nr == 0)))",
+                "const float facing = njInnerProduct(&vc0, &vc1);\n"
+                "            const int memory = pp == plp && recvx_actor_source_active->classic_aim_memory;\n"
+                "            const int recalled = memory && facing > 0.0f && recvx_actor_recalled(epp);\n"
+                "            if ((recalled || (facing < er && (!memory || facing <= 0.0f))) &&\n"
+                "                (bhCheckC2WallN(&cap, 0x40000400) == 0) && (recalled || (ln < nr) || (nr == 0)))"))
+            combat.append(("idx = i;", "idx = i;\n                if (recalled) break;"))
+        if name in ("bhSearchNearEnemy", "bhSearchNextEnemy"):
+            remember = "recvx_actor_remember(epp);" if name == "bhSearchNearEnemy" else "if (pp == plp) recvx_actor_remember(epp);"
+            indent = "            " if name == "bhSearchNearEnemy" else "        "
+            combat.append(("epp->stflg |= 0x800;", "epp->stflg |= 0x800;\n" + indent + remember))
+        if name == "SetLockOnDirection":
+            combat.append(("if (topP != NULL)", """if (mode == 0 && recvx_actor_source_active->classic_aim_memory)
+    {
+        search **link = &ppP->sch_hed.nextP;
+        search *rear = NULL;
+        while (*link)
+        {
+            search *node = *link;
+            const short delta = (short)((unsigned)node->dir - (unsigned)pwP->ay);
+            if (delta < -16384 || delta > 16384)
+            {
+                *link = node->nextP;
+                if (recvx_actor_recalled(node->ewP)) rear = node;
+            }
+            else link = &node->nextP;
+        }
+        if (rear)
+        {
+            rear->nextP = ppP->sch_hed.nextP;
+            ppP->sch_hed.nextP = rear;
+        }
+        topP = ppP->sch_hed.nextP;
+    }
+
+    if (topP != NULL)"""))
+            combat.append(("*ppP->endPP++ = topP->ewP;", "*ppP->endPP++ = topP->ewP;\n        recvx_actor_remember(topP->ewP);"))
+        before_combat = new
+        for gate, replacement in combat:
+            if new.count(gate) != 1:
+                raise ValueError("Combat target drift: " + name + ": " + gate)
+            new = new.replace(gate, replacement)
+        inverse_combat = new
+        for gate, replacement in reversed(combat):
+            inverse_combat = inverse_combat.replace(replacement, gate)
+        if inverse_combat != before_combat:
+            raise ValueError("Combat target inverse drift: " + name)
         adapted = new
         new, policy = player_test_policy(name, adapted)
         parts.append(new)
@@ -565,10 +664,12 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
         if shoulder:
             row["optional_shoulder_calls"] = shoulder
             row["shoulder_inverse_matches_adapted"] = True
+        if combat:
+            row.update(combat_targets=combat, combat_inverse_matches_adapted=True)
         if policy:
             row["player_test_policy"] = policy
         if replacements:
-            inverse = adapted
+            inverse = inverse_combat
             for before, after in reversed(replacements):
                 if inverse.count(after) != 1:
                     raise ValueError("Ambiguous body inverse: " + name + ": " + after)
@@ -1600,9 +1701,22 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
             # record operand. A 255 entry is not an authored early return:
             # preserve that prefix, then refuse an unowned native record.
             operand = "rp = &rom->rutp[now];"
-            if old.count(operand) != 1:
-                raise ValueError("route record operand drift")
-            new = old.replace(operand, "rp = recvx_actor_route_record(now, rid, nxt);")
+            replacements = [(operand, "rp = recvx_actor_route_record(now, rid, nxt);")]
+            # Only the borrowed arena can interpret transition bytes as EE
+            # extremes. Leave every ordinary route's expression untouched.
+            for axis, extent in zip("xyz", "whd"):
+                expr = f"rp->p{axis} + (0.5f * rp->{extent})"
+                replacements.append((expr, f"now < rom->rut_n ? {expr} : "
+                                     f"recvx_actor_route_axis(rp->p{axis}, rp->{extent})"))
+            for before, after in replacements:
+                if new.count(before) != 1:
+                    raise ValueError("route operand drift: " + before)
+                new = new.replace(before, after)
+            inverse = new
+            for before, after in reversed(replacements):
+                inverse = inverse.replace(after, before)
+            if inverse != old:
+                raise ValueError("route operand inverse drift")
         record(name, old, new)
         if name == "bhCheckRoute":
             receipts[-1].update(complete=True, source_file="src/ps2/veronica/prog/rutchk.c",
@@ -1610,7 +1724,7 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
                 adaptation_spans=[dict(source=old[a:b], adapted=new[c:d], start=c, end=d)
                     for tag,a,b,c,d in actor_opcodes(old, new)
                     if tag != "equal"],
-                owner="same room route owner; reached operand may borrow proven immutable RDX camera hide words",
+                owner="same room route owner; checked immutable RDX transition or camera spans, finite EE centers",
                 remaining="other out-of-owner or mutable/relocated arena aliases remain required")
     for name in ("bhKaidanAtrCheck", "bhEne_CheckDirWall3", "bhEne_CheckDirWall2",
                  "bhEne_CheckDirWall", "bhEne_CheckSideWall3", "bhEne_CheckSideWall2",

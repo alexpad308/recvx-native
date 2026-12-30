@@ -6,7 +6,9 @@ from make_title_state import extract
 
 def generate():
     parts=[]; rows=[]; patches=[]
-    for name, filename in [('bhEff110','effsub1.c'),('bhEff111','effsub1.c'),('bhEff210','effsub5.c'),('bhEff211','effsub5.c'),('bhEff212','effsub5.c'),('bhEff235','effsub5.c')]:
+    uv_frames={'bhEff210':20,'bhEff211':10,'bhEff212':16,'bhEff213':3}
+    for name, filename in [('bhEff110','effsub1.c'),('bhEff111','effsub1.c'),
+                           *((name,'effsub5.c') for name in uv_frames),('bhEff235','effsub5.c')]:
         original=function(source('src/ps2/veronica/prog/'+filename),name)
         text=original
         checked=[]
@@ -45,12 +47,13 @@ def generate():
             op->texture_id = 111;
 
 ''')
-        if name in ('bhEff210','bhEff212'):
+        if name in ('bhEff210','bhEff212','bhEff213'):
             expected={'bhEff210':'94c1fbd898fea8e697e689ee0a607fc768aa010680a57c45330bb05e4a0e0bce',
-                      'bhEff212':'9455bd36812cc60c9f9da9ac66e0914abe7ce3ac4c925b0d130e841b0aafcea6'}
+                      'bhEff212':'9455bd36812cc60c9f9da9ac66e0914abe7ce3ac4c925b0d130e841b0aafcea6',
+                      'bhEff213':'ade3193fbd514b2fa0fe6c0418a75088062e17cfd95a3264e408a800df7d06a0'}
             if hashlib.sha256(original.encode()).hexdigest()!=expected[name]:
                 raise ValueError(name+' source identity drift')
-        ordinary_trs=name in ('bhEff210','bhEff211','bhEff212','bhEff235')
+        ordinary_trs=name in uv_frames or name=='bhEff235'
         if ordinary_trs:
             # These ordinary controllers share the authoritative room-slot walk,
             # not the independent 110/111 render-resource owner. Keep the source
@@ -63,9 +66,9 @@ def generate():
             replace('sys->ef_trsn++;', 'pool->trs3d_count++;')
             replace('sys->ef_trsn < 512', 'pool->trs3d_count < 512u')
             replace('\n}', '\n    return 0;\n}')
-        if name in ('bhEff210','bhEff211','bhEff212'):
+        if name in uv_frames:
             effect_id=name[5:]
-            frames={'bhEff210':20,'bhEff211':10,'bhEff212':16}[name]
+            frames=uv_frames[name]
             replace('        op->ct0++;', f'''        if (op->ct0 == INT32_MAX)
             return screen_trs_required(pool, op, "{effect_id}.counter-increment");
         op->ct0++;''')
@@ -75,9 +78,14 @@ def generate():
             return screen_trs_required(pool, op, "{effect_id}.angle-short");
         op->az = (short)source_angle;
     }}''')
-            replace(f'    pInfo = &Eff{effect_id}UvInfo[op->ct0];', f'''    if (op->ct0 < 0 || op->ct0 >= {frames})
+            # Preserve 213's row selector after the source's type-zero return.
+            row='[(op->type - 1) % 3]' if name=='bhEff213' else ''
+            lookup=f'    pInfo = &Eff{effect_id}UvInfo{row}[op->ct0];'
+            if text.count(lookup)!=1:
+                raise ValueError(name+' UV selector drift')
+            replace(lookup, f'''    if (op->ct0 < 0 || op->ct0 >= {frames})
         return screen_trs_required(pool, op, "{effect_id}.uv-index");
-    pInfo = &Eff{effect_id}UvInfo[op->ct0];''')
+{lookup}''')
         if name=='bhEff235':
             # Source clamps sz before either float-to-int use. Do not preflight
             # type/mode or erase that write; all nonzero uint16 types use modulo.

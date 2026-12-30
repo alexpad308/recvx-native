@@ -320,6 +320,8 @@ def generate_weather():
                         raise ValueError('BG source seam drift: ' + original)
                     adapted = adapted.replace(original, replacement, 1)
             if name == 'bhEff026':
+                if hashlib.sha256(body.encode()).hexdigest() != '35ca578a01bdbb6038d6ad02b1af5e5a4e7cd92f30a557b4f181e9a7d7bd44f6':
+                    raise ValueError('Gas complete source identity drift')
                 # Original POINT pnt is uninitialized, but no consumer reads its
                 # fields before the screen-only controller overwrites position.
                 gas_replacements = [
@@ -327,6 +329,9 @@ def generate_weather():
                     ('rand()', 'recvx_weather_rand()'),
                     ('        op->gidx = bhGetGidx(op);',
                      '        op->gidx = bhGetGidx(op);\n        if (recvx_weather_source_failed()) return;'),
+                    # Preserve truncation, then pack peak alpha 128 without signed overflow.
+                    ('argb = ((int)(128.0f * njSin(op->ct0)) << 24) | 0xC8B440;',
+                     'argb = ((uint32_t)(int)(128.0f * njSin(op->ct0)) << 24) | 0xC8B440u;'),
                     ('        bhSetEffect(26, &pnt, NULL, 0);',
                      '        if (recvx_weather_gas_spawn() == -2) return;'),
                     ('    sys->ef_trs2d[sys->ef_trs2dn++] = op;',
