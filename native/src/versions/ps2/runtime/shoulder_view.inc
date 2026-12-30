@@ -26,12 +26,20 @@ SOFTWARE.
 /* Optional local-player controller. Only accepted basic or stair passes
  * advance it. Draw, paused Present and item-box resumes consume a snapshot. */
 #include "shoulder_mesh.inc"
+#include "shoulder_sweep.inc"
 
 typedef struct ShoulderView {
     uint64_t generation,appearance;
     unsigned profile;
     int valid,aim,free_look,left_shoulder;
-    float side;
+    int active_left,adaptive,swap,tail,manual;
+    unsigned votes,cooldown,manual_hold;
+    float compact,forward,fade,lift;
+    int focused;
+    unsigned weapon;
+    float focus[3],pan,tilt;
+    float side,clearance,eye[3],anchor[3],eye_radius;
+    unsigned side_hold,arm_hold;
     unsigned target_slot,target_weapon;
     uint64_t target_generation;
     uint32_t previous_move;
@@ -43,13 +51,19 @@ typedef struct ShoulderView {
     RecvxRoomCameraView pose;
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
     RecvxShoulderTrace trace;
+    unsigned obstruction;
 #endif
 } ShoulderView;
+static ShoulderView shoulder_view;
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
 static int shoulder_debug;
-void recvx_monitor_set_aim_debug(int enabled) { shoulder_debug=enabled!=0; }
+int recvx_monitor_aim_debug(void) { return shoulder_debug; }
+void recvx_monitor_set_aim_debug(int enabled)
+{
+    shoulder_debug=enabled!=0;
+    if(!shoulder_debug)shoulder_view.trace.weapon=0;
+}
 #endif
-static ShoulderView shoulder_view;
 typedef struct ClassicDirection {
     uint64_t generation;
     float camera, anchor;
@@ -61,6 +75,7 @@ typedef struct PlayerRunMode {
 } PlayerRunMode;
 typedef struct PlayerRunModes {
     PlayerRunMode primary, classic_3d;
+    int sampled, held, pressed;
 } PlayerRunModes;
 static PlayerRunModes run_modes;
 static struct {int swap,reload,scope,zoom,turn;} weapon_input;
@@ -74,10 +89,15 @@ static void configure_run_mode(PlayerRunMode *mode,int toggle,int default_run)
     if(toggle>=0)mode->toggle=toggle!=0;
 }
 
-void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d)
+void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d,
+    int held,int pressed)
 {
     local_controls_blocked=toggle<0;
+    run_modes.sampled=!local_controls_blocked;
+    run_modes.held=run_modes.sampled && held;
+    run_modes.pressed=run_modes.held && pressed;
     if(local_controls_blocked) {
+        player_action_work.pickup_generation=0;
         classic_direction.generation=0;
         pending_reload_weapon=fire_mode_request=0;
         rifle_toggle_pending=0;
@@ -86,8 +106,11 @@ void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default
     configure_run_mode(&run_modes.classic_3d,toggle_3d,default_run_3d);
 }
 
-/* Only change the movement level in the local player snapshot. Never
- * synthesize a cancel or quick-turn edge in SYS, Pad or a modal. */
+static int player_gameplay_input_active(void);
+
+/* Use the same host sample as the Pad packet. Its shared Run/Cancel bit
+ * can disappear during a transition and reappear as a false press.
+ * Only the player's movement snapshot may see the restored level. */
 static void player_run_input(RecvxPlayerBasicFrameInput *input,PlayerRunMode *mode)
 {
     if(local_controls_blocked || !sys->p1per || inventory_active || message_pad.valid || options_active ||
@@ -95,22 +118,28 @@ static void player_run_input(RecvxPlayerBasicFrameInput *input,PlayerRunMode *mo
         run_modes.primary.latched=run_modes.classic_3d.latched=0;
         return;
     }
-    if(player_actor.mode[0]!=1u || player_actor.mode[1] ||
-       player_actor.mode[2]>13u || (input->pad_on&0x10u))return;
+    /* Respect bhSysCallPad's script mask without resetting a toggle. */
+    if(!player_gameplay_input_active() || (sys->cb_flg&4u) || quick_generation ||
+       retry_loading || title_return_owner.active || player_actor.mode[0]!=1u ||
+       player_actor.mode[1] || player_actor.mode[2]>13u || (input->pad_on&0x10u))return;
     if(!shoulder_enabled && (input->pad_on&2u)) {
-        /* basic_input_step reads the run edge while walking backwards.
-         * Only the dedicated quick-turn press may create it here. */
+        /* The original reverse actions inspect pad_ps. The adapter also
+         * checks pad_on against pad_old. Both require a real turn press. */
         input->pad_on&=~0x400u;
-        if(weapon_input.turn && !local_controls_blocked) {
+        if(run_modes.sampled)input->pad_press&=~0x400u;
+        if(weapon_input.turn) {
             input->pad_on|=0x400u;
+            input->pad_press|=0x400u;
             input->pad_old&=~0x400u;
         }
         return;
     }
-    if(!mode->toggle && !mode->default_run)return;
+    if(run_modes.sampled && !run_modes.pressed)input->pad_press&=~0x400u;
+    if(!run_modes.sampled && !mode->toggle && !mode->default_run)return;
     if(mode->toggle && (input->pad_press&0x400u) && player_actor.mode[2]!=12u &&
        !(sys->player_flags&0x4000000u))mode->latched=!mode->latched;
-    const int invert=mode->toggle ? mode->latched : (input->pad_on&0x400u)!=0;
+    const int held=run_modes.sampled ? run_modes.held : (input->pad_on&0x400u)!=0;
+    const int invert=mode->toggle ? mode->latched : held;
     const int running=mode->default_run!=invert;
     input->pad_on=(input->pad_on&~0x400u)|(running?0x400u:0u);
     /* Leaving reverse can still execute a backward action this tick. */
@@ -139,20 +168,41 @@ void recvx_monitor_weapon_input(unsigned fire_weapon,int swap,int reload,int sco
 void recvx_monitor_release_shoulder_input(void)
 {
     shoulder_view.target_slot=0;
+    shoulder_view.focused=0;
+    shoulder_view.votes=0u;
     memset(&shoulder_mouse,0,sizeof(shoulder_mouse));
+}
+
+void recvx_monitor_clear_run_input(void)
+{
+    run_modes.sampled=run_modes.held=run_modes.pressed=0;
+    weapon_input.turn=0;
 }
 
 static void shoulder_retire(void)
 {
     run_modes.primary.latched=run_modes.classic_3d.latched=0;
+    recvx_monitor_clear_run_input();
     classic_direction.generation=0;
     memset(&shoulder_view,0,sizeof(shoulder_view));
     recvx_monitor_release_shoulder_input();
 }
 
+static int classic_aim_memory=1;
+
+void recvx_monitor_set_classic_aim_memory(int enabled)
+{
+    classic_aim_memory=enabled!=0;
+    if(!classic_aim_memory && room_actor_graph_active)
+        room_actor_graph_active->source.classic_target=(RecvxActorSourceRef){0};
+}
+
 void recvx_monitor_set_shoulder_view(int enabled)
 {
     if (shoulder_enabled!=(enabled!=0)) {
+        player_action_work.pickup_generation=0;
+        if(room_actor_graph_active)
+            room_actor_graph_active->source.classic_target=(RecvxActorSourceRef){0};
         pending_reload_weapon=fire_mode_request=0;
         if(rifle_shoulder && sys && player_actor.mode[2]==71u && player_action_work.weapon_number==13u) {
             cam.pe_ax=-player_knife_work.angle_x;
@@ -365,10 +415,11 @@ static int shoulder_target(ShoulderView *v,float height,int cycle_target)
         const float span=sqrtf(d[0]*d[0]+d[2]*d[2]);
         if(!isfinite(span) || !isfinite(d[1]) || !isfinite(body->r))return -1;
         if(body->r<=0 || span<0.01f)continue;
-        const float lateral=v->side*fminf(3.6f+2.15f*shoulder_blend(v),span*0.8f);
+        const float lateral=v->side*fminf(v->clearance*(3.6f+2.15f*shoulder_blend(v)),span*0.8f);
         const float yaw=atan2f(-d[0],-d[2])*10430.378f+asinf(lateral/span)*10430.378f;
         const float turn=shoulder_wrap(yaw-v->yaw);
-        const float pitch=atan2f(d[1],sqrtf(span*span-lateral*lateral))*10430.378f;
+        const float pitch=atan2f(d[1]-(held && !cycle_target ? v->lift : 0.0f),
+            sqrtf(span*span-lateral*lateral))*10430.378f;
         if(fabsf(turn)>16384.0f || pitch< -10923.0f || pitch>10012.0f)continue;
         float fraction=1;
         if(recvx_actor_shoulder_wall(owner,eye,d,&fraction))return -1;
@@ -610,11 +661,16 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
         ((player_actor.mode[1]==1u && (sys->player_flags&0x10000u)) ||
          (can_ready && (input->pad_on&0x10u)));
     const int aiming=aim_weapon && (input->pad_on&0x10u);
-    if(aiming && weapon_input.swap && !local_controls_blocked)
-        v->left_shoulder=!v->left_shoulder;
-    const float side_goal=v->left_shoulder ? -1.0f : 1.0f;
-    v->side+=fmaxf(-0.25f,fminf(0.25f,side_goal-v->side));
+    v->swap=aiming && weapon_input.swap && !local_controls_blocked;
+    if (v->swap) {
+        const int visible_left=v->side==0.0f ? v->active_left : v->side<0.0f;
+        v->left_shoulder=!visible_left;
+        v->active_left=v->left_shoulder;
+        v->manual_hold=18u;
+    }
     const int manual=shoulder_look(v,raw,aiming,ordinary && magnitude<0.08f,facing);
+    v->manual=manual;
+    v->weapon=weapon;
     shoulder_lens(v,aiming);
     const int cycle_target=aiming && weapon!=2u && (input->pad_press&0x80u);
     if(!aiming || weapon==2u || v->target_weapon!=weapon || (manual && !cycle_target))v->target_slot=0;
@@ -626,6 +682,8 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
         (player_actor.mode[2]==69u || player_actor.mode[2]==169u ||
          (weapon==13u && player_actor.mode[2]==71u && player_actor.mode[3]==2u));
     v->aim=aiming || shot_tail;
+    v->tail=shot_tail && !aiming;
+    v->adaptive=v->aim && weapon!=2u;
     const uint32_t previous=v->previous_move;
     v->previous_move=0;
     if (!ordinary && !aim_weapon) return 0;
@@ -661,8 +719,353 @@ static int shoulder_input(ShoulderView *v,RecvxPlayerBasicFrameInput *input,unsi
     return 0;
 }
 
-/* Shorten on the first obstructed tick. The center plus four parallel
- * feelers protect the near plane, with a damped return to the desired arm. */
+/* The sphere encloses the entire near rectangle, including its corners.
+ * Match the signed half-angle in camera_view_perspective and the scaling
+ * of the last successful 640x480 world target, independent of Present. */
+static float shoulder_output_ratio=1.0f;
+
+void recvx_monitor_set_shoulder_output(unsigned width,unsigned height)
+{
+    shoulder_output_ratio=width && height ? (float)width*0.75f/(float)height : 1.0f;
+}
+
+static float shoulder_radius(const RecvxRoomCameraView *pose,float blend)
+{
+    const float aw=fNaViwAspectW>0.0f ? fNaViwAspectW : 1.0f;
+    const float ah=fNaViwAspectH>0.0f ? fNaViwAspectH : 1.0f;
+    const float ratio=_nj_screen_.w>0.0f && _nj_screen_.h>0.0f ? _nj_screen_.h/_nj_screen_.w : 0.75f;
+    const float depth=pose->clip_near;
+    const float span=depth*tanf(0.0000958738f*(float)(pose->perspective/2));
+    const float half_w=span*fmaxf(1.0f,shoulder_output_ratio)/aw;
+    const float half_h=span*ratio/(ah*fminf(1.0f,shoulder_output_ratio));
+    const float corner=sqrtf(depth*depth+half_w*half_w+half_h*half_h);
+    return fmaxf(1.35f-0.30f*blend,corner)+(0.20f-0.05f*blend);
+}
+
+/* A collision contracts immediately. Only a real obstruction arms the
+ * release delay, not a lens change or a manual shoulder swap. */
+static float shoulder_recover(float previous,float limit,float desired,unsigned *hold,int reset)
+{
+    if (reset || limit<=previous) {
+        *hold=limit<desired ? 4u : 0u;
+        return limit;
+    }
+    /* Three accepted ticks of grace, then state 1 until caught up.
+     * Preserve the ordinary zoom-out response away from obstacles. */
+    if (*hold>1u) {
+        --*hold;
+        return previous;
+    }
+    if (limit-previous<0.01f) {
+        *hold=limit<desired ? 4u : 0u;
+        return limit;
+    }
+    return previous+(limit-previous)*(*hold ? 0.28f : 0.19f);
+}
+
+typedef struct ShoulderBoom {
+    RecvxActorSourceState *owner;
+    float chest[3],pivot[3],side[3],back[3];
+    float distance,radius,floor_y;
+} ShoulderBoom;
+
+static int shoulder_arm_limit(const ShoulderBoom *boom,float fraction,float *allowed)
+{
+    float origin[3],clear;
+    boom_point(origin,boom->pivot,boom->side,fraction);
+    if (shoulder_sweep(boom->owner,origin,boom->back,boom->radius,&clear)) return -1;
+    /* Retain the standing surface guard across gaps in the floor mesh. */
+    if (boom->back[1]<-0.001f)
+        clear=fminf(clear,fmaxf(0.0f,(origin[1]-boom->floor_y)/-boom->back[1]));
+    *allowed=boom->distance*clear;
+    return 0;
+}
+
+/* Compare unclamped goals. The chosen path is swept again at the actual
+ * interpolated offset, so trials never advance the recovery timers. */
+typedef struct ShoulderChoice {
+    float lateral,arm,width,sight,score;
+} ShoulderChoice;
+
+static int shoulder_candidate(const ShoulderBoom *base,const float right[3],float offset,
+    ShoulderChoice *choice)
+{
+    ShoulderBoom trial=*base;
+    float lateral;
+    for (unsigned k=0;k<3;++k) trial.side[k]+=right[k]*offset;
+    if (shoulder_sweep(trial.owner,trial.pivot,trial.side,trial.radius+0.02f,&lateral)) return -1;
+    for (unsigned i=0;i<2u;++i) {
+        ShoulderChoice c;
+        float origin[3],ahead[3],gap;
+        c.lateral=i ? lateral*0.60f : lateral;
+        if (shoulder_arm_limit(&trial,c.lateral,&c.arm)) return -1;
+        boom_point(origin,trial.pivot,trial.side,c.lateral);
+        c.width=fabsf(boom_dot(trial.side,right)*c.lateral);
+        for (unsigned k=0;k<3;++k) ahead[k]=-trial.back[k]*(6.0f/trial.distance);
+        if (recvx_actor_shoulder_wall(trial.owner,origin,ahead,&gap)) return -1;
+        c.sight=shoulder_mesh_hit(origin,ahead,gap);
+        /* Keeping the reticle clear is worth more than a long centered arm. */
+        c.score=fminf(c.width,4.5f)+0.16f*fminf(c.arm,10.5f)+2.0f*c.sight;
+        if (!i || c.score>choice->score) *choice=c;
+        if (lateral<0.1f || (c.arm>=trial.distance-1.0f && c.sight>=0.95f)) break;
+    }
+    return 0;
+}
+
+static int shoulder_choose(ShoulderView *v,const ShoulderBoom *boom,const float right[3],
+    float span,int reset,int *tight,float *goal_limit)
+{
+    *tight=0;
+    *goal_limit=1.0f;
+    if (reset || !v->adaptive) {
+        v->active_left=v->left_shoulder;
+        v->votes=v->cooldown=0u;
+        if (reset) {
+            v->compact=0.0f;
+            if (!v->swap) v->manual_hold=0u;
+        }
+    }
+    if (v->adaptive) {
+        ShoulderChoice side[2]={{0}};
+        if (shoulder_candidate(boom,right,span,&side[0]) ||
+            shoulder_candidate(boom,right,-span,&side[1])) return -1;
+        const ShoulderChoice *current=&side[v->active_left],*other=&side[!v->active_left];
+        const int blocked=current->width<1.7f || current->sight<0.25f;
+        const int usable=other->width>=3.2f && other->sight>0.55f;
+        /* Even an emergency should not reverse a swap on the next tick. */
+        const int urgent=blocked && usable && other->score>current->score+0.65f && v->cooldown<=8u;
+        const int restore=v->active_left!=v->left_shoulder && usable &&
+            other->width>=span*0.90f && other->score>=current->score-0.30f;
+        const int better=other->score>current->score+1.0f && other->width>=2.5f &&
+            other->sight>=fminf(0.55f,current->sight);
+        if (v->cooldown) --v->cooldown;
+        if (v->swap || v->manual_hold || v->tail || (!urgent && (v->cooldown || (!better && !restore))))
+            v->votes=0u;
+        else if (urgent || ++v->votes>=(restore ? 5u : 3u)) {
+            v->active_left=!v->active_left;
+            v->cooldown=12u;
+            v->votes=0u;
+        }
+        const ShoulderChoice *chosen=&side[v->active_left];
+        const float margin=v->compact>0.0f ? 0.55f : 0.0f;
+        const ShoulderChoice *alternate=&side[!v->active_left];
+        const int cramped=chosen->width<3.05f+margin ||
+            (chosen->arm<3.5f+margin && chosen->width<3.85f+margin);
+        const int escape=alternate->width>=3.05f+margin && alternate->sight>=0.4f &&
+            (alternate->arm>=3.5f+margin || alternate->width>=3.85f+margin);
+        *goal_limit=chosen->lateral;
+        *tight=cramped && (!escape || v->manual_hold || v->swap || !better);
+    }
+    if (!v->adaptive) v->manual_hold=0u;
+    else if (v->manual_hold) --v->manual_hold;
+    const float goal=v->active_left ? -1.0f : 1.0f;
+    const float prior=v->side;
+    v->side+=fmaxf(-0.25f,fminf(0.25f,goal-v->side));
+    if (prior*v->side<=0.0f && prior!=v->side) {
+        v->clearance=1.0f;
+        v->side_hold=v->arm_hold=0u;
+    }
+    return 0;
+}
+
+/* Prefer a swept diagonal in front of the shoulder. Under a lintel or
+ * close to the front wall, try the unobstructed component separately. */
+static int shoulder_close(ShoulderBoom *boom,ShoulderView *v,float height,float *travel)
+{
+    const ShoulderBoom base=*boom;
+    float best=-1.0f;
+    for (unsigned i=0;i<3u;++i) {
+        ShoulderBoom trial=base;
+        const float reach=i==2u ? 0.0f : 3.4f;
+        const float lift=i==1u ? 0.0f : height*0.085f;
+        for (unsigned k=0;k<3;++k)
+            trial.back[k]=-base.back[k]*(reach/base.distance);
+        trial.back[1]+=lift;
+        trial.distance=sqrtf(boom_dot(trial.back,trial.back));
+        float limit;
+        if (shoulder_arm_limit(&trial,v->clearance,&limit)) return -1;
+        const float weight=(reach+0.65f*lift)*limit/trial.distance;
+        if (weight>best) {
+            best=weight;
+            *boom=trial;
+            v->lift=lift;
+            *travel=limit*fmaxf(0.0f,2.0f*v->compact-1.0f);
+        }
+        if (limit>=trial.distance && !i) break;
+    }
+    return 0;
+}
+
+/* An unobstructed shoulder can still leave a post in the path behind
+ * it. Prefer the smallest useful inward change and never change sides. */
+static int shoulder_clearance(const ShoulderBoom *boom,ShoulderView *v,int reset,float *allowed)
+{
+    float lateral;
+    /* Leave a small margin at each joint so a parallel slide does not
+     * hit the next triangle on the same plane at the start of the arm. */
+    if (shoulder_sweep(boom->owner,boom->pivot,boom->side,boom->radius+0.02f,&lateral) ||
+        shoulder_arm_limit(boom,lateral,allowed)) return -1;
+    const float outer=lateral;
+    if (outer>0.05f && *allowed<boom->distance-1.0f) {
+        for (unsigned i=1;i<=2u;++i) {
+            const float trial=i==1u ? outer*0.5f : 0.0f;
+            float arm;
+            if (shoulder_arm_limit(boom,trial,&arm)) return -1;
+            if (arm>*allowed+1.0f) {
+                *allowed=arm;
+                lateral=trial;
+                if (arm>=boom->distance-1.0f) break;
+            }
+        }
+    }
+    v->clearance=shoulder_recover(v->clearance,lateral,1.0f,&v->side_hold,reset);
+    /* A post may be between two clear arm paths. Check the actual offset
+     * used during recovery, never interpolate their unobstructed lengths. */
+    if (v->clearance!=lateral && shoulder_arm_limit(boom,v->clearance,allowed)) return -1;
+    v->arm=shoulder_recover(v->arm,*allowed,boom->distance,&v->arm_hold,reset);
+    return 0;
+}
+
+/* A clear boom on both ticks does not exclude a thin wall during
+ * rotation. Test the chord, then retry along the current safe boom.
+ * Keep the smaller endpoint envelope for a lens change. Both endpoints
+ * were swept at their full radii, including their safety margins. */
+static int shoulder_motion(const ShoulderBoom *boom,ShoulderView *v,int reset)
+{
+    float origin[3],eye[3];
+    boom_point(origin,boom->pivot,boom->side,v->clearance);
+    boom_point(eye,origin,boom->back,v->arm/boom->distance);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    v->obstruction=0;
+#endif
+    if (!reset) {
+        const float radius=fminf(v->eye_radius,boom->radius)-0.02f;
+        const float desired=v->arm;
+        for (unsigned retry=0;;++retry) {
+            float travel[3],clear;
+            for (unsigned k=0;k<3;++k) travel[k]=eye[k]-v->eye[k];
+            if (shoulder_sweep(boom->owner,v->eye,travel,radius,&clear)) return -1;
+            if (clear>=1.0f) break;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+            v->obstruction|=4u;
+#endif
+            v->arm_hold=4u;
+            if (retry==0u) v->arm=desired*fminf(0.90f,fmaxf(0.65f,clear));
+            else if (retry==1u) v->arm=desired*0.35f;
+            else if (retry==2u) v->arm=0.0f;
+            else {
+                /* A moving door may have cut off the old camera. Stay
+                 * with the player at this tick's verified pivot. */
+                v->clearance=0.0f;
+                v->side_hold=4u;
+                memcpy(eye,boom->pivot,sizeof(eye));
+                break;
+            }
+            boom_point(eye,origin,boom->back,v->arm/boom->distance);
+        }
+    }
+    /* An animated wall can start inside the envelope. Check the final
+     * near plane even when there was no inter-frame motion. Keep the
+     * rounding allowance strictly inside the extra safety margin. */
+    const float guard=boom->radius-0.02f;
+    if (boom_occupied(boom->owner,eye,guard)) {
+        const float *fallback=NULL;
+        if (v->arm>0.0f && !boom_occupied(boom->owner,origin,guard)) fallback=origin;
+        else if (!boom_occupied(boom->owner,boom->pivot,guard)) fallback=boom->pivot;
+        else if (!boom_occupied(boom->owner,boom->chest,guard)) fallback=boom->chest;
+        if (fallback) {
+            v->arm=0.0f;
+            v->arm_hold=4u;
+            if (fallback!=origin) {
+                v->clearance=0.0f;
+                v->side_hold=4u;
+            }
+            memcpy(eye,fallback,sizeof(eye));
+        }
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+        v->obstruction|=fallback ? 8u : 16u;
+#endif
+    }
+    memcpy(v->eye,eye,sizeof(eye));
+    v->eye_radius=boom->radius;
+    return 0;
+}
+
+/* The ray follows player translation, but not the automatic camera offset.
+ * Sample world geometry once per adjustment. Never search for actors here. */
+static int shoulder_converge(ShoulderView *v,RecvxShoulderCommand *cmd,
+    RecvxActorSourceState *owner,int reset)
+{
+    const ShoulderView *old=&shoulder_view;
+    const int moving=v->compact!=old->compact || v->forward!=old->forward ||
+        (v->side!=old->side && !v->manual_hold) ||
+        (v->adaptive && fabsf(v->clearance-old->clearance)>0.01f);
+    const int release=reset || !v->adaptive || !old->adaptive || v->target_slot ||
+        old->target_slot || v->swap || v->manual_hold || v->weapon!=old->weapon;
+    if (release || v->manual || local_controls_blocked) v->focused=0;
+    if (reset || v->target_slot || old->target_slot || v->weapon!=old->weapon ||
+        (v->adaptive && !old->adaptive))
+        v->pan=v->tilt=0.0f;
+    else if (release) {
+        v->pan=fabsf(v->pan)<1.0f ? 0.0f : v->pan*0.65f;
+        v->tilt=fabsf(v->tilt)<1.0f ? 0.0f : v->tilt*0.65f;
+    } else if (!v->manual && !local_controls_blocked && (moving || v->focused)) {
+        if (!v->focused) {
+            float sy,cy,sp,cp,gap;
+            recvx_player_sincos(-old->pose.ay,&sy,&cy);
+            recvx_player_sincos(-old->pose.ax,&sp,&cp);
+            const float ray[3]={-sy*cp*100.0f,sp*100.0f,-cy*cp*100.0f};
+            if (recvx_actor_shoulder_wall(owner,old->eye,ray,&gap)) return -1;
+            gap=fmaxf(0.20f,shoulder_mesh_hit(old->eye,ray,gap));
+            for (unsigned k=0;k<3u;++k)
+                v->focus[k]=old->eye[k]-old->anchor[k]+gap*ray[k];
+            v->focused=1;
+        }
+        float d[3];
+        for (unsigned k=0;k<3u;++k) d[k]=v->focus[k]+v->anchor[k]-v->eye[k];
+        const float horizontal=sqrtf(d[0]*d[0]+d[2]*d[2]);
+        const float yaw=shoulder_wrap(atan2f(-d[0],-d[2])*10430.378f-v->yaw);
+        const float pitch=atan2f(d[1],horizontal)*10430.378f-v->pitch;
+        const float pan=fmaxf(-2400.0f,fminf(2400.0f,yaw));
+        const float tilt=fmaxf(-1400.0f,fminf(1400.0f,pitch));
+        v->pan+=fmaxf(-460.0f,fminf(460.0f,pan-v->pan));
+        v->tilt+=fmaxf(-320.0f,fminf(320.0f,tilt-v->tilt));
+        if (!moving && fabsf(pan-v->pan)<1.0f && fabsf(tilt-v->tilt)<1.0f) v->focused=0;
+    }
+    if (v->pan!=0.0f || v->tilt!=0.0f) {
+        float sy,cy,sp,cp;
+        v->pose.ay=-(int32_t)roundf(shoulder_wrap(v->yaw+v->pan));
+        v->pose.ax=-(int32_t)roundf(fmaxf(-10923.0f,fminf(10012.0f,v->pitch+v->tilt)));
+        recvx_player_sincos(-v->pose.ay,&sy,&cy);
+        recvx_player_sincos(-v->pose.ax,&sp,&cp);
+        const float len=sqrtf(cp*cp*(sy*sy+cy*cy)+sp*sp);
+        cmd->direction[0]=-sy*cp/len;
+        cmd->direction[1]=sp/len;
+        cmd->direction[2]=-cy*cp/len;
+    }
+    return 0;
+}
+
+/* Only the final eye knows about chord retries, low ceilings and doors.
+ * Keep the near-plane guard independent of a successful shoulder swap. */
+static void shoulder_cover(ShoulderView *v,const float direction[3],float height,int reset)
+{
+    float d[3];
+    for (unsigned k=0;k<3u;++k) d[k]=v->anchor[k]-v->eye[k];
+    d[1]+=height*0.86f;
+    const float depth=boom_dot(d,direction);
+    const float distance2=boom_dot(d,d);
+    const float miss=sqrtf(fmaxf(0.0f,distance2-depth*depth));
+    /* The pivot can be forced down to the chest by a low ceiling. */
+    const float vertical=fmaxf(d[1]-height*0.38f,fmaxf(-d[1],0.0f));
+    const float body_gap=sqrtf(d[0]*d[0]+d[2]*d[2]+vertical*vertical);
+    const float near_body=fminf(1.0f,fmaxf(0.0f,(5.5f-body_gap)*0.7f));
+    const float center=fminf(1.0f,fmaxf(0.0f,(3.85f-miss)*0.85f));
+    const float close=fminf(1.0f,fmaxf(0.0f,(16.0f-depth)*0.25f));
+    const float need=fmaxf(near_body,depth>0.0f ? center*close : 0.0f);
+    v->fade=reset ? need : fmaxf(need,v->fade-0.14f);
+}
+
 static int shoulder_pose(ShoulderView *v,RecvxShoulderCommand *cmd,const float player[3],
     float height,int initial)
 {
@@ -672,61 +1075,86 @@ static int shoulder_pose(ShoulderView *v,RecvxShoulderCommand *cmd,const float p
     recvx_player_sincos(yaw,&sy,&cy);
     recvx_player_sincos(pitch,&sp,&cp);
     const float blend=shoulder_blend(v);
-    const float distance=29.0f-18.5f*blend;
-    const float lateral=v->side*(3.6f+2.15f*blend);
+    pose->perspective=(int32_t)roundf(12743.0f-3277.0f*blend);
+    pose->clip_near=1.0f;pose->clip_far=20000.0f;
+    ShoulderBoom boom;
+    boom.owner=&room_runtime.actor_graph_owner->source;
+    boom.distance=29.0f-18.5f*blend;
+    boom.radius=shoulder_radius(pose,blend);
+    boom.floor_y=player[1]+boom.radius;
+    const float span=3.6f+2.15f*blend;
     const float right[3]={cy,0.0f,-sy};
-    const float up[3]={sy*sp,cp,cy*sp};
-    const float chest[3]={player[0],player[1]+height*0.48f,player[2]};
-    const float rise[3]={0.0f,height*0.38f+1.25f,0.0f};
-    const float ceiling=shoulder_mesh_hit(chest,rise,1.0f);
-    const float pivot[3]={player[0],chest[1]+fmaxf(0.0f,ceiling*rise[1]-1.25f),player[2]};
-    float side[3],delta[3];
+    memcpy(boom.chest,player,sizeof(boom.chest));
+    boom.chest[1]+=height*0.48f;
+    const float rise[3]={0.0f,height*0.38f,0.0f};
+    float ceiling;
+    if (shoulder_sweep(boom.owner,boom.chest,rise,boom.radius+0.04f,&ceiling)) return -1;
+    boom_point(boom.pivot,boom.chest,rise,ceiling);
+    float jump[3];
+    for (unsigned k=0;k<3;++k) jump[k]=player[k]-v->anchor[k];
+    const int reset=initial || boom_dot(jump,jump)>14.0f*14.0f;
+    memcpy(v->anchor,player,sizeof(v->anchor));
     const float shake[3]={cam.ofx,cam.ofy,cam.ofz};
     cmd->direction[0]=-sy*cp;cmd->direction[1]=sp;cmd->direction[2]=-cy*cp;
     const float len=sqrtf(cp*cp*(sy*sy+cy*cy)+sp*sp);
     for (unsigned k=0;k<3;++k) {
         const float lag=(k==1u ? 0.32f : 0.58f)+blend*(k==1u ? 0.58f : 0.42f);
-        if (initial || (k==1u && ceiling<1.0f) || fabsf(v->follow[k]-pivot[k])>14.0f) v->follow[k]=pivot[k];
-        else v->follow[k]+=(pivot[k]-v->follow[k])*lag;
-        side[k]=v->follow[k]-pivot[k]+right[k]*lateral+shake[k];
+        if (reset || (k==1u && ceiling<1.0f)) v->follow[k]=boom.pivot[k];
+        else v->follow[k]+=(boom.pivot[k]-v->follow[k])*lag;
+        boom.side[k]=v->follow[k]-boom.pivot[k]+shake[k];
         cmd->direction[k]/=len;
-        delta[k]=-cmd->direction[k]*distance;
+        boom.back[k]=-cmd->direction[k]*boom.distance;
     }
-    RecvxActorSourceState *actor_source=&room_runtime.actor_graph_owner->source;
-    float fraction=1.0f;
-    const float span=sqrtf(side[0]*side[0]+side[1]*side[1]+side[2]*side[2]);
-    if (span>0.001f) {
-        if (recvx_actor_shoulder_wall(actor_source,pivot,side,&fraction)) return -1;
-        fraction=shoulder_mesh_hit(pivot,side,fraction);
-        if (fraction<1.0f) fraction=fmaxf(0.0f,fraction-1.1f/span);
-    }
-    for (unsigned k=0;k<3;++k) cmd->origin[k]=pivot[k]+side[k]*fraction;
-    float allowed=distance;
-    for (unsigned ray=0;ray<5u;++ray) {
-        float start[3];
-        for (unsigned k=0;k<3;++k) {
-            const float dx=ray==1u || ray==3u ? -1.0f : 1.0f;
-            const float dy=ray<=2u ? -1.0f : 1.0f;
-            const float shift=dx*right[k]*(1.12f-0.26f*blend)+dy*up[k]*(0.71f-0.16f*blend);
-            start[k]=cmd->origin[k]+(ray ? shift : 0.0f);
+    int tight;
+    float goal_limit,allowed;
+    if (shoulder_choose(v,&boom,right,span,reset,&tight,&goal_limit)) return -1;
+    for (unsigned k=0;k<3;++k) boom.side[k]+=right[k]*(span*v->side);
+    const float distance=boom.distance;
+    v->lift=0.0f;
+    if (!v->adaptive && v->compact<=0.125f) {
+        v->compact=0.0f;
+        if (shoulder_clearance(&boom,v,reset,&allowed)) return -1;
+    } else {
+        float lateral;
+        if (v->adaptive && fabsf(v->side)==1.0f && (v->side<0.0f)==v->active_left)
+            lateral=goal_limit;
+        else if (shoulder_sweep(boom.owner,boom.pivot,boom.side,boom.radius+0.02f,&lateral)) return -1;
+        v->clearance=shoulder_recover(v->clearance,lateral,1.0f,&v->side_hold,reset);
+        if (shoulder_arm_limit(&boom,v->clearance,&allowed)) return -1;
+        /* Shorten to the shoulder first, then extend forward. On release
+         * retract along the same path before growing the rear arm. */
+        v->compact=tight ? fminf(1.0f,v->compact+0.20f) : fmaxf(0.0f,v->compact-0.125f);
+        if (v->compact>0.5f) {
+            if (shoulder_close(&boom,v,height,&v->arm)) return -1;
+            v->arm_hold=0u;
+        } else {
+            const float desired=distance*(1.0f-2.0f*v->compact);
+            v->arm=shoulder_recover(v->arm,fminf(allowed,desired),desired,&v->arm_hold,reset);
         }
-        if (recvx_actor_shoulder_wall(actor_source,start,delta,&fraction)) return -1;
-        fraction=shoulder_mesh_hit(start,delta,fraction);
-        if (fraction<1.0f) allowed=fminf(allowed,fmaxf(0.0f,distance*fraction-1.25f));
     }
-    /* Do not place the eye beneath the standing surface at a mesh seam. */
-    if (cmd->direction[1]>0.001f)
-        allowed=fminf(allowed,fmaxf(0.0f,(cmd->origin[1]-player[1]-1.25f)/cmd->direction[1]));
-    if (initial || v->arm>=allowed) v->arm=allowed;
-    else v->arm+=(allowed-v->arm)*0.19f;
-    pose->px=cmd->origin[0]-cmd->direction[0]*v->arm-shake[0];
-    pose->py=cmd->origin[1]-cmd->direction[1]*v->arm-shake[1];
-    pose->pz=cmd->origin[2]-cmd->direction[2]*v->arm-shake[2];
+    if (shoulder_motion(&boom,v,reset)) return -1;
+    v->forward=v->compact>0.5f ? v->arm : 0.0f;
+    /* Chord retries shorten both the forward step and the vertical lift. */
+    v->lift*=v->forward/boom.distance;
+    if (v->compact>0.5f) v->arm=0.0f;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if (v->clearance<1.0f) v->obstruction|=1u;
+    if (allowed<distance) v->obstruction|=2u;
+    if (ceiling<1.0f) v->obstruction|=32u;
+#endif
+    pose->px=v->eye[0]-shake[0];
+    pose->py=v->eye[1]-shake[1];
+    pose->pz=v->eye[2]-shake[2];
     pose->valid=1;pose->ax=-pitch;pose->ay=-yaw;
-    pose->perspective=(int32_t)roundf(12743.0f-3277.0f*blend);
-    pose->clip_near=1.0f;pose->clip_far=20000.0f;
-    /* Publish the eye after boom collision. Camera control adds shake
-     * back to the zero-lens draw pose. The pivot is not the near plane. */
+    if (shoulder_converge(v,cmd,boom.owner,reset)) return -1;
+    shoulder_cover(v,cmd->direction,height,reset);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if (v->active_left!=v->left_shoulder) v->obstruction|=64u;
+    if (v->compact>0.0f) v->obstruction|=128u;
+    if (v->fade>0.0f) v->obstruction|=256u;
+#endif
+    /* Camera control reapplies shake once. The reticle and firearm must
+     * use this same resolved eye, including the constrained shake. */
     cmd->origin[0]=pose->px+shake[0];
     cmd->origin[1]=pose->py+shake[1];
     cmd->origin[2]=pose->pz+shake[2];
@@ -804,6 +1232,7 @@ static int shoulder_begin(ShoulderView *v)
         v->yaw=(float)((uint32_t)room_runtime.player_state.angles[1]&65535u);
         v->pitch=rifle_without_scope() && player_actor.mode[2]==71u ? (float)player_knife_work.angle_x : -1456.0f;
         v->side=1.0f;
+        v->clearance=1.0f;
         v->valid=1;
     }
     return initial;
@@ -816,6 +1245,19 @@ static void shoulder_commit(ShoulderView *next)
         next->pulse+=6.2831853f*(0.25f+1.65f*loss*loss)/30.0f;
         if(next->pulse>=6.2831853f)next->pulse-=6.2831853f;
     }
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if (shoulder_debug && shoulder_live(next) && (next->obstruction!=shoulder_view.obstruction ||
+        next->active_left!=shoulder_view.active_left ||
+        (next->compact==1.0f)!=(shoulder_view.compact==1.0f)))
+        fprintf(stderr,"Shoulder sweep: room=%d/%d case=%d generation=%llu frame=%u task=%u pc=%u "
+            "mask=0x%x radius=%.3f side=%.3f arm=%.3f eye=(%.3f,%.3f,%.3f) "
+            "left=%d preferred=%d compact=%.2f travel=%.3f fade=%.2f correction=(%.1f,%.1f)\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)next->generation,
+            (unsigned)sys->gfrm_ct,(unsigned)event_runtime.task,(unsigned)event_runtime.pc,
+            next->obstruction,next->eye_radius,next->side*next->clearance,next->arm,
+            next->eye[0],next->eye[1],next->eye[2],next->active_left,next->left_shoulder,
+            next->compact,next->forward,next->fade,next->pan,next->tilt);
+#endif
     shoulder_view=*next;
     shoulder_mouse.dx=shoulder_mouse.dy=0.0f;
 }
@@ -927,7 +1369,7 @@ static int shoulder_stair_tick(char *error,size_t error_size)
         (void)shoulder_look(&next,sys->p1per ? recvx_pad_raw() : NULL,0,1,facing);
     }
     shoulder_lens(&next,0);
-    next.aim=0;
+    next.aim=next.adaptive=next.tail=next.swap=next.manual=0;
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
     next.trace.weapon=0;
 #endif
@@ -960,6 +1402,7 @@ static void shoulder_trace_point(const RecvxMonitorDrawViewContext *view,
 static void shoulder_hud(RecvxMonitorDrawViewContext *view)
 {
     view->shoulder_view=1;
+    view->shoulder_fade=shoulder_view.fade;
     if (!player_gameplay_input_active()) return;
     view->shoulder_hud=1;
     view->shoulder_aim=(uint8_t)(shoulder_view.aim && player_actor.mode[1]==1u);

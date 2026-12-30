@@ -44,7 +44,12 @@ static int monitor_countdown_check(void)
         if(sys->state_flags&0x200u){sys->state_flags|=0x400000u;sys->cb_flg|=0x2000u;sys->cb_flg&=~0x1000u;}
         RecvxEffectSpawn spawn={0};spawn.flags=1;spawn.id=26;
         spawn.scale[0]=spawn.scale[1]=spawn.scale[2]=1;
-        if(recvx_effect_set_table(&effect_instances,&spawn)==-2) {
+        const int gas_slot=recvx_effect_set_table(&effect_instances,&spawn);
+        fprintf(stderr,"Native boundary context: boundary=countdown.gas caller=bhCheckEvtTimer "
+            "room=%d/%d/%d generation=%llu frame=%d id=26 result=%d\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room_resource_generation,
+            sys->eor_ct,gas_slot);
+        if(gas_slot==-2) {
             monitor_failure="countdown gas effect26 shared-pool owner required";return 0;
         }
         player_hp=-1;

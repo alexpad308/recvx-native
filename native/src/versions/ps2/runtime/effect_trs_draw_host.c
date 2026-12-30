@@ -580,7 +580,8 @@ static int source_3d_draw(RecvxEffectInstancePool *pool,unsigned slot,
     const int hidden=(instance->flags&0x1000000u) || (instance->status_flags&0x1000000u) || instance->texture_id<0;
     const int family=transparent?
         (instance->id==8u || instance->id==10u || instance->id==119u || instance->id==146u || instance->id==155u || instance->id==163u || instance->id==176u || instance->id==178u || instance->id==180u || instance->id==182u || instance->id==188u ||
-         instance->id==201u || instance->id==210u || instance->id==211u || instance->id==212u || instance->id==218u || instance->id==223u || instance->id==232u ||
+         instance->id==201u || instance->id==210u || instance->id==211u || instance->id==212u || instance->id==213u ||
+         instance->id==218u || instance->id==223u || instance->id==232u ||
          instance->id==233u || instance->id==234u || instance->id==235u):(instance->id>=93u && instance->id<=99u);
     const int kokuen=transparent && instance->native_owner==RECVX_EFFECT_NATIVE_OWNER_WEAPON_FIRE &&
         instance->id==2u && instance->type==1u && instance->model_version==0u &&

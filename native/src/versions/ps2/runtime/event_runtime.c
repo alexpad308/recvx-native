@@ -39,7 +39,8 @@ static int event_collision_record(RecvxEventRuntime *r, unsigned group,
 
 static int event_item_set_collision_flag(RecvxEventRuntime *r, unsigned index, int enabled)
 {
-    const int result = recvx_room_item_set_collision_flag(r->room, index, enabled);
+    /* The original cursor has consumed all six bytes, but execute still owns the opcode PC. */
+    const int result = recvx_room_item_set_collision_flag(r->room, index, enabled, r->data + r->pc);
     if (!result) return 0;
     return result == RECVX_ROOM_REQUIRED || result == RECVX_ROOM_BAD_ARGUMENT ? -2 : -1;
 }
@@ -2869,11 +2870,28 @@ int recvx_event_bind(const RecvxRoomResourceView *room, RecvxEventRuntime *r)
     return RECVX_EVENT_DONE;
 }
 
+/* The door request has been published. Complete only observed, unambiguous
+ * ed mappings. Never run the scenario again or advance actor/event clocks. */
+void recvx_event_departure_deaths(RecvxEventRuntime *r)
+{
+    if(!r || !r->tracking_deaths || r->source_relative_failure || !r->room || !r->flags[3].words)return;
+    RecvxEventFlags *flags=&r->flags[3];
+    for(unsigned i=0;i<RECVX_ROOM_RUNTIME_MAX_ENEMIES;++i) {
+        const unsigned key=r->death_check[i].bit_plus_one;
+        if(!key || key>1024u || ((key-1u)>>5)>=flags->count)continue;
+        if(recvx_room_actor_graph_departed_enemy(r->room,i,r->death_check[i].identity))
+            (void)recvx_game_bit_flag_set(flags->words,flags->count,key-1u);
+    }
+    r->tracking_deaths=0;
+}
+
 int recvx_event_begin_scenario(RecvxEventRuntime *r, unsigned scenario)
 {
     if (!r || !r->data || scenario > 1 || !fits(r, r->scenario[scenario], 1))
         return RECVX_EVENT_INVALID;
     r->pc = r->scenario[scenario];
+    r->tracking_deaths=scenario==1u;
+    memset(r->death_check,0,sizeof(r->death_check));
     r->branch_depth = 0;
     r->task = -1;
     r->error[0] = 0;
@@ -2924,6 +2942,40 @@ enum {
     EVENT_LOOP_WHILE,
     EVENT_LOOP_SLEEP
 };
+
+/* A camera insert can overlap manual descent. Player128 retains the pose,
+ * so A4 can finish before the wait for a full descent expires. Only shorten
+ * the final wait whose entire continuation hands control back to the player.
+ * The original Set, CineSet and End still run through the event dispatcher. */
+static int event_descent_landed(const RecvxEventRuntime *r, const RecvxEventTask *task)
+{
+    static const unsigned char release[] = {
+        0x05,6,26,0,0,0,  /* enable Pad */
+        0x05,5,29,0,0,0,  /* set st_flg mask 0x4 */
+        0x12,4, 0xff,0
+    };
+    if (r->task < 0 || !task->active || task->pc != r->pc || task->loop_depth != 1u ||
+        r->branch_depth || r->pc < 7u || !fits(r, r->pc - 7u, 10u + sizeof(release)))
+        return 0;
+    const unsigned char *start = r->data + r->pc - 7u;
+    if (start[0] != 0x64u || start[1] != 128u || start[2] != 0xa4u || start[3] != 1u ||
+        start[5] || start[6] != 0xf8u || read16(start + 8u) <= 1u ||
+        memcmp(start + 10u, release, sizeof(release)))
+        return 0;
+    if (!r->room || r->room->event_camera_active || !r->room->actor_graph_generation ||
+        !r->player_actor || !r->player_status_flags || !r->player_hp || *r->player_hp < 0 ||
+        !r->flags[6].words || !r->flags[6].count || !r->flags[10].words || !r->flags[10].count ||
+        /* Only Pad may still be disabled. Keep independent script locks. */
+        r->flags[6].words[0] != ~UINT32_C(0x20) ||
+        (r->flags[10].words[0] & 0x45u) != 0x44u)
+        return 0;
+    /* bhCPM2_act_kdd clears the stair locks and marks the landing footstep
+     * before returning to the basic action. A reset alone is not a landing. */
+    const uint8_t *mode = r->player_actor->mode;
+    const uint32_t status = *r->player_status_flags;
+    return mode[0] == 1u && !mode[1] && !mode[2] && !mode[3] &&
+        !(status & (0x80010010u | 0x01000000u)) && (status & 0x200u);
+}
 
 int recvx_event_waits_for_confirm(const RecvxEventRuntime *r)
 {
@@ -3255,6 +3307,12 @@ static int execute(RecvxEventRuntime *r)
         const int result = source_bhSet(r, &cursor);
         r->pc = (uint32_t)(cursor - r->data);
         if (result < 0) return result;
+        /* An explicit ed write after the check takes precedence. */
+        if(result>0 && p[1]==3u && r->tracking_deaths) {
+            const unsigned key=(read16(p+2)&1023u)+1u;
+            for(unsigned i=0;i<RECVX_ROOM_RUNTIME_MAX_ENEMIES;++i)
+                if(r->death_check[i].bit_plus_one==key)r->death_check[i].bit_plus_one=UINT16_MAX;
+        }
         if (extra && result > 0) {
             const unsigned bit = read16(p + 2u);
             if (recvx_game_bit_flag_clear(r->flags[3].words, r->flags[3].count, bit)) return -1;
@@ -7369,6 +7427,21 @@ static int execute(RecvxEventRuntime *r)
             if (call.view[field]) *call.view[field] = *call.value[field];
             if (call.witness[field]) *call.witness[field] = *call.value[field];
         }
+        if(result==1 && r->opcode==0x0du && r->tracking_deaths && r->task==-1 &&
+           call.value[1] && !(*call.value[1]&2u) && r->room && r->room->actor_graph_owner) {
+            const unsigned record=p[1]; /* Validated by event_model_set_field. */
+            const uint16_t key=(uint16_t)((read16(p+2)&1023u)+1u);
+            const RecvxRoomActorSourceIdentity id=r->room->actor_source_identity[record];
+            const RecvxRoomActorSourceIdentity old=r->death_check[record].identity;
+            const unsigned previous=r->death_check[record].bit_plus_one;
+            if(previous && (previous!=key || old.slot!=id.slot ||
+               old.room_generation!=id.room_generation || old.slot_generation!=id.slot_generation))
+                r->death_check[record].bit_plus_one=UINT16_MAX;
+            else {
+                r->death_check[record].identity=id;
+                r->death_check[record].bit_plus_one=key;
+            }
+        }
         return event_enemy_death_prefix_result(r, opcode_pc, result);
     }
     case 0xd1: { /* bhEffSSizeSet: signed scale and its source base snapshot. */
@@ -7889,11 +7962,21 @@ static int execute(RecvxEventRuntime *r)
         /* Validate completion before publishing any task-local state. A
          * malformed continuation must remain retryable at the fault PC. */
         const int32_t count = task->loop_count[depth];
-        if (count == 1 && !fits(r, r->pc, 3)) return -1;
-        task->loop_count[depth] = count == INT32_MIN ? INT32_MAX : count - 1;
+        const int landed = count > 0 && event_descent_landed(r, task);
+        if ((count == 1 || landed) && !fits(r, r->pc, 3)) return -1;
+        const int32_t remaining = landed ? 1 : count;
+        task->loop_count[depth] = remaining == INT32_MIN ? INT32_MAX : remaining - 1;
         if (task->loop_count[depth] == 0) {
             --task->loop_depth;
             r->pc += 3;
+            if (landed) {
+                fprintf(stderr, "Event stair landing: room=%u/%u/%u generation=%llu task=%d event=%u "
+                    "timer=%u pc=0x%x remaining=%d status=0x%08x next=0x%x\n",
+                    (unsigned)r->stage, (unsigned)r->room_number, (unsigned)r->room_case,
+                    (unsigned long long)r->room->actor_graph_generation, r->task, task->event_id,
+                    r->timer, task->pc, count, *r->player_status_flags, r->pc);
+                return 1; /* Release in this Event pass, before the next Pad scan. */
+            }
         }
         return 0;
     }

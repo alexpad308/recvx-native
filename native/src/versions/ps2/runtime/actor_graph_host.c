@@ -169,6 +169,17 @@ _Noreturn void recvx_actor_source_require(const char *reason)
 _Noreturn void recvx_actor_source_invalid(const char *reason)
 { stop(RECVX_ACTOR_SOURCE_INVALID,reason); }
 
+/* The EE saturates an overflowing center even when two transition
+ * words both encode the negative extreme. Only borrowed operands use this. */
+float recvx_actor_route_axis(float origin,float extent)
+{
+    const float half=0.5f*extent;
+    const double sum=(double)origin+(fabsf(half)<FLT_MIN ? copysign(0.0,(double)half) : (double)half);
+    if(sum>(double)FLT_MAX)return FLT_MAX;
+    if(sum<-(double)FLT_MAX)return -FLT_MAX;
+    return fabs(sum)<FLT_MIN ? copysignf(0.0f,(float)sum) : (float)sum;
+}
+
 ATR_WORK *recvx_actor_route_record(unsigned char now,unsigned char from,unsigned char destination)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
@@ -178,12 +189,14 @@ ATR_WORK *recvx_actor_route_record(unsigned char now,unsigned char from,unsigned
         float fields[6];
         if(s->route_arena_read && s->route_arena_read(s->service_context,now,fields)) {
             memcpy(&s->route_operand_view.px,fields,sizeof(fields));
+#ifndef RECVX_DISTRIBUTION
             fprintf(stderr,"Native source arena borrow: caller=bhCheckRoute stage=%u room=%u generation=%llu slot=%d count=%d from=%u destination=%u transition=%u fields=%.9g/%.9g/%.9g/%.9g/%.9g/%.9g\n",
                 (unsigned)(unsigned char)s->system.stg_no,(unsigned)(unsigned char)s->system.rom_no,
                 (unsigned long long)s->room_generation,s->dispatch_slot,s->room.rut_n,
                 (unsigned)from,(unsigned)destination,(unsigned)now,
                 (double)fields[0],(double)fields[1],(double)fields[2],
                 (double)fields[3],(double)fields[4],(double)fields[5]);
+#endif
             return &s->route_operand_view;
         }
         fprintf(stderr,"Native boundary failure: boundary=actor.route.transition-record-owner caller=bhCheckRoute stage=%u room=%u generation=%llu slot=%d count=%d from=%u destination=%u transition=%u output=unwritten source_prefix=retained\n",
@@ -886,7 +899,7 @@ void recvx_actor_player_pouch_targets(void)
     if(s->system.ewk_n>128u)recvx_actor_source_invalid("player.firearm.pouch-enemy-pool");
     for(unsigned i=0;i<s->system.ewk_n;++i) {
         BH_PWORK *p=&s->actors[i];
-        if((p->flg&0x21u)!=0x21u || (p->flg&2u) || (p->flg2&0x10u) ||
+        if((p->flg&0x21u)!=0x21u || (p->flg&2u) || recvx_actor_terminal(s,p) || (p->flg2&0x10u) ||
            (p->stflg&0x41000000u))continue;
         if(p->flg&0x80u) {
             const O_WRK *parent=recvx_actor_source_link_parent(s,p);
@@ -1260,7 +1273,7 @@ void bhCheckBombAtari(NJS_POINT3 *position,float radius,int maximum,int minimum)
         const int is_player=i==s->system.ewk_n;
         const BH_PWORK *p=is_player?&s->player:&s->actors[i];
         if(!(p->flg&1u) || (p->flg&2u) || (p->stflg&0x1000000u) ||
-            (!is_player && !(p->flg&0x20u)))continue;
+            (!is_player && (!(p->flg&0x20u) || recvx_actor_terminal(s,p))))continue;
         if(!is_player && (p->flg&0x80u)) {
             const O_WRK *parent=recvx_actor_source_link_parent(s,p);
             if(!parent)
@@ -1449,7 +1462,7 @@ int recvx_actor_source_search_near_enemy(RecvxActorSourceState *s,
     for(unsigned axis=0;axis<3;++axis)if(!isfinite(origin[axis]))return RECVX_ACTOR_SOURCE_INVALID;
     for(unsigned i=0;i<s->system.ewk_n;++i) {
         BH_PWORK *a=&s->actors[i];
-        if((a->flg&0x21u)!=0x21u || (a->flg&0x8002u) || (a->flg2&0x10u) ||
+        if((a->flg&0x21u)!=0x21u || (a->flg&0x8002u) || recvx_actor_terminal(s,a) || (a->flg2&0x10u) ||
             (a->stflg&0x41000000u))continue;
         if(a->flg&0x80u) {
             const O_WRK *parent=recvx_actor_source_link_parent(s,a);
@@ -1596,6 +1609,7 @@ void recvx_actor_room_enemy_project(RecvxActorSourceState *s)
     memset(s->tyrant_generation,0,sizeof(s->tyrant_generation));
     memset(s->tyrant_rap,0,sizeof(s->tyrant_rap));
     memset(s->aimed_weapon,0,sizeof(s->aimed_weapon));
+    s->classic_target=(RecvxActorSourceRef){0};
     memset(s->tyrant_camera_position,0,sizeof(s->tyrant_camera_position));
     memset(s->tyrant_matrix,0,sizeof(s->tyrant_matrix));
     memset(s->worm,0,sizeof(s->worm));
@@ -4327,6 +4341,7 @@ void bhEne04(BH_PWORK *actor)
     RecvxEnemyWounds *wound=&s->wounds[slot];
     if(wound->dog_head && wound->head_age<64u)++wound->head_age;
     recvx_raw_bhEne04(actor);
+    if(recvx_actor_terminal(s,actor))actor->stflg&=~0x800u;
     /* DG00 and DG01 finish the hit motion before entering Die. */
     if(!fact->death_order && actor->hp<0 && actor->mode0==4u &&
         fact->owner_generation==s->slot_generation[slot] && s->enemy_deaths!=UINT64_MAX)
@@ -6175,6 +6190,64 @@ int recvx_actor_headshot_test(BH_PWORK *actor)
     handgun_test_sync(s);
     return slot>=0 && s->critical_damage[slot] && !(actor->flg&0x80u);
 }
+/* Mode indices are relative to the selected Move/Damage table. Linked
+ * bodies, scripted variants and the worm transition keep their own gates. */
+static int regular_zombie(const RecvxActorSourceState *s,const BH_PWORK *a,int slot)
+{
+    return a->id==1u && a->type<10u && a->mdlver!=21u && a->mdlver!=22u &&
+        s->zombie[slot].owner_generation==s->slot_generation[slot] &&
+        a->exp0==s->zombie[slot].scalar.bytes && !(*(const unsigned *)(a->exp0+0x40)&0x80000000u);
+}
+
+static int crawler_table(const BH_PWORK *a)
+{
+    return a->type==2u || a->type==3u || a->type==6u || a->type==7u || a->type==9u;
+}
+
+/* A combat query only. Die, death order, script flags and effects remain
+ * on their original clocks. NG and DG06 can restore negative HP to zero. */
+int recvx_actor_terminal(const RecvxActorSourceState *s,const BH_PWORK *a)
+{
+    if(!s || s->recorded_demo || !a || a->hp>=0 || (a->flg&0x81u)!=1u)return 0;
+    const int slot=slot_of(s,a);
+    if(slot<0 || !s->slot_generation[slot])return 0;
+    if(a->id==4u)
+        return s->cerberus[slot].owner_generation==s->slot_generation[slot] &&
+            a->exp0==s->cerberus[slot].scalar.bytes &&
+            (a->mode0==4u || (a->mode0==3u && a->mode2<=1u));
+    if(!regular_zombie(s,a,slot))return 0;
+    if(a->mode0==4u)return 1;
+    if(a->mode0==1u)return !crawler_table(a) && a->mode2==4u && a->mode3==0u;
+    if(a->mode0!=3u)return 0;
+    if(crawler_table(a))return a->mode2<=1u;
+    switch(a->mode2) {
+    case 3: case 4: case 7: case 8: case 10: case 11: case 14: case 15: case 16:
+        return 1;
+    default:return 0;
+    }
+}
+
+int recvx_actor_recalled(BH_PWORK *actor)
+{
+    RecvxActorSourceState *s=recvx_actor_source_active;
+    return s->classic_aim_memory && recvx_actor_source_resolve(s,s->classic_target)==actor;
+}
+
+void recvx_actor_remember(BH_PWORK *actor)
+{
+    RecvxActorSourceState *s=recvx_actor_source_active;
+    if(s->classic_aim_memory)s->classic_target=reference(s,actor);
+}
+
+static int rising_contact(const RecvxActorSourceState *s,const BH_PWORK *a,int slot)
+{
+    if(s->recorded_demo || a->wpnr_no==10 || a->wpnr_no==19 || a->hp<0 ||
+       (a->flg&0x83u)!=1u || a->mode0!=1u || a->mode2!=4u ||
+       !regular_zombie(s,a,slot) || crawler_table(a))return 0;
+    return (a->mode3==2u && (a->mtn_no==13u || a->mtn_no==14u ||
+            a->mtn_no==52u || a->mtn_no==55u)) || (a->mode3==3u && a->mtn_no==15u);
+}
+
 int recvx_actor_aimed_contact(const BH_PWORK *actor)
 {
     const RecvxActorSourceState *s=recvx_actor_source_active;
@@ -6200,7 +6273,7 @@ static void record_enemy_impact(RecvxActorSourceState *s,int slot,uint8_t weapon
     }
 }
 
-void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
+static void record_contact(BH_PWORK *actor,int damage,int gun_contact)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
     const int slot=slot_of(s,actor);
@@ -6224,7 +6297,8 @@ void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
         }
     }
 #endif
-    s->aimed_weapon[slot]=(uint8_t)(s->shoulder_aim && damage>0 ? actor->wpnr_no+1 : 0);
+    s->aimed_weapon[slot]=(uint8_t)(damage>0 && (s->shoulder_aim ||
+        (gun_contact && rising_contact(s,actor,slot))) ? actor->wpnr_no+1 : 0);
     handgun_test_sync(s);
     if(actor->wpnr_no==13 && (actor->id==17u || actor->id==31u || actor->id==32u))
         steve_rifle_contact(s,actor,slot);
@@ -6272,6 +6346,11 @@ void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
             (unsigned long long)s->slot_generation[slot],actor->id,weapon,rate,roll,forced);
     }
 }
+
+void recvx_actor_bullet_critical(BH_PWORK *actor,int damage)
+{
+    record_contact(actor,damage,1);
+}
 /* EN01 only. Use the projectile origin and the accepted world hit, not
  * the moving player or the short segment used for this collision step. */
 void recvx_actor_normal_bolt_damage(BH_PWORK *actor,int joint,const O_WRK *bolt)
@@ -6286,7 +6365,7 @@ void recvx_actor_normal_bolt_damage(BH_PWORK *actor,int joint,const O_WRK *bolt)
     const int damage=recvx_actor_gun_damage_row(actor,table)[10]+bonus;
     if(actor->dam[joint]>INT_MAX-damage)recvx_actor_source_invalid("crossbow.damage.overflow");
     actor->dam[joint]+=damage;
-    recvx_actor_bullet_critical(actor,damage);
+    record_contact(actor,damage,0);
     actor->comb_flg|=0x10u<<range;
 }
 
@@ -7731,7 +7810,7 @@ void bhEne_CalcDamage(BH_PWORK *a,COMBWEP_WORK *w,COMBJOINT_WORK *j)
     /* Knife and projectile paths bypass bhCheckGunAtari. Roll once per
      * positive damage pass, not per overlapping grenade capsule / joint. */
     if((a->id==1u || a->id==4u) && (a->wpnr_no==2 || grenade_impact(a)))
-        recvx_actor_bullet_critical(a,a->total_dam);
+        record_contact(a,a->total_dam,0);
     s->critical_damage[slot]=(uint8_t)(a->total_dam>0 && s->critical_pending[slot]);
     s->critical_pending[slot]=0;
     /* ID22 consumes the bonus at its own HP subtraction and death gate. */
@@ -8119,6 +8198,7 @@ void bhEne01(BH_PWORK *actor)
     const int alive_before=actor->hp>=0;
     fact->damage_weapon=fact->damage_volley=0;
     recvx_raw_bhEne01(actor);
+    if(recvx_actor_terminal(s,actor))actor->stflg&=~0x800u;
     if(!(actor->flg&0x80u) && fact->owner_generation==s->slot_generation[slot] && !fact->death_order) {
         /* The type-specific checks can sever the head after DamageAdd.
          * Keep lethal attribution through knockdown until Die is selected. */

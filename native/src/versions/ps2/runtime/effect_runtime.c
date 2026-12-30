@@ -323,7 +323,7 @@ int recvx_effect_tick_room_animated_owned(RecvxEffectInstancePool *pool,
         } else if (instance->id >= 93u && instance->id <= 99u) {
             if (recvx_effect_source_bg(pool, slot)) return -2;
         } else if (instance->id == 210u || instance->id == 211u ||
-            instance->id == 212u || instance->id == 235u) {
+            instance->id == 212u || instance->id == 213u || instance->id == 235u) {
             /* These original controllers need no screen render-target owner.
              * Their authoritative NONE work shares the source slot walk. */
             if (instance->native_owner != RECVX_EFFECT_NATIVE_OWNER_NONE) continue;
@@ -334,6 +334,7 @@ int recvx_effect_tick_room_animated_owned(RecvxEffectInstancePool *pool,
             const int result=instance->id==210u ? source_bhEff210(instance,pool) :
                 instance->id==211u ? source_bhEff211(instance,pool) :
                 instance->id==212u ? source_bhEff212(instance,pool) :
+                instance->id==213u ? source_bhEff213(instance,pool) :
                 source_bhEff235(instance,pool);
             if (result) return result;
         } else if (instance->id == 10u || instance->id == 103u || instance->id == 119u ||

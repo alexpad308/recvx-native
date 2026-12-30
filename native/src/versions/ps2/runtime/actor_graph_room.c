@@ -666,6 +666,8 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
     s->effect_camera.ncut=(int)room->camera.cut_index;
     s->player_resource=resource;
     s->shoulder_aim=services && services->shoulder.aim ? &services->shoulder : NULL;
+    s->classic_aim_memory=services && services->classic_aim_memory && !s->shoulder_aim;
+    if(!s->classic_aim_memory)s->classic_target=(RecvxActorSourceRef){0};
     if (s->shoulder_aim) {
         /* Cancel a previous weapon lock when switching while raised. The
          * independent quick-turn cursor is never admitted to this mode. */
@@ -685,6 +687,7 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
     const int result=recvx_actor_source_player_firearm(s,services && services->manual_reload,
         services ? services->held_fire_weapon : 0u);
     s->crossbow_triple=0;
+    s->classic_aim_memory=0;
     s->shoulder_aim=NULL;
     s->player_resource=NULL;
     /* act_wre clears directional Pad on its final frame. Publish this source
@@ -729,11 +732,14 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
         room->actor_state[i].combo_flags=s->actors[i].comb_flg;
     }
     if (result) {
-        fprintf(stderr,"Native boundary failure: boundary=player.firearm.source dependency=%s caller=%s stage=%u room=%u generation=%llu weapon=%d mode=%u/%u/%u/%u motion=%u frame=%d pad=0x%08x reason=%s\n",
+        fprintf(stderr,"Native boundary failure: boundary=player.firearm.source dependency=%s caller=%s stage=%u room=%u generation=%llu weapon=%d mode=%u/%u/%u/%u motion=%u frame=%d pad=0x%08x "
+            "flag=0x%x flags=0x%x status=0x%08x type=%u result=%d reason=%s\n",
             s->failure?s->failure:"player.firearm.source-binding",
             p->mode2==69?"bhCPM2_act_atk":"bhCPM1_act_atk",
             (unsigned)(uint8_t)s->system.stg_no,(unsigned)(uint8_t)s->system.rom_no,(unsigned long long)s->room_generation,
             p->wpnr_no,p->mode0,p->mode1,p->mode2,p->mode3,p->mtn_no,p->frm_no,pad_on,
+            pad_on&0x110u,pad_press&0x110u,(unsigned)p->at_flg,
+            (unsigned)(services && services->shoulder.aim),result,
             s->failure?s->failure:"player.firearm.source-binding");
         if(error && error_size)snprintf(error,error_size,"%s",s->failure?s->failure:"player.firearm.source-binding");
         return result==RECVX_ACTOR_SOURCE_INVALID?RECVX_ROOM_BAD_MODEL:RECVX_ROOM_REQUIRED;
@@ -822,7 +828,8 @@ static void release_source_collision(RecvxActorGraphRoomOwner *owner)
 
 /* bhSetRoom retains rutp inside the complete RDX allocation. The retail
  * bhCheckRoute loads six words even when the unsigned transition exceeds
- * rut_n. Borrow pointer-free hide/light/fog words from the same room arena.
+ * rut_n. The adjacent transition matrix and selected camera words are
+ * immutable for the lifetime of the same room binding.
  * lkno is also immutable when lkflg==0: the original camera only calls its
  * lock resolver for nonzero lkflg. Other lock/pointer aliases stay required. */
 static int source_route_arena_read(void *context,unsigned char index,float fields[6])
@@ -846,8 +853,31 @@ static int source_route_arena_read(void *context,unsigned char index,float field
     if(resource->counts[10]!=owner->source_routes.count || table_offset>resource->size ||
        owner->source_routes.transitions!=resource->data+table_offset) return 0;
     const size_t read=(size_t)route_offset+(size_t)index*36u+8u;
-    if(read>resource->size || resource->size-read<24u ||
-       read<resource->event_camera_offset) return 0;
+    if(read>resource->size || resource->size-read<24u) return 0;
+    const size_t count=owner->source_routes.count;
+    const size_t bytes=owner->source_routes.transition_bytes;
+    if(bytes!=count*count || bytes>resource->size-table_offset) return 0;
+    if(read>=table_offset && read-table_offset<bytes) {
+        /* The RDX offsets must describe consecutive arrays. Admit only a
+         * complete six-word span within the bound, read-only byte matrix. */
+        const size_t offset=read-table_offset;
+        if(index!=UINT8_MAX || (size_t)route_offset+count*36u!=table_offset ||
+           bytes-offset<24u || (read&3u) ||
+           (resource->event_camera_count && (size_t)table_offset+bytes>resource->event_camera_offset))
+            return 0;
+        for(unsigned i=0;i<6u;++i) {
+            uint32_t word;
+            memcpy(&word,owner->source_routes.transitions+offset+4u*i,sizeof(word));
+            /* EE scalar inputs have no IEEE NaNs. Preserve the sign when
+             * mapping exponent 255 to finite range and flushing subnormals. */
+            const uint32_t exponent=word&0x7f800000u;
+            if(!exponent)word&=0x80000000u;
+            else if(exponent==0x7f800000u)word=(word&0x80000000u)|0x7f7fffffu;
+            memcpy(&fields[i],&word,sizeof(word));
+        }
+        return 1;
+    }
+    if(read<resource->event_camera_offset) return 0;
     const size_t relative=read-resource->event_camera_offset;
     const size_t camera=relative/0x808u,local=relative%0x808u;
     if(camera>=resource->event_camera_count || local<8u) return 0;
@@ -2550,6 +2580,25 @@ const RecvxEffect3DDraw *recvx_room_spotter_fan(const RecvxActorGraphRoomOwner *
     return NULL;
 }
 
+/* Keep the first rejected source command identifiable before the frame
+ * consumer unwinds. Never resolve the command again or replay the queue. */
+static unsigned actor_draw_refused(const RecvxActorSourceState *s,const O_WRK *effect,
+    unsigned queue,unsigned entry,const char *reason)
+{
+    const uintptr_t address=(uintptr_t)effect,base=(uintptr_t)s->effects;
+    if(address>=base && address-base<sizeof(s->effects) && !((address-base)%sizeof(*effect))) {
+        const unsigned slot=(unsigned)((address-base)/sizeof(*effect));
+        fprintf(stderr,"Native boundary failure: boundary=actor.effect.draw caller=bhDrawEffect "
+            "reason=%s generation=%llu slot=%u resource_generation=%llu id=%u type=%u "
+            "block=%u index=%u mode=%u/%u/%u/%u source=%d sample=%d flags=0x%08x blend=%d/%d\n",
+            reason,(unsigned long long)s->room_generation,slot,(unsigned long long)s->effect_epoch[slot],
+            (unsigned)effect->id,(unsigned)effect->type,queue,entry,(unsigned)effect->mode0,
+            (unsigned)effect->mode1,(unsigned)effect->mode2,(unsigned)effect->mode3,
+            (int)effect->tex_id,(int)effect->ani_ct,(unsigned)effect->stflg,(int)effect->bl_src,(int)effect->bl_dst);
+    }
+    return UINT_MAX;
+}
+
 unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owner,
     RecvxEffect3DDraw *draws, unsigned capacity, RecvxActorEffectDrawPass pass, uint32_t part_flags)
 {
@@ -2776,7 +2825,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                     uint32_t stream=0,texture=0;
                     if(effect->tex_id<0 || effect->ani_ct<0 ||
                        alexia_texture(owner,(unsigned)effect->tex_id,
-                           (unsigned)effect->ani_ct,&stream,&texture))return UINT_MAX;
+                           (unsigned)effect->ani_ct,&stream,&texture))return actor_draw_refused(s,effect,queue,entry,"flame-texture");
                     blood_sprite_command(draw,&effect->px,effect->sx,effect->sy,effect->tv[0].col,
                         effect->id,effect->type,(uint16_t)texture);
                     draw->texture_stream=stream;
@@ -2821,7 +2870,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                         (uint16_t)((effect->id==252u || effect->id==253u || effect->id==306u)?effect->tex_id:(effect->stflg&0x20u)?effect->tex_id+effect->ani_ct:effect->ani_ct));
                     if((effect->bl_src!=8u && effect->bl_src!=11u &&
                         !(launcher_trail && effect->bl_src==9u && effect->bl_dst==10u)) ||
-                        (effect->bl_dst!=3u && effect->bl_dst!=6u && effect->bl_dst!=10u))return UINT_MAX;
+                        (effect->bl_dst!=3u && effect->bl_dst!=6u && effect->bl_dst!=10u))return actor_draw_refused(s,effect,queue,entry,"sprite-blend");
                     draw->blend_source=(uint8_t)effect->bl_src;
                     draw->blend_destination=(uint8_t)effect->bl_dst;
                     /* bhEff018 can spawn many overlapping dark puffs. Halve only
@@ -2832,7 +2881,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                     /* bhEff252 and all eight bhEff306 presets use SYSTEM 8. */
                     if((effect->id==252u || effect->id==306u) &&
                        ((effect->stflg&0x20u) || effect->tex_id!=8 || effect->ani_ct))
-                        return UINT_MAX;
+                        return actor_draw_refused(s,effect,queue,entry,"fire-texture");
                     if(effect->id==259u && (!(effect->stflg&0x20u) || effect->tex_id!=2 || effect->ani_ct))
                         return UINT_MAX;
                     if(effect->stflg&0x20u) {
@@ -2893,10 +2942,10 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                             NJS_TEXLIST *list=NULL;
                             uint32_t texture_count=0;
                             if(!model_texture_identity(&texture_model,&list) || !list || list!=effect->txp[0])
-                                return UINT_MAX;
+                                return actor_draw_refused(s,effect,queue,entry,"atlas-owner");
                             memcpy(&texture_count,(const unsigned char *)list+4u,sizeof(texture_count));
                             if(effect->tex_id<0 || (unsigned)effect->tex_id>=texture_count || effect->ani_ct!=0)
-                                return UINT_MAX;
+                                return actor_draw_refused(s,effect,queue,entry,"atlas-index");
                         }
                     }
                     if(grenade_sprite) {
@@ -3106,11 +3155,11 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                 }
             } else if(queue && (effect->id==254u || effect->id==217u || effect->id==143u || effect->id==264u)) {
                 const uintptr_t p=(uintptr_t)effect->exp0,b=(uintptr_t)s->effects;
-                if(p<b || p-b>=sizeof(s->effects) || (p-b)%sizeof(O_WRK))return UINT_MAX;
+                if(p<b || p-b>=sizeof(s->effects) || (p-b)%sizeof(O_WRK))return actor_draw_refused(s,effect,queue,entry,"particle-storage");
                 const O_WRK *reservation=(const O_WRK *)effect->exp0;
                 const P_WRK *work=(const P_WRK *)effect->exp0;
                 if(reservation->flg!=2u || work->num<0 || work->num>48 ||
-                   ((effect->id==217u || effect->id==143u || effect->id==264u) && work->num!=16))return UINT_MAX;
+                   ((effect->id==217u || effect->id==143u || effect->id==264u) && work->num!=16))return actor_draw_refused(s,effect,queue,entry,"particle-count");
                 for(int n=0;n<work->num;++n) {
                     if(count<capacity) {
                         blood_sprite_command(&draws[count],&work->pos[n].x,work->sx,work->sx,
@@ -3119,7 +3168,7 @@ unsigned recvx_room_actor_graph_blood_draws(const RecvxActorGraphRoomOwner *owne
                             uint32_t stream=0,texture=0;
                             if(effect->tex_id<0 || effect->tex_id>=4 ||
                                alexia_texture(owner,4u,(unsigned)effect->tex_id,
-                                   &stream,&texture))return UINT_MAX;
+                                   &stream,&texture))return actor_draw_refused(s,effect,queue,entry,"particle-texture");
                             draws[count].scale[1]=work->sy;
                             draws[count].texture_stream=stream;draws[count].texture_slot=(uint16_t)texture;
                             draws[count].blend_destination=10;
@@ -4153,6 +4202,31 @@ int recvx_room_actor_graph_link_parent_valid(const RecvxRoomRuntimeView *room,
         identity.room_generation==owner->source.room_generation &&
         slot<128u && slot<room->enemy_pool_count && identity.slot==slot &&
         identity.slot_generation==owner->source.slot_generation[slot];
+}
+
+int recvx_room_actor_graph_departed_enemy(const RecvxRoomRuntimeView *room,
+    unsigned record, RecvxRoomActorSourceIdentity identity)
+{
+    if(!room || record>=room->enemy_count || record>=RECVX_ROOM_RUNTIME_MAX_ENEMIES ||
+       !room->actor_source_valid[record] ||
+       !recvx_room_actor_graph_link_parent_valid(room,identity,room->enemy_pool_slot[record]) ||
+       !recvx_room_actor_graph_link_parent_valid(room,room->actor_source_identity[record],identity.slot))
+        return 0;
+    const RecvxActorSourceState *s=&room->actor_graph_owner->source;
+    const BH_PWORK *a=&s->actors[identity.slot];
+    return (a->id==1u || a->id==4u) && !(a->flg&0x80u) && !(a->stflg&0x41000000u) &&
+        ((a->flg&2u) || recvx_actor_terminal(s,a));
+}
+
+/* An optional extension must fail closed if the live wall set is unavailable. */
+int recvx_room_actor_graph_pickup_clear(const RecvxRoomRuntimeView *room,
+    const float from[3], const float delta[3])
+{
+    RecvxActorGraphRoomOwner *owner=room ? room->actor_graph_owner : NULL;
+    return owner && owner->attached && owner->room_binding==room &&
+        room->actor_graph_generation==owner->room_generation &&
+        owner->source.room_generation==owner->room_generation &&
+        recvx_actor_pickup_clear(&owner->source,from,delta);
 }
 
 int recvx_room_actor_graph_zombie_death(const RecvxRoomRuntimeView *room,

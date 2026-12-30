@@ -21,6 +21,7 @@
 #include "versions/ps2/runtime/room_resource.h"
 #include "versions/ps2/runtime/actor_graph_room_api.h"
 #include "versions/ps2/runtime/actor_graph_room.h"
+#include "versions/ps2/runtime/handgun_kills.h"
 #include "versions/ps2/runtime/crane_draw_host.h"
 #include "versions/ps2/runtime/room_catalog.h"
 #include "versions/ps2/runtime/room_directory.h"
@@ -1415,6 +1416,8 @@ static int monitor_attach_actor_graph(void)
     }
     recvx_contact_sound_stop();
     room_actor_graph_active = candidate;
+    candidate->source.recorded_demo=title_return_owner.active!=0;
+    player_action_work.pickup_generation=0;
     free(graph_candidate);
     room_actor_graph_candidate = NULL;
     if (previous && previous != candidate) {
@@ -1646,6 +1649,22 @@ static int monitor_actor_graph_frame(int *player_script_executed)
         return 0;
     RecvxActorGraphFrameInput input;
     if (!monitor_actor_graph_input(&input)) return 0;
+    /* bhCineSet(1/4) can reopen sp_flg after bhSetDoorCall. On PS2,
+     * bhStartDoorDemo closes Player before the next mode-7 wall check.
+     * During native door preparation that check could snap a scripted lift
+     * pose to the departure floor. Hold only the released script controller,
+     * leaving the model, SYS gates and pending sound/resource owners live. */
+    if (sys && monitor_phase == 9u && !sys->door_demo_mode &&
+        (sys->cb_flg & (1u | 4u)) == 1u && !(sys->state_flags & 4u) &&
+        (player_stflg & 0x80010000u) == 0x80000000u && player_actor.mode[0] == 7u &&
+        input.player_control_active && player_hp >= 0 && recvx_player_control_gate(input.special_flags, player_stflg)) {
+        input.player_control_active = 0;
+        recvx_system_frame_log("Monitor scripted door hold: room=%u/%u generation=%llu tick=%u "
+            "floor=%d y=%.4f target=%u/%u/%u\n",
+            input.stage, input.room_number, (unsigned long long)room_resource_generation, input.game_frame,
+            (int)player_actor.floor, room_runtime.player_state.position[1],
+            (unsigned)sys->door_stage, (unsigned)sys->door_room, (unsigned)sys->door_position);
+    }
     char error[192] = {0};
     const int result = recvx_room_actor_graph_frame(&room_runtime,
         room_actor_graph_active, &input, player_script_executed, error, sizeof(error));
@@ -1781,6 +1800,43 @@ static void monitor_draw_view_retire(void)
     memset(&draw_view_context, 0, sizeof(draw_view_context));
     memset(&full_heat_snapshot, 0, sizeof(full_heat_snapshot));
 }
+/* Record only the rejected view and its current source owners. The caller
+ * may retire the view and replace monitor_failure immediately afterwards. */
+static void monitor_draw_refusal_context(const RecvxMonitorDrawViewContext *view)
+{
+    if(monitor_failure)fprintf(stderr,"Draw monitor before retirement: %s\n",monitor_failure);
+    if(!sys || view->generation!=room_resource_generation)return;
+    fprintf(stderr,"Native boundary context: boundary=room.frame.player caller=bhAllDrawModel "
+        "generation=%llu frame=%d cut=%u player=%u weapon=%u mode=%u/%u/%u/%u motion=%u "
+        "sample=%d type=%d flag=%u flags=0x%08x event=%u\n",
+        (unsigned long long)view->generation,view->frame,(unsigned)view->cut,monitor_player_profile(),
+        (unsigned)(uint8_t)player_weapon,(unsigned)player_actor.mode[0],(unsigned)player_actor.mode[1],
+        (unsigned)player_actor.mode[2],(unsigned)player_actor.mode[3],(unsigned)player_actor.motion_number,
+        (int)player_actor.frame,battle_view,(unsigned)view->shoulder_view,(unsigned)view->game_flags,
+        (unsigned)view->event_camera_active);
+    const RecvxActorGraphRoomOwner *owner=room_runtime.actor_graph_owner;
+    if(!owner || owner!=room_actor_graph_active || !owner->attached || owner->room_binding!=&room_runtime ||
+       owner->room_generation!=view->generation || owner->source.room_generation!=view->generation ||
+       room_runtime.actor_graph_generation!=view->generation)return;
+    const RecvxActorSourceState *actors=&owner->source;
+    const unsigned count=actors->system.ewk_n;
+    if(count>RECVX_ROOM_RUNTIME_MAX_ENEMIES)return;
+    /* Bound the failure tail even in crowded rooms. Include linked hit
+     * proxies: their damage is consumed by a different body. */
+    unsigned written=0;
+    for(unsigned slot=0;slot<count && written<24u;++slot) {
+        const BH_PWORK *actor=&actors->actors[slot];
+        if(!actors->slot_generation[slot] || !(actor->flg&1u))continue;
+        fprintf(stderr,"Native boundary context: boundary=room.frame.enemy caller=bhAllDrawModel "
+            "generation=%llu frame=%d slot=%u resource_generation=%llu id=%u type=%u "
+            "mode=%u/%u/%u/%u motion=%u sample=%d model=%u flags=0x%08x status=0x%08x hp=%d\n",
+            (unsigned long long)view->generation,view->frame,slot,(unsigned long long)actors->slot_generation[slot],
+            (unsigned)actor->id,(unsigned)actor->type,(unsigned)actor->mode0,(unsigned)actor->mode1,
+            (unsigned)actor->mode2,(unsigned)actor->mode3,(unsigned)actor->mtn_no,(int)actor->frm_no,
+            (unsigned)actor->mdl_no,(unsigned)actor->mdflg,(unsigned)actor->stflg,(int)actor->hp);
+        ++written;
+    }
+}
 int recvx_monitor_full_heat_refuse(uint64_t generation,uint64_t view_serial,uint64_t full_draw_serial)
 {
     if(!draw_view_context.valid || !draw_view_context.full_heat_scope ||
@@ -1789,6 +1845,7 @@ int recvx_monitor_full_heat_refuse(uint64_t generation,uint64_t view_serial,uint
        full_draw_serial!=draw_view_context.full_draw_serial ||
        generation!=full_heat_snapshot.generation || view_serial!=full_heat_snapshot.view_serial ||
        full_draw_serial!=full_heat_snapshot.full_draw_serial)return 0;
+    monitor_draw_refusal_context(&draw_view_context);
     full_heat_failed=1;
     if(draw_view_context.full_three_queue_scope)effect_frame_failed=1;
     fprintf(stderr,"Native boundary failure: boundary=screen.full.consumer caller=bhDrawFullScreenRenderTexture "
@@ -1809,6 +1866,7 @@ int recvx_monitor_effect_frame_refuse(uint64_t generation,uint64_t draw_serial)
     if(!draw_view_context.valid || !recvx_monitor_effect_packets_prepared(&draw_view_context) ||
        !draw_serial || generation!=draw_view_context.generation ||
        draw_serial!=recvx_monitor_effect_packet_serial(&draw_view_context))return 0;
+    monitor_draw_refusal_context(&draw_view_context);
     effect_frame_failed=1;
     if(draw_view_context.full_three_queue_scope)full_heat_failed=1;
     monitor_draw_view_retire();
@@ -1826,8 +1884,21 @@ static uint64_t room_frame_generation;
 /* Derived attachment receipt. SYS and room_runtime remain the only owners. */
 static uint64_t room_publication_generation;
 
+/* Only the PS2 aim and attack bits, never host key codes or input text.
+ * This is a snapshot at refusal, not an attribution of the failing call. */
+static void monitor_attack_context(unsigned held,unsigned previous,unsigned pressed,unsigned weapon)
+{
+    fprintf(stderr,"Native attack context: caller=monitor_attack_context generation=%llu frame=%d "
+        "weapon=%u mode=%u/%u/%u/%u motion=%u flag=0x%x flags=0x%x sample=0x%x status=0x%08x\n",
+        (unsigned long long)room_resource_generation,sys ? sys->eor_ct : -1,
+        weapon,(unsigned)player_actor.mode[0],(unsigned)player_actor.mode[1],
+        (unsigned)player_actor.mode[2],(unsigned)player_actor.mode[3],(unsigned)player_actor.motion_number,
+        held&0x110u,pressed&0x110u,previous&0x110u,(unsigned)player_knife_work.attack_flags);
+}
+
 static void monitor_actor_boundary_context(void)
 {
+    if(sys)monitor_attack_context(sys->pad_on,sys->pad_old,sys->pad_ps,player_action_work.weapon_number);
     fprintf(stderr,"Native boundary context: caller=bhControlEnemy frame=%d tick=%u task=%d script_pc=0x%x generation=%llu\n",
         sys ? sys->eor_ct : -1,event_runtime.timer,event_runtime.task,event_runtime.pc,
         (unsigned long long)room_resource_generation);
@@ -2786,6 +2857,7 @@ static int event_init_attempted;
 static struct {
     uint64_t generation, bank_generation;
     unsigned door, arrival_attempted, complete;
+    unsigned saved_entry;
     unsigned bank_accepted, bank_key;
     int failure;
 } room_sound_resume;
@@ -5230,6 +5302,23 @@ static int monitor_source_crane_draws(const RecvxMonitorDrawViewContext *phase)
     return 1;
 }
 
+/* The prepared path bypasses the legacy fill diagnostics. Use the captured
+ * view and the retained queue, never a fresh slot walk or texture lookup. */
+static void monitor_effect_2d_prepare_failure(const RecvxMonitorDrawViewContext *phase,
+    const char *reason, int index, int slot)
+{
+    const int id=slot>=0 && (unsigned)slot<RECVX_EFFECT_INSTANCE_CAPACITY ?
+        (int)effect_instances.instances[slot].id : -1;
+    fprintf(stderr,"Native boundary failure: boundary=effect.2d.prepare caller=bhDrawTrsEffect2D "
+        "stage=%u room=%u case=%u generation=%llu resource_generation=%llu "
+        "view_serial=%llu draw_serial=%llu frame=%d tick=%u task=%d script_pc=0x%x "
+        "mode=%u count=%u index=%d slot=%d id=%d reason=%s partial_writes=retained replay=refused\n",
+        phase->stage,phase->room,phase->room_case,(unsigned long long)phase->generation,
+        (unsigned long long)effect_instances.trs2d_generation,(unsigned long long)phase->view_serial,
+        (unsigned long long)recvx_monitor_effect_packet_serial(phase),phase->frame,phase->event_tick,
+        phase->task,phase->script_pc,phase->mirror_phase,effect_instances.trs2d_count,index,slot,id,reason);
+}
+
 static int monitor_effect_queues_prepare(RecvxMonitorDrawViewContext *phase)
 {
     /* World modifier geometry is prepared once before Event/camera tail.
@@ -5245,6 +5334,7 @@ static int monitor_effect_queues_prepare(RecvxMonitorDrawViewContext *phase)
     const unsigned count=effect_instances.trs2d_count;
     if(count>RECVX_EFFECT_INSTANCE_CAPACITY ||
        (count && effect_instances.trs2d_generation!=phase->generation)) {
+        monitor_effect_2d_prepare_failure(phase,"capacity-or-generation",-1,-1);
         monitor_failure="source 2D prepare queue required";return 0;
     }
     MonitorEffectDrawBorrow borrow={phase->generation,NULL,phase,0};
@@ -5253,6 +5343,7 @@ static int monitor_effect_queues_prepare(RecvxMonitorDrawViewContext *phase)
         RecvxEffect2DDraw draw={0};borrow.token=0;
         if(recvx_effect_source_2d_draw(&effect_instances,slot,phase->game_flags,
                 &draw,monitor_prepared_stored_gidx,&borrow)) {
+            monitor_effect_2d_prepare_failure(phase,"draw-owner",(int)at,(int)slot);
             monitor_failure="source 2D prepare owner required";return 0;
         }
         if(draw.draw_enabled) {
@@ -5260,6 +5351,7 @@ static int monitor_effect_queues_prepare(RecvxMonitorDrawViewContext *phase)
             draw.source_draw_serial=recvx_monitor_effect_packet_serial(phase);
             if(!borrow.token || (!battle_perspective_plate(slot) &&
                effect_frame_host.emit2d(effect_frame_host_context,borrow.token,at,slot,&draw))) {
+                monitor_effect_2d_prepare_failure(phase,borrow.token?"command-publication":"texture-token",(int)at,(int)slot);
                 monitor_failure="source 2D command publication required";return 0;
             }
         }
@@ -5333,8 +5425,8 @@ unsigned recvx_monitor_effect_3d_draws(RecvxEffect3DDraw *draws, unsigned capaci
          * ef_trs tokens below. Independent actor/fire projections keep this route. */
         if(instance->native_owner==RECVX_EFFECT_NATIVE_OWNER_NONE &&
             (instance->id==155u || instance->id==163u || instance->id==176u || instance->id==180u || instance->id==182u || instance->id==188u ||
-             instance->id==201u || instance->id==210u || instance->id==211u || instance->id==212u || instance->id==218u ||
-             instance->id==232u || instance->id==233u || instance->id==234u || instance->id==235u))continue;
+             instance->id==201u || instance->id==210u || instance->id==211u || instance->id==212u || instance->id==213u ||
+             instance->id==218u || instance->id==232u || instance->id==233u || instance->id==234u || instance->id==235u))continue;
         if (!(instance->flags & 1u) || !instance->draw_enabled ||
             (instance->flags & 0x1000000u) || (instance->status_flags & 0x1000000u) ||
             (instance->id != 201u && instance->id != 218u &&
@@ -9141,6 +9233,9 @@ int recvx_monitor_apply_player_appearance(RecvxPlayerAppearance appearance,
     player_gpu_count = count;
     player_appearance = appearance;
     ++player_appearance_revision;
+    if(room_actor_graph_active)
+        room_actor_graph_active->source.classic_target=(RecvxActorSourceRef){0};
+    player_action_work.pickup_generation=0;
     fprintf(stderr, "Monitor player appearance applied: model=%u revision=%llu textures=%u\n",
         (unsigned)appearance, (unsigned long long)player_appearance_revision, count);
     return RECVX_ROOM_OK;
@@ -9954,6 +10049,8 @@ static int monitor_player_change_reset(void)
             result,(unsigned char)sys->ply_id,error);
         monitor_failure = "Monitor player-change bhResetPlayer owner required"; return 0;
     }
+    enemy_work_owner->source.classic_target=(RecvxActorSourceRef){0};
+    player_action_work.pickup_generation=0;
     fprintf(stderr,"Monitor player-change reset accepted: player=%u hp=%d status=0x%08x damage=%u source=prepared-BH_PWORK/EXP0\n",
         (unsigned char)sys->ply_id,player_hp,player_stflg,(unsigned)player_action_work.damage_level);
     return 1;
@@ -11061,6 +11158,7 @@ static int monitor_initialization_tick(uint32_t *mode)
              * SAVEFILE placement request until the room consumer accepts it. */
             if (title_return_owner.active) title_return_owner.placed = 1;
             if (native_load_requested && native_load_applied) {
+                room_sound_resume.saved_entry = !room_sound_resume.door;
                 sys->countdown_reloading = 0;
                 native_load_requested = 0;
             }
@@ -11271,6 +11369,22 @@ static int subtask_stop_enemies(void) {
     return 1;
 }
 
+
+/* Keep pickup transitions in the existing scalar crash-report vocabulary.
+ * Use only live SYS and task scalars, including before model publication
+ * and after the inventory arena has been released. */
+static void monitor_pickup_context(const char *caller, const char *phase)
+{
+    fprintf(stderr, "Native boundary context: boundary=inventory.pickup caller=%s reason=%s "
+        "room=%d/%d/%d generation=%llu frame=%d tick=%u task=%d script_pc=0x%x "
+        "item=%u index=%u mode=%u/%u status=0x%08x flags=0x%08x\n",
+        caller, phase, sys->stg_no, sys->rom_no, sys->rcase,
+        (unsigned long long)room_resource_generation, sys->eor_ct,
+        event_runtime.timer, event_runtime.task, event_runtime.pc,
+        (unsigned)player_interaction_item_id, event_runtime.etc_index,
+        (unsigned)inventory_work.mode, (unsigned)inventory_work.testmode,
+        inventory_work.statusflg, sys->cb_flg);
+}
 
 static int monitor_inventory_room_backup(void)
 {
@@ -11698,6 +11812,10 @@ static int monitor_pickup_confirmation_tick(void)
         if(!file_source_failure && occupied>capacity)
             file_source_failure="GetItem resident capacity malformed";
         if(!file_source_failure) {
+            /* Record the edge before GetItem, which alone accepts or rejects it. */
+            if (previous_mode == 1u && (sys->pad_ps & 0x800u))
+                monitor_pickup_context("GetItem", message_runtime.selection == 100 ? "input-yes" :
+                    message_runtime.selection == 101 ? "input-no" : "input-other");
             fv_GetItem(&inventory_work);
         }
         if(axe_pickup && id==8u && !(previous_status&0x100u) && (inventory_work.statusflg&0x100u) &&
@@ -11718,6 +11836,7 @@ static int monitor_pickup_confirmation_tick(void)
         return 0;
     }
     if(!(previous_status&0x100u) && (inventory_work.statusflg&0x100u)) {
+        monitor_pickup_context("GetItem", "committed");
         run_events.pickup_id=id;
         ++run_events.pickups;
     }
@@ -12006,6 +12125,7 @@ static int monitor_inventory_input_tick(void)
            ((inventory_work.pip[2]>>16)&255u)>=156u) {
             monitor_failure="StatusMain entry live work malformed";return 0;
         }
+        if ((sys->cb_flg & 0x20010u) == 0x10u) monitor_pickup_context("StatusMain", "entry");
         if(!fv_StatusMainEntry()) {
             monitor_failure=file_source_failure?file_source_failure:"StatusMain entry service required";
             fprintf(stderr,"Native boundary failure: boundary=inventory.status.entry caller=StatusMain/case1 "
@@ -12101,7 +12221,12 @@ static int monitor_inventory_status_tick(void)
      * Task retirement above suppresses the entire StatusMain tail. */
     if (!inventory_work.subscreenmode || (sys->ts_flg & 0x200u)) return 1;
     if (!fv_StatusMainCommonPrefix(&inventory_work)) { monitor_inventory_failure_latch(monitor_failure); return 0; }
+    const int pickup_model = (inventory_work.subscreenmode & 0xbfu) == 8u &&
+        inventory_work.status_initialized && !sys->mn_md && (item_display_load.flags & 3u) == 2u &&
+        item_display_load.read_texture != NULL;
+    if (pickup_model) monitor_pickup_context("Model_Read_Set", "read-complete");
     if (!monitor_inventory_display_tick()) { monitor_inventory_failure_latch(monitor_failure); return 0; }
+    if (pickup_model) monitor_pickup_context("DrawSubItem", "draw-ready");
     if (!monitor_inventory_refresh()) { monitor_inventory_failure_latch(monitor_failure); return 0; }
     if (!monitor_inventory_names_tick()) { monitor_inventory_failure_latch(monitor_failure); return 0; }
     /* StatusMain calls SpriteOnOff after command erasure and model
@@ -12215,6 +12340,26 @@ int recvx_monitor_battle_card(void)
     if(!(sys->room_flags&0x200000u) &&
        !(event_runtime.tasks[0].active && event_runtime.tasks[0].event_id==25u))return -1;
     return battle_card;
+}
+
+static unsigned battle_portrait_pointer_edge(void)
+{
+    /* RM5500 scene 1: sp26 ready, rm31 active, rm10 perspective, rm2 busy.
+     * Consume clicks during transitions without queuing a turn or confirm. */
+    if(!(sys->sp_flg&0x20u) || !(sys->room_flags&1u) ||
+       (sys->room_flags&(0x200000u|0x20000000u)) || battle_view>=0)return 0u;
+    if(menu_mouse.click==2)return 0x1000u;
+    if(menu_mouse.click==1) {
+        /* Scripts 28/29 move the 40x40 arrows (effects 7/9) two pixels
+         * inward. Cover both poses plus four pixels on the 640x480 canvas. */
+        const int x=menu_mouse.x,y=menu_mouse.y;
+        if(y>=228 && y<276) {
+            if(x>=40 && x<90)return 4u;
+            if(x>=550 && x<600)return 8u;
+        }
+        return 0x800u;
+    }
+    return menu_mouse.wheel>0?4u:menu_mouse.wheel<0?8u:0u;
 }
 
 static void battle_card_input(void)
@@ -12553,6 +12698,8 @@ int recvx_monitor_inventory_tick(void)
         monitor_inventory_failure_latch(monitor_failure);return 0;
     }
     if(inventory_close_pending) {
+        if (inventory_work.subscreenmode == 8u)
+            monitor_pickup_context("ItemTaskCheck", "room-restored");
         if(!monitor_declined_pickup_camera()) {
             monitor_inventory_failure_latch(monitor_failure);return 0;
         }
@@ -12642,6 +12789,36 @@ static int monitor_event_retry_point(void *context)
     return monitor_room_checkpoint() ? 0 : -1;
 }
 
+/* RM3140 event 2 starts the looping cue once at EVT+0x72e. SAVEFILE
+ * retains the pickup and gas timer, but not the ADX stream inherited by
+ * the preparation room and corridor. Never replay the event or its clock. */
+static int monitor_restore_escape_bgm(int arrival_request)
+{
+    if (!room_sound_resume.saved_entry || sys->gm_mode == 3 || merc_title_session ||
+        sys->stg_no != 3 || sys->rcase != 0 || (game_sound_context.source_ss_flg & 1u) ||
+        (sys->rom_no != 14 && sys->rom_no != 13 && sys->rom_no != 8) ||
+        sys->evt_tmd != 1 || sys->evt_tim <= 0 ||
+        !(sys->event_flags[2] & 0x04000000u) || /* ev69: gas active */
+        !(sys->item_flags[0] & 0x40u) ||        /* it25: painting taken */
+        !(sys->event_flags[7] & 0x20000000u) || /* ev226: outbreak triggered */
+        (sys->event_flags[6] & 0x4000u))        /* ev209: corridor scene started */
+        return 0;
+
+    /* Com_ExecRoomFadeIn consumes even a deferred stop. Respect that
+     * request as well as any stream already owned by the new session. */
+    if (arrival_request || CurrentBgmNo != -1) return 0;
+    unsigned playing = 0;
+    int result = recvx_adx_runtime_play_flag(0u, &playing);
+    if (!result && playing) return 0;
+    if (!result) result = recvx_game_sound_play_bgm_ex(&game_sound_context, 117, 0, -20);
+    fprintf(stderr, "Monitor boundary=countdown.restore-bgm caller=case16 "
+        "room=%d/%d/%d entry=%u generation=%llu units=%d track=117 result=%d "
+        "arrival=accepted replay=refused\n",
+        sys->stg_no, sys->rom_no, sys->rcase, (unsigned)sys->pos_no,
+        (unsigned long long)room_resource_generation, sys->evt_tim, result);
+    return result;
+}
+
 static int monitor_room_sound_resume_tick(uint32_t *mode)
 {
     if (!monitor_room_publication_matches() ||
@@ -12662,9 +12839,15 @@ static int monitor_room_sound_resume_tick(uint32_t *mode)
     }
     room_sound_resume.arrival_attempted = 1u;
     /* SendSoundCommand1 is the shared Com_ExecRoomFadeIn consumer. */
+    const int arrival_request = ReqFadeBgmNo;
     room_sound_resume.failure = recvx_game_sound_room_arrival(&game_sound_context);
     if (room_sound_resume.failure) {
         monitor_failure = "Monitor case16 room arrival source consumer required";
+        return 0;
+    }
+    room_sound_resume.failure = monitor_restore_escape_bgm(arrival_request);
+    if (room_sound_resume.failure) {
+        monitor_failure = "Monitor case16 saved escape BGM required";
         return 0;
     }
     source_room_sound_finish_flags();
@@ -13437,8 +13620,7 @@ int recvx_monitor_control_event(void)
     if(recvx_monitor_battle_card()>=0)battle_card_input();
     else if(menu_mouse.owner==MouseBattle && monitor_mouse_owner()==MouseBattle &&
        !(sys->pad_ps || (sys->pad_on&0x180fu))) {
-        event_runtime.pad_press=menu_mouse.click==2?0x1000u:menu_mouse.click==1?0x800u:
-            menu_mouse.wheel>0?4u:menu_mouse.wheel<0?8u:0u;
+        event_runtime.pad_press=battle_portrait_pointer_edge();
         menu_mouse.owner=MouseNone;
     }
     event_runtime.ts_flags = sys->ts_flg;
@@ -13459,6 +13641,7 @@ int recvx_monitor_control_event(void)
         monitor_failure = "merc.wave.owner";
         return monitor_source_sound_task_result(0);
     }
+    const int pickup_pending = inventory_work.subscreenmode == 8u && (sys->cb_flg & 0x800u);
     const int scenario = recvx_event_resume(&event_runtime, 2048);
     if (scenario != RECVX_EVENT_DONE) {
         monitor_failure = event_runtime.error[0] ? event_runtime.error : "bhControlEvent scenario";
@@ -13466,6 +13649,8 @@ int recvx_monitor_control_event(void)
                 event_runtime.error, event_runtime.pc, event_runtime.opcode);
         return monitor_source_sound_task_result(0);
     }
+    if (pickup_pending && !(sys->cb_flg & 0x800u))
+        monitor_pickup_context("bhScenarioCheck", "confirmation-consumed");
     if (reinforcement) merc_wave_published();
     const unsigned scenario_instructions = event_runtime.instructions;
     const int scheduled = recvx_event_schedule(&event_runtime, (sys->sp_flg & 0x10u) != 0, 2048);
@@ -13785,6 +13970,129 @@ static int monitor_equipment_enqueue(void *context,unsigned index,char *error,si
 }
 
 #include "shoulder_view.inc"
+
+/* BH_PWORK owns HP. Keep only a display history per allocation. Stage before
+ * model capture and Event, then advance history only on a published Game. */
+typedef struct EnemyHealthFrame {
+    uint64_t generation, serial;
+    int visible;
+    RecvxEnemyHealth slots[RECVX_ROOM_RUNTIME_MAX_ENEMIES];
+} EnemyHealthFrame;
+static EnemyHealthFrame health_history, health_sample;
+
+/* Event HP assignment and save restoration run outside this Game interval.
+ * Retain the pre-control values across an item-box continuation. */
+static struct {
+    uint64_t generation;
+    struct { uint64_t epoch; unsigned id; int32_t hp; } slots[RECVX_ROOM_RUNTIME_MAX_ENEMIES];
+} health_before;
+
+static void monitor_begin_enemy_health(void)
+{
+    const RecvxActorGraphRoomOwner *owner=room_runtime.actor_graph_owner;
+    memset(&health_before,0,sizeof(health_before));
+    if(!owner || !owner->attached || owner->room_binding!=&room_runtime ||
+       owner->source.room_generation!=room_resource_generation ||
+       owner->source.system.ewk_n>RECVX_ROOM_RUNTIME_MAX_ENEMIES)return;
+    health_before.generation=room_resource_generation;
+    for(unsigned i=0;i<owner->source.system.ewk_n;++i) {
+        const BH_PWORK *actor=&owner->source.actors[i];
+        if((actor->flg&3u)!=1u || actor->hp<=0 || !actor->mode0)continue;
+        health_before.slots[i].epoch=owner->source.slot_generation[i];
+        health_before.slots[i].id=actor->id;
+        health_before.slots[i].hp=actor->hp;
+    }
+}
+
+static int enemy_hud_enabled;
+void recvx_monitor_enemy_hud_enabled(int enabled)
+{
+    enemy_hud_enabled=enabled;
+}
+
+static void monitor_sample_enemy_health(const RecvxMonitorDrawViewContext *view,int gameplay)
+{
+    const RecvxActorGraphRoomOwner *owner=room_runtime.actor_graph_owner;
+    memset(&health_sample,0,sizeof(health_sample));
+    if(!owner || !owner->attached || owner->room_binding!=&room_runtime ||
+       owner->room_generation!=view->generation || owner->source.room_generation!=view->generation ||
+       room_runtime.actor_graph_generation!=view->generation)return;
+    const RecvxActorSourceState *actors=&owner->source;
+    const unsigned count=actors->system.ewk_n;
+    if(count>RECVX_ROOM_RUNTIME_MAX_ENEMIES)return;
+    health_sample.generation=view->generation;
+    health_sample.serial=view->view_serial;
+    health_sample.visible=gameplay && enemy_hud_enabled;
+    for(unsigned slot=0;slot<count;++slot) {
+        const BH_PWORK *actor=&actors->actors[slot];
+        const unsigned id=actor->id;
+        const uint64_t epoch=actors->slot_generation[slot];
+        /* Use the source enemy roster, independent of the handgun assist.
+         * Flag 4 can signal a pending hit. Flag 2 retires the body. The
+         * linked zombie upper body mirrors its parent's HP. */
+        if(!epoch || !(actor->flg&1u) || id>=32u ||
+           !(RECVX_HANDGUN_ENEMY_MASK&(1u<<id)) || (id==1u && (actor->flg&0x80u)))continue;
+        /* bhEne13_Damage consumes the attached form's hits. Its own 400
+         * points only participate once bhEne14_HitMark sees type 1. */
+        if(id==14u && actor->type==0u)continue;
+        const RecvxEnemyHealth *last=&health_history.slots[slot];
+        RecvxEnemyHealth *now=&health_sample.slots[slot];
+        now->slot_generation=epoch;
+        now->id=id;
+        now->slot=slot;
+        now->dead=actor->hp<0 || (actor->flg&2u)!=0;
+        now->hp=now->peak=now->dead?0:actor->hp;
+        now->poisoned=(actor->stflg&RECVX_POISON_MASK)!=0;
+        const int32_t before=health_before.generation==view->generation &&
+            health_before.slots[slot].epoch==epoch && health_before.slots[slot].id==id ?
+            health_before.slots[slot].hp : 0;
+        if(before>now->peak)now->peak=before;
+        if(health_history.generation==view->generation && last->slot_generation==epoch &&
+           last->id==id && (!last->dead || now->dead)) {
+            if(last->peak>now->peak)now->peak=last->peak;
+            now->damage_ticks=last->damage_ticks;
+            memcpy(now->hits,last->hits,sizeof(now->hits));
+        }
+        if(gameplay) {
+            for(unsigned i=0;i<RECVX_ENEMY_HIT_COUNT;++i)
+                if(now->hits[i].ticks)--now->hits[i].ticks;
+            /* Aggregate one Game's accepted net loss. Never count overkill,
+             * a negative death sentinel or merely retiring a positive HP body. */
+            if(before>0 && actor->hp<before) {
+                now->damage_ticks=90u;
+                if(enemy_hud_enabled) {
+                    memmove(now->hits+1,now->hits,(RECVX_ENEMY_HIT_COUNT-1u)*sizeof(*now->hits));
+                    now->hits[0].loss=(unsigned)(before-(actor->hp>0?actor->hp:0));
+                    now->hits[0].ticks=RECVX_ENEMY_HIT_TICKS;
+                }
+            } else if(now->damage_ticks)--now->damage_ticks;
+        }
+    }
+}
+
+const RecvxEnemyHealth *recvx_monitor_enemy_health(const RecvxMonitorDrawViewContext *view,
+    unsigned slot,unsigned id)
+{
+    const RecvxActorGraphRoomOwner *owner=room_runtime.actor_graph_owner;
+    if(!view || view->mirror_phase || !health_sample.visible ||
+       health_sample.serial!=view->view_serial || health_sample.generation!=view->generation ||
+       !owner || owner->room_generation!=view->generation || slot>=RECVX_ROOM_RUNTIME_MAX_ENEMIES)return NULL;
+    /* Merge the linked zombie and attached Alexia head with the damage
+     * owner. final_bind registers the same parent identity as bhSetEnemy. */
+    if((id==1u && (owner->source.actors[slot].flg&0x80u)) ||
+       (id==14u && owner->source.actors[slot].type==0u)) {
+        const RecvxActorSourceRef parent=owner->source.linked_parent[slot];
+        if(parent.room_generation!=view->generation || parent.slot>=RECVX_ROOM_RUNTIME_MAX_ENEMIES ||
+           parent.slot_generation!=owner->source.slot_generation[parent.slot] ||
+           owner->source.actors[slot].lkwkp!=(const unsigned char *)&owner->source.actors[parent.slot])return NULL;
+        slot=parent.slot;
+        if(id==14u)id=13u;
+    }
+    const RecvxEnemyHealth *sample=&health_sample.slots[slot];
+    if(sample->dead && !sample->hits[0].ticks)return NULL;
+    return sample->peak>0 && sample->id==id && sample->slot_generation==owner->source.slot_generation[slot] ?
+        sample : NULL;
+}
 
 /* Both host views borrow the live player span. Only shortcuts require modern controls. */
 static int monitor_bag_owner(void)
@@ -14110,10 +14418,17 @@ int recvx_monitor_game_tick(void)
         actor_frames_before[slot] = room_runtime.actor_state[slot].frame;
     /* Scripted player motion runs inside the actor graph. Its completed
      * pose drives the same ordinary CUT and active camera as manual motion. */
+    monitor_begin_enemy_health();
     if (room_runtime.actor_graph_owner && !monitor_actor_graph_frame(&player_control_executed)) {
         return monitor_source_sound_task_result(0);
     }
     if (player_control_executed) player_passes |= PLAYER_PASS_SCRIPT;
+    if(room_actor_graph_active) {
+        RecvxActorSourceState *classic_actors=&room_actor_graph_active->source;
+        BH_PWORK *target=recvx_actor_source_resolve(classic_actors,classic_actors->classic_target);
+        if(player_control_executed || !target || (target->flg&2u) || recvx_actor_terminal(classic_actors,target))
+            classic_actors->classic_target=(RecvxActorSourceRef){0};
+    }
     if (!room_runtime.actor_graph_owner &&
         recvx_room_control_enemies(&room_runtime, sys->sp_flg, sys->gm_flg,
                                    sys->loop_now == sys->loop_ct - 1,
@@ -14128,6 +14443,8 @@ int recvx_monitor_game_tick(void)
     player_gate=recvx_player_control_gate(sys->sp_flg,player_stflg) ||
         ((player_stflg&0x01000000u) && player_sleep_tail);
     if(player_gate && player_sleep_tail)--player_sleep_tail;
+    if(!player_gate || inventory_active || room_runtime.event_camera_active ||
+       player_actor.mode[0]!=1u || player_control_executed)player_action_work.pickup_generation=0;
 #ifndef RECVX_DISTRIBUTION
     if (profile_enabled) profile_actor = clock();
 #endif
@@ -14454,6 +14771,16 @@ int recvx_monitor_game_tick(void)
         /* No story door, stair or puzzle may claim an arena press, even
          * during first control or a retry. Leave fire and motion intact. */
         input.mode_owns_examine = merc_title_session;
+        const int local_gameplay=!(player_passes&PLAYER_PASS_SCRIPT) && !local_controls_blocked &&
+            sys->p1per && player_gameplay_input_active() && !options_active && !retry_loading &&
+            !title_return_owner.active && !(sys->ss_flg&0x400000u) && player_hp>=0 &&
+            !recvx_monitor_cinematic_input();
+        input.classic_aim_memory=classic_aim_memory && local_gameplay && !shoulder_enabled && weapon>=3u &&
+            battle_view!=RECVX_BATTLE_FIRST && !(input.weapon_flags&0x20u) &&
+            (!merc_title_session || recvx_monitor_merc_view()!=RECVX_MERC_FIRST_PERSON);
+        input.pickup_assist=local_gameplay && !merc_title_session && !input.shoulder.aim &&
+            !(input.pad_on&0x10u);
+        input.gameplay_frame=sys->gfrm_ct;
         const unsigned merc_action = merc_title_session && !(player_passes & PLAYER_PASS_SCRIPT) &&
             (input.pad_press & 0x200u) && !(input.pad_on & 0x10u) ? merc_title_examine() : 0u;
         if (merc_action) input.pad_press &= ~0x200u;
@@ -14500,6 +14827,7 @@ int recvx_monitor_game_tick(void)
                 sys->player_flags2=player_actor.flags2;
                 sys->pad_on=message_pad.on;sys->pad_ps=message_pad.press;sys->pad_old=message_pad.old;
             }
+            monitor_attack_context(input.pad_on,input.pad_old,input.pad_press,weapon);
             fprintf(stderr, "Monitor player basic frame required: result=%d reason=%s\n",
                     player_result, player_error[0] ? player_error : "unreported");
             fprintf(stderr, "Native boundary context: family=player.basic-frame caller=bhControlPlayer "
@@ -14633,6 +14961,7 @@ int recvx_monitor_game_tick(void)
         if (!(before_callback & 0x10u) && (sys->cb_flg & 0x10u)) {
             axe_pickup=player_interaction_item_id==RECVX_AXE_TYPE;
             if(axe_pickup)player_interaction_item_id=8u;
+            monitor_pickup_context("bhControlPlayer", "action-complete");
             fprintf(stderr,
                 "Monitor pickup action completed: callback=0x%08x->0x%08x "
                 "etc_index=%u player_item0=%s item0=%u item1=%u player_mode=%u/%u/%u/%u "
@@ -14880,6 +15209,12 @@ int recvx_monitor_game_tick(void)
                 sys->state_flags,sys->gm_flg,sys->cb_flg,sys->stg_no,sys->rom_no,weather_direction,
                 &sys->ef_slow,monitor_casing_sound,monitor_player_weapon_sound,
                 monitor_player_hand_action_node_flags,&game_sound_context)) {
+            monitor_attack_context(sys->pad_on,sys->pad_old,sys->pad_ps,player_action_work.weapon_number);
+            fprintf(stderr,"Native boundary failure: boundary=weapon.effect.owner caller=recvx_monitor_game_tick reason=%s "
+                "room=%d/%d frame=%d tick=%u task=%d script_pc=0x%x generation=%llu\n",
+                weapon_fire_state?"weapon-fire-tick":"weapon-fire-create",
+                sys->stg_no,sys->rom_no,sys->eor_ct,event_runtime.timer,event_runtime.task,
+                event_runtime.pc,(unsigned long long)room_resource_generation);
             monitor_failure = "bhSetGunFire weapon effect owner required";
             return monitor_source_sound_task_result(0);
         }
@@ -14893,6 +15228,12 @@ int recvx_monitor_game_tick(void)
             /* bhEff102/rain and this bhEff308 consumer share SYS wind. */
             if(recvx_gun_spark_tick(&gun_sparks.slots[slot],
                 instance,&sys->random_state,sys->wind.strength,sys->wind.angle)) {
+                monitor_attack_context(sys->pad_on,sys->pad_old,sys->pad_ps,player_action_work.weapon_number);
+                fprintf(stderr,"Native boundary failure: boundary=weapon.effect.spark caller=bhEff308 "
+                    "room=%d/%d frame=%d tick=%u task=%d script_pc=0x%x generation=%llu slot=%u id=%u flags=0x%x\n",
+                    sys->stg_no,sys->rom_no,sys->eor_ct,event_runtime.timer,event_runtime.task,
+                    event_runtime.pc,(unsigned long long)room_resource_generation,slot,
+                    (unsigned)instance->id,(unsigned)instance->flags);
                 monitor_failure="bhEff308 particle/wind owner required";return monitor_source_sound_task_result(0);
             }
             fprintf(stderr,"Monitor spark tick: slot=%u particles=%u active=%u seed=0x%08x phase=Effect GPU=pending\n",
@@ -15311,6 +15652,8 @@ int recvx_monitor_game_tick(void)
         screen_effects.generation==room_resource_generation);
     frame_context.player_sleep_count=player_sleep_tail;
     frame_context.part_flags=sys->pt_flg;
+    monitor_sample_enemy_health(&frame_context,player_gameplay_input_active() &&
+        !frame_context.event_camera_active && player_hp>0 && !(player_passes&PLAYER_PASS_SCRIPT));
     // 主角与挂件共用当前视图的状态，避免读到后续事件任务刚写入的显隐位。
     frame_context.player_draw_status=player_stflg;
     frame_context.player_draw_model_flags=room_runtime.player_state.model_flags;
@@ -15697,6 +16040,7 @@ int recvx_monitor_game_tick(void)
     sys->gm_flg |= 0x20000000u;
     ++sys->gfrm_ct; /* bhSysCallGame tail; resumable waits do not consume it. */
     if (!monitor_source_sound_task_result(1)) return 0;
+    health_history=health_sample;
     merc_practice_complete(player_passes);
     return 1;
 }
@@ -16294,6 +16638,10 @@ int recvx_monitor_door_tick(void)
             recvx_game_sound_room_departure_task_result(&game_sound_context, 0);
             return 0;
         }
+    if((unsigned)sys->gm_mode<3u && !merc_title_session && !title_return_owner.active &&
+       event_runtime.room==&room_runtime &&
+       event_runtime.flags[3].words==sys->edit_flags)
+        recvx_event_departure_deaths(&event_runtime);
         merc_practice_depart();
         fprintf(stderr, "Door room request published: target=%u/%u mode=0x%08x owner=SYS\n",
             door_room_load_stage, door_room_load_room, monitor_pending_word());

@@ -1,7 +1,7 @@
 /* Player firearm and boom share the live, mutable PS2 wall set. This query
  * borrows only bhCheckL2Wall's scratch. It never advances the effect pool. */
-static float shoulder_wall_distance(RecvxActorSourceState *s,
-    const float from[3],const float delta[3],float length)
+static float actor_wall_distance(RecvxActorSourceState *s,
+    const float from[3],const float delta[3],float length,unsigned mask)
 {
     if (!s->room_generation || s->wall_response_pending || !s->collision ||
         s->room.wal_n<0 || s->room.wal_n>65536 ||
@@ -13,7 +13,7 @@ static float shoulder_wall_distance(RecvxActorSourceState *s,
     const NJS_POINT3 old_position=s->system.apos;
     ATR_WORK *old_wall=s->system.ahtp;
     float distance=length;
-    const int hit=recvx_actor_player_line_wall(&line,0x400u,&distance);
+    const int hit=recvx_actor_player_line_wall(&line,mask,&distance);
     s->system.apos=old_position;
     s->system.ahtp=old_wall;
     if (!isfinite(distance) || distance<0.0f)
@@ -26,7 +26,7 @@ static float shoulder_dot(const float a[3],const float b[3])
     return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 }
 
-int recvx_actor_shoulder_wall(RecvxActorSourceState *s,const float from[3],
+static int actor_wall_fraction(RecvxActorSourceState *s,const float from[3],unsigned mask,
     const float delta[3],float *fraction)
 {
     if (!s || !from || !delta || !fraction || s->model_borrow_count)
@@ -41,7 +41,7 @@ int recvx_actor_shoulder_wall(RecvxActorSourceState *s,const float from[3],
     ATR_WORK *wall=s->system.ahtp;
     if (enter(s)) return RECVX_ACTOR_SOURCE_INVALID;
     if (!setjmp(s->escape))
-        *fraction=shoulder_wall_distance(s,from,delta,length)/length;
+        *fraction=actor_wall_distance(s,from,delta,length,mask)/length;
     const int result=s->result;
     s->system.apos=position;
     s->system.ahtp=wall;
@@ -51,6 +51,19 @@ int recvx_actor_shoulder_wall(RecvxActorSourceState *s,const float from[3],
     s->dispatch_slot=slot;
     s->failure=failure;
     return result;
+}
+
+int recvx_actor_shoulder_wall(RecvxActorSourceState *s,const float from[3],
+    const float delta[3],float *fraction)
+{
+    return actor_wall_fraction(s,from,0x400u,delta,fraction);
+}
+
+int recvx_actor_pickup_clear(RecvxActorSourceState *s,const float from[3],const float delta[3])
+{
+    /* Include movement barriers that allow bullets through. */
+    float fraction=0.0f;
+    return !actor_wall_fraction(s,from,0u,delta,&fraction) && fraction>=1.0f;
 }
 
 /* Keep the full center-ray interval. If the front surface is already
@@ -166,14 +179,14 @@ static float shoulder_muzzle_vector(RecvxActorSourceState *s,float x,float y,flo
     /* Account for the boom without extending the actual weapon range. */
     const float length=range+fmaxf(depth,0.0f);
     const float delta[3]={d[0]*length,d[1]*length,d[2]*length};
-    const float wall=shoulder_wall_distance(s,aim->origin,delta,length);
+    const float wall=actor_wall_distance(s,aim->origin,delta,length,0x400u);
     ShoulderContact hit={0};
     hit.enter=wall;
     hit.slot=hit.joint=-1;
     if(s->system.ewk_n>128u)recvx_actor_source_invalid("player.shoulder.targets");
     for(unsigned i=0;i<s->system.ewk_n;++i) {
         const BH_PWORK *target=&s->actors[i];
-        if((target->flg&0x21u)!=0x21u || (target->flg&6u) ||
+        if((target->flg&0x21u)!=0x21u || (target->flg&6u) || recvx_actor_terminal(s,target) ||
            (target->stflg&0x1000000u))continue;
         if((target->flg&0x80u) && (recvx_actor_parent_status(target)&0x1000000u))continue;
         if(!shoulder_parts(s,target,(int)i,&hit))
@@ -197,7 +210,7 @@ static float shoulder_muzzle_vector(RecvxActorSourceState *s,float x,float y,flo
         /* Ease back over one barrel length as the visible tip approaches
          * the contact. A blocked barrel retains the original start. */
         if(size>0.001f && tip_depth<hit.enter && tip_depth>1.0f &&
-           shoulder_wall_distance(s,muzzle,barrel,size)>=size) {
+           actor_wall_distance(s,muzzle,barrel,size,0x400u)>=size) {
             extension=fminf(1.0f,(hit.enter-tip_depth)/size);
             for(unsigned k=0;k<3u;++k) {
                 muzzle[k]+=extension*barrel[k];
