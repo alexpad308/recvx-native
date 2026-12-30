@@ -21,6 +21,13 @@
 #include <filesystem>
 #include <string>
 #include <new>
+#include <condition_variable>
+#include <deque>
+#include <fstream>
+#include <mutex>
+#include <thread>
+#include "host/disc/hash.h"
+#include "platform/pc/modern/client_paths.h"
 #include "recvx_fsr_shader.h"
 #ifdef RECVX_XESS
 #include <xess/xess_d3d11.h>
@@ -218,6 +225,8 @@ bool make_anchored_quad(float x, float y, float width, float height,
                              width, height, angle_degrees, u0, v0, u1, v1, color, result);
 }
 
+#include "hd_textures.inc"
+
 struct QuadRenderer::Impl
 {
     BackendDevice backend; // Must outlive every API resource and loaded implementation.
@@ -254,6 +263,7 @@ struct QuadRenderer::Impl
     bool host_overlay_pass = false;
     bool use_warp=false, use_debug_layer=false, removal_reported=false;
     GraphicsOptions options;
+    HdTextures hd;
     struct DrawState {
         std::array<float,16> projection; std::array<float,4> color;
         RoomFog fog{}; RoomLighting lighting{}; RoomScissor scissor{};
@@ -298,7 +308,8 @@ struct QuadRenderer::Impl
         ComPtr<ID3D11RenderTargetView> target;
         ComPtr<ID3D11DepthStencilView> depth;
         unsigned width=0,height=0;
-        std::array<int32_t,4096> heads{},tails{};
+        // One coverage list followed by the original 4096 depth buckets.
+        std::array<int32_t,4097> heads{},tails{};
         std::vector<SourceDraw> draws;
         std::vector<RoomVertex> gpu_vertices;
         std::vector<uint16_t> gpu_indices;
@@ -337,7 +348,7 @@ struct QuadRenderer::Impl
     enum class ModifierBinding { Unknown, Disabled, Main, Mirror };
     struct ReplayBindings {
         ModifierBinding modifier = ModifierBinding::Unknown;
-        bool valid=false, temporal=false, receives_shadow=false;
+        bool valid=false, temporal=false, receives_shadow=false, uses_hd=false;
         ID3D11BlendState *blend=nullptr;
         ID3D11DepthStencilState *depth=nullptr;
         ID3D11ShaderResourceView *texture=nullptr;
@@ -492,6 +503,9 @@ struct QuadRenderer::Impl
     // only explicit common retirement may release a failed prefix.
     std::shared_ptr<SourceCaptureData> source_capture;
     uint64_t source_capture_serial=0;
+    ComPtr<ID3D11Texture2D> photo_target, photo_read;
+    ComPtr<ID3D11RenderTargetView> photo_rtv;
+    bool photo_pending=false;
     ComPtr<ID3D11Texture2D> output, staging, previous, zbuffer;
     ComPtr<ID3D11RenderTargetView> rtv;
     ComPtr<ID3D11ShaderResourceView> srv;
@@ -540,6 +554,7 @@ struct QuadRenderer::Impl
     ComPtr<ID3D11InputLayout> line_layout;
     ComPtr<ID3D11Buffer> line_vertices;
     ComPtr<ID3D11PixelShader> ps, title_ps, solid_ps, message_ps, room_ps, room_color_ps, room_plain_ps, room_plain_color_ps;
+    ComPtr<ID3D11PixelShader> hd_room_ps[2][2];
     ComPtr<ID3D11InputLayout> room_layout;
     ComPtr<ID3D11InputLayout> rotated_layout;
     ComPtr<ID3D11Buffer> rotated_vertices;
@@ -548,7 +563,7 @@ struct QuadRenderer::Impl
     // Two independent alpha passes alternate b0. Retain the last complete
     // payload for each one, only within a single OT replay.
     ComPtr<ID3D11Buffer> split_constants[2];
-    float split_payload[2][108]={};
+    float split_payload[2][120]={};
     UINT room_vertex_capacity = 0, room_index_capacity = 0;
     // Per-strip DISCARD must not rename a whole packed frame for a small upload.
     ComPtr<ID3D11Buffer> strip_vertices, strip_indices;
@@ -697,6 +712,19 @@ struct QuadRenderer::Impl
             source_ot.width==render_width && source_ot.height==render_height &&
             projection_sample_current(*source_ot.sample);
     }
+    static bool lift_grille_mask(uint32_t global_index)
+    {
+        // Binary lift masks shared by fixed landings and animated gates.
+        // The registry stores the palette group above the TIM2 identity.
+        switch(global_index & 0x03ffffffu) {
+        case 15315u: case 16213u: case 17108u: case 17210u:
+        case 17204u: case 17208u:
+            return true;
+        default:
+            return false;
+        }
+    }
+
     bool hold_source_draw(const RoomVertex *vertices,uint32_t vertex_count,
         const uint16_t *indices,uint32_t index_count,const float *projection,const float color[4],
         int texture_slot,bool blend,bool draw_linear,const RoomFog *fog,const RoomLighting *lighting,
@@ -761,9 +789,18 @@ struct QuadRenderer::Impl
             ot.failed=true;return invalid("renderer.source-ot.accept: command allocation refused");
         }
         const auto index=static_cast<int32_t>(ot.draws.size()-1u);
-        if(ot.tails[packet.bucket]>=0)ot.draws[ot.tails[packet.bucket]].next=index;
-        else ot.heads[packet.bucket]=index;
-        ot.tails[packet.bucket]=index;ot.source_bytes+=packet.source_bytes;
+        // A single strip depth cannot order an entire grille against a
+        // close blast. Resolve its bars and holes before translucent color
+        // using the normal GS alpha test and the captured texture binding.
+        const bool coverage=!source_2d && !source_3d && !scissor && !draw_additive && index_count &&
+            (packet.scope==SourceDrawScope::OrdinaryMain || packet.scope==SourceDrawScope::FullMain) &&
+            alpha_range==TextureAlphaRange::Byte128 && texture_slot>=0 &&
+            lift_grille_mask(texture_source_global_index[texture_slot]) &&
+            std::all_of(vertices,vertices+vertex_count,[](const RoomVertex &v){return v.tint[3]>=1.0f;});
+        const unsigned list=coverage?0u:packet.bucket+1u;
+        if(ot.tails[list]>=0)ot.draws[ot.tails[list]].next=index;
+        else ot.heads[list]=index;
+        ot.tails[list]=index;ot.source_bytes+=packet.source_bytes;
         if(ot.draws.back().draw.fixed_motion)++motion_ordinals[motion_id];
         return true;
     }
@@ -792,10 +829,13 @@ struct QuadRenderer::Impl
         data[23]=float(render_height)*(1-y)*0.5f;
     }
     char error[512] = {};
-    bool check(HRESULT hr, const char *operation)
+    bool check(HRESULT hr, const char *operation, const char *boundary="renderer.hresult")
     {
         if (SUCCEEDED(hr))
             return true;
+        // Operation text stays local. Report only a fixed boundary and HRESULT.
+        std::fprintf(stderr,"Native boundary detail: boundary=%s code=0x%08lx\n",
+            boundary,static_cast<unsigned long>(hr));
         // Present may report removal before the bridge exposes the native reason.
         if (device && (hr==DXGI_ERROR_DEVICE_REMOVED || hr==DXGI_ERROR_DEVICE_RESET ||
                        hr==DXGI_ERROR_DEVICE_HUNG || hr==DXGI_ERROR_DRIVER_INTERNAL_ERROR)) {
@@ -805,6 +845,8 @@ struct QuadRenderer::Impl
             char reason12[16]="n/a";
             if (native) snprintf(reason12,sizeof(reason12),"0x%08lx",
                 static_cast<unsigned long>(native->GetDeviceRemovedReason()));
+            std::fprintf(stderr,"Native boundary detail: boundary=renderer.device-removed code=0x%08lx error=0x%08lx status=%s\n",
+                static_cast<unsigned long>(hr),static_cast<unsigned long>(reason11),reason12);
             snprintf(error,sizeof(error),"%s failed: HRESULT 0x%08lx reason11=0x%08lx reason12=%s",
                 operation,static_cast<unsigned long>(hr),static_cast<unsigned long>(reason11),reason12);
             return false;
@@ -815,6 +857,11 @@ struct QuadRenderer::Impl
     }
     bool invalid(const char *message)
     {
+        if(shadow_collecting || shadow_replaying) {
+            std::fprintf(stderr,"Native boundary detail: boundary=renderer.shadow.validation reason=%s "
+                "count=%u flag=%u\n",shadow_collecting?"collect":shadow_depth_pass?"depth":"color",
+                shadow_group_count,unsigned(shadow_constant_stream));
+        }
         snprintf(error, sizeof(error), "%s", message);
         return false;
     }
@@ -831,14 +878,16 @@ struct QuadRenderer::Impl
         desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
         D3D11_SUBRESOURCE_DATA pixels = {image.rgba, image.width * 4u, 0};
         ComPtr<ID3D11Texture2D> resource;
-        return check(device->CreateTexture2D(&desc, &pixels, &resource), upload_error) &&
-            check(device->CreateShaderResourceView(resource.Get(), nullptr, &view), view_error);
+        if(!check(device->CreateTexture2D(&desc, &pixels, &resource), upload_error) ||
+           !check(device->CreateShaderResourceView(resource.Get(), nullptr, &view), view_error))return false;
+        hd.identify(image,view.Get());
+        return true;
     }
 
     bool write_constants(ID3D11Buffer *buffer,const void *data,size_t bytes)
     {
         D3D11_MAPPED_SUBRESOURCE mapped={};
-        if(!check(context->Map(buffer,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"Room constants map"))return false;
+        if(!check(context->Map(buffer,0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"Room constants map","renderer.room.constants-map"))return false;
         std::memcpy(mapped.pData,data,bytes);
         context->Unmap(buffer,0);
         return true;
@@ -871,12 +920,15 @@ struct QuadRenderer::Impl
         context->PSSetShaderResources(5,1,&modifier_view);
         return true;
     }
-    bool bind_room_constants(const float (&data)[108],unsigned variant=1)
+    bool bind_room_constants(const float (&data)[120],unsigned variant=1)
     {
         if(shadow_constant_stream) {
             const unsigned record=shadow_constant_records[variant];
-            if(record>=shadow_constant_data.size())
+            if(record>=shadow_constant_data.size()) {
+                std::fprintf(stderr,"Native boundary failure: boundary=renderer.shadow.constant-record "
+                    "type=%u index=%u count=%zu\n",variant,record,shadow_constant_data.size());
                 return invalid("Shadow constant record unavailable for pass");
+            }
             // 同一轮回放的分页上传已封存。仅 b0 仍指向同一条记录时免去两次绑定。
             if(replay_bindings.constant_record==record) {
                 ++shadow_constant_reuses;
@@ -922,6 +974,13 @@ struct QuadRenderer::Impl
         }
         // Both streaming shadow pages and immediate/OT draws use this layout.
         if(fog && !fog->material_override) {
+            if(fog->shoulder_fade>0.0f) {
+                c[75]=fog->shoulder_fade;
+                c[79]=fog->shoulder_head?1.0f:0.0f;
+                std::copy_n(fog->wrists[0],4,c+108);
+                std::copy_n(fog->wrists[1],4,c+112);
+                std::copy_n(fog->shoulder_eye,4,c+116);
+            }
             c[103]=visibility.fog_reduction;
             // Keep the player's back and weapon out of their own beam.
             const bool held=texture>=int(player_texture_slot) && texture<int(inventory_texture_slot);
@@ -976,9 +1035,9 @@ struct QuadRenderer::Impl
             ComPtr<ID3D11Texture2D> map;
             ComPtr<ID3D11DepthStencilView> shadow_depth_view;
             ComPtr<ID3D11ShaderResourceView> sample;
-            if (!check(device->CreateTexture2D(&d, nullptr, &map), "Shadow depth allocation") ||
-                !check(device->CreateDepthStencilView(map.Get(), &dv, &shadow_depth_view), "Shadow depth view") ||
-                !check(device->CreateShaderResourceView(map.Get(), &sv, &sample), "Shadow sample view"))
+            if (!check(device->CreateTexture2D(&d, nullptr, &map), "Shadow depth allocation","renderer.shadow.depth-allocation") ||
+                !check(device->CreateDepthStencilView(map.Get(), &dv, &shadow_depth_view), "Shadow depth view","renderer.shadow.depth-view") ||
+                !check(device->CreateShaderResourceView(map.Get(), &sv, &sample), "Shadow sample view","renderer.shadow.sample-view"))
                 return false;
             shadow_map[i] = std::move(map);
             shadow_dsv[i] = std::move(shadow_depth_view);
@@ -1031,6 +1090,8 @@ Vertex vertex(uint id: SV_VertexID) {
 Texture2D source: register(t0); SamplerState sampleState: register(s0);
 float4 pixel(Vertex v): SV_Target {
     float4 color = source.Sample(sampleState,v.uv)*tint;
+    if (title.y == -2.0)
+        color.a *= smoothstep(0.0, screenRect.x, title.w - abs(v.pos.x - title.z));
     if (title.y == -1.0) color.a = saturate(color.a * (255.0 / 128.0));
     return color;
 }
@@ -1101,7 +1162,7 @@ float4 titlePixel(Vertex v): SV_Target {
 }
 )";
     const char *room_shader = R"(
-cbuffer RoomParams : register(b0) { row_major float4x4 view_projection; float4 color; float4 mode; float4 fog; float4 ambient; float4 light_position[4]; float4 light_color[4]; float4 direction; float4 directional_color; float4 item_direction; float4 item_color; row_major float4x4 previous_projection; float4 temporal; float4 eye_reduction; float4 forward_beam; };
+cbuffer RoomParams : register(b0) { row_major float4x4 view_projection; float4 color; float4 mode; float4 fog; float4 ambient; float4 light_position[4]; float4 light_color[4]; float4 direction; float4 directional_color; float4 item_direction; float4 item_color; row_major float4x4 previous_projection; float4 temporal; float4 eye_reduction; float4 forward_beam; float4 wrist0; float4 wrist1; float4 shoulder_eye; };
 cbuffer ShadowParams : register(b1) {
     row_major float4x4 shadow_projection[3];
     float4 shadow_options[3]; float4 shadow_region[3]; float4 shadow_direction[3];
@@ -1131,6 +1192,9 @@ Buffer<float4> modifier_volume : register(t5);
 Texture2D<float> shadowTexture0: register(t1); Texture2D<float> shadowTexture1: register(t2); Texture2D<float> shadowTexture2: register(t3);
 SamplerComparisonState shadowSampler0: register(s1); SamplerComparisonState shadowSampler1: register(s2); SamplerComparisonState shadowSampler2: register(s3);
 Texture2D roomTexture: register(t0); SamplerState roomSampler: register(s0);
+#if RECVX_HD_COLOR
+Texture2D hdColor: register(t6);
+#endif
 struct RoomVertex { float3 position: POSITION; float3 normal: NORMAL; float2 uv: TEXCOORD0; float fog_power: COLOR0; float4 tint: COLOR2; float3 previous_position: POSITION1; };
 struct RoomPixel { float4 position: SV_Position; float3 normal: NORMAL; float2 uv: TEXCOORD0; float fog_power: COLOR0; float3 lighting: COLOR1; float4 tint: COLOR2; float4 current_clip: TEXCOORD1; float4 previous_clip: TEXCOORD2; noperspective float gs_alpha: TEXCOORD3; float4 shadow_clip0: TEXCOORD4; float4 shadow_clip1: TEXCOORD5; float4 shadow_clip2: TEXCOORD6; float3 world_position: TEXCOORD7; float3 indirect: TEXCOORD8; };
 RoomPixel roomVertex(RoomVertex input) {
@@ -1243,7 +1307,8 @@ float shadowOcclusion(RoomPixel input) {
 }
 // Share shading, but keep discard in each entry and one helper return: FXC's
 // inliner reports X4000 for the nested multi-return/discard form.
-float4 roomSurface(RoomPixel input) {
+)"
+R"(float4 roomSurface(RoomPixel input) {
     float4 result;
     #if RECVX_SHADOW_RECEIVER
     float occlusion=shadowOcclusion(input);
@@ -1292,6 +1357,9 @@ float4 roomSurface(RoomPixel input) {
     }
     if (mode.x != 0) {
         float4 texel = roomTexture.Sample(roomSampler, input.uv);
+#if RECVX_HD_COLOR
+        texel.rgb = hdColor.Sample(roomSampler, input.uv).rgb;
+#endif
         if (mode.y == -2 || mode.y == -3) {
             // H packets retain full integer vertex RGB. Actual GS MODULATE
             // divides by128, clamps the modulated byte, then applies F/256.
@@ -1347,6 +1415,41 @@ void shadowPixel(ShadowPixel input) {
     if(mode.x!=0)alpha*=roomTexture.Sample(roomSampler,input.uv).a*mode.w;
     clip(alpha-0.5);
 }
+// Identical coverage for both alpha passes and for color and velocity.
+// Do not change the caster, GS alpha classification or the depth of survivors.
+bool shoulderOccluded(RoomPixel input) {
+    float depth=max(0.001,input.current_clip.w);
+    float2 screen=input.current_clip.xy/depth;
+    screen.x*=1.32;
+    float central=1.0-smoothstep(0.22,0.85+0.25*item_color.w,length(screen));
+    float nearEye=1.0-smoothstep(3.25,6.0,depth);
+    float closeDepth=1.0-smoothstep(12.0,16.0,depth);
+    float coverage=max(nearEye,central*closeDepth);
+    float3 a=input.world_position-wrist0.xyz;
+    float3 b=input.world_position-wrist1.xyz;
+    float hands=max(wrist0.w*(1.0-smoothstep(1.0,3.24,dot(a,a))),
+                    wrist1.w*(1.0-smoothstep(1.0,3.24,dot(b,b))));
+    // A nearer layer can be clipped or dithered away. Give the whole
+    // near shell the same minimum coverage, including unlit hair cards.
+    float shell=1.0-smoothstep(7.0,10.0,depth);
+    float fadeAmount=saturate(item_direction.w*(1.0+0.4*item_color.w));
+    coverage=max(coverage*fadeAmount,shell*min(shoulder_eye.w,fadeAmount));
+    coverage*=1.0-hands*smoothstep(1.3,2.5,depth);
+
+    // CNK strips can be double-sided or reversed. Test the authored normal
+    // against this pixel's eye ray, independently of triangle winding.
+    float3 ray=input.world_position-shoulder_eye.xyz;
+    float facing=dot(input.normal,ray);
+    float scale2=dot(input.normal,input.normal)*dot(ray,ray);
+    bool inside=facing>0.0 && facing*facing>0.0004*scale2;
+    // A cut through the outer layer must not expose the inside, even
+    // during a partial fade or in the protected area around a wrist.
+    if (inside) coverage=max(coverage,closeDepth);
+    uint2 p=uint2(input.position.xy);
+    uint2 cell=uint2(p.x^p.y,p.y);
+    uint rank=((cell.x&1u)<<3u)|((cell.y&1u)<<2u)|(cell.x&2u)|((cell.y&2u)>>1u);
+    return coverage>(float(rank)+0.5)/16.0;
+}
 struct RoomTargets { float4 color: SV_Target0; float4 motion: SV_Target1; };
 RoomTargets roomPixel(RoomPixel input) {
     RoomTargets result;
@@ -1354,6 +1457,7 @@ RoomTargets roomPixel(RoomPixel input) {
     if (mode.x != 0 && mode.y != -3 && result.color.a <= 0) discard;
     if (temporal.w > 0 && result.color.a < 1) discard;
     if (temporal.w < 0 && result.color.a >= 1) discard;
+    [branch] if (item_direction.w>0) { if (shoulderOccluded(input)) discard; }
     float2 current=input.current_clip.xy/input.current_clip.w;
     float2 previous=input.previous_clip.xy/max(input.previous_clip.w,0.00001);
     result.motion=float4((previous-current)*float2(0.5,-0.5),
@@ -1366,6 +1470,7 @@ float4 roomColorPixel(RoomPixel input):SV_Target {
     if (mode.x != 0 && mode.y != -3 && result.a <= 0) discard;
     if (temporal.w > 0 && result.a < 1) discard;
     if (temporal.w < 0 && result.a >= 1) discard;
+    [branch] if (item_direction.w>0) { if (shoulderOccluded(input)) discard; }
     return result;
 }
 )";
@@ -1430,14 +1535,15 @@ Output rotatedVertex(Input input) {
                                              rotated_vertex->GetBufferSize(),
                                              &r.rotated_layout), "Create rotated input layout"))
         return false;
-    auto compile_room = [&](const char *entry, const char *profile, ID3DBlob **result, bool receiver=true)
+    auto compile_room = [&](const char *entry, const char *profile, ID3DBlob **result, bool receiver=true, bool hd=false)
     {
-        const D3D_SHADER_MACRO macros[]={{"RECVX_SHADOW_RECEIVER",receiver?"1":"0"},{nullptr,nullptr}};
+        const D3D_SHADER_MACRO macros[]={{"RECVX_SHADOW_RECEIVER",receiver?"1":"0"},
+            {"RECVX_HD_COLOR",hd?"1":"0"},{nullptr,nullptr}};
         const HRESULT hr = D3DCompile(room_shader, strlen(room_shader), "recvx_room", macros,
                                       nullptr, entry, profile, flags, 0, result, &diagnostics);
         if (FAILED(hr) && diagnostics)
             fprintf(stderr, "%s\n", static_cast<const char *>(diagnostics->GetBufferPointer()));
-        return r.check(hr, entry);
+        return hd ? SUCCEEDED(hr) : r.check(hr, entry);
     };
     if (!compile_room("roomVertex", "vs_5_0", &room_vertex) ||
         !compile_room("roomPixel", "ps_5_0", &room_pixel) ||
@@ -1459,6 +1565,16 @@ Output rotatedVertex(Input input) {
     plain_pixel.Reset();
     if(!compile_room("roomColorPixel","ps_5_0",&plain_pixel,false) ||
        !r.check(r.device->CreatePixelShader(plain_pixel->GetBufferPointer(),plain_pixel->GetBufferSize(),nullptr,&r.room_plain_color_ps),"Plain room color PS"))return false;
+    // Do not make the optional shaders a prerequisite for the original renderer.
+    r.hd.initialize(r.device.Get(),[&]() {
+        for(unsigned receiver=0;receiver<2;++receiver)for(unsigned temporal=0;temporal<2;++temporal) {
+            ComPtr<ID3DBlob> blob;
+            if(!compile_room(temporal?"roomPixel":"roomColorPixel","ps_5_0",&blob,receiver!=0,true) ||
+               FAILED(r.device->CreatePixelShader(blob->GetBufferPointer(),blob->GetBufferSize(),nullptr,
+                    &r.hd_room_ps[receiver][temporal])))return false;
+        }
+        return true;
+    });
     const D3D11_INPUT_ELEMENT_DESC room_elements[] = {
         {"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0, D3D11_INPUT_PER_VERTEX_DATA, 0},
         {"NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 12, D3D11_INPUT_PER_VERTEX_DATA, 0},
@@ -1539,7 +1655,7 @@ float4 linePixel(Output input): SV_Target { return input.color; }
         line_vertex->GetBufferSize(),&r.line_layout),"Create line layout") ||
        !r.check(r.device->CreateBuffer(&line_buffer,nullptr,&r.line_vertices),"Create line buffer"))return false;
     D3D11_BUFFER_DESC room_cb = {};
-    room_cb.ByteWidth = 108 * sizeof(float);
+    room_cb.ByteWidth = 120 * sizeof(float);
     room_cb.Usage = D3D11_USAGE_DYNAMIC;
     room_cb.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
     room_cb.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
@@ -1729,6 +1845,16 @@ bool QuadRenderer::modifier_volume_views(const ModifierVolume *main_volumes,unsi
     if(mirror_count)r.mirror_modifier_volumes.assign(mirror_volumes,mirror_volumes+mirror_count);
     else r.mirror_modifier_volumes.clear();
     return true;
+}
+
+bool QuadRenderer::hd_textures_available() const
+{
+    return impl->hd.available();
+}
+
+void QuadRenderer::hd_textures(bool enabled)
+{
+    impl->options.hd_textures=enabled;
 }
 
 void QuadRenderer::character_shadows(CharacterShadows mode)
@@ -2085,11 +2211,11 @@ try {
             D3D11_BUFFER_DESC desc={};desc.ByteWidth=static_cast<UINT>(bytes);
             desc.Usage=D3D11_USAGE_DYNAMIC;desc.BindFlags=bind;desc.CPUAccessFlags=D3D11_CPU_ACCESS_WRITE;
             ComPtr<ID3D11Buffer> next;
-            if(!r.check(r.device->CreateBuffer(&desc,nullptr,&next),"Shadow frame geometry allocation"))return false;
+            if(!r.check(r.device->CreateBuffer(&desc,nullptr,&next),"Shadow frame geometry allocation","renderer.shadow.geometry-allocation"))return false;
             buffer=next;capacity=desc.ByteWidth;
         }
         D3D11_MAPPED_SUBRESOURCE mapped={};
-        if(!r.check(r.context->Map(buffer.Get(),0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"Shadow frame geometry map"))return false;
+        if(!r.check(r.context->Map(buffer.Get(),0,D3D11_MAP_WRITE_DISCARD,0,&mapped),"Shadow frame geometry map","renderer.shadow.geometry-map"))return false;
         std::memcpy(mapped.pData,data,bytes);r.context->Unmap(buffer.Get(),0);return true;
     };
     if(!upload_frame(r.room_vertices,r.room_vertex_capacity,gpu_vertices.size()*sizeof(RoomVertex),D3D11_BIND_VERTEX_BUFFER,gpu_vertices.data()) ||
@@ -2144,13 +2270,13 @@ try {
             D3D11_BUFFER_DESC desc={};desc.ByteWidth=65536;desc.Usage=D3D11_USAGE_DYNAMIC;
             desc.BindFlags=D3D11_BIND_CONSTANT_BUFFER;desc.CPUAccessFlags=D3D11_CPU_ACCESS_WRITE;
             ComPtr<ID3D11Buffer> page;
-            if(!r.check(r.device->CreateBuffer(&desc,nullptr,&page),"Shadow constant page"))return false;
+            if(!r.check(r.device->CreateBuffer(&desc,nullptr,&page),"Shadow constant page","renderer.shadow.constant-page"))return false;
             r.shadow_constant_pages.push_back(std::move(page));
         }
         for(size_t page=0;page<pages;++page) {
             const size_t count=(std::min)(size_t(128),data.size()-page*128);
             D3D11_MAPPED_SUBRESOURCE mapping={};auto *buffer=r.shadow_constant_pages[page].Get();
-            if(!r.check(r.context->Map(buffer,0,D3D11_MAP_WRITE_DISCARD,0,&mapping),"Shadow constants page map"))return false;
+            if(!r.check(r.context->Map(buffer,0,D3D11_MAP_WRITE_DISCARD,0,&mapping),"Shadow constants page map","renderer.shadow.constants-map"))return false;
             std::memcpy(mapping.pData,data.data()+page*128,count*sizeof(data[0]));
             r.context->Unmap(buffer,0);++r.shadow_constant_maps;
         }
@@ -3363,6 +3489,13 @@ bool QuadRenderer::menu_point(unsigned client_width,unsigned client_height,int x
     return std::abs(dx)<w*0.5f && std::abs(dy)<h*0.5f;
 }
 
+Quad QuadRenderer::hud_viewport() const
+{
+    float sx=1,sy=1;
+    if(impl->render_width && impl->render_height)impl->ui_scale(sx,sy);
+    return {320-320/sx,240-240/sy,320+320/sx,240+240/sy,0,0,1,1,{1,1,1,1}};
+}
+
 Quad QuadRenderer::artwork_rect(float top,float bottom) const
 {
     const auto &r=*impl;
@@ -3828,6 +3961,11 @@ bool QuadRenderer::clear_scene(const float color[4],const std::shared_ptr<const 
         if (!std::isfinite(color[i]) || color[i] < 0 || color[i] > 1)
             return r.invalid("Invalid clear color");
     r.invalidate_scene_projection();
+    ID3D11ShaderResourceView *empty_hd=nullptr;
+    r.context->PSSetShaderResources(6,1,&empty_hd);
+    if(r.hd.begin(r.device.Get(),r.options.hd_textures)) {
+        r.history_reset=true;r.history_valid=false;
+    }
     if(!r.scene_drawn) {r.history_reset=true;r.history_valid=false;r.motion_frames.clear();}
     r.hd_movie_canvas=false;
     r.modifier_volumes.clear();r.mirror_modifier_volumes.clear();
@@ -4544,7 +4682,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     if(r.shadow_depth_pass) {
         // Depth-only submission never needs room lighting, temporal history,
         // room render targets or a receiver constant update.
-        float constants[108]={};constants[16]=color[0];constants[17]=color[1];constants[18]=color[2];constants[19]=color[3];
+        float constants[120]={};constants[16]=color[0];constants[17]=color[1];constants[18]=color[2];constants[19]=color[3];
         constants[20]=texture_slot>=0?1.0f:0.0f;
         constants[23]=alpha_range==TextureAlphaRange::Byte128?255.0f/128.0f:1.0f;
         if(!r.bind_room_constants(constants,0))return false;
@@ -4572,13 +4710,13 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         ID3D11SamplerState *sampler=linear?r.linear.Get():r.point.Get();
         r.context->PSSetSamplers(0,1,&sampler);
         r.context->DrawIndexed(index_count,0,0);
-        return r.check(r.device->GetDeviceRemovedReason(),"Shadow draw/device state");
+        return r.check(r.device->GetDeviceRemovedReason(),"Shadow draw/device state","renderer.shadow.draw");
     }
     const bool temporal=!source_2d && r.options.temporal!=TemporalAA::Off && !r.scene_finished && !r.source_active && !screen;
     bool motion_valid=false;
     const auto key=std::make_pair(r.motion_id,temporal?
         (r.fixed_motion?r.fixed_motion_ordinal:r.motion_ordinals[r.motion_id]++):0u);
-    float constants[108] = {};
+    float constants[120] = {};
     if (temporal) {
         const auto found = r.motion_frames.find(key);
         motion_valid = found != r.motion_frames.end() && found->second.frame + 1 == r.frame_number &&
@@ -4623,7 +4761,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     const auto packet_scope=r.source_ot.replaying?r.source_ot.replay_scope:r.source_ot.scope;
     if(source_2d || screen || r.source_active || (r.source_ot.active &&
        (packet_scope==SourceDrawScope::ModelMirror || packet_scope==SourceDrawScope::MirrorFinal)))
-        constants[67]=constants[103]=constants[107]=0;
+        constants[67]=constants[75]=constants[79]=constants[103]=constants[107]=0;
     else if(source_3d || additive)constants[67]=constants[107]=0;
     if(screen) {constants[21]=source_heat?(source_heat_depth?-3.0f:-2.0f):-1.0f;std::copy_n(screen->offset,3,constants+24);}
     const bool receives_shadow=!source_2d && !screen && !r.source_active && r.shadow_receiving && r.shadow_role==ShadowRole::Occluder &&
@@ -4719,10 +4857,17 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         r.context->IASetVertexBuffers(0,2,streams,strides,offsets);
     }
     if(first_color)r.context->IASetIndexBuffer(index_buffer.Get(),DXGI_FORMAT_R16_UINT,0);
-    if(target_changed || bindings.receives_shadow!=receives_shadow) {
+    // Resolve from the captured original view, never from a newer occupant of the slot.
+    const bool changed_texture=target_changed || bindings.texture!=texture;
+    const bool allow_hd=texture && !source_heat && alpha_range==TextureAlphaRange::Byte128;
+    auto *color_view=allow_hd?r.hd.color(texture):texture;
+    const bool uses_hd=color_view!=texture;
+    if(target_changed || bindings.receives_shadow!=receives_shadow || bindings.uses_hd!=uses_hd) {
         r.context->VSSetShader(receives_shadow?r.room_vs.Get():r.room_plain_vs.Get(),nullptr,0);
-        r.context->PSSetShader(receives_shadow?(temporal?r.room_ps.Get():r.room_color_ps.Get()):
-            (temporal?r.room_plain_ps.Get():r.room_plain_color_ps.Get()),nullptr,0);
+        auto *pixel_shader=receives_shadow?(temporal?r.room_ps.Get():r.room_color_ps.Get()):
+            (temporal?r.room_plain_ps.Get():r.room_plain_color_ps.Get());
+        if(uses_hd)pixel_shader=r.hd_room_ps[unsigned(receives_shadow)][unsigned(temporal)].Get();
+        r.context->PSSetShader(pixel_shader,nullptr,0);
         if(packed) {
             bindings.valid=true;bindings.temporal=temporal;bindings.receives_shadow=receives_shadow;
         }
@@ -4746,7 +4891,9 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         (source_filter ? (repeat ? r.linear_repeat.Get() : r.linear.Get()) :
             (repeat ? r.world_sampler_repeat.Get() : r.world_sampler.Get())) :
         (repeat ? r.point_repeat.Get() : r.point.Get());
-    if(target_changed || bindings.texture!=texture)r.context->PSSetShaderResources(0,1,&texture);
+    if(changed_texture)r.context->PSSetShaderResources(0,1,&texture);
+    if(uses_hd && (changed_texture || !bindings.uses_hd))r.context->PSSetShaderResources(6,1,&color_view);
+    if(packed)bindings.uses_hd=uses_hd;
     if(first_color || bindings.sampler!=sampler)r.context->PSSetSamplers(0,1,&sampler);
     if(packed) {bindings.texture=texture;bindings.sampler=sampler;}
     if (split_alpha) {
@@ -4967,8 +5114,8 @@ bool QuadRenderer::flush_source_ot()
     if(!upload(r.room_vertices,r.room_vertex_capacity,ot.gpu_vertices.size()*sizeof(RoomVertex),D3D11_BIND_VERTEX_BUFFER,ot.gpu_vertices.data()) ||
        !upload(r.room_indices,r.room_index_capacity,ot.gpu_indices.size()*sizeof(uint16_t),D3D11_BIND_INDEX_BUFFER,ot.gpu_indices.data())) {ot.failed=true;return false;}
     ot.geometry_uploaded=true;
-    for(unsigned bucket=0;bucket<4096u;++bucket) {
-        for(int32_t index=ot.heads[bucket];index>=0;index=ot.draws[index].next) {
+    for(const int32_t head:ot.heads) {
+        for(int32_t index=head;index>=0;index=ot.draws[index].next) {
             const auto &packet=ot.draws[index];const auto &draw=packet.draw;
             if(!r.source_invocation_known(packet.invocation)) {
                 ot.failed=true;return r.invalid("renderer.source-ot.consume: unregistered invocation");
@@ -5113,7 +5260,7 @@ bool QuadRenderer::draw_lines(const LineVertex *vertices,unsigned count,const fl
     if(!r.check(r.context->Map(r.line_vertices.Get(),0,D3D11_MAP_WRITE_DISCARD,0,&mapping),
         "Map spark lines"))return false;
     memcpy(mapping.pData,vertices,count*sizeof(*vertices));r.context->Unmap(r.line_vertices.Get(),0);
-    float constants[108]={};memcpy(constants,view_projection,16*sizeof(float));
+    float constants[120]={};memcpy(constants,view_projection,16*sizeof(float));
     if(r.options.temporal!=TemporalAA::Off && !r.scene_finished && !r.source_active)
         r.current_scene_jitter(constants+88);
     if(!r.write_constants(r.room_constants.Get(),constants,sizeof(constants)))return false;
@@ -5169,7 +5316,7 @@ bool QuadRenderer::draw_adv(const Quad &quad,uint32_t argb,bool transparent,bool
 }
 
 bool QuadRenderer::submit(const Quad &q, bool blend, bool linear, int title_pass, uint32_t argb,
-                          uint16_t depth, bool source_polygon)
+                          uint16_t depth, bool source_polygon, const float *fade)
 {
     auto &r = *impl;
     const float coordinates[] = {q.left, q.top, q.right, q.bottom, q.u0, q.v0, q.u1, q.v1};
@@ -5225,6 +5372,12 @@ bool QuadRenderer::submit(const Quad &q, bool blend, bool linear, int title_pass
     if(!r.host_overlay_pass && r.scene_finished && r.selected!=movie_texture_slot && title_pass!=4 && title_pass!=5)
         for(unsigned i=8;i<11;++i) data[i]*=r.options.post.ui_brightness;
     r.ui_mapping(data,title_pass==5);
+    if(fade) {
+        data[13]=-2.0f;
+        data[14]=data[22]+fade[0]*data[20];
+        data[15]=fade[1]*data[20];
+        data[16]=fade[2]*data[20];
+    }
     // Full-width source solid bars/masks cover the expanded view as well.
     if(title_pass==4 && !source_polygon && q.left<=0 && q.right>=w) {data[0]=-1;data[2]=1;}
     if(title_pass==4 && !source_polygon && q.top<=0 && q.bottom>=h) {data[1]=1;data[3]=-1;}
@@ -5253,6 +5406,66 @@ bool QuadRenderer::submit(const Quad &q, bool blend, bool linear, int title_pass
     r.context->PSSetSamplers(0, 1, &sampler);
     r.context->Draw(6, 0);
     return r.check(r.device->GetDeviceRemovedReason(), "Draw/device state");
+}
+
+bool QuadRenderer::draw_state_photo(const Quad &q,float center,float half_span,float falloff)
+{
+    const float fade[]={center,half_span,falloff};
+    return submit(q,true,true,0,0,0,false,fade);
+}
+
+Quad QuadRenderer::state_viewport(unsigned width,unsigned height,float &hud_left) const
+{
+    const auto &r=*impl;
+    hud_left=0;
+    if(!width || !height || !r.output_width || !r.output_height || !r.ui_width || !r.ui_height)return {};
+    const float fit=(std::min)(float(width)/float(r.output_width),float(height)/float(r.output_height));
+    const float w=fit*float(r.output_width),h=fit*float(r.output_height);
+    const float x=(float(width)-w)*0.5f+float(r.display_x)*h/480.0f;
+    const float y=(float(height)-h)*0.5f+float(r.display_y)*h/480.0f;
+    // present() temporarily replaces render_width/height with the client size.
+    const float sx=(std::min)(1.0f,(4.0f/3.0f)*float(r.ui_height)/float(r.ui_width));
+    const float span=(std::min)(4.0f/3.0f,1.0f/sx);
+    hud_left=x+w*0.5f+(320.0f*span-132.0f)*sx*w/640.0f;
+    return {x,y,x+w,y+h,0,0,1,1,{1,1,1,1}};
+}
+
+bool QuadRenderer::begin_state_photo()
+{
+    auto &r=*impl;
+    if(!r.scene_finished || !r.scene_drawn || !r.composition_srv || r.hd_movie_canvas ||
+       r.host_overlay_pass || r.source_active || source_ot_pending())return false;
+    if(!r.photo_rtv) {
+        D3D11_TEXTURE2D_DESC desc={};
+        desc.Width=photo_width;desc.Height=photo_height;
+        desc.MipLevels=desc.ArraySize=desc.SampleDesc.Count=1;
+        desc.Format=DXGI_FORMAT_R8G8B8A8_UNORM;
+        desc.BindFlags=D3D11_BIND_RENDER_TARGET;
+        if(!r.check(r.device->CreateTexture2D(&desc,nullptr,&r.photo_target),"State photo target"))return false;
+        desc.BindFlags=0;desc.Usage=D3D11_USAGE_STAGING;desc.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
+        if(!r.check(r.device->CreateTexture2D(&desc,nullptr,&r.photo_read),"State photo staging") ||
+           !r.check(r.device->CreateRenderTargetView(r.photo_target.Get(),nullptr,&r.photo_rtv),"State photo view"))return false;
+    }
+    // The graded composition excludes every HUD pass. Fit instead of stretching 4:3.
+    if(!blit(r.composition_srv.Get(),r.photo_rtv.Get(),photo_width,photo_height,4))return false;
+    r.context->CopyResource(r.photo_read.Get(),r.photo_target.Get());
+    r.photo_pending=true;
+    return true;
+}
+
+int QuadRenderer::poll_state_photo(uint8_t *rgba,size_t bytes)
+{
+    auto &r=*impl;
+    if(!r.photo_pending || !rgba || bytes!=photo_width*photo_height*4u)return -1;
+    D3D11_MAPPED_SUBRESOURCE pixels={};
+    const HRESULT hr=r.context->Map(r.photo_read.Get(),0,D3D11_MAP_READ,D3D11_MAP_FLAG_DO_NOT_WAIT,&pixels);
+    if(hr==DXGI_ERROR_WAS_STILL_DRAWING)return 0;
+    r.photo_pending=false;
+    if(!r.check(hr,"State photo readback"))return -1;
+    for(unsigned y=0;y<photo_height;++y)
+        memcpy(rgba+y*photo_width*4u,static_cast<const uint8_t *>(pixels.pData)+size_t(y)*pixels.RowPitch,photo_width*4u);
+    r.context->Unmap(r.photo_read.Get(),0);
+    return 1;
 }
 
 bool QuadRenderer::readback(uint8_t *rgba, size_t size)
