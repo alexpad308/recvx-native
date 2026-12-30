@@ -34,7 +34,7 @@ target_compile_features(recvx_quad PUBLIC cxx_std_17)
 
 target_compile_options(recvx_quad PRIVATE /W4 /WX /EHsc)
 
-target_link_libraries(recvx_quad PRIVATE d3d11 d3dcompiler)
+target_link_libraries(recvx_quad PRIVATE d3d11 d3dcompiler recvx_host_disc)
 
 include(native/cmake/renderer_sdks.cmake)
 
@@ -1711,7 +1711,8 @@ target_compile_options(recvx_adx_original PRIVATE /W4 /std:c11 /fp:strict)
 
 add_library(recvx_title_adx STATIC native/src/versions/ps2/content/title_adx.cpp native/src/versions/ps2/content/bgm_adx.cpp native/src/versions/ps2/content/voice_adx.cpp native/src/versions/ps2/content/adx_lifecycle.cpp $<TARGET_OBJECTS:recvx_adx_original>)
 
-add_dependencies(recvx_title_adx recvx_adx_original)
+# voice_adx.cpp includes title_state_host.h, which requires generated card_types.h.
+add_dependencies(recvx_title_adx recvx_adx_original recvx_title_state_original)
 
 target_include_directories(recvx_title_adx PUBLIC "${RECVX_WORKSPACE}/source/build/generated")
 
@@ -1994,5 +1995,6 @@ set_property(SOURCE native/src/versions/ps2/runtime/actor_morph.c APPEND PROPERT
 # Console teleport (goto): host_console.cpp resolves targets through the
 # generated room directory and queues the jump on the monitor. Both targets are
 # defined earlier in this file, so this link stays at the end.
-target_link_libraries(recvx_input PRIVATE Xinput9_1_0 dinput8 dxguid PUBLIC recvx_ui_text recvx_room_directory recvx_title_state)
+target_link_libraries(recvx_input PRIVATE Xinput9_1_0 dinput8 dxguid runtimeobject recvx_host_disc
+    PUBLIC recvx_ui_text recvx_room_directory recvx_title_state)
 add_dependencies(recvx_input recvx_room_directory)
