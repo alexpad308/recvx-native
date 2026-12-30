@@ -495,6 +495,10 @@ typedef struct RecvxZombieDeath {
     uint64_t order;
     uint8_t weapon, volley;
 } RecvxZombieDeath;
+int recvx_room_actor_graph_departed_enemy(const RecvxRoomRuntimeView *room,
+    unsigned record, RecvxRoomActorSourceIdentity identity);
+int recvx_room_actor_graph_pickup_clear(const RecvxRoomRuntimeView *room,
+    const float from[3], const float delta[3]);
 int recvx_room_actor_graph_zombie_death(const RecvxRoomRuntimeView *room,
     RecvxRoomActorSourceIdentity identity, RecvxZombieDeath *out);
 

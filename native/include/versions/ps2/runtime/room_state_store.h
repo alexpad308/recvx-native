@@ -36,7 +36,7 @@ typedef struct RecvxRoomStateInfo {
     RecvxRoomStateResult status;
     unsigned slot, automatic;
     RecvxRoomStateMetadata metadata;
-    uint32_t payload_size;
+    uint32_t payload_size, payload_crc;
     uint64_t sequence, utc_filetime, session_id;
     char baseline_elf[65], source_identity[97], build_identity[65];
 } RecvxRoomStateInfo;
@@ -66,6 +66,11 @@ RecvxRoomStateResult recvx_room_state_store_read(unsigned slot, void *payload,
  * failure leaves the caller's entire catalog untouched. */
 RecvxRoomStateResult recvx_room_state_store_catalog(RecvxRoomStateInfo *slots, size_t count);
 RecvxRoomStateResult recvx_room_state_store_latest(int automatic_only, unsigned *slot);
+/* Optional JPEG with a checked identity trailer. Same serialized owner as
+ * the store. A late photo may follow a shifted save but never a new occupant. */
+enum { RECVX_STATE_JPEG_LIMIT = 512 * 1024 };
+size_t recvx_room_photo_read(const RecvxRoomStateInfo *info, unsigned char *jpeg, size_t capacity);
+int recvx_room_photo_publish(const RecvxRoomStateInfo *info, const unsigned char *jpeg, size_t size);
 const wchar_t *recvx_room_state_store_directory(void);
 const char *recvx_room_state_store_last_error(void);
 

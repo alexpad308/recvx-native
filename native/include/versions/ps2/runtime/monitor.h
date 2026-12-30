@@ -441,6 +441,7 @@ extern "C"
         uint8_t chest_valid;
         uint32_t shoulder_equipment; /* Equipped PIP item and ammunition flags, no quantity. */
         float shoulder_pulse;
+        float shoulder_fade;
         uint8_t shoulder_health, shoulder_poisoned;
         uint8_t fire_mode_count, fire_mode_bolts;
         uint8_t shoulder_view, shoulder_aim, shoulder_hud, shoulder_unlimited;
@@ -479,6 +480,22 @@ extern "C"
         RecvxMirrorPlane mirror_plane;
         RecvxThermometerDraw thermometer;
     } RecvxMonitorDrawViewContext;
+
+    enum { RECVX_ENEMY_HIT_COUNT=3, RECVX_ENEMY_HIT_TICKS=30 };
+    typedef struct RecvxEnemyHit {
+        unsigned loss, ticks;
+    } RecvxEnemyHit;
+    typedef struct RecvxEnemyHealth {
+        uint64_t slot_generation;
+        int32_t hp, peak;
+        unsigned id, damage_ticks, poisoned;
+        unsigned slot, dead;
+        RecvxEnemyHit hits[RECVX_ENEMY_HIT_COUNT];
+    } RecvxEnemyHealth;
+    void recvx_monitor_enemy_hud_enabled(int enabled);
+    /* Borrow only during this model submission, including main-view capture. */
+    const RecvxEnemyHealth *recvx_monitor_enemy_health(const RecvxMonitorDrawViewContext *view,
+        unsigned slot, unsigned id);
     /* Session presentation policy. Zero keeps source fog, positive selects
      * the returned draw copy, negative refuses the frame. */
     typedef int (*RecvxMonitorShoulderFog)(void *context, const RecvxMonitorDrawViewContext *view,
@@ -590,8 +607,11 @@ extern "C"
     uint64_t recvx_monitor_player_appearance_revision(void);
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
     void recvx_monitor_set_aim_debug(int enabled);
+    int recvx_monitor_aim_debug(void);
 #endif
+    void recvx_monitor_set_shoulder_output(unsigned width,unsigned height);
     void recvx_monitor_set_shoulder_view(int enabled);
+    void recvx_monitor_set_classic_aim_memory(int enabled);
     int recvx_monitor_scope_active(void);
     int recvx_monitor_cinematic_input(void);
     int recvx_monitor_player_control_available(void);
@@ -599,7 +619,9 @@ extern "C"
     unsigned recvx_monitor_aim_weapon(void);
     unsigned recvx_monitor_raise_weapon(void);
     void recvx_monitor_weapon_input(unsigned fire_weapon,int swap,int reload,int scope,int zoom,int turn);
-    void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d);
+    void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d,
+        int held,int pressed);
+    void recvx_monitor_clear_run_input(void);
     void recvx_monitor_release_shoulder_input(void);
     float recvx_monitor_inventory_offset(unsigned center,float side);
     void recvx_monitor_inventory_mouse_view(float x,float y,int moved,int click,float side);

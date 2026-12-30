@@ -381,7 +381,7 @@ typedef struct RecvxActorSourceState {
     void *item_box_sound_context;
     void *service_context;
     /* Derived operand only: original route reads may alias immutable RDX
-     * camera hide words beyond the logical route count. Never a new record. */
+     * transition bytes or camera words beyond the logical route count. */
     int (*route_arena_read)(void *context,unsigned char index,float fields[6]);
     ATR_WORK route_operand_view;
     /* Read-only admission for one original parent-joint consumption.
@@ -476,6 +476,9 @@ typedef struct RecvxActorSourceState {
     uint8_t handgun_kill_pending[128], handgun_kill_hits[128];
     uint64_t handgun_test_epoch; /* Invalidates optional hit counts on a live toggle. */
     uint8_t aimed_weapon[128]; /* weapon + 1, retired at bhEne_InitDamage */
+    RecvxActorSourceRef classic_target;
+    int recorded_demo; /* Preserve recorded PDM combat timing. */
+    int classic_aim_memory; /* Only while executing classic player firearms. */
     int gun_impact_count; /* Original bhCheckGunAtari::igct, room owner. */
     /* playpch.h PP_WORK: native pointers, owned until room retirement.
      * PS2 size=0x6b0; never overlay the five-scalar host publication. */
@@ -1257,6 +1260,7 @@ void recvx_actor_shoulder_shot(GA_WORK *shot,int node);
 void recvx_actor_trace_wall(const NJS_POINT3 *position);
 #endif
 int recvx_actor_player_line_wall(NJS_LINE *line, unsigned int flags, float *distance);
+int recvx_actor_pickup_clear(RecvxActorSourceState *s,const float from[3],const float delta[3]);
 int recvx_actor_shoulder_wall(RecvxActorSourceState *state, const float from[3],
     const float delta[3], float *fraction);
 void recvx_raw_bhCheckBombAtari(NJS_POINT3 *position,float radius,int maximum,int minimum);
@@ -1382,6 +1386,9 @@ int recvx_actor_headshot_test(BH_PWORK *actor);
 int recvx_actor_grenade_leg(BH_PWORK *actor);
 int recvx_actor_handgun_damage(BH_PWORK *actor, int damage);
 int recvx_actor_adult_albinoid_handgun_damage(BH_PWORK *actor);
+int recvx_actor_terminal(const RecvxActorSourceState *s, const BH_PWORK *actor);
+int recvx_actor_recalled(BH_PWORK *actor);
+void recvx_actor_remember(BH_PWORK *actor);
 int recvx_actor_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_clear_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_bullet_critical(BH_PWORK *actor, int damage);
@@ -1703,6 +1710,7 @@ unsigned char bhCheckRoute(NJS_POINT3 *ps0, NJS_POINT3 *ps1, NJS_POINT3 *ps2);
 unsigned char bhCheckRouteID(NJS_POINT3 *ps);
 /* Entered source only: preserve the table-byte read before validating its record. */
 ATR_WORK *recvx_actor_route_record(unsigned char now,unsigned char from,unsigned char destination);
+float recvx_actor_route_axis(float origin,float extent);
 ATR_WORK *bhEne_CheckDirWall(BH_PWORK *actor, int ang, float step);
 int bhEne_CheckSideWall(BH_PWORK *actor, float step, int both);
 int bhEne_ChgMtn(BH_PWORK *actor, unsigned int motion, int frame, int rate);

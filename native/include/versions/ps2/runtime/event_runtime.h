@@ -329,6 +329,12 @@ typedef struct RecvxEventRuntime {
     uint32_t scenario[2];
     uint32_t event_data_offset; /* bhEvdPtr as a room-event-relative offset; source has no readers. */
     RecvxEventFlags flags[17];
+    /* Only unresolved bhDieCk operands actually visited by this scd1 pass. */
+    struct {
+        RecvxRoomActorSourceIdentity identity;
+        uint16_t bit_plus_one;
+    } death_check[RECVX_ROOM_RUNTIME_MAX_ENEMIES];
+    int tracking_deaths;
     /* Original bhCk can address a word beyond a scalar flag. Resolve only
      * evidenced source-layout aliases through live semantic fields, never a
      * native struct overlay. Read-only: 0 accepted, -1 malformed, -2 required. */
@@ -573,6 +579,7 @@ int recvx_event_select_player_eye(RecvxEventRuntime *runtime);
  * must explicitly bind to host-owned game state before execution. */
 int recvx_event_bind(const RecvxRoomResourceView *room, RecvxEventRuntime *runtime);
 int recvx_event_begin_scenario(RecvxEventRuntime *runtime, unsigned scenario);
+void recvx_event_departure_deaths(RecvxEventRuntime *runtime);
 int recvx_event_resume(RecvxEventRuntime *runtime, unsigned budget);
 int recvx_event_waits_for_confirm(const RecvxEventRuntime *runtime);
 int recvx_event_schedule(RecvxEventRuntime *runtime, int enabled, unsigned budget);
