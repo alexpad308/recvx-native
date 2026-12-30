@@ -13,5 +13,5 @@ if(TITLE_STATE)
   get_filename_component(BIN_NAME "${EXECUTABLE}" NAME_WE)
   file(SHA256 "${EXECUTABLE}" EXECUTABLE_SHA256)
   file(WRITE "${BIN_DIR}/${BIN_NAME}.features"
-    "executable=${BIN_NAME}\ntitle_state=ON\nformat=1\ndxvk=${HAS_DXVK}\nngx=${HAS_NGX}\nxess=${HAS_XESS}\ndc_pack=${DC_PACK}\nsha256=${EXECUTABLE_SHA256}\n")
+    "executable=${BIN_NAME}\ntitle_state=ON\nformat=1\nhd_textures=HDTXUS01\ndxvk=${HAS_DXVK}\nngx=${HAS_NGX}\nxess=${HAS_XESS}\ndc_pack=${DC_PACK}\nsha256=${EXECUTABLE_SHA256}\n")
 endif()

@@ -99,6 +99,11 @@ struct RoomFog
     float far_z = 0.0f;
     bool enabled = false;
     bool material_override = false; // GS fog channel reused for an effect's own tint.
+    // Local player color pass only. Copied by value with CNK material snapshots.
+    float shoulder_fade = 0;
+    bool shoulder_head = false;
+    float wrists[2][4] = {};
+    float shoulder_eye[4] = {}; // Frozen world eye and shared close-range coverage.
 };
 struct LineVertex { float x, y, z; uint32_t argb; };
 
@@ -178,6 +183,7 @@ struct GraphicsOptions {
     CharacterShadows character_shadows = CharacterShadows::Silhouette;
     TextureFilter texture_filter = TextureFilter::Authored;
     unsigned anisotropy = 8;
+    bool hd_textures = true;
     RenderBackend backend = RenderBackend::D3D11;
     unsigned internal_width = 0, internal_height = 0; // Zero selects legacy logical-size scaling.
     unsigned internal_scale = 1; // Per-axis multiplier of the logical target, 1..16.
@@ -290,7 +296,10 @@ class QuadRenderer
     static constexpr unsigned challenge_hud_capacity = 4; // solid, clock, score, prompt
     static constexpr unsigned arena_menu_slot = challenge_hud_slot + challenge_hud_capacity;
     static constexpr unsigned arena_menu_capacity = 4; // desk/result, dossier, chapters, labels
-    static constexpr unsigned texture_slots = arena_menu_slot + arena_menu_capacity;
+    static constexpr unsigned state_photo_slot = arena_menu_slot + arena_menu_capacity;
+    static constexpr unsigned state_label_slot = state_photo_slot + 10;
+    static constexpr unsigned enemy_health_slot = state_label_slot + 2;
+    static constexpr unsigned texture_slots = enemy_health_slot + 1;
     QuadRenderer();
     ~QuadRenderer();
     QuadRenderer(const QuadRenderer &) = delete;
@@ -372,6 +381,8 @@ class QuadRenderer
     bool source_targets_generation(uint64_t generation);
     // Native enhancement only. Commands own derived vertices and borrowed SRVs
     // until end; no second animation/controller evaluation or PS2 writeback.
+    void hd_textures(bool enabled);
+    bool hd_textures_available() const;
     void character_shadows(CharacterShadows mode);
     bool silhouette_shadows() const;
     bool modifier_volumes(const ModifierVolume *volumes,unsigned count);
@@ -453,6 +464,7 @@ class QuadRenderer
     // Artwork availability depends on the uploaded image. Only the draw
     // rectangle depends on aspect: 4:3 takes the central 1440x1080 pixels.
     Quad artwork_rect(float top=0,float bottom=480) const;
+    Quad hud_viewport() const;
     bool artwork_available(unsigned slot) const;
     bool release_texture(unsigned slot);
     // Publish one complete model texture range atomically; a failed upload
@@ -630,6 +642,14 @@ class QuadRenderer
         uint32_t model_ordinal = 0) const;
     bool source_ot_clip(float scale[2],float shift[2]) const;
     bool source_ot_pending() const;
+    // Fitted scene in client pixels, including display adjustment. The right
+    // HUD limit follows the same artwork mapping as the health warning.
+    Quad state_viewport(unsigned width,unsigned height,float &hud_left) const;
+    static constexpr unsigned photo_width=384,photo_height=216;
+    bool begin_state_photo();
+    // 0 still drawing, 1 copied, -1 unavailable.
+    int poll_state_photo(uint8_t *rgba,size_t bytes);
+    bool draw_state_photo(const Quad &quad,float center,float half_span,float falloff);
     bool readback(uint8_t *rgba, size_t size);
     // Concrete bhEff308/bhEff106 callers, up to 4096 ordered lines per batch.
     // Native line rasterization and
@@ -671,7 +691,7 @@ class QuadRenderer
     bool capture_destination();
     bool blit(void *source, void *destination, unsigned width, unsigned height, unsigned filter);
     bool submit(const Quad &quad, bool blend, bool linear, int title_pass, uint32_t argb,
-                uint16_t depth, bool source_polygon = false);
+                uint16_t depth, bool source_polygon = false, const float *fade = nullptr);
 };
 } // namespace recvx
 #endif

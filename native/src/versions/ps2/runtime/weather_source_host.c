@@ -581,9 +581,10 @@ int recvx_effect_source_bg(RecvxEffectInstancePool *pool,unsigned slot) {
 
 static int two_d_source_required(const RecvxEffectInstancePool *pool,unsigned slot,
     const RecvxEffectInstance *instance,const char *reason) {
-    fprintf(stderr,"Effect boundary=effect.2d.source caller=bhControlEffect/bhEff2D "
-        "slot=%u generation=%llu mode=%u mode1=%u queue=%u texture=%d animation=%d gidx=%u reason=%s "
-        "partial_writes=retained replay=refused\n",slot,
+    fprintf(stderr,"Effect boundary=effect.2d.source caller=bhControlEffect/%s "
+        "id=%u slot=%u generation=%llu mode=%u mode1=%u queue=%u texture=%d animation=%d gidx=%u reason=%s "
+        "partial_writes=retained replay=refused\n",instance->id==26u?"bhEff026":"bhEff2D",
+        (unsigned)instance->id,slot,
         (unsigned long long)pool->trs2d_generation,(unsigned)instance->mode,
         (unsigned)instance->mode1,pool->trs2d_count,instance->texture_id,
         instance->texture_animation,instance->texture_global_index,reason);

@@ -81,9 +81,15 @@
     {L"Advanced", {
         L"Avancé", L"Erweitert", L"Avanzado", L"Расширенные", L"고급 설정", L"Avanzate", L"Avançado",
         L"Zaawansowane", L"Gelişmiş", L"Розширені", L"Avanzado", L"Avançado", L"Pokročilé", L"إعدادات متقدمة"}},
+    {L"After damage", {
+        L"Après dégâts", L"Nach Schaden", L"Al recibir daño", L"После урона", L"피해 시", L"Dopo i danni", L"Ao sofrer dano",
+        L"Po trafieniu", L"Hasar alınca", L"Після поранення", L"Al recibir daño", L"Ao sofrer dano", L"Po zásahu", L"بعد الضرر"}},
     {L"After restart", {
         L"Après redémarrage", L"Nach Neustart", L"Al reiniciar", L"После перезапуска", L"재시작 후", L"Al riavvio", L"Ao reiniciar",
         L"Po restarcie", L"Yeniden başlatınca", L"Після перезапуску", L"Al reiniciar", L"Ao reiniciar", L"Po restartu", L"بعد إعادة التشغيل"}},
+    {L"Aim debug rays", {
+        L"Rayons de débogage", L"Zielstrahlen (Debug)", L"Rayos de depuración", L"Лучи отладки", L"조준 디버그 광선", L"Raggi di debug", L"Raios de depuração",
+        L"Promienie debugowania", L"Hata ayıklama ışınları", L"Промені налагодження", L"Rayos de depuración", L"Raios de depuração", L"Ladicí paprsky", L"أشعة تصحيح التصويب"}},
     {L"Aircraft", {
         L"Avion", L"Flugzeug", L"Avión", L"Самолёт", L"항공기", L"Aereo", L"Avião",
         L"Samolot", L"Uçak", L"Літак", L"Avión", L"Avião", L"Letadlo", L"الطائرة"}},
@@ -147,6 +153,9 @@
     {L"All items", {
         L"Tous les objets", L"Alle Objekte", L"Todos los objetos", L"Все предметы", L"모든 아이템", L"Tutti gli oggetti", L"Todos os itens",
         L"Wszystkie przedmioty", L"Tüm eşyalar", L"Усі предмети", L"Todos los objetos", L"Todos os itens", L"Všechny předměty", L"جميع الأغراض"}},
+    {L"All saves", {
+        L"Toutes", L"Alle", L"Todas", L"Все", L"전체", L"Tutti", L"Todos",
+        L"Wszystkie", L"Tümü", L"Усі", L"Todas", L"Todas", L"Vše", L"الكل"}},
     {L"Also grade movies when scene grading is on.", {
         L"Applique aussi la correction aux vidéos quand elle est active en jeu.", L"Aktive Farbkorrektur auch auf Videos anwenden.", L"Aplica también a los vídeos la corrección de color activa en el juego.", L"Применять активную цветокоррекцию сцен также к видео.", L"장면 색 보정이 켜져 있으면 영상에도 적용합니다.", L"Applica anche ai video la correzione colore attiva in gioco.", L"Aplica também aos vídeos a correção de cor ativa no jogo.",
         L"Stosuje aktywną korekcję kolorów sceny także do filmów.", L"Ayrıca sahne grading bittiğinde sınıf filmleri de devam ediyor.", L"Також на градації сцена на сцені.", L"Aplica también a los videos la corrección de color activa en el juego.", L"Aplica também aos vídeos a correção de cor ativa no jogo.", L"Použije zapnutou korekci barev scény také na videa.", L"طبّق تصحيح الألوان على الفيديو أيضًا عند تفعيله للمشهد."}},
@@ -156,6 +165,9 @@
     {L"Always full", {
         L"PV au max.", L"Immer voll", L"Vida máxima", L"Полное здоровье", L"항상 최대", L"Salute piena", L"Vida cheia",
         L"Pełne zdrowie", L"Tam can", L"Повне здоров’я", L"Vida máxima", L"Vida cheia", L"Plné zdraví", L"صحة كاملة"}},
+    {L"Always show", {
+        L"Toujours", L"Immer", L"Siempre", L"Всегда", L"항상 표시", L"Sempre", L"Sempre",
+        L"Zawsze", L"Her zaman", L"Завжди", L"Siempre", L"Sempre", L"Vždy", L"دائما"}},
     {L"Ammo", {
         L"Munitions", L"Munition", L"Munición", L"Боеприпасы", L"탄약", L"Munizioni", L"Munição",
         L"Amunicja", L"Cephane", L"Боєприпаси", L"Munición", L"Munição", L"Munice", L"ذخيرة"}},
@@ -302,6 +314,9 @@
     {L"Auto-skip scenes", {
         L"Saut auto des scènes", L"Autom. Szenensprung", L"Salto automático de escenas", L"Автопропуск сцен", L"장면 자동 건너뛰기", L"Salto automatico scene", L"Pular cenas automaticamente",
         L"Autom. pomijanie scen", L"Sahneleri otomatik atla", L"Автопропуск сцен", L"Salto automático de escenas", L"Saltar cenas automaticamente", L"Autom. přeskakování scén", L"تخطي المشاهد تلقائيًا"}},
+    {L"Autosaves to keep, excluding favorites. 3/10/30/100/unlimited", {
+        L"Sauvegardes auto hors favoris · 3/10/30/100/unlimited", L"Autosaves ohne Favoriten · 3/10/30/100/unlimited", L"Autoguardados sin favoritas · 3/10/30/100/unlimited", L"Автосохранения без избранного · 3/10/30/100/unlimited", L"즐겨찾기를 제외한 자동 저장 수 · 3/10/30/100/unlimited", L"Salvataggi auto esclusi i preferiti · 3/10/30/100/unlimited", L"Automáticos sem favoritos · 3/10/30/100/unlimited",
+        L"Autozapisy bez ulubionych · 3/10/30/100/unlimited", L"Favoriler hariç otomatik kayıtlar · 3/10/30/100/unlimited", L"Автозбереження без обраного · 3/10/30/100/unlimited", L"Autoguardados sin favoritas · 3/10/30/100/unlimited", L"Automáticas sem favoritas · 3/10/30/100/unlimited", L"Automatické pozice mimo oblíbené · 3/10/30/100/unlimited", L"الحفظ التلقائي باستثناء المفضلة · 3/10/30/100/unlimited"}},
     {L"B.O.W. Storage Room", {
         L"Salle de rangement B.O.W", L"B.O.W. Lagerraum", L"Depósito de armas biológicas", L"Комната хранения B.O.W", L"B.O.W. 보관실", L"Stanza di stoccaggio B.O.W", L"B.O.W. Sala de armazenamento",
         L"B.O.W. Magazyn", L"B.O.W. deposu", L"Сховище біозброї", L"Depósito de armas biológicas", L"B.O.W. Sala de armazenamento", L"Sklad B.O.W.", L"غرفة حفظ الأسلحة العضوية"}},
@@ -323,6 +338,12 @@
     {L"Bandersnatch", {
         L"Bandersnatch", L"Bandersnatch", L"Bandersnatch", L"Бандерснэтч", L"밴더스내치", L"Bandersnatch", L"Bandersnatch",
         L"Bandersnatch", L"Bandersnatch", L"Бандерснеч", L"Bandersnatch", L"Bandersnatch", L"Bandersnatch", L"باندرسناتش"}},
+    {L"Bar and number", {
+        L"Jauge et valeur", L"Balken und Zahl", L"Barra y cifra", L"Шкала и число", L"막대와 숫자", L"Barra e numero", L"Barra e número",
+        L"Pasek i liczba", L"Çubuk ve sayı", L"Шкала й число", L"Barra y cifra", L"Barra e número", L"Ukazatel i číslo", L"شريط ورقم"}},
+    {L"Bar only", {
+        L"Jauge seule", L"Nur Balken", L"Solo barra", L"Только шкала", L"막대만", L"Solo barra", L"Só barra",
+        L"Tylko pasek", L"Yalnızca çubuk", L"Лише шкала", L"Solo barra", L"Só barra", L"Jen ukazatel", L"شريط فقط"}},
     {L"Base score", {
         L"Score de base", L"Grundpunkte", L"Puntos base", L"Базовые очки", L"기본 점수", L"Punti base", L"Pontos base",
         L"Punkty bazowe", L"Temel puan", L"Базові бали", L"Puntos base", L"Pontos base", L"Základní body", L"النقاط الأساسية"}},
@@ -554,6 +575,9 @@
     {L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.", {
         L"En 3D classique, appuyez sur Courir pour changer de vitesse ou maintenez pour un changement temporaire.", L"Bei klassischer 3D-Steuerung zum Wechseln die Renntaste antippen oder nur kurzzeitig gedrückt halten.", L"En 3D clásico, pulsa Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"В классическом 3D нажмите кнопку бега для смены скорости или удерживайте её для временной смены.", L"클래식 3D 이동 중 달리기 버튼을 눌러 속도를 전환하거나 누르는 동안만 변경합니다.", L"In 3D classico, premi Corsa per cambiare velocità o tieni premuto per cambiarla solo per un momento.", L"No 3D clássico, pressione Correr para trocar de velocidade ou segure para mudar só enquanto pressiona.",
         L"W klasycznym 3D naciśnij przycisk biegu, aby zmienić prędkość, lub przytrzymaj go na chwilę.", L"Klasik 3B harekette hızı değiştirmek için koşu tuşuna dokun ya da geçici olarak değiştirmek için basılı tut.", L"У класичному 3D натисніть кнопку бігу для зміни швидкості або утримуйте її для тимчасової зміни.", L"En 3D clásico, oprime Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"No 3D clássico, prime Correr para mudar de velocidade ou mantém o botão premido para uma alteração temporária.", L"V klasickém 3D stiskni tlačítko běhu pro změnu rychlosti nebo ho podrž pro dočasnou změnu.", L"في الحركة الكلاسيكية ثلاثية الأبعاد اضغط زر الركض لتبديل السرعة أو استمر بالضغط لتغييرها مؤقتا."}},
+    {L"Classic aim memory", {
+        L"Mémoire de visée classique", L"Klassische Zielerfassung", L"Memoria de apuntado clásico", L"Память цели", L"클래식 조준 기억", L"Memoria mira classica", L"Memória de mira clássica",
+        L"Pamięć celu", L"Klasik nişan hafızası", L"Пам’ять цілі", L"Memoria de apuntado clásico", L"Memória de mira clássica", L"Paměť cíle", L"ذاكرة التصويب الكلاسيكي"}},
     {L"Classic controller", {
         L"Manette classique", L"Gamepad klassisch", L"Mando clásico", L"Классический геймпад", L"클래식 게임패드", L"Gamepad classico", L"Controle clássico",
         L"Klasyczny pad", L"Klasik oyun kolu", L"Класичний геймпад", L"Control clásico", L"Comando clássico", L"Klasický gamepad", L"يد التحكم الكلاسيكية"}},
@@ -572,6 +596,9 @@
     {L"Clear", {
         L"Effacer", L"Löschen", L"Borrar", L"Стереть", L"지우기", L"Cancella", L"Limpar",
         L"Wyczyść", L"Temizle", L"Очистити", L"Borrar", L"Limpar", L"Vymazat", L"مسح"}},
+    {L"Clear archives", {
+        L"Purger les autos", L"Alte Autos löschen", L"Borrar antiguas", L"Очистить архив", L"이전 자동 저장 정리", L"Pulisci archivio", L"Limpar antigas",
+        L"Wyczyść archiwum", L"Arşivi temizle", L"Очистити архів", L"Borrar antiguas", L"Limpar antigas", L"Vyčistit archiv", L"مسح الأرشيف"}},
     {L"Clear slot", {
         L"Libérer la case", L"Platz leeren", L"Vaciar casilla", L"Очистить ячейку", L"슬롯 비우기", L"Svuota slot", L"Limpar espaço",
         L"Wyczyść pole", L"Yuvayı temizle", L"Очистити комірку", L"Vaciar casilla", L"Limpar espaço", L"Uvolnit slot", L"إفراغ الخانة"}},
@@ -617,6 +644,9 @@
     {L"Confirm again. No records or rewards. Autosave settings stay unchanged.", {
         L"Confirmez à nouveau. Sans record ni récompense. Sauvegarde auto inchangée.", L"Erneut bestätigen. Keine Rekorde oder Belohnungen. Autosave bleibt unverändert.", L"Confirma otra vez. Sin récords ni recompensas. No cambia el autoguardado.", L"Подтвердите ещё раз. Без рекордов и наград. Автосохранение не меняется.", L"다시 확인하세요. 기록과 보상은 없으며 자동 저장 설정은 유지됩니다.", L"Conferma di nuovo. Niente record o premi. Salvataggio automatico invariato.", L"Confirme de novo. Sem recordes ou prêmios. Salvamento automático inalterado.",
         L"Potwierdź ponownie. Bez rekordów i nagród. Autozapis bez zmian.", L"Tekrar onaylayın. Rekor veya ödül yok. Otomatik kayıt değişmez.", L"Підтвердьте ще раз. Без рекордів і нагород. Автозбереження не зміниться.", L"Confirma otra vez. Sin récords ni recompensas. No cambia el autoguardado.", L"Confirme de novo. Sem recordes ou prêmios. Gravação automática inalterada.", L"Potvrďte znovu. Bez rekordů a odměn. Automatické ukládání se nemění.", L"أكّد مجددًا. لا سجلات أو مكافآت. تبقى إعدادات الحفظ التلقائي."}},
+    {L"Confirm to browse saves. Left/right previews quick slots.", {
+        L"Confirmer pour parcourir. Gauche/droite pour prévisualiser.", L"Bestätigen für Verlauf. Links/rechts für Vorschau.", L"Confirma para ver partidas. Izq./der. para vista previa.", L"Подтвердите для списка. Влево/вправо для просмотра.", L"확인으로 목록 열기. 좌우로 슬롯 미리 보기.", L"Conferma per la lista. Sinistra/destra per anteprima.", L"Confirme para listar. Esquerda/direita para prévia.",
+        L"Potwierdź listę. Lewo/prawo to podgląd.", L"Liste için onayla. Önizleme için sol/sağ.", L"Підтвердьте для списку. Ліворуч/праворуч для перегляду.", L"Confirma para ver partidas. Izq./der. para vista previa.", L"Confirma para listar. Esquerda/direita para pré-visualizar.", L"Potvrďte seznam. Vlevo/vpravo pro náhled.", L"أكد لعرض القائمة. يمين ويسار للمعاينة."}},
     {L"Connect a controller before disabling the keyboard.", {
         L"Connectez un contrôleur avant de désactiver le clavier.", L"Schließen Sie einen Controller an, bevor Sie die Tastatur deaktivieren.", L"Conectar un controlador antes de desactivar el teclado.", L"Подключите контроллер перед отключением клавиатуры.", L"키보드를 끄기 전에 게임패드를 연결하세요.", L"Collegare un controller prima di disabilitare la tastiera.", L"Conecte um controlador antes de desativar o teclado.",
         L"Podłącz kontroler przed wyłączeniem klawiatury.", L"Klavyeyi kapatmadan önce oyun kolunu bağlayın.", L"Підключення контролера перед відключенням клавіатури.", L"Conectar un controlador antes de desactivar el teclado.", L"Conecte um controlador antes de desativar o teclado.", L"Před vypnutím klávesnice připojte gamepad.", L"وصّل يد تحكم قبل تعطيل لوحة المفاتيح."}},
@@ -650,6 +680,9 @@
     {L"Controller input", {
         L"Activer manette", L"Gamepad aktiv", L"Usar mando", L"Ввод с геймпада", L"게임패드 입력", L"Usa gamepad", L"Usar controle",
         L"Obsługa pada", L"Oyun kolu girişi", L"Ввід з геймпада", L"Usar control", L"Usar comando", L"Vstup gamepadu", L"إدخال يد التحكم"}},
+    {L"Controller selection (default or local key)", {
+        L"Manette (default ou clé locale)", L"Gamepad (default oder lokaler Schlüssel)", L"Mando (default o clave local)", L"Геймпад (default или локальный ключ)", L"패드 선택 (default 또는 로컬 키)", L"Controller (default o chiave locale)", L"Controle (default ou chave local)",
+        L"Pad (default lub klucz lokalny)", L"Oyun kolu (default veya yerel anahtar)", L"Геймпад (default або локальний ключ)", L"Control (default o clave local)", L"Comando (default ou chave local)", L"Gamepad (default nebo místní klíč)", L"يد التحكم (default أو مفتاح محلي)"}},
     {L"Controls", {
         L"Commandes", L"Steuerung", L"Controles", L"Управление", L"조작", L"Comandi", L"Controles",
         L"Sterowanie", L"Kontroller", L"Керування", L"Controles", L"Comandos", L"Ovládání", L"التحكم"}},
@@ -697,6 +730,9 @@
     {L"Damage and poison stop at 30 HP. Healing works. Blocks instant death.", {
         L"Dégâts et poison laissent au moins 30 PV. Soins possibles, pas de mort instantanée.", L"Schaden und Gift lassen mindestens 30 TP. Heilung möglich, kein sofortiger Tod.", L"El daño y el veneno dejan al menos 30 PS. Permite curarse y evita la muerte instantánea.", L"Урон и яд оставляют минимум 30 ОЗ. Лечение доступно, мгновенная смерть исключена.", L"피해와 독으로 체력이 30 미만이 되지 않습니다. 회복 가능, 즉사 방지.", L"Danni e veleno lasciano almeno 30 PS. Cure attive, niente morte istantanea.", L"Dano e veneno deixam pelo menos 30 PV. Permite cura e evita morte instantânea.",
         L"Obrażenia i trucizna zostawiają co najmniej 30 PŻ. Leczenie działa, brak nagłej śmierci.", L"Hasar ve zehir canı 30 altına indirmez. İyileşme mümkündür. Ani ölümü engeller.", L"Здоров’я не падає нижче 30 навіть від отрути. Лікування діє, миттєву смерть вимкнено.", L"El daño y el veneno dejan al menos 30 PS. Permite curarse y evita la muerte instantánea.", L"Dano e veneno deixam pelo menos 30 PV. Permite cura e evita morte instantânea.", L"Zdraví neklesne pod 30 ani při otravě. Léčení funguje. Brání okamžité smrti.", L"لا يقلّ مستوى الصحة عن 30 حتى مع السم. يمكن العلاج ولا موت فوريًا."}},
+    {L"Damage numbers", {
+        L"Dégâts chiffrés", L"Schadenszahlen", L"Cifras de daño", L"Числа урона", L"피해 수치", L"Danni numerici", L"Números de dano",
+        L"Liczby obrażeń", L"Hasar sayıları", L"Числа шкоди", L"Cifras de daño", L"Números de dano", L"Čísla poškození", L"أرقام الضرر"}},
     {L"Damaged save", {
         L"Sauvegarde endommagée", L"Spielstand beschädigt", L"Partida dañada", L"Сохранение повреждено", L"손상된 저장", L"Salvataggio danneggiato", L"Salvamento danificado",
         L"Uszkodzony zapis", L"Bozuk kayıt", L"Пошкоджене збереження", L"Partida dañada", L"Gravação danificado", L"Poškozená pozice", L"حفظ تالف"}},
@@ -820,9 +856,21 @@
     {L"Enable keyboard input before changing the pad driver.", {
         L"Activer l’entrée du clavier avant de changer le pilote de pad.", L"Aktivieren Sie die Tastatureingabe, bevor Sie den Pad-Treiber ändern.", L"Activa el teclado antes de cambiar el controlador del gamepad.", L"Включите ввод клавиатуры перед изменением драйвера панели.", L"패드 드라이버 변경 전에 키보드 입력을 켜세요.", L"Abilitare l’ingresso della tastiera prima di cambiare il driver pad.", L"Activar a entrada do teclado antes de alterar o controlador de almofadas.",
         L"Włącz wejście klawiatury przed zmianą sterownika pad.", L"Sürücüyü değiştirmeden önce klavye girişini açın.", L"Увімкнути вхід клавіатури перед зміною драйвера накладки.", L"Activa el teclado antes de cambiar el controlador del gamepad.", L"Activar a entrada do teclado antes de alterar o controlador de almofadas.", L"Před změnou ovladače zapněte klávesnici.", L"فعّل لوحة المفاتيح قبل تغيير برنامج تشغيل اليد."}},
+    {L"Enabling enemy HP also turns on damage numbers. You can toggle them separately.", {
+        L"Afficher les PV active aussi les dégâts chiffrés. Réglage indépendant ensuite.", L"Die HP-Anzeige aktiviert auch Schadenszahlen. Danach separat schaltbar.", L"Mostrar la vida activa las cifras de daño. Luego se ajustan por separado.", L"Показ здоровья включает числа урона. Их можно переключать отдельно.", L"적 체력 표시를 켜면 피해 수치도 켜집니다. 따로 설정할 수 있습니다.", L"Mostrare i PV attiva anche i danni numerici. Poi puoi regolarli a parte.", L"Exibir a vida ativa os números de dano. Depois, ajuste-os separadamente.",
+        L"Włączenie życia wrogów włącza też liczby obrażeń. Można je zmieniać osobno.", L"Can göstergesi hasar sayılarını da açar. Sonra ayrı ayarlayabilirsin.", L"Показ здоров’я вмикає числа шкоди. Їх можна перемикати окремо.", L"Mostrar la vida activa las cifras de daño. Luego se ajustan por separado.", L"Mostrar a vida ativa os números de dano. Depois podes ajustá-los à parte.", L"Zobrazení životů zapne i čísla poškození. Poté je lze přepínat zvlášť.", L"عرض الصحة يفعل أرقام الضرر أيضا. يمكنك تغييرها بشكل مستقل."}},
+    {L"Enabling enemy HP also turns on damage numbers. You can toggle them separately. (true/false)", {
+        L"Afficher les PV active aussi les dégâts chiffrés. Réglage indépendant ensuite. (true/false)", L"Die HP-Anzeige aktiviert auch Schadenszahlen. Danach separat schaltbar. (true/false)", L"Mostrar la vida activa las cifras de daño. Luego se ajustan por separado. (true/false)", L"Показ здоровья включает числа урона. Их можно переключать отдельно. (true/false)", L"적 체력 표시를 켜면 피해 수치도 켜집니다. 따로 설정할 수 있습니다. (true/false)", L"Mostrare i PV attiva anche i danni numerici. Poi puoi regolarli a parte. (true/false)", L"Exibir a vida ativa os números de dano. Depois, ajuste-os separadamente. (true/false)",
+        L"Włączenie życia wrogów włącza też liczby obrażeń. Można je zmieniać osobno. (true/false)", L"Can göstergesi hasar sayılarını da açar. Sonra ayrı ayarlayabilirsin. (true/false)", L"Показ здоров’я вмикає числа шкоди. Їх можна перемикати окремо. (true/false)", L"Mostrar la vida activa las cifras de daño. Luego se ajustan por separado. (true/false)", L"Mostrar a vida ativa os números de dano. Depois podes ajustá-los à parte. (true/false)", L"Zobrazení životů zapne i čísla poškození. Poté je lze přepínat zvlášť. (true/false)", L"عرض الصحة يفعل أرقام الضرر أيضا. يمكنك تغييرها بشكل مستقل. (true/false)"}},
     {L"Enemies left", {
         L"Ennemis restants", L"Gegner übrig", L"Enemigos restantes", L"Осталось врагов", L"남은 적", L"Nemici rimasti", L"Inimigos restantes",
         L"Pozostali wrogowie", L"Kalan düşman", L"Залишилося ворогів", L"Enemigos restantes", L"Inimigos restantes", L"Zbývající nepřátelé", L"الأعداء المتبقون"}},
+    {L"Enemy HP", {
+        L"PV ennemis", L"Gegner-HP", L"Vida enemiga", L"Здоровье врагов", L"적 체력", L"PV nemici", L"Vida inimiga",
+        L"Życie wrogów", L"Düşman canı", L"Здоров’я ворогів", L"Vida enemiga", L"Vida dos inimigos", L"Životy nepřátel", L"صحة الأعداء"}},
+    {L"Enemy HP display", {
+        L"Affichage des PV", L"HP-Anzeige", L"Formato de vida", L"Вид индикатора", L"적 체력 표시", L"Indicatore PV", L"Exibição de vida",
+        L"Widok życia", L"Can göstergesi", L"Вигляд індикатора", L"Formato de vida", L"Indicador de vida", L"Zobrazení životů", L"عرض صحة الأعداء"}},
     {L"Engineer Zombie", {
         L"Ingénieur zombie", L"Ingenieurzombie", L"Zombi ingeniero", L"Зомби-инженер", L"기술자 좀비", L"Ingegnere zombi", L"Zumbi engenheiro",
         L"Inżynier zombie", L"Mühendis zombi", L"Зомбі-інженер", L"Zombi ingeniero", L"Engenheiro zombie", L"Zombie inženýr", L"مهندس زومبي"}},
@@ -865,6 +913,9 @@
     {L"Execution Room", {
         L"Salle d’exécution", L"Hinrichtungsraum", L"Sala de ejecución", L"Комната казни", L"처형실", L"Sala di esecuzione", L"Sala de Execução",
         L"Sala egzekucyjna", L"İnfaz odası", L"Кімната страт", L"Sala de ejecución", L"Sala de Execução", L"Popraviště", L"غرفة الإعدام"}},
+    {L"Export", {
+        L"Exporter", L"Exportieren", L"Exportar", L"Экспорт", L"내보내기", L"Esporta", L"Exportar",
+        L"Eksport", L"Dışa aktar", L"Експорт", L"Exportar", L"Exportar", L"Exportovat", L"تصدير"}},
     {L"Extract", {
         L"Évacuer", L"Flucht", L"Evacuar", L"Эвакуация", L"탈출", L"Evacua", L"Evacuar",
         L"Ewakuacja", L"Tahliye", L"Евакуація", L"Evacuar", L"Evacuar", L"Únik", L"انسحاب"}},
@@ -898,6 +949,12 @@
     {L"FXAA: true/false", {
         L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false",
         L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false", L"FXAA · true/false"}},
+    {L"Favorite", {
+        L"Ajouter", L"Merken", L"Favorita", L"В избранное", L"즐겨찾기 추가", L"Aggiungi", L"Favoritar",
+        L"Dodaj", L"Favoriye ekle", L"В обране", L"Favorita", L"Favoritar", L"Oblíbit", L"إضافة للمفضلة"}},
+    {L"Favorites", {
+        L"Favoris", L"Favoriten", L"Favoritas", L"Избранное", L"즐겨찾기", L"Preferiti", L"Favoritos",
+        L"Ulubione", L"Favoriler", L"Обране", L"Favoritas", L"Favoritas", L"Oblíbené", L"المفضلة"}},
     {L"Feather movie grading at the edges. Requires movie grading.", {
         L"Adoucit la correction aux bords des vidéos. Nécessite la correction vidéo.", L"Schwächt die Farbkorrektur an Videorändern ab. Erfordert Videokorrektur.", L"Suaviza la corrección en los bordes del vídeo. Requiere corrección de vídeo.", L"Смягчает цветокоррекцию по краям видео. Требуется цветокоррекция видео.", L"영상 가장자리의 색 보정을 부드럽게 합니다. 영상 색 보정이 필요합니다.", L"Attenua la correzione ai bordi del video. Richiede la correzione video.", L"Suaviza o ajuste nas bordas do vídeo. Requer correção de cor dos vídeos.",
         L"Łagodzi korekcję na brzegach filmów. Wymaga korekcji kolorów filmów.", L"Tüy film kenarlarda mezun olur. film grading gerektirir.", L"Вимагає оновлення кіно на краях. Потрібні оновлення фільму.", L"Suaviza la corrección en los bordes del video. Requiere corrección de video.", L"Suaviza o ajuste nas bordas do vídeo. Requer correção de cor dos vídeos.", L"Zjemní úpravu barev u okrajů videa. Vyžaduje korekci barev videa.", L"تنعيم تصحيح الألوان عند الحواف. يتطلب تفعيل تصحيح ألوان الفيديو."}},
@@ -1036,15 +1093,27 @@
     {L"HCF Zombie", {
         L"Zombie HCF", L"HCF-Zombie", L"Zombi HCF", L"Зомби HCF", L"HCF 좀비", L"Zombi HCF", L"Zumbi HCF",
         L"Zombie HCF", L"HCF zombisi", L"Зомбі HCF", L"Zombi HCF", L"Zombie HCF", L"Zombie HCF", L"زومبي HCF"}},
+    {L"HD UI and backgrounds", {
+        L"Interface et fonds HD", L"HD-Menüs und Hintergründe", L"Interfaz y fondos HD", L"Интерфейс и фоны HD", L"HD UI 및 배경 화면", L"Interfaccia e sfondi HD", L"Interface e fundos HD",
+        L"Interfejs i tła HD", L"HD arayüz ve arka plan", L"Інтерфейс і тло HD", L"Interfaz y fondos HD", L"Interface e fundos HD", L"Rozhraní a pozadí v HD", L"الواجهة والخلفيات بدقة عالية"}},
     {L"HD movies", {
         L"Vidéos HD", L"HD-Videos", L"Vídeos HD", L"Видео HD", L"HD 동영상", L"Filmati HD", L"Vídeos HD",
         L"Filmy HD", L"HD videolar", L"HD-відео", L"Videos HD", L"Vídeos HD", L"HD videa", L"مقاطع HD"}},
     {L"HD movies: true/false; next movie; missing/invalid replacement uses original", {
         L"Vidéos HD · true/false · Vidéos HD dès la prochaine séquence. Sinon, vidéos d’origine.", L"HD-Videos · true/false · HD ab dem nächsten Video. Fehlt die HD-Datei, läuft das Original.", L"Vídeos HD · true/false · HD desde el próximo vídeo. Si falta el archivo HD, se usa el original.", L"Видео HD · true/false · HD со следующего ролика. Если файла нет, используется оригинал.", L"HD 동영상 · true/false · 다음 영상부터 HD로 재생합니다. HD 파일이 없으면 원본을 사용합니다.", L"Filmati HD · true/false · HD dal prossimo filmato. Se manca il file HD, si usa l’originale.", L"Vídeos HD · true/false · HD a partir do próximo vídeo. Sem arquivo HD, usa-se o original.",
         L"Filmy HD · true/false · HD od następnego filmu. Jeśli brak pliku HD, odtwarzany jest oryginał.", L"HD videolar · true/false · Sonraki videodan itibaren HD. HD dosyası yoksa özgün video oynatılır.", L"HD-відео · true/false · HD з наступного відео. За відсутності HD-файлу відтворюється оригінал.", L"Videos HD · true/false · HD desde el próximo video. Si falta el archivo HD, se usa el original.", L"Vídeos HD · true/false · HD a partir do próximo vídeo. Sem ficheiro HD, usa-se o original.", L"HD videa · true/false · HD od dalšího videa. Pokud soubor HD chybí, přehraje se originál.", L"مقاطع HD · true/false · يبدأ العرض عالي الدقة من المقطع التالي. عند غياب ملف HD يُعرض الأصل."}},
+    {L"HD pack unavailable. Using originals.", {
+        L"Pack HD indisponible. Textures d’origine.", L"HD-Paket fehlt. Originaltexturen aktiv.", L"Paquete HD no disponible. Texturas originales.", L"Пакет HD недоступен. Исходные текстуры.", L"HD 팩을 사용할 수 없어 원본을 표시합니다.", L"Pacchetto HD non disponibile. Texture originali.", L"Pacote HD indisponível. Texturas originais.",
+        L"Brak pakietu HD. Oryginalne tekstury.", L"HD paketi yok. Orijinal dokular kullanılıyor.", L"Пакет HD недоступний. Оригінальні текстури.", L"Paquete HD no disponible. Texturas originales.", L"Pacote HD indisponível. Texturas originais.", L"Balíček HD není dostupný. Původní textury.", L"حزمة الدقة العالية غير متاحة. ستظهر الخامات الأصلية."}},
+    {L"HD texture shortcut", {
+        L"Raccourci textures HD", L"HD-Texturen umschalten", L"Atajo de texturas HD", L"Клавиша HD-текстур", L"HD 텍스처 단축키", L"Tasto texture HD", L"Atalho de texturas HD",
+        L"Skrót tekstur HD", L"HD doku kısayolu", L"Клавіша HD-текстур", L"Atajo de texturas HD", L"Atalho de texturas HD", L"Klávesa HD textur", L"اختصار الخامات عالية الدقة"}},
     {L"HD videos start with the next movie. Missing HD files use originals.", {
         L"Vidéos HD dès la prochaine séquence. Sinon, vidéos d’origine.", L"HD ab dem nächsten Video. Fehlt die HD-Datei, läuft das Original.", L"HD desde el próximo vídeo. Si falta el archivo HD, se usa el original.", L"HD со следующего ролика. Если файла нет, используется оригинал.", L"다음 영상부터 HD로 재생합니다. HD 파일이 없으면 원본을 사용합니다.", L"HD dal prossimo filmato. Se manca il file HD, si usa l’originale.", L"HD a partir do próximo vídeo. Sem arquivo HD, usa-se o original.",
         L"HD od następnego filmu. Jeśli brak pliku HD, odtwarzany jest oryginał.", L"Sonraki videodan itibaren HD. HD dosyası yoksa özgün video oynatılır.", L"HD з наступного відео. За відсутності HD-файлу відтворюється оригінал.", L"HD desde el próximo video. Si falta el archivo HD, se usa el original.", L"HD a partir do próximo vídeo. Sem ficheiro HD, usa-se o original.", L"HD od dalšího videa. Pokud soubor HD chybí, přehraje se originál.", L"يبدأ العرض عالي الدقة من المقطع التالي. عند غياب ملف HD يُعرض الأصل."}},
+    {L"HD world textures", {
+        L"Décors et personnages HD", L"Welt und Figuren in HD", L"Entornos y personajes HD", L"Мир и персонажи в HD", L"HD 배경 및 캐릭터", L"Ambienti e personaggi HD", L"Cenários e personagens HD",
+        L"Świat i postacie HD", L"HD çevre ve karakterler", L"Світ і персонажі в HD", L"Escenarios y personajes HD", L"Cenários e personagens HD", L"Prostředí a postavy v HD", L"البيئة والشخصيات بدقة عالية"}},
     {L"HOME / Esc: close | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down: history | PgUp/PgDn: scroll | Tab: complete", {
         L"HOME / Esc · Retour | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Zurück | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Volver | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Назад | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · 뒤로 | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Indietro | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Voltar | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab",
         L"HOME / Esc · Wstecz | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Geri | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Назад | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Volver | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Voltar | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · Zpět | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab", L"HOME / Esc · رجوع | help [command|key] | list [prefix] | get KEY | set KEY VALUE | save | clear | exit | Up/Down | PgUp/PgDn | Tab"}},
@@ -1114,6 +1183,12 @@
     {L"Hint position", {
         L"Position de l’aide", L"Hinweisposition", L"Posición del aviso", L"Позиция подсказки", L"안내 위치", L"Posizione avvisi", L"Posição das dicas",
         L"Pozycja wskazówek", L"İpucu konumu", L"Позиція підказок", L"Posición del aviso", L"Posição das dicas", L"Poloha tipů", L"موضع التلميحات"}},
+    {L"History cleanup incomplete", {
+        L"Nettoyage incomplet", L"Bereinigung unvollständig", L"Limpieza incompleta", L"Очистка не завершена", L"기록 정리 미완료", L"Pulizia incompleta", L"Limpeza incompleta",
+        L"Niepełne czyszczenie", L"Temizlik tamamlanmadı", L"Очищення не завершено", L"Limpieza incompleta", L"Limpeza incompleta", L"Úklid nedokončen", L"لم يكتمل التنظيف"}},
+    {L"History key", {
+        L"Touche historique", L"Verlaufstaste", L"Tecla del historial", L"Клавиша истории", L"기록 단축키", L"Tasto cronologia", L"Tecla de histórico",
+        L"Klawisz historii", L"Geçmiş tuşu", L"Клавіша історії", L"Tecla del historial", L"Tecla de histórico", L"Klávesa historie", L"مفتاح السجل"}},
     {L"Hold", {
         L"Maintenir", L"Halten", L"Mantener", L"Удерживать", L"누르고 있기", L"Tieni premuto", L"Segurar",
         L"Przytrzymaj", L"Basılı tut", L"Утримувати", L"Mantener", L"Segurar", L"Držet", L"ضغط مستمر"}},
@@ -1156,6 +1231,9 @@
     {L"Image adjustment, validated against the INI range", {
         L"Image · INI", L"Bild · INI", L"Imagen · INI", L"Изображение · INI", L"이미지 · INI", L"Immagine · INI", L"Imagem · INI",
         L"Obraz · INI", L"Görüntü · INI", L"Зображення · INI", L"Imagen · INI", L"Imagem · INI", L"Obraz · INI", L"الصورة · INI"}},
+    {L"Import", {
+        L"Importer", L"Importieren", L"Importar", L"Импорт", L"가져오기", L"Importa", L"Importar",
+        L"Import", L"İçe aktar", L"Імпорт", L"Importar", L"Importar", L"Importovat", L"استيراد"}},
     {L"Import the US Wii disc of The Darkside Chronicles (SBDE08 Rev 0).", {
         L"Importez le disque Wii américain de The Darkside Chronicles (SBDE08 Rev 0).", L"Importiere die US-Wii-Disc von The Darkside Chronicles (SBDE08 Rev 0).", L"Importa el disco de Wii de EE. UU. de The Darkside Chronicles (SBDE08 Rev 0).", L"Импортируйте диск The Darkside Chronicles для Wii из США (SBDE08 Rev 0).", L"Wii 다크사이드 크로니클즈 북미판 디스크(SBDE08 Rev 0)를 가져오세요.", L"Importa il disco Wii USA di The Darkside Chronicles (SBDE08 Rev 0).", L"Importe o disco americano de The Darkside Chronicles para Wii (SBDE08 Rev 0).",
         L"Zaimportuj amerykańską płytę The Darkside Chronicles na Wii (SBDE08 Rev 0).", L"The Darkside Chronicles ABD Wii diskini içe aktarın (SBDE08 Rev 0).", L"Імпортуйте диск The Darkside Chronicles для Wii зі США (SBDE08 Rev 0).", L"Importa el disco estadounidense de The Darkside Chronicles para Wii (SBDE08 Rev 0).", L"Importe o disco americano de The Darkside Chronicles para a Wii (SBDE08 Rev 0).", L"Importujte americký disk The Darkside Chronicles pro Wii (SBDE08 Rev 0).", L"استورد القرص الأمريكي للعبة The Darkside Chronicles على Wii ‏(SBDE08 Rev 0)."}},
@@ -1222,6 +1300,33 @@
     {L"Inventory updated · Practice", {
         L"Inventaire mis à jour · Pratique", L"Inventar aktualisiert · Praxis", L"Inventario actualizado · Práctica", L"Обновленный инвентарь · Практика", L"소지품 변경됨 · 연습", L"Inventario aggiornato · Pratica", L"Inventário actualizado · Prática",
         L"Aktualizacja spisu · Praktyka", L"Envanter güncellendi · Antrenman", L"Інвентар оновлено · Тренування", L"Inventario actualizado · Práctica", L"Inventário actualizado · Prática", L"Inventář upraven · Trénink", L"تم تحديث الحقيبة · تدريب"}},
+    {L"Invert mouse X", {
+        L"Inverser souris X", L"Maus X umkehren", L"Invertir ratón X", L"Инверсия мыши X", L"마우스 X축 반전", L"Inverti mouse X", L"Inverter mouse X",
+        L"Odwróć mysz X", L"Fare X ters çevir", L"Інверсія миші X", L"Invertir mouse X", L"Inverter rato X", L"Obrátit myš X", L"عكس الفأرة X"}},
+    {L"Invert mouse Y", {
+        L"Inverser souris Y", L"Maus Y umkehren", L"Invertir ratón Y", L"Инверсия мыши Y", L"마우스 Y축 반전", L"Inverti mouse Y", L"Inverter mouse Y",
+        L"Odwróć mysz Y", L"Fare Y ters çevir", L"Інверсія миші Y", L"Invertir mouse Y", L"Inverter rato Y", L"Obrátit myš Y", L"عكس الفأرة Y"}},
+    {L"Invert mouse look and aim in shoulder view, including scopes.", {
+        L"Inverse la souris en vue épaulée et en visée, lunette comprise.", L"Kehrt die Maus in der Schulteransicht und beim Zielen mit und ohne Fernrohr um.", L"Invierte el ratón al mirar y apuntar al hombro, incluso con mira.", L"Инверсия мыши при обзоре от плеча и прицеливании, включая оптику.", L"어깨 시점과 조준 시 마우스를 반전합니다. 스코프에도 적용됩니다.", L"Inverte il mouse nella visuale a spalla e in mira, anche con il mirino telescopico.", L"Inverte o mouse na visão sobre o ombro e na mira, inclusive com luneta.",
+        L"Odwraca mysz w widoku zza ramienia i przy celowaniu, także przez lunetę.", L"Omuz kamerasında ve dürbün dahil nişan alırken fare yönünü ters çevirir.", L"Інверсія миші під час огляду з-за плеча та прицілювання, зокрема з оптикою.", L"Invierte el mouse en la vista al hombro y al apuntar, incluso con mira telescópica.", L"Inverte o rato na vista sobre o ombro e ao apontar, mesmo com mira telescópica.", L"Obrátí myš při pohledu přes rameno a míření i s puškohledem.", L"يعكس اتجاه الفأرة عند النظر من فوق الكتف والتصويب، بما في ذلك المنظار."}},
+    {L"Invert stick look X", {
+        L"Inverser caméra X", L"Stick-Kamera X umkehren", L"Invertir cámara X", L"Инверсия камеры X", L"스틱 시점 X축 반전", L"Inverti visuale X", L"Inverter câmera X",
+        L"Odwróć widok drążka X", L"Çubuk kamera X ters", L"Інверсія камери X", L"Invertir cámara X", L"Inverter câmara X", L"Obrátit kameru páčky X", L"عكس كاميرا العصا X"}},
+    {L"Invert stick look Y", {
+        L"Inverser caméra Y", L"Stick-Kamera Y umkehren", L"Invertir cámara Y", L"Инверсия камеры Y", L"스틱 시점 Y축 반전", L"Inverti visuale Y", L"Inverter câmera Y",
+        L"Odwróć widok drążka Y", L"Çubuk kamera Y ters", L"Інверсія камери Y", L"Invertir cámara Y", L"Inverter câmara Y", L"Obrátit kameru páčky Y", L"عكس كاميرا العصا Y"}},
+    {L"Invert stick look and aim in shoulder view, including scopes.", {
+        L"Inverse le stick en vue épaulée et en visée, lunette comprise.", L"Kehrt den Stick in der Schulteransicht und beim Zielen mit und ohne Fernrohr um.", L"Invierte el stick al mirar y apuntar al hombro, incluso con mira.", L"Инверсия стика при обзоре от плеча и прицеливании, включая оптику.", L"어깨 시점과 조준 시 스틱을 반전합니다. 스코프에도 적용됩니다.", L"Inverte la levetta nella visuale a spalla e in mira, anche con il mirino telescopico.", L"Inverte o analógico na visão sobre o ombro e na mira, inclusive com luneta.",
+        L"Odwraca drążek w widoku zza ramienia i przy celowaniu, także przez lunetę.", L"Omuz kamerasında ve dürbün dahil nişan alırken çubuk yönünü ters çevirir.", L"Інверсія стіка під час огляду з-за плеча та прицілювання, зокрема з оптикою.", L"Invierte la palanca en la vista al hombro y al apuntar, incluso con mira telescópica.", L"Inverte o manípulo na vista sobre o ombro e ao apontar, mesmo com mira telescópica.", L"Obrátí páčku při pohledu přes rameno a míření i s puškohledem.", L"يعكس اتجاه العصا عند النظر من فوق الكتف والتصويب، بما في ذلك المنظار."}},
+    {L"Invert stick move X", {
+        L"Inverser déplacement X", L"Stick-Bewegung X umkehren", L"Invertir movimiento X", L"Инверсия движения X", L"스틱 이동 X축 반전", L"Inverti movimento X", L"Inverter movimento X",
+        L"Odwróć ruch drążka X", L"Çubuk hareketi X ters", L"Інверсія руху X", L"Invertir movimiento X", L"Inverter movimento X", L"Obrátit pohyb páčky X", L"عكس حركة العصا X"}},
+    {L"Invert stick move Y", {
+        L"Inverser déplacement Y", L"Stick-Bewegung Y umkehren", L"Invertir movimiento Y", L"Инверсия движения Y", L"스틱 이동 Y축 반전", L"Inverti movimento Y", L"Inverter movimento Y",
+        L"Odwróć ruch drążka Y", L"Çubuk hareketi Y ters", L"Інверсія руху Y", L"Invertir movimiento Y", L"Inverter movimento Y", L"Obrátit pohyb páčky Y", L"عكس حركة العصا Y"}},
+    {L"Invert stick movement in classic 3D and shoulder view only.", {
+        L"Inverse le déplacement au stick en 3D classique et en vue épaulée uniquement.", L"Kehrt die Stick-Bewegung nur in klassischer 3D- und Schulteransicht um.", L"Invierte el movimiento del stick solo en 3D clásico y vista al hombro.", L"Инверсия движения стиком только в классическом 3D и виде от плеча.", L"클래식 3D와 어깨 시점에서만 스틱 이동 방향을 반전합니다.", L"Inverte il movimento della levetta solo in 3D classico e nella visuale a spalla.", L"Inverte o movimento do analógico só no 3D clássico e na visão sobre o ombro.",
+        L"Odwraca ruch drążka tylko w klasycznym 3D i widoku zza ramienia.", L"Çubuk hareketini yalnızca klasik 3D ve omuz kamerasında ters çevirir.", L"Інверсія руху стіком лише в класичному 3D та виді з-за плеча.", L"Invierte el movimiento de la palanca solo en 3D clásico y vista al hombro.", L"Inverte o movimento do manípulo só em 3D clássico e na vista sobre o ombro.", L"Obrátí pohyb páčkou jen v klasickém 3D a při pohledu přes rameno.", L"يعكس الحركة بالعصا في النمط الكلاسيكي ثلاثي الأبعاد ومنظور الكتف فقط."}},
     {L"Invincibility", {
         L"Invincibilité", L"Unverwundbar", L"Invencibilidad", L"Бессмертие", L"무적", L"Invincibilità", L"Invencibilidade",
         L"Nieśmiertelność", L"Yenilmezlik", L"Невразливість", L"Invencibilidad", L"Invencibilidade", L"Nesmrtelnost", L"المناعة"}},
@@ -1246,6 +1351,9 @@
     {L"Keep a menu key. Use a holdable key for chords.", {
         L"Gardez une touche de menu et un modificateur que vous pouvez maintenir.", L"Eine Menütaste behalten. Für Kombinationen eine haltbare Taste wählen.", L"Conserva una tecla de menú. Usa una tecla que puedas mantener para las combinaciones.", L"Оставьте клавишу меню. Для сочетаний нужна клавиша, которую можно удерживать.", L"메뉴 키를 유지하세요. 조합 키는 길게 누를 수 있어야 합니다.", L"Mantieni un tasto per il menu. Per le combinazioni usa un tasto da tenere premuto.", L"Mantenha uma tecla de menu. Use uma tecla que possa segurar nas combinações.",
         L"Zachowaj klawisz menu. Do kombinacji wybierz klawisz, który można przytrzymać.", L"Bir menü anahtarı tutun. chords için kullanılabilir bir anahtar kullanın.", L"Зберігати ключ Меню. Використовуйте ключ для акордів.", L"Conserva una tecla de menú. Usa una tecla que puedas mantener para las combinaciones.", L"Mantenha uma tecla de menu. Use uma tecla que possa segurar nas combinações.", L"Ponechte klávesu nabídky. Pro kombinace zvolte klávesu, kterou lze držet.", L"أبقِ زرًا للقائمة واستخدم زرًا يقبل الضغط المستمر للاختصارات."}},
+    {L"Keep autosaves", {
+        L"Sauvegardes auto à garder", L"Auto-Speicherstände", L"Autoguardados", L"Автосохранения", L"자동 저장 개수", L"Salvataggi auto", L"Salvamentos auto",
+        L"Liczba autozapisów", L"Otomatik kayıt sayısı", L"Автозбереження", L"Autoguardados", L"Gravações auto", L"Počet automatických pozic", L"عدد مرات الحفظ التلقائي"}},
     {L"Keep editing", {
         L"Continuer à modifier", L"Weiter bearbeiten", L"Seguir editando", L"Продолжить настройку", L"계속 편집", L"Continua a modificare", L"Continuar editando",
         L"Edytuj dalej", L"Düzenlemeye dön", L"Продовжити зміни", L"Seguir editando", L"Continuar editando", L"Pokračovat v úpravách", L"متابعة التعديل"}},
@@ -1539,6 +1647,9 @@
     {L"No confirmed room entry", {
         L"Entrée non confirmée", L"Raumeintritt nicht bestätigt", L"Entrada sin confirmar", L"Вход не подтверждён", L"방 입장 기록이 없습니다", L"Ingresso non confermato", L"Entrada não confirmada",
         L"Wejście niepotwierdzone", L"Oda girişi doğrulanmadı", L"Вхід у кімнату не підтверджено", L"Entrada sin confirmar", L"Entrada não confirmada", L"Vstup nepotvrzen", L"لم يتأكد دخول الغرفة"}},
+    {L"No matching saves", {
+        L"Aucune sauvegarde trouvée", L"Keine passenden Spielstände", L"No hay partidas coincidentes", L"Нет подходящих сохранений", L"일치하는 저장 없음", L"Nessun salvataggio trovato", L"Nenhum jogo encontrado",
+        L"Brak pasujących zapisów", L"Eşleşen kayıt yok", L"Немає відповідних збережень", L"No hay partidas coincidentes", L"Sem gravações correspondentes", L"Žádné odpovídající pozice", L"لا توجد ملفات مطابقة"}},
     {L"No original entrance", {
         L"Pas d’entrée originale", L"Kein Originaleingang", L"No hay entrada original", L"Нет оригинального входа", L"원본 입구 없음", L"Nessun ingresso originale", L"Sem entrada original",
         L"Brak oryginalnego wejścia", L"Orijinal giriş yok", L"Ні оригінальний вхід", L"No hay entrada original", L"Sem entrada original", L"Žádný původní vchod", L"لا يوجد مدخل أصلي"}},
@@ -1569,6 +1680,12 @@
     {L"Not imported", {
         L"Non importé", L"Nicht importiert", L"No importado", L"Не импортировано", L"가져오지 않음", L"Non importato", L"Não importado",
         L"Nie zaimportowano", L"İçe aktarılmadı", L"Не імпортовано", L"No importado", L"Não importado", L"Neimportováno", L"لم يُستورد"}},
+    {L"Note", {
+        L"Note", L"Notiz", L"Nota", L"Заметка", L"메모", L"Nota", L"Nota",
+        L"Notatka", L"Not", L"Нотатка", L"Nota", L"Nota", L"Poznámka", L"ملاحظة"}},
+    {L"Number only", {
+        L"Valeur seule", L"Nur Zahl", L"Solo cifra", L"Только число", L"숫자만", L"Solo numero", L"Só número",
+        L"Tylko liczba", L"Yalnızca sayı", L"Лише число", L"Solo cifra", L"Só número", L"Jen číslo", L"رقم فقط"}},
     {L"OK", {
         L"Valider", L"Bestätigen", L"Aceptar", L"Принять", L"확인", L"Conferma", L"Confirmar",
         L"Zatwierdź", L"Onayla", L"Прийняти", L"Aceptar", L"Confirmar", L"Potvrdit", L"تأكيد"}},
@@ -1616,6 +1733,9 @@
     {L"Opacity of the in-game panel.", {
         L"Opacité du panneau en jeu.", L"Opacity des In-Game-Panels.", L"Opacidad del panel en el juego.", L"Непрозрачность внутриигровой панели.", L"게임 내 패널 불투명도입니다.", L"Opacità del pannello in-game.", L"Opacidade do painel do jogo.",
         L"Nieprzezroczystość panelu w grze.", L"Opakity of the in-game Panel.", L"Опальність ігрової панелі.", L"Opacidad del panel en el juego.", L"Opacidade do painel do jogo.", L"Krytí panelu ve hře.", L"عتامة لوحة المؤقت داخل اللعبة."}},
+    {L"Open save history in game. None disables.", {
+        L"Ouvrir l’historique en jeu. None désactive.", L"Verlauf im Spiel öffnen. None deaktiviert.", L"Abrir historial en partida. None desactiva.", L"Открыть историю в игре. None отключает.", L"게임 중 저장 기록 열기. None으로 해제.", L"Apri la cronologia in gioco. None disattiva.", L"Abrir histórico no jogo. None desativa.",
+        L"Otwórz historię w grze. None wyłącza.", L"Oyunda geçmişi aç. None kapatır.", L"Відкрити історію в грі. None вимикає.", L"Abrir historial en partida. None desactiva.", L"Abrir histórico no jogo. None desativa.", L"Otevřít historii ve hře. None vypne.", L"فتح السجل أثناء اللعب. None للتعطيل."}},
     {L"Open the scope first. Hold Aim while zooming.", {
         L"Ouvrez la lunette et maintenez la visée pendant le zoom.", L"Zuerst das Zielfernrohr öffnen. Beim Zoomen Zielen halten.", L"Abre la mira y mantén pulsado apuntar al usar el zoom.", L"Откройте прицел и удерживайте прицеливание при увеличении.", L"조준경을 먼저 열고 확대 중에는 조준을 계속 누르세요.", L"Apri il mirino e tieni premuta la mira durante lo zoom.", L"Abra a mira e mantenha o botão de mira pressionado durante o zoom.",
         L"Otwórz lunetę i trzymaj celowanie podczas przybliżania.", L"Önce dürbünü açın. Yaklaştırırken nişan tuşunu basılı tutun.", L"Відкрийте приціл. Під час наближення утримуйте кнопку прицілювання.", L"Abre la mira y mantén pulsado apuntar al usar el zoom.", L"Abra a mira e mantenha o botão de mira pressionado durante o zoom.", L"Nejprve otevřete zaměřovač. Při přiblížení držte míření.", L"افتح المنظار أولًا واستمر في ضغط زر التصويب أثناء التكبير."}},
@@ -1637,6 +1757,9 @@
     {L"Original follows the filtering specified by each texture.", {
         L"Original suit le filtrage spécifié par chaque texture.", L"Das Original folgt der Filterung, die von jeder Textur angegeben wird.", L"Original sigue el filtro especificado por cada textura.", L"Оригинал следует за фильтрацией, указанной каждой текстурой.", L"원본은 각 텍스처에 지정된 필터를 사용합니다.", L"Originale segue il filtraggio specificato da ogni texture.", L"Original segue a filtragem especificada por cada textura.",
         L"Oryginalne następuje filtrowanie określone przez każdą fakturę.", L"Orijinal, her doku tarafından belirtilen filtrelemeyi takip eder.", L"Оригінальний слід фільтрувати, зазначені кожною фактурою.", L"Original sigue el filtro especificado por cada textura.", L"Original segue a filtragem especificada por cada textura.", L"Původní režim použije filtr určený každou texturou.", L"يتبع الوضع الأصلي ترشيح كل نسيج."}},
+    {L"Original world textures", {
+        L"Textures d’origine", L"Originaltexturen", L"Texturas originales", L"Исходные текстуры", L"원본 텍스처", L"Texture originali", L"Texturas originais",
+        L"Oryginalne tekstury", L"Orijinal dokular", L"Оригінальні текстури", L"Texturas originales", L"Texturas originais", L"Původní textury", L"الخامات الأصلية"}},
     {L"Other profiles stay unchanged", {
         L"Les autres profils restent inchangés", L"Andere Profile bleiben unverändert", L"Otros perfiles se mantienen sin cambios", L"Профили остаются неизменными", L"다른 프로필은 변경되지 않습니다.", L"Altri profili rimangono invariati", L"Outros perfis permanecem inalterados",
         L"Inne profile pozostają niezmienione", L"Diğer profiller değişmez.", L"Інші профілі не зміняться.", L"Otros perfiles se mantienen sin cambios", L"Outros perfis permanecem inalterados", L"Ostatní profily se nezmění.", L"لا تتغير التخطيطات الأخرى"}},
@@ -1835,6 +1958,9 @@
     {L"Random crits off", {
         L"Sans critiques aléatoires", L"Zufallskrits aus", L"Sin críticos aleatorios", L"Без случайных критов", L"무작위 치명타 끔", L"Senza critici casuali", L"Sem críticos aleatórios",
         L"Bez losowych krytyków", L"Rastgele kritikler kapalı", L"Без випадкових критів", L"Sin críticos aleatorios", L"Sem críticos aleatórios", L"Bez náhodných kritických zásahů", L"بلا ضربات حرجة عشوائية"}},
+    {L"Reacquire the last target behind you when aiming in classic view.", {
+        L"En vue classique, visez à nouveau pour retrouver la dernière cible derrière vous.", L"Bei klassischer Sicht erneut zielen, um das letzte Ziel hinter dir zu erfassen.", L"En la vista clásica, vuelve a apuntar para fijar el último objetivo a tu espalda.", L"В классическом режиме повторное прицеливание захватывает последнюю цель за спиной.", L"클래식 시점에서 다시 조준하면 뒤에 있는 이전 표적을 조준합니다.", L"Nella visuale classica, mira di nuovo per agganciare l’ultimo bersaglio alle tue spalle.", L"Na visão clássica, mire de novo para travar no último alvo atrás de você.",
+        L"W widoku klasycznym wyceluj ponownie, by namierzyć ostatni cel za plecami.", L"Klasik görünümde arkandaki son hedefe dönmek için tekrar nişan al.", L"У класичному режимі повторне прицілювання захоплює останню ціль за спиною.", L"En la vista clásica, apunta otra vez para fijar el último objetivo a tu espalda.", L"Na vista clássica, volta a apontar para fixares o último alvo atrás de ti.", L"V klasickém pohledu znovu zamiř a zaměř poslední cíl za zády.", L"في العرض الكلاسيكي، صوّب مجددًا للالتفات إلى آخر هدف خلفك."}},
     {L"Ready", {
         L"Prêt", L"Bereit", L"Listo", L"Готово", L"준비", L"Pronto", L"Pronto",
         L"Gotowe", L"Hazır", L"Готово", L"Listo", L"Pronto", L"Připraveno", L"جاهز"}},
@@ -1988,6 +2114,12 @@
     {L"S-Rank DS Glitched", {
         L"Rang S DS · avec bugs", L"S-Rang DS · mit Glitches", L"Rango S DS · con fallos", L"Ранг S DS · со сбоями", L"S 등급 DS · 버그 사용", L"Grado S DS · con glitch", L"Classe S DS · com falhas",
         L"Ranga S DS · z błędami", L"S rütbesi DS · hata kullanımı", L"Ранг S DS · зі збоями", L"Rango S DS · con fallos", L"Classe S DS · com falhas", L"Hodnost S DS · s chybami", L"رتبة S DS · باستغلال الثغرات"}},
+    {L"Same build", {
+        L"Même version", L"Diese Version", L"Misma versión", L"Эта версия", L"같은 버전", L"Stessa versione", L"Mesma versão",
+        L"Ta wersja", L"Aynı sürüm", L"Ця версія", L"Misma versión", L"Mesma versão", L"Stejná verze", L"نفس الإصدار"}},
+    {L"Same session", {
+        L"Même session", L"Diese Sitzung", L"Misma sesión", L"Этот сеанс", L"같은 세션", L"Stessa sessione", L"Mesma sessão",
+        L"Ta sama sesja", L"Aynı oturum", L"Цей сеанс", L"Misma sesión", L"Mesma sessão", L"Stejná relace", L"نفس الجلسة"}},
     {L"Saturation", {
         L"Saturation", L"Sättigung", L"Saturación", L"Насыщенность", L"채도", L"Saturazione", L"Saturação",
         L"Nasycenie", L"Doygunluk", L"Насиченість", L"Saturación", L"Saturação", L"Sytost", L"التشبع"}},
@@ -2000,6 +2132,9 @@
     {L"Save failed", {
         L"Échec de sauvegarde", L"Speichern fehlgeschlagen", L"Error al guardar", L"Ошибка сохранения", L"저장 실패", L"Salvataggio fallito", L"Falha ao salvar",
         L"Błąd zapisu", L"Kayıt başarısız", L"Помилка збереження", L"Error al guardar", L"Falha ao guardar", L"Uložení selhalo", L"تعذر الحفظ"}},
+    {L"Save history", {
+        L"Historique des sauvegardes", L"Speicherverlauf", L"Historial de partidas", L"История сохранений", L"저장 기록", L"Cronologia salvataggi", L"Histórico de jogos",
+        L"Historia zapisów", L"Kayıt geçmişi", L"Історія збережень", L"Historial de partidas", L"Histórico de gravações", L"Historie uložení", L"سجل الحفظ"}},
     {L"Save notice", {
         L"Avis de sauvegarde", L"Speicherhinweis", L"Aviso de guardado", L"Уведомление", L"저장 알림", L"Avviso salvataggio", L"Aviso de salvamento",
         L"Powiadomienie o zapisie", L"Kayıt bildirimi", L"Сповіщення", L"Aviso de guardado", L"Aviso de gravação", L"Oznámení o uložení", L"إشعار الحفظ"}},
@@ -2015,6 +2150,9 @@
     {L"Saved", {
         L"Partie sauvegardée.", L"Spiel gespeichert.", L"Partida guardada.", L"Игра сохранена.", L"저장했습니다.", L"Partita salvata.", L"Jogo salvo.",
         L"Zapisano grę.", L"Oyun kaydedildi.", L"Гру збережено.", L"Partida guardada.", L"Jogo guardado.", L"Hra uložena.", L"تم حفظ اللعبة."}},
+    {L"Saved to exports/", {
+        L"Enregistré dans exports/", L"In exports/ gespeichert", L"Guardado en exports/", L"Сохранено в exports/", L"exports/에 저장됨", L"Salvato in exports/", L"Salvo em exports/",
+        L"Zapisano w exports/", L"exports/ içine kaydedildi", L"Збережено в exports/", L"Guardado en exports/", L"Gravado em exports/", L"Uloženo do exports/", L"تم الحفظ في exports/"}},
     {L"Saved to the active INI. Restart-only edits apply next launch.", {
         L"Fichier INI actif enregistré. Les réglages nécessitant un redémarrage seront appliqués au prochain lancement.", L"Aktive INI gespeichert. Änderungen, die einen Neustart erfordern, gelten ab dem nächsten Start.", L"INI activo guardado. Los cambios que requieren reiniciar se aplicarán al volver a abrir el juego.", L"Настройки сохранены в текущем INI. Изменения, требующие перезапуска, вступят в силу при следующем запуске.", L"현재 INI 파일에 저장했습니다. 재시작이 필요한 설정은 다음 실행 시 적용됩니다.", L"Impostazioni salvate nel file INI attivo. Le modifiche che richiedono un riavvio saranno applicate al prossimo avvio.", L"Configurações salvas no INI ativo. As alterações que exigem reinício entrarão em vigor na próxima execução.",
         L"Zapisano w aktywnym pliku INI. Zmiany wymagające ponownego uruchomienia zostaną zastosowane przy następnym starcie gry.", L"Etkin INI dosyasına kaydedildi. Yeniden başlatma gerektiren değişiklikler bir sonraki açılışta uygulanacak.", L"Налаштування збережено в поточному INI. Зміни, що потребують перезапуску, діятимуть із наступного запуску.", L"INI activo guardado. Los cambios que requieren reiniciar se aplicarán al volver a abrir el juego.", L"Definições guardadas no INI ativo. As alterações que exigem reinício serão aplicadas no próximo arranque.", L"Uloženo do aktivního souboru INI. Změny vyžadující restart se projeví při příštím spuštění.", L"حُفظت الإعدادات في ملف INI الحالي. تسري التغييرات التي تتطلب إعادة التشغيل عند التشغيل التالي."}},
@@ -2036,6 +2174,9 @@
     {L"Score", {
         L"Score", L"Punkte", L"Puntos", L"Очки", L"점수", L"Punti", L"Pontos",
         L"Punkty", L"Puan", L"Бали", L"Puntos", L"Pontos", L"Body", L"النقاط"}},
+    {L"Search", {
+        L"Rechercher", L"Suchen", L"Buscar", L"Поиск", L"검색", L"Cerca", L"Buscar",
+        L"Szukaj", L"Ara", L"Пошук", L"Buscar", L"Pesquisar", L"Hledat", L"بحث"}},
     {L"Secretary's Office", {
         L"Bureau du secrétaire", L"Sekretariat", L"Secretaría de la Oficina", L"Канцелярия секретаря", L"비서실", L"Ufficio del Segretario", L"Gabinete do Secretário",
         L"Biuro Sekretarza", L"Sekreter odası", L"Кабінет секретаря", L"Secretaría de la Oficina", L"Gabinete do Secretário", L"Kancelář sekretáře", L"مكتب السكرتير"}},
@@ -2105,15 +2246,33 @@
     {L"Show IGT, RTA, practice LRT and splits. Timing continues when hidden.", {
         L"IGT, RTA, LRT d’entraînement et segments. Le chrono continue même masqué.", L"IGT, RTA, Trainings-LRT und Abschnitte. Zeit läuft auch ausgeblendet weiter.", L"IGT, RTA, LRT de práctica y parciales. El tiempo sigue aunque se oculte.", L"IGT, RTA, LRT тренировки и отрезки. Скрытый таймер продолжает отсчёт.", L"IGT, RTA, 연습 LRT와 구간 기록을 표시합니다. 숨겨도 계속 측정합니다.", L"IGT, RTA, LRT di allenamento e parziali. Il tempo scorre anche a pannello nascosto.", L"IGT, RTA, LRT de treino e parciais. O tempo continua com o painel oculto.",
         L"IGT, RTA, treningowe LRT i odcinki. Czas płynie też po ukryciu panelu.", L"IGT, RTA, antrenman LRT ve bölümler. Gizliyken süre işlemeye devam eder.", L"IGT, RTA, тренувальний LRT та етапи. Прихований таймер працює далі.", L"IGT, RTA, LRT de práctica y parciales. El tiempo sigue aunque se oculte.", L"IGT, RTA, LRT de treino e parciais. O tempo continua com o painel oculto.", L"IGT, RTA, tréninkové LRT a úseky. Čas běží i při skrytém panelu.", L"يعرض IGT وRTA وLRT للتدريب والمراحل. يستمر التوقيت عند الإخفاء."}},
+    {L"Show a bar, remaining HP or both above each enemy.", {
+        L"Affiche la jauge, les PV restants ou les deux sur chaque ennemi.", L"Zeigt Balken, übrige HP oder beides über Gegnern an.", L"Muestra la barra, la vida restante o ambas sobre cada enemigo.", L"Над врагом видна шкала, остаток здоровья или оба показателя.", L"적 위에 막대나 남은 체력 또는 둘 다 표시합니다.", L"Mostra la barra, i PV rimasti o entrambi sopra ogni nemico.", L"Mostra a barra, a vida restante ou ambas sobre cada inimigo.",
+        L"Nad wrogiem widać pasek, liczbę punktów życia lub oba.", L"Düşmanın üstünde çubuğu, kalan canı veya ikisini göster.", L"Над ворогом видно шкалу, залишок здоров’я або обидва показники.", L"Muestra la barra, la vida restante o ambas sobre cada enemigo.", L"Mostra a barra, a vida restante ou ambas sobre cada inimigo.", L"Nad nepřítelem zobrazí ukazatel, počet životů nebo obojí.", L"اعرض الشريط أو الصحة المتبقية أو كليهما فوق كل عدو."}},
+    {L"Show a bar, remaining HP or both above each enemy. (both|bar|number)", {
+        L"Affiche la jauge, les PV restants ou les deux sur chaque ennemi. (both|bar|number)", L"Zeigt Balken, übrige HP oder beides über Gegnern an. (both|bar|number)", L"Muestra la barra, la vida restante o ambas sobre cada enemigo. (both|bar|number)", L"Над врагом видна шкала, остаток здоровья или оба показателя. (both|bar|number)", L"적 위에 막대나 남은 체력 또는 둘 다 표시합니다. (both|bar|number)", L"Mostra la barra, i PV rimasti o entrambi sopra ogni nemico. (both|bar|number)", L"Mostra a barra, a vida restante ou ambas sobre cada inimigo. (both|bar|number)",
+        L"Nad wrogiem widać pasek, liczbę punktów życia lub oba. (both|bar|number)", L"Düşmanın üstünde çubuğu, kalan canı veya ikisini göster. (both|bar|number)", L"Над ворогом видно шкалу, залишок здоров’я або обидва показники. (both|bar|number)", L"Muestra la barra, la vida restante o ambas sobre cada enemigo. (both|bar|number)", L"Mostra a barra, a vida restante ou ambas sobre cada inimigo. (both|bar|number)", L"Nad nepřítelem zobrazí ukazatel, počet životů nebo obojí. (both|bar|number)", L"اعرض الشريط أو الصحة المتبقية أو كليهما فوق كل عدو. (both|bar|number)"}},
     {L"Show a notice when the active input device changes.", {
         L"Signaler les changements de périphérique.", L"Wechsel des Eingabegeräts anzeigen.", L"Avisar al cambiar de dispositivo de entrada.", L"Показывать смену устройства ввода.", L"입력 장치가 바뀌면 알립니다.", L"Avvisa al cambio di dispositivo di input.", L"Avisar ao trocar o dispositivo de entrada.",
         L"Pokaż powiadomienie o zmianie urządzenia.", L"Giriş aygıtı değiştiğinde bildir.", L"Сповіщати про зміну пристрою вводу.", L"Avisar al cambiar de dispositivo de entrada.", L"Avisar ao trocar o dispositivo de entrada.", L"Upozornit na změnu vstupního zařízení.", L"عرض إشعار عند تغيير جهاز الإدخال."}},
-    {L"Show the auto-save notice in the top-left overlay: true/false", {
-        L"Avis de sauvegarde · true/false · Affiche un avis en haut à gauche lors de la sauvegarde auto en entrant dans une salle.", L"Speicherhinweis · true/false · Hinweis zur automatischen Speicherung beim Raumwechsel oben links anzeigen.", L"Aviso de guardado · true/false · Muestra arriba a la izquierda un aviso al autoguardar al entrar en una sala.", L"Уведомление · true/false · Показывать слева вверху уведомление об автосохранении при входе в комнату.", L"저장 알림 · true/false · 방 입장 시 자동 저장 알림을 왼쪽 위에 표시합니다.", L"Avviso salvataggio · true/false · Mostra in alto a sinistra l’avviso del salvataggio automatico all’ingresso in una stanza.", L"Aviso de salvamento · true/false · Mostra no canto superior esquerdo o aviso de salvamento automático ao entrar em uma sala.",
-        L"Powiadomienie o zapisie · true/false · Pokaż w lewym górnym rogu komunikat o autozapisie przy wejściu do pomieszczenia.", L"Kayıt bildirimi · true/false · Odaya girince otomatik kayıt bildirimini sol üstte göster.", L"Сповіщення · true/false · Показувати вгорі ліворуч сповіщення про автозбереження при вході до кімнати.", L"Aviso de guardado · true/false · Muestra arriba a la izquierda un aviso al autoguardar al entrar en una sala.", L"Aviso de gravação · true/false · Mostra no canto superior esquerdo o aviso de gravação automática ao entrar numa sala.", L"Oznámení o uložení · true/false · Zobrazit vlevo nahoře oznámení o automatickém uložení při vstupu do místnosti.", L"إشعار الحفظ · true/false · إظهار إشعار الحفظ التلقائي عند دخول الغرفة في أعلى اليسار."}},
-    {L"Show the room autosave notice in the upper left.", {
-        L"Affiche un avis en haut à gauche lors de la sauvegarde auto en entrant dans une salle.", L"Hinweis zur automatischen Speicherung beim Raumwechsel oben links anzeigen.", L"Muestra arriba a la izquierda un aviso al autoguardar al entrar en una sala.", L"Показывать слева вверху уведомление об автосохранении при входе в комнату.", L"방 입장 시 자동 저장 알림을 왼쪽 위에 표시합니다.", L"Mostra in alto a sinistra l’avviso del salvataggio automatico all’ingresso in una stanza.", L"Mostra no canto superior esquerdo o aviso de salvamento automático ao entrar em uma sala.",
-        L"Pokaż w lewym górnym rogu komunikat o autozapisie przy wejściu do pomieszczenia.", L"Odaya girince otomatik kayıt bildirimini sol üstte göster.", L"Показувати вгорі ліворуч сповіщення про автозбереження при вході до кімнати.", L"Muestra arriba a la izquierda un aviso al autoguardar al entrar en una sala.", L"Mostra no canto superior esquerdo o aviso de gravação automática ao entrar numa sala.", L"Zobrazit vlevo nahoře oznámení o automatickém uložení při vstupu do místnosti.", L"إظهار إشعار الحفظ التلقائي عند دخول الغرفة في أعلى اليسار."}},
+    {L"Show enemy HP continuously or for 3 seconds after damage.", {
+        L"Affiche les PV en continu ou pendant 3 s après des dégâts.", L"Zeigt Gegner-HP immer oder 3 Sekunden nach Schaden an.", L"Muestra la vida siempre o durante 3 s tras recibir daño.", L"Показывать здоровье всегда или 3 секунды после урона.", L"항상 또는 피해를 받은 후 3초 동안 적 체력을 표시합니다.", L"Mostra i PV sempre o per 3 s dopo aver subito danni.", L"Mostra a vida sempre ou por 3 s após sofrer dano.",
+        L"Pokazuj życie stale lub przez 3 s po trafieniu.", L"Canı sürekli veya hasardan sonra 3 saniye göster.", L"Показувати здоров’я завжди або 3 с після поранення.", L"Muestra la vida siempre o durante 3 s tras recibir daño.", L"Mostra a vida sempre ou durante 3 s após sofrer dano.", L"Zobrazí životy vždy nebo na 3 s po zásahu.", L"اعرض الصحة دائما أو لمدة 3 ثوان بعد الضرر."}},
+    {L"Show enemy HP continuously or for 3 seconds after damage. (always|damaged|off)", {
+        L"Affiche les PV en continu ou pendant 3 s après des dégâts. (always|damaged|off)", L"Zeigt Gegner-HP immer oder 3 Sekunden nach Schaden an. (always|damaged|off)", L"Muestra la vida siempre o durante 3 s tras recibir daño. (always|damaged|off)", L"Показывать здоровье всегда или 3 секунды после урона. (always|damaged|off)", L"항상 또는 피해를 받은 후 3초 동안 적 체력을 표시합니다. (always|damaged|off)", L"Mostra i PV sempre o per 3 s dopo aver subito danni. (always|damaged|off)", L"Mostra a vida sempre ou por 3 s após sofrer dano. (always|damaged|off)",
+        L"Pokazuj życie stale lub przez 3 s po trafieniu. (always|damaged|off)", L"Canı sürekli veya hasardan sonra 3 saniye göster. (always|damaged|off)", L"Показувати здоров’я завжди або 3 с після поранення. (always|damaged|off)", L"Muestra la vida siempre o durante 3 s tras recibir daño. (always|damaged|off)", L"Mostra a vida sempre ou durante 3 s após sofrer dano. (always|damaged|off)", L"Zobrazí životy vždy nebo na 3 s po zásahu. (always|damaged|off)", L"اعرض الصحة دائما أو لمدة 3 ثوان بعد الضرر. (always|damaged|off)"}},
+    {L"Show shot rays and hit markers in shoulder view.", {
+        L"Afficher les trajectoires et les impacts en vue à l’épaule.", L"Schussbahnen und Treffer in der Schulteransicht anzeigen.", L"Muestra trayectorias e impactos en la vista sobre el hombro.", L"Показывать траектории выстрелов и точки попаданий при виде из-за плеча.", L"어깨 너머 시점에서 탄도와 명중 지점을 표시합니다.", L"Mostra traiettorie e impatti nella visuale da sopra la spalla.", L"Mostra trajetórias e impactos na visão sobre o ombro.",
+        L"Pokazuj tory strzałów i trafienia w widoku znad ramienia.", L"Omuz kamerasında atış yollarını ve isabet noktalarını göster.", L"Показувати траєкторії пострілів і місця влучань у режимі з-за плеча.", L"Muestra trayectorias e impactos en la vista sobre el hombro.", L"Mostra trajetórias e impactos na vista sobre o ombro.", L"Zobrazit dráhy střel a zásahy v pohledu přes rameno.", L"إظهار مسارات الطلقات ومواضع الإصابة عند التصويب من فوق الكتف."}},
+    {L"Show shot rays and hit markers in shoulder view. (true/false)", {
+        L"Afficher les trajectoires et les impacts en vue à l’épaule. (true/false)", L"Schussbahnen und Treffer in der Schulteransicht anzeigen. (true/false)", L"Muestra trayectorias e impactos en la vista sobre el hombro. (true/false)", L"Показывать траектории выстрелов и точки попаданий при виде из-за плеча. (true/false)", L"어깨 너머 시점에서 탄도와 명중 지점을 표시합니다. (true/false)", L"Mostra traiettorie e impatti nella visuale da sopra la spalla. (true/false)", L"Mostra trajetórias e impactos na visão sobre o ombro. (true/false)",
+        L"Pokazuj tory strzałów i trafienia w widoku znad ramienia. (true/false)", L"Omuz kamerasında atış yollarını ve isabet noktalarını göster. (true/false)", L"Показувати траєкторії пострілів і місця влучань у режимі з-за плеча. (true/false)", L"Muestra trayectorias e impactos en la vista sobre el hombro. (true/false)", L"Mostra trajetórias e impactos na vista sobre o ombro. (true/false)", L"Zobrazit dráhy střel a zásahy v pohledu přes rameno. (true/false)", L"إظهار مسارات الطلقات ومواضع الإصابة عند التصويب من فوق الكتف. (true/false)"}},
+    {L"Show the autosave notice and preview. (true/false)", {
+        L"Afficher l’avis et l’aperçu de sauvegarde auto. (true/false)", L"Hinweis und Vorschau beim automatischen Speichern anzeigen. (true/false)", L"Mostrar el aviso y la vista previa del autoguardado. (true/false)", L"Показывать уведомление и миниатюру автосохранения. (true/false)", L"자동 저장 알림과 미리 보기를 표시합니다. (true/false)", L"Mostra avviso e anteprima del salvataggio automatico. (true/false)", L"Mostrar aviso e prévia do salvamento automático. (true/false)",
+        L"Pokazuj powiadomienie i podgląd autozapisu. (true/false)", L"Otomatik kayıt bildirimini ve önizlemesini göster. (true/false)", L"Показувати сповіщення й мініатюру автозбереження. (true/false)", L"Mostrar el aviso y la vista previa del autoguardado. (true/false)", L"Mostrar aviso e pré-visualização da gravação automática. (true/false)", L"Zobrazit upozornění a náhled při automatickém uložení. (true/false)", L"عرض إشعار الحفظ التلقائي ومعاينته. (true/false)"}},
+    {L"Show the room autosave notice and preview.", {
+        L"Afficher l’avis et l’aperçu de sauvegarde auto.", L"Hinweis und Vorschau beim automatischen Speichern anzeigen.", L"Mostrar el aviso y la vista previa del autoguardado.", L"Показывать уведомление и миниатюру автосохранения.", L"자동 저장 알림과 미리 보기를 표시합니다.", L"Mostra avviso e anteprima del salvataggio automatico.", L"Mostrar aviso e prévia do salvamento automático.",
+        L"Pokazuj powiadomienie i podgląd autozapisu.", L"Otomatik kayıt bildirimini ve önizlemesini göster.", L"Показувати сповіщення й мініатюру автозбереження.", L"Mostrar el aviso y la vista previa del autoguardado.", L"Mostrar aviso e pré-visualização da gravação automática.", L"Zobrazit upozornění a náhled při automatickém uložení.", L"عرض إشعار الحفظ التلقائي ومعاينته."}},
     {L"Side and extra rooms", {
         L"Salles annexes", L"Nebenräume", L"Salas adicionales", L"Доп. комнаты", L"추가 구역", L"Stanze extra", L"Salas extras",
         L"Dodatkowe lokacje", L"Ek odalar", L"Додаткові кімнати", L"Salas adicionales", L"Salas extras", L"Vedlejší místnosti", L"الغرف الإضافية"}},
@@ -2165,6 +2324,9 @@
     {L"Solo", {
         L"Solo", L"Solo", L"Individual", L"Соло", L"솔로", L"Singolo", L"Solo",
         L"Solo", L"Tekli", L"Соло", L"Individual", L"Individual", L"Sólo", L"فردي"}},
+    {L"Some saves unavailable", {
+        L"Certaines sauvegardes sont indisponibles", L"Einige Spielstände nicht verfügbar", L"Algunas partidas no están disponibles", L"Часть сохранений недоступна", L"일부 저장을 사용할 수 없음", L"Alcuni salvataggi non disponibili", L"Alguns jogos indisponíveis",
+        L"Niektóre zapisy niedostępne", L"Bazı kayıtlar kullanılamıyor", L"Деякі збереження недоступні", L"Algunas partidas no están disponibles", L"Algumas gravações indisponíveis", L"Některé pozice jsou nedostupné", L"بعض ملفات الحفظ غير متاحة"}},
     {L"South Underground Waterway", {
         L"Voie navigable souterraine sud", L"South Underground Waterway (Deutsche Übersetzung)", L"South Underground Waterway", L"Южный подземный водный путь", L"남쪽 지하 수로", L"Waterway sotterranea", L"Vias navegáveis subterrâneas do Sul",
         L"Wody podziemne", L"Güney yer altı kanalı", L"Південний підземний канал", L"South Underground Waterway", L"Vias navegáveis subterrâneas do Sul", L"Jižní podzemní kanál", L"القناة الجنوبية تحت الأرض"}},
@@ -2380,6 +2542,9 @@
     {L"Title screen", {
         L"Écran titre", L"Titelbild", L"Pantalla de título", L"В главное меню", L"타이틀로", L"Titolo", L"Tela inicial",
         L"Ekran tytułowy", L"Başlık ekranı", L"До меню", L"Pantalla de título", L"Ecrã de título", L"Titulní obrazovka", L"شاشة العنوان"}},
+    {L"Title, results and inventory. Off uses 4:3 after restart.", {
+        L"Titre, résultats et inventaire. Désactiver pour le 4:3 au redémarrage.", L"Titel, Ergebnisse, Inventar. Aus ergibt 4:3 nach Neustart.", L"Título, resultados e inventario. Al desactivar, 4:3 al reiniciar.", L"Титул, результаты и инвентарь. При отключении после перезапуска 4:3.", L"타이틀, 결과 및 소지품. 끄고 다시 시작하면 4:3으로 표시합니다.", L"Titolo, risultati e inventario. Se disattivi, al riavvio usa 4:3.", L"Título, resultados e inventário. Desative e reinicie para usar 4:3.",
+        L"Tytuł, wyniki i ekwipunek. Po wyłączeniu i restarcie gra użyje 4:3.", L"Başlık, sonuçlar ve envanter. Kapatıp yeniden başlatınca 4:3 kullanılır.", L"Титул, результати та інвентар. Після вимкнення й перезапуску діє 4:3.", L"Título, resultados e inventario. Al desactivar, 4:3 al reiniciar.", L"Título, resultados e inventário. Desative e reinicie para usar 4:3.", L"Titul, výsledky a inventář. Po vypnutí a restartu se použije 4:3.", L"العنوان والنتائج والمخزون. عند التعطيل تصبح النسبة 4:3 بعد إعادة التشغيل."}},
     {L"Toggle", {
         L"Basculer", L"Umschalten", L"Alternar", L"Переключать", L"전환", L"Alterna", L"Alternar",
         L"Przełącz", L"Aç/kapat", L"Перемикати", L"Alternar", L"Alternar", L"Přepnout", L"تبديل"}},
@@ -2491,6 +2656,9 @@
     {L"Unequip", {
         L"Retirer", L"Ablegen", L"Quitar", L"Снять", L"해제", L"Rimuovi", L"Desequipar",
         L"Zdejmij", L"Çıkar", L"Зняти", L"Quitar", L"Desequipar", L"Odložit", L"نزع"}},
+    {L"Unfavorite", {
+        L"Retirer", L"Entfernen", L"Quitar", L"Убрать", L"즐겨찾기 해제", L"Rimuovi", L"Remover",
+        L"Usuń z ulub.", L"Kaldır", L"Вилучити", L"Quitar", L"Remover", L"Odebrat", L"إزالة من المفضلة"}},
     {L"Unknown", {
         L"Inconnu", L"Unbekannt", L"Desconocido", L"Неизвестно", L"알 수 없음", L"Ignoto", L"Desconhecido",
         L"Nieznany", L"Bilinmiyor", L"Невідомо", L"Desconocido", L"Desconhecido", L"Neznámý", L"مجهول"}},
@@ -2509,12 +2677,18 @@
     {L"Unsaved  ", {
         L"Non enregistré  ", L"Ungespeichert  ", L"Sin guardar  ", L"Не сохранено  ", L"미저장  ", L"Non salvato  ", L"Não salvo  ",
         L"Niezapisane  ", L"Kaydedilmedi  ", L"Не збережено  ", L"Sin guardar  ", L"Por guardar  ", L"Neuloženo  ", L"غير محفوظ  "}},
+    {L"Up/down · Saves    Left/right · Actions    L1/R1 · Pages", {
+        L"Haut/bas · Sauvegardes   Gauche/droite · Actions   L1/R1 · Pages", L"Auf/ab · Spielstand   Links/rechts · Aktion   L1/R1 · Seite", L"Arriba/abajo · Partida   Izq./der. · Acción   L1/R1 · Página", L"Вверх/вниз · Запись   Влево/вправо · Действие   L1/R1 · Страница", L"상하 · 저장   좌우 · 작업   L1/R1 · 페이지", L"Su/giù · Salvataggi   Sinistra/destra · Azioni   L1/R1 · Pagine", L"Cima/baixo · Jogo   Esq./dir. · Ação   L1/R1 · Página",
+        L"Góra/dół · Zapis   Lewo/prawo · Akcja   L1/R1 · Strona", L"Yukarı/aşağı · Kayıt   Sol/sağ · İşlem   L1/R1 · Sayfa", L"Вгору/вниз · Запис   Ліворуч/праворуч · Дія   L1/R1 · Сторінка", L"Arriba/abajo · Partida   Izq./der. · Acción   L1/R1 · Página", L"Cima/baixo · Jogo   Esq./dir. · Ação   L1/R1 · Página", L"Nahoru/dolů · Pozice   Vlevo/vpravo · Akce   L1/R1 · Strana", L"أعلى وأسفل · الحفظ   يمين ويسار · الإجراء   L1/R1 · الصفحة"}},
     {L"Upscaling", {
         L"Mise à l’échelle", L"Hochskalierung", L"Reescalado", L"Масштабирование", L"업스케일링", L"Upscaling", L"Redimensionamento",
         L"Skalowanie", L"Ölçekleme", L"Масштабування", L"Reescalado", L"Redimensionamento", L"Zvýšení rozlišení", L"رفع الدقة"}},
     {L"Use distinct buttons for Confirm, Back and map navigation.", {
         L"Utilisez des touches distinctes pour valider, revenir et parcourir la carte.", L"Für Bestätigen, Zurück und Kartennavigation verschiedene Tasten wählen.", L"Usa botones distintos para confirmar, volver y navegar por el mapa.", L"Выберите разные кнопки для подтверждения, возврата и навигации по карте.", L"확인, 뒤로, 지도 이동은 서로 다른 버튼을 사용하세요.", L"Usa tasti diversi per confermare, tornare e navigare nella mappa.", L"Use botões diferentes para confirmar, voltar e navegar no mapa.",
         L"Użyj różnych przycisków do zatwierdzania, powrotu i poruszania się po mapie.", L"Onay, geri ve harita için ayrı tuşlar seçin.", L"Призначте різні кнопки для підтвердження, повернення й мапи.", L"Usa botones distintos para confirmar, volver y navegar por el mapa.", L"Use botões diferentes para confirmar, voltar e navegar no mapa.", L"Pro potvrzení, návrat a mapu použijte různá tlačítka.", L"اختر أزرارًا مختلفة للتأكيد والرجوع والتنقل في الخريطة."}},
+    {L"Use the optional HD pack. Missing textures use originals.", {
+        L"Pack HD facultatif. Les textures absentes restent d’origine.", L"Optionales HD-Paket. Fehlende Texturen bleiben im Original.", L"Paquete HD opcional. Se conservan las texturas que falten.", L"Дополнительный пакет HD. Для недостающих текстур берутся оригиналы.", L"선택형 HD 팩을 사용합니다. 없는 텍스처는 원본으로 표시합니다.", L"Pacchetto HD opzionale. Le texture mancanti restano originali.", L"Pacote HD opcional. Na falta de uma textura, usa a original.",
+        L"Opcjonalny pakiet HD. Brakujące tekstury pozostają oryginalne.", L"İsteğe bağlı HD paketinde eksik dokular için orijinaller kullanılır.", L"Додатковий пакет HD. Відсутні текстури залишаються оригінальними.", L"Paquete HD opcional. Si falta una textura se usa la original.", L"Pacote HD opcional. Se faltar uma textura, usa a original.", L"Volitelný balíček HD. Chybějící textury zůstanou původní.", L"حزمة اختيارية عالية الدقة. تظهر الخامات الأصلية عند غياب البديل."}},
     {L"Use the original Battle photos and submarine ending picture.", {
         L"Utilisez les photos originales de Battle et l’image de fin de sous-marin.", L"Verwenden Sie die originalen Battle-Fotos und das U-Boot-Endbild.", L"Utilice las fotos originales de Batalla y la imagen final de submarino.", L"Используйте оригинальные фотографии Битвы и финальную фотографию подводной лодки.", L"원작 배틀 사진과 잠수함 엔딩 사진을 사용합니다.", L"Usa le foto originali della battaglia e l’immagine finale del sottomarino.", L"Use as fotos originais do Battle e a imagem final do submarino.",
         L"Użyj oryginalnych zdjęć Battle i obraz końca łodzi podwodnej.", L"Orijinal Battle fotoğraflarını ve denizaltı son resmini kullanın.", L"Використовуйте оригінальні фотографії битв і підводне зображення.", L"Utilice las fotos originales de Batalla y la imagen final de submarino.", L"Use as fotos originais do Battle e a imagem final do submarino.", L"Původní bojové fotografie a závěrečný obrázek ponorky.", L"استخدم صور القتال الأصلية وصورة نهاية الغواصة."}},

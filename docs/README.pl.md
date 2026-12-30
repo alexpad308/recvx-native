@@ -2,19 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Polski** · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.19 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
 
 Wróć na wyspę Rockfort w wersji na Windows. Odkrywaj ją z klasycznych, stałych ujęć kamery lub przełącz się na widok zza ramienia, by swobodnie celować.
 
-[Pobierz na Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Dodatki](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Poradnik gracza ↗](https://recvx.com/?lang=pl#features)
+[Pobierz na Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Dodatki](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Poradnik gracza ↗](https://recvx.com/?lang=pl#features)
 
 > 187 MB · Wymagany obraz ISO własnej amerykańskiej płyty PS2 (`SLUS-20184`)
 
-**[Informacje o wydaniu · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　Usunięto błędy występujące po zakończeniu odliczania gazu lub samozniszczenia, poprawiono angielski tekst na monitorze ochrony i usunięto zbędne napisy z pustych stron ekwipunku. Każdemu egzemplarzowi tej samej broni można przypisać osobny skrót. Pakiet tekstowy v1.0.18 nadal działa.
+**[Informacje o wydaniu · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Naprawiono błąd 78 przy monitorze w ośrodku szkoleniowym, przy panelu hydraulicznym mostu na lotnisku i po powrocie do strefy z dwoma psami. Poprawiono trafienia we wstające zombie i zmianę celu po zabiciu wroga, dodano historię zapisów z podglądem pod F2 i odnowiono osiem portretów rodzinnych w pakiecie HD.
+
+Kamera znad ramienia zbliża się przy ścianach i może zmienić stronę podczas celowania w ciasnych przejściach. Wybierz kontroler i odwróć każdą oś myszy oraz drążków osobno.
+
+[Renowacja ośmiu portretów rodzinnych](https://recvx.com/?lang=pl#portraits) · [Nowoczesne zapisy i historia](https://recvx.com/?lang=pl#history)
 
 ## Od amerykańskiej wersji na PS2 do natywnej wersji na Windows
 
-Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.19. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.
+Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.53. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.
 
 ## Obraz i dźwięk
 
@@ -33,6 +37,10 @@ Domyślnie gra korzysta z Direct3D 11. Obsługuje filtrowanie tekstur, w tym ani
 ### Filmy HD i menu
 
 Pakiet `movies` zawiera filmy w 1080p przy około 59,94 kl./s, z zachowaniem proporcji i synchronizacji z oryginalnym dźwiękiem. Gdy brakuje wersji HD, gra odtwarza film z płyty. Pakiet `ui` odświeża menu, grafiki przedmiotów i interfejs. Pakiet `audio` dodaje japońską zapowiedź tytułu. Dźwięk może być stereo lub mono.
+
+### Odtwarzacz muzyki
+
+Dodawaj utwory do ulubionych, przeciągaj suwakiem lub używaj strzałek w lewo i w prawo, by przewijać o dziesięć sekund. Możesz odtwarzać listę w pętli i w tle, a niektóre utwory mają zsynchronizowane teksty.
 
 ## Kamera i sterowanie
 
@@ -88,7 +96,21 @@ Prawy Alt + 1–7 w górnym rzędzie zapisuje grę, prawy Ctrl + 0–9 wczytuje.
 
 `F4` pozwala oglądać animacje drzwi i schodów w całości, pomijać je ręcznie jak w ustawieniu domyślnym lub automatycznie. Możesz również pominąć intro i automatycznie pomijać przerywniki. Sceny bez opcji pominięcia zostaną przyspieszone do chwili, gdy gra znów wymaga twojej reakcji.
 
+## Nowoczesne zapisy i historia
+
+W trybie fabularnym otwórz Opcje → Nowoczesne zapisy, włącz tę funkcję i zapisz ustawienia. Po instalacji jest wyłączona. Gdy ją włączysz, gra automatycznie zapisze stan przy wejściu do pomieszczenia. Nawet ręczny zapis po walce przywróci po wczytaniu moment wejścia. Nie zużywasz taśmy do maszyny.
+
+Podczas sterowania postacią naciśnij F2 albo wstrzymaj grę i wybierz Sesja → Wczytaj nowoczesny zapis. Szukaj po nazwie lub numerze pomieszczenia albo treści notatki. Porównaj miniatury, czas gry i lokalny czas zapisu lub filtruj według sesji i wersji. Aby przejść przez drzwi ponownie, dodaj do ulubionych zapis z poprzedniego pomieszczenia.
+
+Zmieniaj miejsce klawiszami − i +. F7 zapisuje, F8 wczytuje. Prawy Alt z cyframi 1–7 w górnym rzędzie zapisuje bezpośrednio, prawy Ctrl z 0–9 wczytuje. Autozapisy zajmują kolejno miejsca 8, 9 i 0. Potem najnowszy trafia do 0, a starsze do historii. Możesz zachować 3, 10 (domyślnie), 30, 100 lub dowolną liczbę autozapisów. Ręczne zapisy i ulubione liczą się osobno.
+
+Czyszczenie usuwa tylko archiwalne autozapisy pasujące do filtrów i nienależące do ulubionych. Sama notatka ich nie chroni. Udostępnij wyeksportowany plik .rqz bez prywatnych notatek. Zaimportowany zapis wczytasz z ulubionych. Aby utworzyć kopię, zamknij grę i skopiuj cały folder saves/states/ wraz z history/ i exports/.
+
 ## Wyzwania i walka
+
+### Zdrowie wrogów i obrażenia
+
+W opcjach dostępności możesz wyświetlać zdrowie wroga stale lub przez około trzy sekundy po trafieniu. Zdrowie i liczby obrażeń są domyślnie ukryte. Włączenie zdrowia pokazuje oba wskaźniki, które potem można ustawiać oddzielnie.
 
 ### Wysoki poziom trudności
 
@@ -96,7 +118,7 @@ Rozpoczynając nową grę, wybierz poziom trudny. W porównaniu z normalnym pocz
 
 ### Tryb walki i Najemnicy
 
-W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.19 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy.
+W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.53 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy.
 
 ### Losowe trafienia w głowę
 
@@ -142,23 +164,28 @@ Płyta 1 dodaje pierwotną fryzurę i portrety Steve’a oraz zdjęcia Weskera z
 
 Zalecamy Windows 10 lub 11 x64, Direct3D 11 z poziomem funkcji 11_0 oraz Visual C++ v14 x64. Przygotuj 20 GB wolnego miejsca i dodatkową przestrzeń na czas konwersji.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Zapisz plik EXE i oba poniższe pliki do weryfikacji w jednym folderze. Uruchom `Verify-SHA256.cmd` i sprawdź, czy pojawił się komunikat „SHA-256 OK”.
 2. Uruchom instalator. Wskaż folder z prawem zapisu oraz obraz ISO utworzony zgodnie z prawem z własnej amerykańskiej płyty PS2. Pozostałe płyty są opcjonalne.
 3. Wybierz dodatki. Otwórz program uruchamiający za pomocą skrótu na pulpicie lub pliku `NativeLauncher.exe`, ustaw język i rozdzielczość, a następnie uruchom grę.
 
-[Starsza wersja · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Pobierz obie części i pliki weryfikacyjne. Po weryfikacji rozpakuj pierwszą część za pomocą 7-Zip.
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.
 
 ## Dodatki
 
 [Otwórz Dysk Google](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Zaznacz wybrane funkcje i pobierz wymienione archiwa ZIP z Dysku Google. Zachowaj oryginalne nazwy i nie rozpakowuj plików. Dodatki możesz też zainstalować później w programie uruchamiającym.
 
-- **Tłumaczenia i napisy**  `recvx-text-v1.0.18.zip`
+- **Tłumaczenia i napisy**  `recvx-text-v1.0.53.zip`
 - **Obraz panoramiczny 16:9 i menu HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Przerywniki filmowe HD**  `recvx-movies-v1.0.0.zip`
 - **Japońska zapowiedź tytułu**  `recvx-audio-v1.0.0.zip`
 - **Zdjęcia HD z wersji na Dreamcasta**  `recvx-dc-hd-v1.0.0.zip`
+- **Otoczenie i postacie HD**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+Pakiet niezależny od interfejsu HD i panoramicznych teł. Zarezerwuj co najmniej 6 GiB dodatkowego miejsca i przełączaj tymczasowo tekstury oryginalne i HD klawiszem F11.
+
+Autorzy niektórych detali z pakietu HD JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 Aby użyć zdjęć HD, najpierw zaimportuj płytę 1 z pierwszego wydania na Dreamcasta.
 

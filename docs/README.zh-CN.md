@@ -2,19 +2,23 @@
 
 **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**生化危机 代号：维罗妮卡 完全版** · v1.0.19 · Windows x64
+**生化危机 代号：维罗妮卡 完全版** · v1.0.53 · Windows x64
 
 重返洛克福特岛。在 Windows 上用经典固定镜头探索，或切换到越肩视角，亲自控制瞄准方向。
 
-[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
+[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
 
 > 187 MB · 需自备美版 PS2 ISO（`SLUS-20184`）
 
-**[版本说明 · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　修复毒气和自爆倒计时结束时可能出现的报错、英文监视器选项的显示问题和空白道具页上的多余文字。快捷装备可以分别登记同款武器。已有的 v1.0.18 文字包可继续使用。
+**[版本说明 · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　修正查看训练所监控、操作机场铁桥油压面板及折返双犬区域时可能出现的错误 78，改善丧尸起身时的命中判定和击杀后的目标切换。现代存档增加截图和 F2 历史列表，高清包精修了八幅家主肖像。
+
+越肩镜头在墙角会收拢，窄道举枪时可自动换肩。可指定手柄，分别反转鼠标和摇杆的横纵轴。
+
+[八幅家主肖像的修复](https://recvx.com/?lang=zh-CN#portraits) · [现代存档与历史](https://recvx.com/?lang=zh-CN#history)
 
 ## 从美版 PS2 到 Windows 原生版
 
-从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.19 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
+从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.53 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
 
 ## 画面与声音
 
@@ -33,6 +37,10 @@
 ### 高清影片与菜单
 
 `movies` 包提供 1080p、约 59.94 帧的高清 CG，按影片比例显示，沿用原声同步。没有对应的高清文件时播放原盘影片。`ui` 包更新菜单、道具图和界面贴图。`audio` 包可换成日版标题语音。声音可选立体声或单声道。
+
+### 音乐鉴赏
+
+在「音乐鉴赏」里收藏曲目，拖动进度条，或按左右键跳转 10 秒。支持列表循环、后台播放，部分曲目有同步歌词。
 
 ## 视角与操作
 
@@ -88,7 +96,45 @@
 
 开门和楼梯动画可完整播放、手动跳过或自动跳过，默认手动，按空格键跳过。`F4` 切换过门模式。另可跳过开场或自动跳过剧情。没有直接跳过选项的脚本会快进，到需要操作时交还控制。
 
+## 现代存档与历史
+
+**想重试一场战斗？** 在剧情模式打开「增强设置 → 现代存档」，开启总开关并保存设置。新装时总开关默认关闭，「进房自动快照」默认开启。进房后按 `F2`，选中这次入口并收藏。下次读取就能回到进门时，重新安排装备和行动。
+
+手动和自动快照都记录**本次进房时的状态**。即使战斗结束后才按保存，读档后也要重新战斗、拾取物品。快照不消耗色带，不增加存档或重试次数。重要进度请另用打字机保存。
+
+### 选槽与读档
+
+| 默认按键 | 操作 |
+| --- | --- |
+| `F2` | 角色可操作时打开历史，最新记录排在最前 |
+| `−` / `+` | 循环选槽，底部预览的金框标出当前槽，初始为 1 |
+| `F7` / `F8` | 保存到当前槽 / 直接读取当前槽 |
+| 右 Alt + 主键盘 `1–7` | 保存到指定手动槽 |
+| 右 Ctrl + 主键盘 `0–9` | 直接读取指定槽，包括自动槽 |
+
+数字键直达不会改变 `F7` 和 `F8` 选用的槽。旧配置已占用 `F2` 时，可以重设「存档历史快捷键」，或暂停后选「游戏管理 → 读取现代存档」。在这行按左右键预览快捷槽，再确认即可在历史里定位。缺少预览图的有效存档仍可读取。
+
+### 找回某一次进房
+
+1. 在历史里搜索房间名、编号（如 `RM_0020` 或 `0020`）或备注。反复经过同一房间时，对照截图、游戏时长和本地保存时间。还能按自动、手动、收藏、同一会话或同一版本筛选。
+2. 选「收藏」保留独立副本，再写备注。原槽轮换或被覆盖后，收藏仍能读取。**只写备注无法防止清理。**
+3. 选「读取存档」并确认，会放弃当前房间内尚未保存的进度。想重走某扇门时，请选出发房间的记录。
+
+自动档依次写入 **8 → 9 → 0**，这三个槽默认禁止手动覆盖。写满后最新一份进入 0，最早一份移入历史。读取快照不会触发轮换。默认保留 **10 份**未收藏的自动档，含三个自动槽。若连续成功进房 11 次且没有收藏，快捷槽里是第 9–11 次，历史还能找到第 2–8 次。
+
+「自动快照保留数」可选 3、10、30、100 或无限。调低后，下次成功自动保存或手动改写自动槽时清理超额记录。无限模式请留意磁盘空间。「清理旧自动档」只清除符合当前筛选条件、已归档且未收藏的自动档。「删除」也能移除当前快捷槽中的记录，确认前请核对。
+
+### 分享、备份与旧档
+
+- **分享一份**　选「导出」，发送快照目录下 `exports/` 中的 `.rqz`。文件可包含截图、服装、时间、构建信息和部分玩法设置，省去私人备注。接收者在历史里选「导入」，再到「收藏」中手动读取。重复导入不会覆盖已有记录，导入也不会套用对方的设置。实际读档仍需匹配的游戏资源。
+- **换机或升级**　退出游戏后备份整个快照目录，默认在程序旁的 `saves/states/`，包括 `history/` 和 `exports/`。单独复制十个槽会漏掉收藏和备注。更改目录不会自动搬迁文件。打字机存档请随整个 `saves/` 一起备份。
+- **沿用旧档**　旧 7 槽可用右 Ctrl + `7` 读取，首次手动写入前请先备份。旧 0 槽中有效且兼容的手动档在自动覆盖前会另存为 `state0.manual-*.rqs.bak`，备份文件不在槽位列表中显示。
+
 ## 挑战与战斗
+
+### 血量和伤害数字
+
+在「辅助功能」中可常显敌人血量，或只在受伤后显示约 3 秒。血量和伤害数字默认关闭，开启血量会同时开启数字，之后可分别设置。
 
 ### 困难模式
 
@@ -96,7 +142,7 @@
 
 ### 战斗模式与佣兵模式
 
-战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.19 中选择佣兵模式时只播放提示音，无法进入。
+战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.53 中选择佣兵模式时只播放提示音，无法进入。
 
 ### 枪械与随机爆头
 
@@ -142,23 +188,28 @@
 
 建议 Windows 10/11 x64、Direct3D 11 功能级别 11_0、Visual C++ v14 x64。预留 20 GB 及临时转换空间。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 下载 EXE 和下方两份校验文件，放在同一目录。运行 `Verify-SHA256.cmd`，确认显示 SHA-256 OK。
 2. 运行安装器，选择可写目录和合法取得的 PS2 美版 ISO。其他镜像可以留空。
 3. 按需选择增强包。通过桌面快捷方式或 `NativeLauncher.exe` 选择语言与分辨率，启动游戏。
 
-[旧版 · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 两个分卷和校验文件请放在同一目录。校验通过后，用 7-Zip 解压第一卷。
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · 把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。
 
 ## 可选增强包
 
 [打开 Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 勾选想要的功能，按清单从 Google Drive 下载对应 ZIP。保留原名，无需解压。也可在启动器中补装。
 
-- **译文与字幕**  `recvx-text-v1.0.18.zip`
+- **译文与字幕**  `recvx-text-v1.0.53.zip`
 - **16:9 宽屏与高清界面**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **高清 CG 影片**  `recvx-movies-v1.0.0.zip`
 - **日版标题语音**  `recvx-audio-v1.0.0.zip`
 - **DC 高清照片**  `recvx-dc-hd-v1.0.0.zip`
+- **高清场景与角色**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+独立于高清界面和宽屏背景，安装另留至少 6 GiB。按 F11 临时切换原版与高清贴图。
+
+高清包部分细节素材来自 JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 高清照片需先导入 DC 初版第一盘。
 

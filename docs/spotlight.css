@@ -1,0 +1,52 @@
+/* The slider always runs from the PS2 crop on the left to the HD crop on the right. */
+#portraits .rx-plate {
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(240px, 1fr);
+  align-items: center;
+  gap: clamp(18px, 3vw, 38px);
+}
+#portraits .rx-frame { min-width: 0; }
+#portraits .rx-sources {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: var(--soft);
+  font-size: .9rem;
+}
+#portraits .rx-sources a:last-child { color: var(--gold); text-align: right; }
+#portraits .rx-plate h3 {
+  margin: .35em 0;
+  font: 500 clamp(22px, 2.4vw, 30px)/1.35 Georgia, "Yu Mincho", "Songti SC", serif;
+}
+#portraits figcaption p { margin-top: 1em; text-wrap: pretty; }
+#portraits .rx-hint { color: var(--gold); font-size: .92rem; }
+#portraits .rx-credit {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 14px;
+  color: var(--soft);
+  font-size: .86rem;
+}
+#portraits .rx-credit bdi { color: #e4d6c4; }
+#portraits .rx-plate .compare img { object-fit: contain; }
+#portraits .rx-plate .seam::after { width: 38px; height: 38px; font-size: 18px; }
+#history .rx-history {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px clamp(24px, 4vw, 56px);
+}
+#history .rx-history > div { padding-top: 16px; border-top: 1px solid var(--line); }
+#history .rx-history small, #portraits figcaption small { display: block; width: fit-content; }
+#history .rx-history p { margin-top: 8px; color: #dfdad5; text-wrap: pretty; }
+#portraits, #history { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+  #portraits .rx-plate, #history .rx-history { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  #portraits .rx-plate h3 { margin: .2em 0; }
+  #portraits figcaption p { margin-top: .65em; }
+  #portraits .rx-plate .seam::after { width: 30px; height: 30px; font-size: 14px; }
+  #portraits .rx-sources { font-size: .8rem; }
+}
+

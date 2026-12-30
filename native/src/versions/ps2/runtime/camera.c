@@ -184,6 +184,20 @@ int recvx_camera_examine_tick(RecvxRoomRuntimeView *room,int floor,int ground_re
     RecvxMessageModalInput *pad,uint32_t *background,char *error,size_t error_size)
 {
     if(!sys || !room || !work || !pad || !background)return -2;
+    /* bhMainSequence consumes a scripted exit even without a live 0x80
+     * examination. CamSet(1) may already have restored the ordinary CUT
+     * while GetItem suspended Game. Retire only that request, never restore
+     * Pad twice or borrow the next bhCheckExmAtari activation's saved Pad. */
+    const unsigned exit_request=0x200000u;
+    if((sys->state_flags&exit_request) && !(sys->cb_flg&1u) &&
+       !(sys->gm_flg&0x20000u) && !(sys->state_flags&1u) && !room->event_camera_active &&
+       (!(sys->state_flags&0x80u) || (work->examine_pending && pad->valid==1u))) {
+        fprintf(stderr,"Native boundary context: boundary=camera.examine.exit caller=bhMainSequence "
+            "reason=cut-restored room=%d/%d/%d generation=%llu frame=%d status=0x%08x flags=0x%08x mode=%u/%u\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room->actor_graph_generation,
+            sys->eor_ct,sys->state_flags,sys->cb_flg,(unsigned)work->examine_pending,(unsigned)pad->valid);
+        sys->state_flags&=~exit_request;
+    }
     if(work->examine_pending) {
         sys->fixcno=work->examine_camera;sys->fixkno=work->examine_key;sys->exm_attr=work->examine_attributes;
         sys->gm_flg=(sys->gm_flg&~0x10000u)|0x1000u|((sys->exm_attr&8u)?0x10000u:0);
@@ -192,7 +206,7 @@ int recvx_camera_examine_tick(RecvxRoomRuntimeView *room,int floor,int ground_re
     }
     const unsigned before=sys->state_flags;
     const int complete=((before&0x400000u) && !(sys->cb_flg&0x200001u)) ||
-        ((before&0x200000u) && !(sys->cb_flg&1u));
+        ((before&exit_request) && !(sys->cb_flg&1u));
     if((before&0x80u) && complete) {
         if(!pad->valid)return -1;
         sys->state_flags&=~0x602280u;
@@ -221,7 +235,7 @@ int recvx_camera_examine_tick(RecvxRoomRuntimeView *room,int floor,int ground_re
         /* game.c::bhMainSequence: held event-camera examinations continue
          * camera control even after the callback's restricted special mask. */
         if((sys->gm_flg&0x30000u)==0x30000u)sys->sp_flg|=0x40u;
-        if((sys->pad_ps&0x200u) && !(sys->state_flags&0x200u))sys->state_flags|=0x200000u;
+        if((sys->pad_ps&0x200u) && !(sys->state_flags&0x200u))sys->state_flags|=exit_request;
     }
     if(sys->gm_flg&0x1000u)return camera_fixed_examine(room,!!(sys->gm_flg&0x10000u),
         sys->fixcno,sys->fixkno,background,error,error_size);

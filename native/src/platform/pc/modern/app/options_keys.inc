@@ -527,6 +527,11 @@
                 scroll_tabs(size_t(first),size_t(next));
                 return RECVX_OPTIONS_IDLE;
             }
+            if(focus_!=Focus::Prompt && page_==manual_page() && pointer_x_>=198 && pointer_x_<616 &&
+               pointer_y_>=89 && pointer_y_<382) {
+                scroll_contents(std::clamp(guide_first_-wheel_,0,list_bar(List::Contents).limit()));
+                return RECVX_OPTIONS_IDLE;
+            }
             if(focus_!=Focus::Prompt && is_travel_page() && pointer_x_>=197 && pointer_x_<604) {
                 const auto field=travel_hit(pointer_x_,pointer_y_);
                 if(field<travel_action) {
@@ -613,8 +618,8 @@
                 }
             }
         } else if(page_==manual_page() && x>=198 && x<602 && y>=101 && y<382) {
-            if(y>=guide_top && y<guide_top+int(chapters)*guide_step)
-                guide_hover_=(y-guide_top)/guide_step;
+            if(y>=guide_top && y<guide_top+guide_visible*guide_step)
+                guide_hover_=guide_first_+(y-guide_top)/guide_step;
             if(click_==1 && (guide_hover_>=0 || (y>=352 && x>=365 && x<435)))return RECVX_OPTIONS_CONFIRM;
 
         } else if(session_page() && x>=197 && x<604 && y>=97 && y<343) {

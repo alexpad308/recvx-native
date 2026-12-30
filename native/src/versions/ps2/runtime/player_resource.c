@@ -1463,21 +1463,122 @@ int recvx_player_texture_view(const RecvxPlayerResource *resource,const void *li
     return RECVX_ROOM_REQUIRED;
 }
 
+static void player_take_item(RecvxRoomActorState *actor,RecvxPlayerActionWork *work,
+    const RecvxRoomRuntimeView *room,uint32_t i,const RecvxRoomCollisionRecord *record,
+    uint32_t callback,uint32_t *state_flags,uint32_t *callback_flags,
+    uint32_t *interaction_index,uint16_t *item_id)
+{
+    const unsigned target=record->parameters[0];
+    RecvxRoomActorState staged = *actor;
+    RecvxPlayerActionWork extra = *work;
+    uint32_t state = *state_flags;
+    callback |= 0x100u;
+    if (record->attributes & 1u) {
+        extra.flags |= 0x10000u; extra.status |= 0x10000u; state |= 4u;
+        staged.mode[0] = 1; staged.mode[1] = 0; staged.mode[2] = 19; staged.mode[3] = 0;
+    } else { state &= ~4u; callback |= 0x10u; }
+    *actor = staged; *work = extra; *state_flags = state; *callback_flags = callback;
+    *interaction_index = i; *item_id = room->items[target].id;
+}
+
+static uint32_t interaction_reject(int32_t yaw)
+{
+    const unsigned quadrant=((uint32_t)yaw+8192u)&0xc000u;
+    return quadrant==0x8000u ? 0x400u : quadrant==0x4000u ? 0x800u :
+        quadrant==0u ? 0x1000u : 0x2000u;
+}
+
+/* Only a missed local examine edge can start this short, item-specific
+ * retry. Sample the same forward offset that WallEx eased into the pose.
+ * Never retry a door, stair, inactive lid, dynamic drop or scripted box. */
+static void moving_pickup(RecvxRoomActorState *actor,RecvxPlayerActionWork *work,
+    const RecvxRoomEntityState *entity,const RecvxPlayerCollisionProbe *probe,
+    const RecvxRoomRuntimeView *room,uint32_t frame,int retry,float sn,float cs,
+    uint32_t *state_flags,uint32_t *callback_flags,uint32_t *interaction_index,uint16_t *item_id)
+{
+    if(!room->actor_graph_owner || !room->actor_graph_generation || room->item_count>128u ||
+       actor->mode[1] || (work->status&0x20030u) || (*callback_flags&0x100u) ||
+       work->door_pending || work->examine_pending || work->stair_pending || work->item_box_pending ||
+       !isfinite(probe->radius_current) || !isfinite(sn) || !isfinite(cs))return;
+    const int moving=actor->mode[2]>=3u && actor->mode[2]<=6u;
+    if(!moving && !(retry && actor->mode[2]==0u))return;
+    const float reach=2.0f+fminf(3.0f,fmaxf(0.0f,probe->radius_current));
+    const float from[3]={entity->position[0],entity->position[1]+6.0f,entity->position[2]};
+    const uint32_t reject=interaction_reject(entity->angles[1]);
+    uint32_t best=UINT32_MAX;
+    float nearest=0.0f;
+    int delayed=0;
+    for(uint32_t i=0;i<room->collision.counts[1];++i) {
+        if(retry && i!=work->pickup_record)continue;
+        const RecvxRoomCollisionRecord *rec=&room->collision.records[1][i];
+        const unsigned target=rec->parameters[0];
+        if(!(rec->flags&1u) || rec->type!=4u || rec->floor!=actor->floor ||
+           (rec->attributes&(2u|reject)) || target>=room->item_count ||
+           !(room->item_state[target].flags&1u) ||
+           (retry && (work->pickup_item!=room->items[target].id || work->pickup_target!=target)))
+            continue;
+        const float x0=rec->position[0],z0=rec->position[2];
+        const float x1=x0+rec->extent[0],z1=z0+rec->extent[2];
+        if(!isfinite(x0) || !isfinite(z0) || !isfinite(x1) || !isfinite(z1) || x1<x0 || z1<z0)continue;
+        for(float step=1.5f;step<=reach+1.5f;step+=0.25f) {
+            const float x=from[0]-sn*step,z=from[2]-cs*step;
+            const float px=fminf(x1,fmaxf(x0,x)),pz=fminf(z1,fmaxf(z0,z));
+            const float dx=px-x,dz=pz-z;
+            if(dx*dx+dz*dz>0.25f)continue;
+            const float delta[3]={px-from[0],0.0f,pz-from[2]};
+            const float distance=delta[0]*delta[0]+delta[2]*delta[2];
+            if((best!=UINT32_MAX && distance>=nearest) ||
+               !recvx_room_actor_graph_pickup_clear(room,from,delta))break;
+            best=i;nearest=distance;
+            delayed=distance>(reach+0.5f)*(reach+0.5f);
+            break;
+        }
+    }
+    if(best==UINT32_MAX)return;
+    const RecvxRoomCollisionRecord *rec=&room->collision.records[1][best];
+    if(delayed) {
+        if(!moving)return;
+        if(!retry)work->pickup_frame=frame;
+        work->pickup_record=best;
+        work->pickup_target=rec->parameters[0];
+        work->pickup_item=room->items[work->pickup_target].id;
+        work->pickup_floor=actor->floor;
+        work->pickup_generation=room->actor_graph_generation;
+        return;
+    }
+    uint32_t callback=*callback_flags;
+    if(rec->attributes&0x10u)callback|=0x20000u;
+    player_take_item(actor,work,room,best,rec,callback,state_flags,callback_flags,interaction_index,item_id);
+}
+
 static int player_interaction(RecvxRoomActorState *actor,
     RecvxPlayerActionWork *work, const RecvxRoomEntityState *entity,
     const RecvxPlayerCollisionProbe *probe, const RecvxRoomRuntimeView *room,
     uint32_t pad_press, uint32_t game_flags, uint32_t *state_flags, uint32_t *callback_flags,
     uint32_t *interaction_index, uint16_t *item_id,
-    RecvxMessageRuntime *message, RecvxMessageModalInput *pad)
+    RecvxMessageRuntime *message, RecvxMessageModalInput *pad,
+    const RecvxPlayerBasicFrameInput *input)
 {
     if (!actor || !work || !entity || !probe || !room || !state_flags ||
         !callback_flags || !interaction_index || !item_id) return RECVX_ROOM_BAD_ARGUMENT;
+    const int assist=input && input->pickup_assist && !(game_flags&9u) && !input->push_walk;
+    const uint32_t frame=assist ? input->gameplay_frame : 0u;
+    const int retry=assist && !(pad_press&0x200u) && work->pickup_generation &&
+        work->pickup_generation==room->actor_graph_generation && work->pickup_floor==actor->floor &&
+        frame-work->pickup_frame<=4u;
+    work->pickup_generation=0;
     if (actor->mode[0] != 1u || (work->status & 0x10080u) ||
         (work->flags & 0x4000004u) || (*callback_flags & 0x4017u) ||
-        !(pad_press & 0x200u)) return RECVX_ROOM_OK;
+        (!(pad_press & 0x200u) && !retry)) return RECVX_ROOM_OK;
     if (room->collision.counts[1] && !room->collision.records[1]) return RECVX_ROOM_REQUIRED;
     const float radians = (float)(entity->angles[1] & 65535) * (6.283185307179586f / 65536.0f);
     const float sn = sinf(radians), cs = cosf(radians);
+    if(retry) {
+        if(room->collision.counts[1]>UINT32_MAX-64u)return RECVX_ROOM_REQUIRED;
+        moving_pickup(actor,work,entity,probe,room,frame,1,sn,cs,
+            state_flags,callback_flags,interaction_index,item_id);
+        return RECVX_ROOM_OK;
+    }
     const float distances[5] = {4.5f - probe->radius_current, 0.75f, 4.5f,
         6.0f - probe->radius_current, 2.0f};
     uint32_t callback = *callback_flags & ~0x100u;
@@ -1538,10 +1639,7 @@ static int player_interaction(RecvxRoomActorState *actor,
             *callback_flags=callback;*interaction_index=i;return RECVX_ROOM_OK;
         }
         if (type != 0u && type != 3u && type != 4u) continue;
-        const unsigned quadrant = ((uint32_t)entity->angles[1] + 8192u) & 0xc000u;
-        const uint32_t reject = quadrant == 0x8000u ? 0x400u : quadrant == 0x4000u ?
-            0x800u : quadrant == 0u ? 0x1000u : 0x2000u;
-        if (record->attributes & reject) continue;
+        if (record->attributes & interaction_reject(entity->angles[1])) continue;
         if (type == 0u) {
             /* The shared door owner validates the catalog variant, entrance
              * and source procedure before loading the authored target. */
@@ -1601,16 +1699,7 @@ static int player_interaction(RecvxRoomActorState *actor,
                 return RECVX_ROOM_REQUIRED;
             if(record->attributes&0x10u)callback|=0x20000u;
             if(target<room->item_count && (room->item_state[target].flags&1u)) {
-                RecvxRoomActorState staged = *actor;
-                RecvxPlayerActionWork extra = *work;
-                uint32_t state = *state_flags;
-                callback |= 0x100u;
-                if (record->attributes & 1u) {
-                    extra.flags |= 0x10000u; extra.status |= 0x10000u; state |= 4u;
-                    staged.mode[0] = 1; staged.mode[1] = 0; staged.mode[2] = 19; staged.mode[3] = 0;
-                } else { state &= ~4u; callback |= 0x10u; }
-                *actor = staged; *work = extra; *state_flags = state; *callback_flags = callback;
-                *interaction_index = i; *item_id = room->items[target].id;
+                player_take_item(actor,work,room,i,record,callback,state_flags,callback_flags,interaction_index,item_id);
                 return RECVX_ROOM_OK;
             }
         } else if(record->attributes&0xcu) {
@@ -1645,6 +1734,8 @@ static int player_interaction(RecvxRoomActorState *actor,
     }
     *callback_flags = callback;
     *interaction_index = selected_index;
+    if(assist)moving_pickup(actor,work,entity,probe,room,frame,0,sn,cs,
+        state_flags,callback_flags,interaction_index,item_id);
     return RECVX_ROOM_OK;
 }
 
@@ -1655,7 +1746,7 @@ int recvx_player_item_interaction(RecvxRoomActorState *actor,
     uint32_t *interaction_index, uint16_t *item_id)
 {
     return player_interaction(actor,work,entity,probe,room,pad_press,0,
-        state_flags,callback_flags,interaction_index,item_id,NULL,NULL);
+        state_flags,callback_flags,interaction_index,item_id,NULL,NULL,NULL);
 }
 
 int recvx_player_pickup_action(RecvxRoomActorState *actor,
@@ -2439,7 +2530,7 @@ static int motion_collision_floor_step(RecvxPlayerResource *resource,
             interaction->interaction_room, interaction->pad_press, interaction->game_flags,
             interaction->state_flags,
             interaction->callback_flags, interaction->interaction_index, interaction->interaction_item_id,
-            interaction->interaction_message, interaction->interaction_pad);
+            interaction->interaction_message, interaction->interaction_pad, interaction);
         if (result) return fail(error,error_size,"item interaction owner required",result);
     }
     object.flags=extra.flags;object.status_flags=extra.status;
@@ -2585,6 +2676,8 @@ static int player_basic_frame(RecvxPlayerResource *resource, RecvxRoomActorState
         ((staged.mode[1]==1u && (extra.flags&0x10000u)) ||
         ((input->pad_on&0x10u) && (extra.flags&0x20000u) && !(extra.flags&0x4000000u) && !(extra.status&0x10400u)));
     const int knife_active=attack_active && extra.weapon_number==2u;
+    if(!input->pickup_assist || input->mode_owns_examine || damage || push_active || pickup ||
+       attack_active || (input->pad_press&0x200u))extra.pickup_generation=0;
     RecvxPlayerKnifeWork prepared_knife={0};uint32_t prepared_game=input->game_flags;
     RecvxPlayerPouchState prepared_pouch={0};
     int result;int injury_prefix=0;int source_basic=0;

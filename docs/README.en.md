@@ -2,19 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.19 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
 
 Return to Rockfort Island. Explore with classic fixed cameras or aim over the shoulder, directly on Windows.
 
-[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
+[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
 
 > 187 MB · Requires your own US PS2 ISO (`SLUS-20184`)
 
-**[Release notes · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　Fixed errors that could occur when the gas or self-destruct timer expired, a display issue with the English security monitor prompt and stray text on empty inventory pages. You can now assign separate shortcuts to copies of the same weapon. Keep your v1.0.18 text pack.
+**[Release notes · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Fixed error 78 when viewing the training facility monitor, using the airport bridge’s hydraulic panel or returning to the area with two dogs. Shots now register more reliably as zombies rise, aiming drops dead targets, F2 opens a visual save history and the HD pack restores eight family portraits.
+
+The over-the-shoulder camera pulls in near walls and can switch shoulders when aiming in tight spaces. Choose a controller and invert each mouse or stick axis independently.
+
+[Restoring the eight family portraits](https://recvx.com/?lang=en#portraits) · [Modern saves and history](https://recvx.com/?lang=en#history)
 
 ## What changes from the US PS2 release?
 
-Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.19. It uses the default controls and mentions some enemies and story scenes.
+Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.53. It uses the default controls and mentions some enemies and story scenes.
 
 ## Picture and sound
 
@@ -33,6 +37,10 @@ Direct3D 11 is the default. Choose texture filtering, anisotropic filtering, MSA
 ### Cutscenes, menus and audio
 
 The `movies` pack plays 1080p cinematics at about 59.94 FPS, preserving their aspect ratio and syncing to the original `audio`. The disc version plays when an HD clip is missing. The `ui` pack replaces menu and item art. The `audio` pack adds the Japanese title call. Choose stereo or mono output.
+
+### Music player
+
+Save favorites in the music player, drag the seek bar or press left or right to jump 10 seconds. Loop the playlist or listen in the background, with synced lyrics on select tracks.
 
 ## Cameras and controls
 
@@ -88,7 +96,45 @@ Use right Alt with 1–7 on the number row to save and right Ctrl with 0–9 to 
 
 Press `F4` to cycle between playing transitions in full, skipping on request (the default) and skipping automatically. Press Space for a manual skip. You can also skip the intro or enable automatic scene skipping. Scripts without a skip point fast-forward until they need your input.
 
+## Modern saves and history
+
+**Want to practice a fight?** In Story mode, open **Options → Modern saves**, enable the feature and save your settings. On a fresh install, Modern saves is off and Room autosave is on. Enter the room, press `F2` and mark that visit as a favorite. Load it to try a different approach.
+
+Both manual and automatic snapshots restore **the moment you entered the room**. Even if you saved after the fight, you’ll need to fight again and pick up any items you collected there. Snapshots cost no ink ribbons and leave your save and retry counts unchanged. Use the typewriter for progress you want to keep.
+
+### Quick slots and controls
+
+| Default keys | Action |
+| --- | --- |
+| `F2` | Open history while you control your character. The newest entry appears first. |
+| `−` / `+` | Cycle through slots. A gold frame marks the selected slot, initially 1. |
+| `F7` / `F8` | Save to or load the selected slot directly. |
+| Right Alt + top-row `1–7` | Save to a specific manual slot. |
+| Right Ctrl + top-row `0–9` | Load a specific slot directly, including an autosave. |
+
+Number shortcuts leave the slot selected for `F7` and `F8` unchanged. If your previous setup already uses `F2`, rebind **History key** or pause and choose **Session → Load modern save**. On that row, preview slots with left and right, then confirm to find the selected slot in history. A valid snapshot still loads without a thumbnail.
+
+### Find a particular visit
+
+1. Search by room name, code such as `RM_0020` or `0020`, or a note. Compare previews, play time and local save times to tell visits apart. Filter by automatic saves, manual saves, favorites, session or build.
+2. Choose **Favorite** to keep a separate copy, then add a note. Favorites survive slot rotation and overwrites. **A note alone won’t protect a save from cleanup.**
+3. Confirm the load to return to that visit. You’ll lose unsaved progress in the current room. To repeat a doorway transition, load the room you left.
+
+Autosaves fill **8 → 9 → 0**. These slots block manual writes by default. Once full, slot 0 holds the newest entry and the oldest moves into history. Loading a snapshot leaves the queue unchanged. The default limit of **10** includes the three active autosaves and excludes favorites. After 11 successful entries with no favorites, the slots hold visits 9–11 and the archives hold visits 2–8.
+
+Set **Keep autosaves** to 3, 10, 30, 100 or unlimited. A lower limit takes effect on the next successful autosave or manual write to an auto slot. Watch disk space if you select unlimited. **Clear archives** removes only archived, non-favorite autosaves matching your filters. **Delete** can also erase a live slot. Check the selection before confirming.
+
+### Sharing, backups and older saves
+
+- **Share a visit.** Choose **Export** and send the `.rqz` from the snapshot folder’s `exports/` directory. The file can include a screenshot, outfit, timestamps, build details and some gameplay settings. Your notes stay private. Choose **Import** in history, then load the entry from **Favorites**. Importing keeps your settings, won’t overwrite a duplicate and leaves loading up to you. Loading still requires matching game data.
+- **Move or upgrade.** Quit the game and back up the entire snapshot folder, usually `saves/states/` beside the executable. Include `history/` and `exports/` to keep favorites, notes and exports. Changing folders leaves existing files in place. Back up all of `saves/` to keep typewriter saves too.
+- **Keep older saves.** Right Ctrl + `7` still loads the old slot 7. Back it up before saving over it. The game backs up a valid, compatible manual save in slot 0 as `state0.manual-*.rqs.bak` before an autosave replaces it. Backups don’t appear in the slot list.
+
 ## Combat and challenges
+
+### Enemy health and damage
+
+Under Accessibility, show enemy health all the time or for about three seconds after a hit. Both health and damage numbers are off by default. Enabling health turns on both, then you can adjust them separately.
 
 ### Hard difficulty
 
@@ -96,7 +142,7 @@ Choose Hard when starting a new story. It builds on Normal, with roughly 1.7 tim
 
 ### Battle Game and The Mercenaries
 
-Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.19 plays an alert sound and leaves you at the menu.
+Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.53 plays an alert sound and leaves you at the menu.
 
 ### Random critical hits
 
@@ -142,23 +188,28 @@ Disc 1 adds Steve’s original hairstyle and portraits, plus Wesker’s Battle G
 
 Recommended Windows 10/11 x64, Direct3D 11 feature level 11_0 and Visual C++ v14 x64. Allow 20 GB plus temporary space for conversion.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Save the EXE and both verification files below in one folder. Run `Verify-SHA256.cmd` and check for SHA-256 OK.
 2. Run the installer. Choose a writable folder and a US PS2 ISO made from your own disc where permitted. Other discs are optional.
 3. Select any packs. Use the shortcut or `NativeLauncher.exe` to set language and resolution and start the game.
 
-[Previous version · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Download both parts and the verification files. After verification, extract the first part with 7-Zip.
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.
 
 ## Optional packs
 
 [Open Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Select features and download the listed ZIPs from Google Drive. Keep their names and leave them compressed. You can add packs later in the launcher.
 
-- **Translations and subtitles**  `recvx-text-v1.0.18.zip`
+- **Translations and subtitles**  `recvx-text-v1.0.53.zip`
 - **16:9 widescreen and HD menus**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD movies**  `recvx-movies-v1.0.0.zip`
 - **Japanese title voice**  `recvx-audio-v1.0.0.zip`
 - **HD Dreamcast photos**  `recvx-dc-hd-v1.0.0.zip`
+- **HD environments and characters**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+Separate from the HD interface and widescreen backgrounds. Allow at least 6 GiB extra and press F11 to switch temporarily between original and HD textures.
+
+Selected HD pack details by JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 HD photos require Dreamcast Disc 1.
 

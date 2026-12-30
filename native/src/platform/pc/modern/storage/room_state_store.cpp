@@ -1,8 +1,11 @@
 #include "versions/ps2/runtime/room_state_store.h"
 
+#include "versions/ps2/runtime/room_history.h"
+#include "versions/ps2/runtime/room_checkpoint.h"
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <limits>
@@ -105,29 +108,11 @@ bool fixed_text(const uint8_t *data, size_t count)
 
 /* Fully stage the container, including payload CRC, before publishing anything.
  * This also makes catalog/latest independent of a mutable cursor sidecar. */
-RecvxRoomStateResult read_file(unsigned slot, std::vector<uint8_t> &payload,
-    RecvxRoomStateInfo &info)
+RecvxRoomStateResult decode_state(unsigned slot,std::vector<uint8_t> &data,
+    std::vector<uint8_t> &payload,RecvxRoomStateInfo &info,int outfit)
 {
-    FileHandle file;
-    file.value = CreateFileW(slot_path(slot).c_str(), GENERIC_READ, FILE_SHARE_READ,
-        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (file.value == INVALID_HANDLE_VALUE) {
-        const DWORD error = GetLastError();
-        return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ?
-            fail(RECVX_ROOM_STATE_ABSENT, "room state slot is empty") :
-            fail(RECVX_ROOM_STATE_IO, "room state slot could not be opened");
-    }
-    LARGE_INTEGER file_size = {};
-    if (!GetFileSizeEx(file.value, &file_size))
-        return fail(RECVX_ROOM_STATE_IO, "room state file size could not be read");
-    if (file_size.QuadPart < static_cast<LONGLONG>(kHeaderSize) ||
-        file_size.QuadPart > static_cast<LONGLONG>(kHeaderSize + kMaximumPayload))
-        return fail(RECVX_ROOM_STATE_DAMAGED, "room state container length is invalid");
-    std::vector<uint8_t> data(static_cast<size_t>(file_size.QuadPart));
-    DWORD read = 0;
-    if (!ReadFile(file.value, data.data(), static_cast<DWORD>(data.size()), &read, nullptr) ||
-        static_cast<size_t>(read) != data.size())
-        return fail(RECVX_ROOM_STATE_IO, "room state file read was incomplete");
+    if(data.size()<kHeaderSize || data.size()>kHeaderSize+kMaximumPayload || slot>=RECVX_ROOM_STATE_SLOTS)
+        return fail(RECVX_ROOM_STATE_DAMAGED,"invalid room state extent");
     const uint8_t *h = data.data();
     if (!std::equal(kMagic, kMagic + sizeof(kMagic), h))
         return fail(RECVX_ROOM_STATE_DAMAGED, "room state magic is invalid");
@@ -155,7 +140,7 @@ RecvxRoomStateResult read_file(unsigned slot, std::vector<uint8_t> &payload,
     staged.status = RECVX_ROOM_STATE_OK;
     staged.slot = slot;
     staged.automatic = automatic;
-    staged.payload_size = size;
+    staged.payload_size = size; staged.payload_crc = get32(h + 32);
     staged.sequence = get64(h + 40);
     staged.utc_filetime = get64(h + 48);
     staged.session_id = get64(h + 56);
@@ -163,7 +148,7 @@ RecvxRoomStateResult read_file(unsigned slot, std::vector<uint8_t> &payload,
     staged.metadata.stage = h[72]; staged.metadata.room = h[73];
     staged.metadata.room_case = h[74]; staged.metadata.entry = h[75];
     staged.metadata.player = h[76];
-    staged.metadata.outfits = static_cast<uint8_t>(wardrobe_store::read(
+    staged.metadata.outfits = outfit>=0 ? uint8_t(outfit) : static_cast<uint8_t>(wardrobe_store::read(
         slot_path(slot),expected_header_crc));
     memcpy(staged.baseline_elf, h + kBaselineOffset, sizeof(staged.baseline_elf));
     memcpy(staged.source_identity, h + kSourceOffset, sizeof(staged.source_identity));
@@ -172,6 +157,31 @@ RecvxRoomStateResult read_file(unsigned slot, std::vector<uint8_t> &payload,
     info = staged;
     last_error = "";
     return RECVX_ROOM_STATE_OK;
+}
+RecvxRoomStateResult read_file(unsigned slot, std::vector<uint8_t> &payload,
+    RecvxRoomStateInfo &info)
+{
+    FileHandle file;
+    file.value = CreateFileW(slot_path(slot).c_str(), GENERIC_READ, FILE_SHARE_READ,
+        nullptr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (file.value == INVALID_HANDLE_VALUE) {
+        const DWORD error = GetLastError();
+        return error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ?
+            fail(RECVX_ROOM_STATE_ABSENT, "room state slot is empty") :
+            fail(RECVX_ROOM_STATE_IO, "room state slot could not be opened");
+    }
+    LARGE_INTEGER file_size = {};
+    if (!GetFileSizeEx(file.value, &file_size))
+        return fail(RECVX_ROOM_STATE_IO, "room state file size could not be read");
+    if (file_size.QuadPart < static_cast<LONGLONG>(kHeaderSize) ||
+        file_size.QuadPart > static_cast<LONGLONG>(kHeaderSize + kMaximumPayload))
+        return fail(RECVX_ROOM_STATE_DAMAGED, "room state container length is invalid");
+    std::vector<uint8_t> data(static_cast<size_t>(file_size.QuadPart));
+    DWORD read = 0;
+    if (!ReadFile(file.value, data.data(), static_cast<DWORD>(data.size()), &read, nullptr) ||
+        static_cast<size_t>(read) != data.size())
+        return fail(RECVX_ROOM_STATE_IO, "room state file read was incomplete");
+    return decode_state(slot,data,payload,info,-1);
 }
 RecvxRoomStateResult catalog(std::array<RecvxRoomStateInfo, RECVX_ROOM_STATE_SLOTS> &slots)
 {
@@ -185,7 +195,61 @@ RecvxRoomStateResult catalog(std::array<RecvxRoomStateInfo, RECVX_ROOM_STATE_SLO
     last_error = "";
     return RECVX_ROOM_STATE_OK;
 }
-RecvxRoomStateResult publish_file(unsigned slot, const std::vector<uint8_t> &payload,
+// The trailer follows the JPEG end marker. Slot is deliberately excluded:
+// rotating the FIFO changes only the slot and the enclosing header checksum.
+constexpr size_t photo_footer=40;
+bool same_photo(const RecvxRoomStateInfo &a,const RecvxRoomStateInfo &b)
+{
+    return a.status==RECVX_ROOM_STATE_OK && b.status==RECVX_ROOM_STATE_OK &&
+        a.sequence==b.sequence && a.session_id==b.session_id &&
+        a.utc_filetime==b.utc_filetime && a.payload_crc==b.payload_crc;
+}
+std::vector<uint8_t> read_photo(const RecvxRoomStateInfo &info) noexcept
+{
+    try {
+        if(!configured || info.status!=RECVX_ROOM_STATE_OK || info.slot>=RECVX_ROOM_STATE_SLOTS)return {};
+        FileHandle file;
+        file.value=CreateFileW((slot_path(info.slot).wstring()+L".jpg").c_str(),GENERIC_READ,
+            FILE_SHARE_READ|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,nullptr);
+        LARGE_INTEGER size{};
+        if(file.value==INVALID_HANDLE_VALUE || !GetFileSizeEx(file.value,&size) ||
+           size.QuadPart<=static_cast<LONGLONG>(photo_footer) ||
+           size.QuadPart>static_cast<LONGLONG>(RECVX_STATE_JPEG_LIMIT+photo_footer))return {};
+        std::vector<uint8_t> data(static_cast<size_t>(size.QuadPart));
+        DWORD count=0;
+        if(!ReadFile(file.value,data.data(),DWORD(data.size()),&count,nullptr) || count!=data.size())return {};
+        const auto *tag=data.data()+data.size()-photo_footer;
+        if(memcmp(tag,"RQSJPG01",8) || get64(tag+8)!=info.sequence || get64(tag+16)!=info.session_id ||
+           get64(tag+24)!=info.utc_filetime || get32(tag+32)!=info.payload_crc ||
+           get32(tag+36)!=crc32(data.data(),data.size()-4))return {};
+        data.resize(data.size()-photo_footer);
+        return data;
+    } catch(...) {return {};}
+}
+bool write_photo(const RecvxRoomStateInfo &info,const uint8_t *jpeg,size_t size) noexcept
+{
+    try {
+        std::vector<uint8_t> data(size+photo_footer);
+        memcpy(data.data(),jpeg,size);
+        auto *tag=data.data()+size;
+        memcpy(tag,"RQSJPG01",8);
+        put64(tag+8,info.sequence);put64(tag+16,info.session_id);put64(tag+24,info.utc_filetime);
+        put32(tag+32,info.payload_crc);put32(tag+36,crc32(data.data(),size+36));
+        const auto path=slot_path(info.slot).wstring()+L".jpg";
+        const auto temp=path+L".tmp."+std::to_wstring(GetCurrentProcessId())+L"."+std::to_wstring(++temporary_serial);
+        FileHandle file;
+        file.value=CreateFileW(temp.c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+        if(file.value==INVALID_HANDLE_VALUE)return false;
+        DWORD count=0;
+        const bool written=WriteFile(file.value,data.data(),DWORD(data.size()),&count,nullptr) && count==data.size();
+        const bool closed=CloseHandle(file.value)!=FALSE;
+        file.value=INVALID_HANDLE_VALUE;
+        if(written && closed && MoveFileExW(temp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING))return true;
+        DeleteFileW(temp.c_str());
+    } catch(...) {}
+    return false;
+}
+std::vector<uint8_t> encode_state(unsigned slot, const std::vector<uint8_t> &payload,
     const RecvxRoomStateInfo &staged)
 {
     std::vector<uint8_t> data(kHeaderSize + payload.size(), 0);
@@ -203,6 +267,13 @@ RecvxRoomStateResult publish_file(unsigned slot, const std::vector<uint8_t> &pay
     memcpy(h + kBuildOffset, staged.build_identity, sizeof(staged.build_identity));
     put32(h + kHeaderCrcOffset, crc32(h, kHeaderSize));
     memcpy(h + kHeaderSize, payload.data(), payload.size());
+    return data;
+}
+RecvxRoomStateResult publish_file(unsigned slot, const std::vector<uint8_t> &payload,
+    const RecvxRoomStateInfo &staged)
+{
+    const auto data=encode_state(slot,payload,staged);
+    const auto *h=data.data();
     const auto destination = slot_path(slot);
     const auto temporary = destination.wstring() + L".tmp." +
         std::to_wstring(GetCurrentProcessId()) + L"." + std::to_wstring(++temporary_serial);
@@ -229,6 +300,7 @@ RecvxRoomStateResult publish_file(unsigned slot, const std::vector<uint8_t> &pay
         fprintf(stderr,"Native wardrobe: checkpoint %u saved but outfit companion failed\n",slot);
     return RECVX_ROOM_STATE_OK;
 }
+#include "room_state_history.inc"
 RecvxRoomStateResult write_file(unsigned slot, const void *payload, size_t size,
     int automatic, const RecvxRoomStateMetadata *metadata, RecvxRoomStateInfo *written)
 {
@@ -265,7 +337,7 @@ RecvxRoomStateResult write_file(unsigned slot, const void *payload, size_t size,
         return fail(RECVX_ROOM_STATE_BAD_ARGUMENT, "room state sequence is exhausted");
     constexpr unsigned capacity = RECVX_ROOM_STATE_AUTO_COUNT - 1u;
     std::array<unsigned, capacity> keep = {};
-    std::array<std::vector<uint8_t>, capacity> carried;
+    std::array<std::vector<uint8_t>, capacity> carried, photos;
     unsigned count = 0;
     if (choose_auto) {
         // A hole or an interrupted shift can leave the newest entry in any slot.
@@ -294,13 +366,30 @@ RecvxRoomStateResult write_file(unsigned slot, const void *payload, size_t size,
             if (checked.sequence != slots[source_slot].sequence)
                 return fail(RECVX_ROOM_STATE_IO, "room state queue changed during shift");
             slots[source_slot] = checked;
+            photos[i]=read_photo(checked);
         }
+    }
+    // Preserve displaced entries before the first destructive FIFO write.
+    // Kept sources still have a live slot. Protected copies already exist.
+    for(unsigned index=0;index<RECVX_ROOM_STATE_AUTO_COUNT;++index) {
+        const unsigned old_slot=recvx_room_state_auto_slots[index];
+        const auto &old=slots[old_slot];
+        if(old.status!=RECVX_ROOM_STATE_OK || !old.automatic)continue;
+        if(choose_auto) {
+            if(index>count || std::find(keep.begin(),keep.begin()+count,old_slot)!=keep.begin()+count)continue;
+        } else if(slot!=old_slot)continue;
+        if(!archive_slot(old))return fail(RECVX_ROOM_STATE_IO,"cannot archive previous autosave; slot retained");
     }
     if (automatic && slot == 0u && slots[0].status == RECVX_ROOM_STATE_OK && !slots[0].automatic) {
         // Retain the original slot number and both checksums in a restorable copy.
         const auto backup = directory / (L"state0.manual-" + std::to_wstring(utc_now()) + L".rqs.bak");
         if (!CopyFileW(slot_path(0).c_str(), backup.c_str(), TRUE))
             return fail(RECVX_ROOM_STATE_IO, "manual room state 0 could not be backed up; original retained");
+        try {
+            if(!read_photo(slots[0]).empty() &&
+               !CopyFileW((slot_path(0).wstring()+L".jpg").c_str(),(backup.wstring()+L".jpg").c_str(),TRUE))
+                fputs("Native state photo: manual backup image unavailable\n",stderr);
+        } catch(...) {fputs("Native state photo: backup allocation failed\n",stderr);}
         if(slots[0].metadata.outfits) {
             const auto companion=slot_path(0).wstring()+L".outfit";
             const auto saved=backup.wstring()+L".outfit";
@@ -320,20 +409,32 @@ RecvxRoomStateResult write_file(unsigned slot, const void *payload, size_t size,
             const auto result = publish_file(info.slot, carried[i], info);
             if (result != RECVX_ROOM_STATE_OK)
                 return fail(result, "room state queue shift publication failed; remaining slots retained");
+            if(!photos[i].empty() && !write_photo(info,photos[i].data(),photos[i].size()))
+                fprintf(stderr,"Native state photo: shift to %u failed\n",info.slot);
         }
     }
     RecvxRoomStateInfo staged = {};
     staged.status = RECVX_ROOM_STATE_OK; staged.slot = slot;
     staged.automatic = static_cast<unsigned>(automatic); staged.metadata = *metadata;
     staged.payload_size = static_cast<uint32_t>(size); staged.sequence = sequence + 1u;
+    staged.payload_crc = crc32(static_cast<const uint8_t *>(payload),size);
     staged.utc_filetime = utc_now(); staged.session_id = session_id;
     memcpy(staged.baseline_elf, baseline.c_str(), baseline.size() + 1u);
     memcpy(staged.source_identity, source_identity.c_str(), source_identity.size() + 1u);
+    if(source_identity.size()+history_rules.size()<sizeof(staged.source_identity))
+        memcpy(staged.source_identity+source_identity.size(),history_rules.c_str(),history_rules.size()+1);
     memcpy(staged.build_identity, kBuildIdentity, sizeof(kBuildIdentity));
     const auto publish_result = publish_file(slot,
         std::vector<uint8_t>(static_cast<const uint8_t *>(payload),
             static_cast<const uint8_t *>(payload) + size), staged);
     if (publish_result != RECVX_ROOM_STATE_OK) return publish_result;
+    // Retention is maintenance after a successful save, never a rollback.
+    history_trim_error=false;
+    if(history_limit && (automatic || recvx_room_state_is_auto(slot))) {
+        try { history_trim_error=!trim_history(); }
+        catch(...) { history_trim_error=true; }
+        if(history_trim_error)fputs("Native room history: saved, retention incomplete\n",stderr);
+    }
     if (written) *written = staged;
     last_error = "";
     return RECVX_ROOM_STATE_OK;
@@ -430,6 +531,36 @@ extern "C" RecvxRoomStateResult recvx_room_state_store_latest(int automatic_only
         *slot = selected; last_error = "";
         return RECVX_ROOM_STATE_OK;
     } catch (...) { return fail(RECVX_ROOM_STATE_IO, "latest room state lookup allocation or filesystem failure"); }
+}
+extern "C" size_t recvx_room_photo_read(const RecvxRoomStateInfo *info,unsigned char *jpeg,size_t capacity)
+{
+    if(!info || !jpeg)return 0;
+    const auto bytes=read_photo(*info);
+    if(bytes.empty() || bytes.size()>capacity)return 0;
+    memcpy(jpeg,bytes.data(),bytes.size());
+    return bytes.size();
+}
+extern "C" int recvx_room_photo_publish(const RecvxRoomStateInfo *info,const unsigned char *jpeg,size_t size)
+{
+    if(!configured || !info || !jpeg || !size || size>RECVX_STATE_JPEG_LIMIT ||
+       info->slot>=RECVX_ROOM_STATE_SLOTS || !info->sequence)return 0;
+    try {
+        FileHandle lock;
+        lock.value=CreateFileW((directory/L".state-store.lock").c_str(),GENERIC_READ|GENERIC_WRITE,
+            0,nullptr,OPEN_ALWAYS,FILE_ATTRIBUTE_HIDDEN|FILE_FLAG_DELETE_ON_CLOSE,nullptr);
+        if(lock.value==INVALID_HANDLE_VALUE)return 0;
+        const bool archived=update_history_photo(*info,jpeg,size);
+        for(unsigned i=0;i<=RECVX_ROOM_STATE_AUTO_COUNT;++i) {
+            const unsigned slot=i?recvx_room_state_auto_slots[i-1]:info->slot;
+            if(i && (!recvx_room_state_is_auto(info->slot) || slot==info->slot))continue;
+            std::vector<uint8_t> payload;
+            RecvxRoomStateInfo live{};
+            if(read_file(slot,payload,live)==RECVX_ROOM_STATE_OK && same_photo(live,*info))
+                return write_photo(live,jpeg,size)?1:0;
+        }
+        return archived?1:0;
+    } catch(...) {}
+    return 0;
 }
 extern "C" const wchar_t *recvx_room_state_store_directory(void) { return directory_text.c_str(); }
 extern "C" const char *recvx_room_state_store_last_error(void) { return last_error; }

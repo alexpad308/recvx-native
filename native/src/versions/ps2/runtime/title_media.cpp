@@ -175,7 +175,7 @@ void recvx_title_vibration_tick(void)
 {
     // Retire the old pad's tail only on actuator change or disconnect.
     if (vibration_input_revision != recvx_input_actuator_revision() ||
-        (recvx_input_vibration_port() >= 4 && !recvx_input_sony_ready())) {
+        (recvx_input_vibration_port() >= 4 && !recvx_input_worker_motor_ready())) {
         recvx_title_vibration_stop();
         return;
     }

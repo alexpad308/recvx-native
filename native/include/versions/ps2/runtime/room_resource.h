@@ -818,7 +818,7 @@ int recvx_room_bind_collision(const RecvxRoomResourceView *room,
 int recvx_room_collision_resolve(RecvxRoomRuntimeView *room, unsigned group,
     unsigned index, RecvxRoomCollisionRecord **record);
 int recvx_room_item_set_collision_flag(RecvxRoomRuntimeView *room, unsigned index,
-    int enabled);
+    int enabled, const unsigned char *instruction);
 
 typedef struct RecvxRoomRouteView {
     /* Enemy route records (rutchk.c bhCheckRouteID/bhCheckRoute). Unlike the
@@ -1391,6 +1391,7 @@ struct RecvxRoomRuntimeView {
     uint8_t effects_attempted; /* Published prefix requires retirement before replay. */
     uint8_t cut_enabled_override[256]; /* bhCamInfoSet, byte-indexed CUT records. */
     uint8_t event_camera_item_flag_overrides[3]; /* 0 authored, 1 clear, 2 set. */
+    uint8_t event_camera_unused_prm2_low; /* Room-local ETC write to an inactive physical key. */
     RecvxRoomCameraView camera;
     /* Host-owned source snapshot used by bhCamSet mode 1 to release an
      * event camera. It is never an alias of the mutable camera above. */

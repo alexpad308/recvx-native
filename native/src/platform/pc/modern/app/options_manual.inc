@@ -1,6 +1,8 @@
 // The manual does not commit the settings draft. The original ADV task
 // still owns input sampling, system sounds and the save/return decision.
-    static constexpr int guide_top=128,guide_step=28;
+    static constexpr int guide_top=128,guide_step=28,guide_visible=8;
+    static_assert(chapters>=size_t(guide_visible));
+    int guide_first_=0;
     static constexpr int body_top=108,line_pitch=20,visible_lines=13;
     static constexpr int track_height=visible_lines*line_pitch;
     static constexpr unsigned plate_slot=recvx::QuadRenderer::manual_plate_slot;
@@ -13,6 +15,16 @@
     uint64_t measured_revision_=0;
     RecvxUiLanguage measured_language_=RecvxUiLanguage::Automatic;
 
+    static std::wstring guide_number(size_t value) {
+        return (value<10?L"0":L"")+std::to_wstring(value);
+    }
+    void frame_contents() {
+        guide_first_=std::clamp(guide_first_,guide_hover_-guide_visible+1,guide_hover_);
+    }
+    void scroll_contents(int first) {
+        if(guide_hover_>=0)guide_hover_+=first-guide_first_;
+        guide_first_=first;
+    }
     int scroll_end() const {return (std::max)(0,guide_rows_-visible_lines);}
     void open_chapter(size_t index) {
         chapter_=index;
@@ -38,6 +50,7 @@
         if(action==RECVX_OPTIONS_CANCEL) {
             reading_=false;
             guide_hover_=int(chapter_);
+            frame_contents();
             return RECVX_OPTIONS_BACK;
         }
         if(action==RECVX_OPTIONS_UP || action==RECVX_OPTIONS_DOWN)
@@ -64,7 +77,7 @@
         if(plate_chapter_!=chapter_ || (!plate_missing_ && !renderer_.texture_available(plate_slot))) {
             if(!release_plate(renderer_))return false;
             recvx::art::Image image;
-            plate_missing_=!recvx::art::manual_plate(unsigned(chapter_==6 ? 7 : chapter_),image);
+            plate_missing_=!recvx::art::manual_plate(guide_art[chapter_],image);
             if(!plate_missing_ && !renderer_.texture_slot(plate_slot,image.width,image.height,
                 image.bytes.data(),image.bytes.size()))return false;
             plate_chapter_=chapter_;
@@ -123,7 +136,7 @@
             lines.push_back(line);
             lines.back().y=body_top+row*line_pitch;
         }
-        label(L"0"+std::to_wstring(chapter_+1)+L"  /  0"+std::to_wstring(chapters),
+        label(guide_number(chapter_+1)+L"  /  "+guide_number(chapters),
               255,373,130,23,14,0xff30393bu,true,true);
         recvx_ui_badge(lines,recvx_ui_prompt(0x8000u),58,425,38,27);
         recvx_ui_badge(lines,recvx_ui_prompt(0x2000u),99,425,38,27);

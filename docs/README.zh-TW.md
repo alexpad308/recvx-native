@@ -2,19 +2,23 @@
 
 [简体中文](README.zh-CN.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**惡靈古堡：聖女密碼 完全版** · v1.0.19 · Windows x64
+**惡靈古堡：聖女密碼 完全版** · v1.0.53 · Windows x64
 
 重返洛克福特島。在 Windows 上以經典的固定視角探索，或切換到越肩視角，親自瞄準敵人。
 
-[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
+[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
 
 > 187 MB · 需自備美版 PS2 光碟映像檔（ISO，`SLUS-20184`）
 
-**[版本說明 · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　修正毒氣與自爆倒數結束時可能發生的錯誤、英文版監視器選項顯示異常，以及空白道具頁上多出的文字。快捷裝備可分別登錄同款武器。原有的 v1.0.18 文字包可繼續使用。
+**[版本說明 · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　修正查看訓練所監視器、操作機場鐵橋油壓面板及折返雙犬區域時可能發生的錯誤 78，改善殭屍起身時的命中判定與擊殺後的目標切換。現代存檔新增截圖與 F2 歷史清單，高清包精修了八幅家主肖像。
+
+越肩鏡頭在牆角會拉近，在狹窄通道瞄準時可自動換肩。可指定控制器，並分別反轉滑鼠與搖桿的水平及垂直軸。
+
+[八幅家主肖像的修復](https://recvx.com/?lang=zh-TW#portraits) · [現代存檔與歷史](https://recvx.com/?lang=zh-TW#history)
 
 ## 從美版 PS2 到 Windows 原生版
 
-從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.19 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
+從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.53 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
 
 ## 畫面與音效
 
@@ -33,6 +37,10 @@
 ### 高畫質影片與選單
 
 `movies` 包提供 1080p、約 59.94 FPS 的高畫質 CG，保留影片比例並與原版音軌同步。缺少對應檔案時會播放原版影片。`ui` 包更新選單、道具圖示和介面貼圖，`audio` 包可換用日版標題語音。可選立體聲或單聲道。
+
+### 音樂鑑賞
+
+在「音樂鑑賞」中收藏曲目、拖曳進度列，或按左右鍵跳轉 10 秒。支援清單循環及背景播放，部分曲目附同步歌詞。
 
 ## 視角與操作
 
@@ -88,7 +96,21 @@
 
 開門及上下樓梯的動畫可完整播放、手動略過或自動略過，預設為手動。按 `F4` 切換模式。另可略過開場或自動略過劇情。無法直接略過的演出會快轉，到需要操作時交還控制權。
 
+## 現代存檔與歷史
+
+劇情模式下，在「增強設定 → 現代存檔」開啟功能並儲存設定。新安裝時預設關閉，啟用後進房就會自動儲存。手動存檔也會記錄進房時的狀態。即使打完一場戰鬥才存檔，讀取時仍會回到入口。快照不耗色帶，重要進度可另用打字機儲存。
+
+可以操控角色時按 F2，或暫停後選「遊戲管理 → 讀取現代存檔」。依房間名稱、編號或備註搜尋，再比對縮圖、遊戲時長和本機儲存時間。可篩選同一工作階段或版本。想再次穿過某扇門，請先收藏出發房間的記錄。
+
+用 − 和 + 切換欄位，F7 儲存、F8 直接讀取。右 Alt 加主鍵盤 1–7 指定儲存，右 Ctrl 加 0–9 直接讀取。自動存檔依序寫入 8、9、0，寫滿後新檔進入 0，較早的記錄移入歷史。預設共保留 10 份，也可選 3、30、100 或無限。手動存檔和收藏另計。
+
+清理只會移除符合篩選條件、已歸檔且未收藏的自動存檔。只寫備註無法防止清理。分享時請傳送「匯出」產生的 .rqz，私人備註會留在本機。匯入後到收藏中手動讀取。備份請退出遊戲，複製整個 saves/states/，包括 history/ 和 exports/。
+
 ## 挑戰與戰鬥
+
+### 敵人血量與傷害數字
+
+在「輔助功能」中可持續顯示敵人血量，或只在受傷後顯示約 3 秒。血量與傷害數字預設關閉，開啟血量會連帶開啟數字，之後可個別設定。
 
 ### 困難模式
 
@@ -96,7 +118,7 @@
 
 ### 戰鬥模式與傭兵模式
 
-戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.19 選取傭兵模式後只會播放提示音，無法進入。
+戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.53 選取傭兵模式後只會播放提示音，無法進入。
 
 ### 槍械與隨機爆頭
 
@@ -142,23 +164,28 @@
 
 建議使用 Windows 10 或 11 x64、支援 Direct3D 11 功能等級 11_0 的顯示卡及 Visual C++ v14 x64。請預留 20 GB，另需轉換用的暫存空間。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 將 EXE 和下方兩個驗證檔案存入同一個資料夾。執行 `Verify-SHA256.cmd`，確認畫面顯示「SHA-256 OK」。
 2. 執行安裝程式，選擇有寫入權限的資料夾，並指定您依法從自有的美版 PS2 光碟製作的 ISO 檔。其他光碟映像檔可略過。
 3. 依需求選取擴充包。透過桌面捷徑或 `NativeLauncher.exe` 開啟啟動器，設定語言與解析度，再啟動遊戲。
 
-[舊版 · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · 下載兩個分割檔和驗證檔。驗證通過後，用 7-Zip 解壓縮第一個分割檔。
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · 將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。
 
 ## 選用擴充包
 
 [開啟 Google 雲端硬碟](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 勾選想要的功能，再依清單從 Google 雲端硬碟下載對應的 ZIP 檔。請保留原始檔名，無需解壓縮。日後也能透過啟動器加裝。
 
-- **翻譯文字與字幕**  `recvx-text-v1.0.18.zip`
+- **翻譯文字與字幕**  `recvx-text-v1.0.53.zip`
 - **16:9 寬螢幕與高畫質介面**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **高畫質 CG 影片**  `recvx-movies-v1.0.0.zip`
 - **日版標題畫面語音**  `recvx-audio-v1.0.0.zip`
 - **Dreamcast 高畫質照片**  `recvx-dc-hd-v1.0.0.zip`
+- **高清場景與角色**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+與高清介面及寬螢幕背景分開安裝，請另留至少 6 GiB。按 F11 暫時切換原版與高清貼圖。
+
+高畫質包部分細節素材來自 JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 若要使用高畫質照片，請先匯入 Dreamcast 美版初版的第 1 片光碟。
 

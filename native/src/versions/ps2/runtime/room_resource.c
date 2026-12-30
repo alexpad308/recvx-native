@@ -541,7 +541,7 @@ int recvx_room_collision_resolve(RecvxRoomRuntimeView *room, unsigned group,
 }
 
 int recvx_room_item_set_collision_flag(RecvxRoomRuntimeView *room, unsigned index,
-    int enabled)
+    int enabled, const unsigned char *instruction)
 {
     RecvxRoomCollisionRecord *record = NULL;
     const int result = recvx_room_collision_resolve(room, 1u, index, &record);
@@ -549,14 +549,45 @@ int recvx_room_item_set_collision_flag(RecvxRoomRuntimeView *room, unsigned inde
         record->flags = (uint8_t)((record->flags & 0xfeu) | (enabled != 0 ? 1u : 0u));
         return RECVX_ROOM_OK;
     }
-    if (result != RECVX_ROOM_BAD_OFFSET || !room || index < 8u || index > 10u)
+    if (result != RECVX_ROOM_BAD_OFFSET || !room || !room->resource)
         return result;
+
+    const RecvxRoomResourceView *view = room->resource;
+    if (index == 0xffu && enabled && view->text_archive_entry == 65u) {
+        /* RM3140 on both discs: the uncollected branch sets bit 0 at
+         * ETC + 255 * 36, inside EVC[3].keyf[12].prm_2. Only three keys
+         * play. Keep this byte in room work without exposing a new key. */
+        static const unsigned char item_set[] = {0x23, 0, 0x67, 0, 0xff, 1};
+        if (!view->data || !range_ok(view->root_offset, 36u, view->size) ||
+            view->counts[7] != 16u || !room->collision.records[1] ||
+            view->event_camera_offset != 0x3300u || view->event_camera_count != 9u ||
+            !range_ok(view->event_camera_offset, 9u * 0x808u, view->size) ||
+            !range_ok(view->event_offset, 0x3eu + sizeof(item_set), view->size) ||
+            room->event.scd0_offset != 0x38u ||
+            instruction != view->data + view->event_offset + 0x3eu ||
+            memcmp(instruction, item_set, sizeof(item_set)) != 0)
+            return result;
+
+        const uint32_t etc = u32(view->data + view->root_offset + 28u);
+        const size_t camera = (size_t)view->event_camera_offset + 3u * 0x808u;
+        const size_t target = camera + 8u + 12u * 0x80u + 0x70u;
+        if ((uint64_t)etc + index * 36u != target ||
+            u16(view->data + camera + 6u) != 3u)
+            return result;
+
+        room->event_camera_unused_prm2_low = (uint8_t)(view->data[target] | 1u);
+        fprintf(stderr, "Room item address alias: index=%u offset=0x%zx "
+            "value=%u generation=%llu owner=inactive-camera-key\n", index, target,
+            (unsigned)room->event_camera_unused_prm2_low,
+            (unsigned long long)room->actor_graph_generation);
+        return RECVX_ROOM_OK;
+    }
 
     /* In both RM7030 discs the source ETC pointer is 0x58 bytes before
      * EVC0. The three authored indices touch bit 0 of key1 hidlgt[2],
      * key1 lz, and key2 py, respectively. Keep the source bytes immutable. */
-    const RecvxRoomResourceView *view = room->resource;
-    if (view->text_archive_entry != 128u || view->counts[7] != 1u ||
+    if (index < 8u || index > 10u || view->text_archive_entry != 128u ||
+        view->counts[7] != 1u ||
         view->event_camera_count != 4u ||
         !range_ok(view->event_camera_offset, 4u * 0x808u, view->size))
         return result;
@@ -574,7 +605,7 @@ int recvx_room_bind_routes(const RecvxRoomResourceView *room,
 {
     RecvxRoomRouteView parsed = {0};
     if (error && error_size) *error = 0;
-    if (!room || !room->data || !out || !range_ok(room->root_offset, 44, room->size))
+    if (!room || !room->data || !out || !range_ok(room->root_offset, 48, room->size))
         return fail(error, error_size, "route root invalid", RECVX_ROOM_BAD_ARGUMENT);
     if (out->count || out->records || out->transitions)
         return fail(error, error_size, "route view already bound", RECVX_ROOM_BAD_ARGUMENT);
@@ -800,6 +831,48 @@ typedef struct RecvxRoomEffectBinding {
     size_t error_size;
 } RecvxRoomEffectBinding;
 
+/* Only these unlinked, one-shot records have an unwanted entry pulse.
+ * Match the authored record before allocation, never a recycled pool slot.
+ * Archive indices below are zero-based. Event writes still own every replay. */
+static int room_effect_starts_idle(const RecvxRoomEffectBinding *binding,
+    const RecvxRoomEffectRecord *record, unsigned index)
+{
+    static const struct {
+        unsigned archive, count, first, last, id, type;
+        int32_t min_node, max_node;
+    } rules[] = {
+        /* RM1100: event 2 flashes the two pairs and then the tower. */
+        { 31, 11, 6, 6, 233, 2, 0, 0 },
+        { 31, 11, 7, 10, 233, 1, 0, 0 },
+        /* RM1130: events 16/17 start the splash groups via EffTypeSet. */
+        { 36, 37, 6, 35, 249, 1, 16, 20 },
+        /* RM6080/9080: event 57 starts 59, which writes 2 via Common50. */
+        { 121, 25, 5, 5, 164, 30, 0, 0 },
+        { 172, 26, 5, 5, 164, 30, 0, 0 },
+        /* RM9060: ten scripted ice bursts and the unused tail, never 206. */
+        { 170, 25, 1, 1, 220, 11, 60, 60 },
+        { 170, 25, 2, 5, 220, 11, 50, 50 },
+        { 170, 25, 6, 11, 220, 16, 50, 50 },
+        /* RM9270: events 33/34 own the walls and dust. Record 2 is unused. */
+        { 192, 12, 2, 2, 241, 65, 64, 64 },
+        { 192, 12, 3, 3, 241, 32, 21, 21 },
+        { 192, 12, 7, 7, 215, 4, 0, 0 },
+        { 192, 12, 8, 8, 241, 32, 21, 21 },
+        { 192, 12, 9, 9, 215, 4, 0, 0 },
+        { 192, 12, 10, 11, 241, 32, 21, 21 },
+    };
+    const RecvxEffectSpawn *spawn = &record->spawn;
+    if (!spawn->type || spawn->flags != 1u || record->link_kind) return 0;
+    for (size_t i = 0; i < sizeof(rules) / sizeof(rules[0]); ++i) {
+        if (binding->room->resource->text_archive_entry == rules[i].archive + 1u &&
+            binding->count == rules[i].count && index >= rules[i].first && index <= rules[i].last &&
+            spawn->id == rules[i].id && spawn->type == rules[i].type &&
+            record->link_node >= rules[i].min_node && record->link_node <= rules[i].max_node)
+            return 1;
+    }
+    return 0;
+}
+
 static int room_effect_create(RecvxRoomEffectBinding *binding,
     RecvxRoomEffectRecord *record, unsigned i)
 {
@@ -816,25 +889,7 @@ static int room_effect_create(RecvxRoomEffectBinding *binding,
         record->link_kind = (int32_t)u32(raw+40); record->link_index = (int32_t)u32(raw+44);
         record->link_node = (int32_t)u32(raw+48); record->parameter = (int32_t)u32(raw+64);
         if (spawn->id >= 450u) { reason = "room effect id invalid"; goto invalid; }
-        /* RM9060: the ten scripted ice bursts plus their unused tail
-         * have nonzero editor defaults. bhEff220 emits lkono shards on
-         * its first nonzero type. Events own 91/AD writes, including on
-         * return. Do not disturb the continuous 206 emitters below. */
-        if(view->text_archive_entry==171u && binding->count==25u &&
-           i>=1u && i<=11u && spawn->id==220u && spawn->flags==1u &&
-           spawn->type==(i<6u?11u:16u) && !record->link_kind &&
-           record->link_node==(i==1u?60:50))spawn->type=0;
-        /* RM_9270: nonzero type immediately fires bhEff241/215, even on
-         * return after the walls broke. Start these unlinked emitters idle
-         * before either table owner imports them. Events 33/34 write the
-         * actual bursts via Common50. Record 2 has no scripted trigger. */
-        if (view->text_archive_entry == 193u && binding->count == 12u &&
-            spawn->flags == 1u && !record->link_kind &&
-            ((i == 2u && spawn->id == 241u && spawn->type == 65u && record->link_node == 64) ||
-             ((i == 3u || i == 8u || i == 10u || i == 11u) &&
-              spawn->id == 241u && spawn->type == 32u && record->link_node == 21) ||
-             ((i == 7u || i == 9u) && spawn->id == 215u && spawn->type == 4u && !record->link_node)))
-            spawn->type = 0;
+        if (room_effect_starts_idle(binding, record, i)) spawn->type = 0;
         for (unsigned axis = 0; axis < 3; ++axis) {
             spawn->position[axis] = f32(raw+12+axis*4);
             spawn->scale[axis] = f32(raw+24+axis*4);

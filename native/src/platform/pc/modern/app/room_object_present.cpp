@@ -1926,6 +1926,32 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
         fprintf(stderr,"Native boundary failure: boundary=renderer.view-context caller=player-model-present reason=completed-game-view-unavailable\n");
         return false;
     }
+    // Mark only the local body and its attached head. Equipment shares
+    // their motion history but is submitted separately. Freeze both wrists
+    // for skinned hands embedded in a single body mesh.
+    recvx::RoomFog body_fog=fog;
+    const bool head_part=model_index==4u && attachment && (attachment->flags&0x80u) && !attachment->enemy_room;
+    if (!egg && !cinematic_head && !severed && !steve_active && (!model_index || head_part) &&
+        view_context->shoulder_view && view_context->shoulder_fade>0.0f &&
+        view_context->generation==room_generation && !view_context->event_camera_active &&
+        !view_context->mirror_phase && !view_context->full_heat_scope && !renderer.source_target_active()) {
+        body_fog.shoulder_fade=view_context->shoulder_fade;
+        body_fog.shoulder_head=head_part;
+        // Body, coat and head must agree even when they use different meshes.
+        // Use the final camera, including shake, not the chest lamp origin.
+        const float *eye=camera.source_view.eye;
+        std::copy_n(eye,3,body_fog.shoulder_eye);
+        const float dx=eye[0]-entity_position[0],dz=eye[2]-entity_position[2];
+        const float gap=std::sqrt(dx*dx+dz*dz);
+        body_fog.shoulder_eye[3]=std::clamp((5.5f-gap)*0.7f,0.0f,1.0f);
+        if (!model_index) for (unsigned hand=0;hand<2u;++hand) {
+            const unsigned source=9u+4u*hand;
+            const int wrist=appearance?resource->appearance_target_nodes[source]:static_cast<int>(source);
+            if (wrist<0 || static_cast<unsigned>(wrist)>=body.model.object_count) continue;
+            std::copy_n(body.work[wrist].matrix+12,3,body_fog.wrists[hand]);
+            body_fog.wrists[hand][3]=1.0f;
+        }
+    }
     RecvxNativeCnkModelScope model_snapshot(motion_id,
         (model_index==4u || egg)?source_model_flags:runtime->player_state.model_flags,(body.model.status&0x80u)!=0,
         shadow_human && (shadow_status&8u)==0u,shadow_owner,entity_position,posed_shadow_anchor);
@@ -2045,7 +2071,7 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
             const auto *wearer=recvx_monitor_player_actor();
             if(!wearer || !darkside::draw_model(steve_active?&finish_mesh:nullptr,renderer,
                 darkside::live(),*body.skin,body.work,body.model.object_count,UINT32_MAX,nullptr,false,
-                wearer->draw_type,camera,fog,fog_state,*view_context,stats))return false;
+                wearer->draw_type,camera,body_fog,fog_state,*view_context,stats))return false;
             player_node_trace_generation=room_generation;
             recvx_system_frame_log("Native Wii player submitted: vertices=%u indices=%u batches=%u\n",
                 stats.vertices,stats.indices,stats.batches);
@@ -2092,6 +2118,10 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
         // 先完成头发跟随、头部位移和衣服拟合，再按角点首次引用的顺序采雾。
         const bool fog_disabled=model_index==4u && (source_model_flags&0x10u) &&
             (view_context->state_flags&2u);
+        recvx::RoomFog node_fog=body_fog;
+        if (!model_index && head_node>=0 && node==static_cast<unsigned>(head_node))
+            node_fog.shoulder_head=true;
+        if (fog_disabled) node_fog.enabled=false;
         const auto prepare_vertex = [&](unsigned, recvx::RoomVertex &v) {
             return recvx::cnk::sample_fog(v, camera, fog_state, fog.enabled && !fog_disabled, error, sizeof(error));
         };
@@ -2117,7 +2147,7 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
                 static_cast<int>((npc ? recvx::QuadRenderer::actor_texture_slot :
                     recvx::QuadRenderer::player_texture_slot)+texture_first+texture):-1;
             material.linear=(batch.texture_word>>14)!=0;
-            material.fog=fog_disabled?nullptr:&fog;
+            material.fog=fog_disabled && node_fog.shoulder_fade==0.0f?nullptr:&node_fog;
             material.lighting=use_character_lighting?&character_lighting:nullptr;
             material.camera_light=use_character_lighting && auxiliary;material.lighting_stage=view_context->stage;
             material.additive=batch.material_blend==0x21u;material.alpha_depth_write=true;
@@ -2202,7 +2232,7 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
         }
         steve.coat=nullptr;
         if(!wardrobe::draw_layer(outerwear,steve_active?&finish_mesh:nullptr,renderer,camera,
-                                 fog,fog_state,*view_context))return false;
+                                 body_fog,fog_state,*view_context))return false;
         ++draws;
     }
     if(steve_active) {

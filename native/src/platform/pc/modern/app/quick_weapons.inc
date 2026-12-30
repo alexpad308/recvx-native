@@ -339,6 +339,12 @@ struct QuickWeapons : WeaponSheet {
     recvx::art::Image axe;
     Values cached{},tints{};
     unsigned cached_pictures=0;
+    static constexpr float inset=14.0f,layer_width=224.0f;
+    static float hud_scale(float w,float h) {return (std::min)(w/640.0f,h/480.0f);}
+    static float right_edge(float w,float h) {
+        const float scale=hud_scale(w,h);
+        return std::round(inset*scale)+layer_width*scale;
+    }
     bool draw(recvx::QuadRenderer &renderer,const RecvxKeyboardConfig &config,
               unsigned width,unsigned height,Cache &icons) {
         using Renderer=recvx::QuadRenderer;
@@ -406,9 +412,9 @@ struct QuickWeapons : WeaponSheet {
         }
         if(!renderer.select_texture(atlas))return false;
         // 场景缩放后按窗口像素绘制，淡入淡出只改变顶点透明度。
-        const float scale=(std::min)(float(width)/640.0f,float(height)/480.0f);
+        const float scale=hud_scale(float(width),float(height));
         if(scale<=0)return true;
-        const float left=std::round(14.0f*scale),top=std::round(float(height)-176.0f*scale);
+        const float left=std::round(inset*scale),top=std::round(float(height)-176.0f*scale);
         const auto region=[&](float x,float y,float w,float h,float u,float span) {
             return recvx::Quad{left+x*scale,top+y*scale,left+(x+w)*scale,top+(y+h)*scale,
                 u,0,u+span,1,{1,1,1,opacity}};
@@ -452,7 +458,7 @@ struct QuickWeapons : WeaponSheet {
                 label(help,0,y+24,220,11,0xffe0eeeau);
             }
         }
-        const auto layer=region(0,0,224,168,0,1);
+        const auto layer=region(0,0,layer_width,168,0,1);
         return !lines.empty()?recvx_ui_text_prepare(renderer,labels,text,lines,224,168) &&
             renderer.select_texture(labels) && renderer.draw(layer,true,true):true;
     }

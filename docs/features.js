@@ -3,7 +3,7 @@
 const playerGuides = {
   "zh-CN": {
     "heading": "从美版 PS2 到 Windows 原生版",
-    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.19 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
+    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.53 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
     "sections": [
       {
         "title": "画面与声音",
@@ -23,6 +23,14 @@ const playerGuides = {
           [
             "高清影片与菜单",
             "movies 包提供 1080p、约 59.94 帧的高清 CG，按影片比例显示，沿用原声同步。没有对应的高清文件时播放原盘影片。ui 包更新菜单、道具图和界面贴图。audio 包可换成日版标题语音。声音可选立体声或单声道。"
+          ],
+          [
+            "高清场景与角色",
+            "独立于高清界面和宽屏背景，安装另留至少 6 GiB。按 F11 临时切换原版与高清贴图。"
+          ],
+          [
+            "音乐鉴赏",
+            "在「音乐鉴赏」里收藏曲目，拖动进度条，或按左右键跳转 10 秒。支持列表循环、后台播放，部分曲目有同步歌词。"
           ]
         ]
       },
@@ -39,7 +47,7 @@ const playerGuides = {
           ],
           [
             "手柄与自定义按键",
-            "经典和现代模式各自保存键鼠、手柄布局，每个动作最多可绑定三个输入。可调鼠标灵敏度、摇杆死区、扳机阈值以及按住或点按跑步。支持手柄震动与按键图标。PS5 DualSense 在现代模式下按武器改变瞄准和射击的扳机阻力，可与震动分开关闭。需让系统识别到支持该功能的手柄。"
+            "经典和现代模式各自保存键鼠、手柄布局，每个动作最多可绑定三个输入。可调鼠标灵敏度、摇杆死区、扳机阈值以及按住或点按跑步。支持手柄震动与按键图标。PS5 DualSense 在现代模式下按武器改变瞄准和射击的扳机阻力，可与震动分开关闭。需让系统识别到支持该功能的手柄。 越肩镜头在墙角会收拢，窄道举枪时可自动换肩。可指定手柄，分别反转鼠标和摇杆的横纵轴。"
           ],
           [
             "语言与字幕",
@@ -61,6 +69,10 @@ const playerGuides = {
           [
             "门、楼梯与剧情",
             "开门和楼梯动画可完整播放、手动跳过或自动跳过，默认手动，按空格键跳过。F4 切换过门模式。另可跳过开场或自动跳过剧情。没有直接跳过选项的脚本会快进，到需要操作时交还控制。"
+          ],
+          [
+            "现代存档与历史",
+            "角色可操作时按 F2，或暂停后选「游戏管理 → 读取现代存档」。输入房间名、编号或备注搜索，再对照缩略图、游戏时长和本地保存时间。可筛选同一会话或同一版本。想重走某扇门，请先收藏出发房间的记录。"
           ]
         ]
       },
@@ -73,7 +85,7 @@ const playerGuides = {
           ],
           [
             "战斗模式与佣兵模式",
-            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.19 中选择佣兵模式时只播放提示音，无法进入。"
+            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.53 中选择佣兵模式时只播放提示音，无法进入。"
           ],
           [
             "枪械与随机爆头",
@@ -82,6 +94,10 @@ const playerGuides = {
           [
             "命中与断肢表现",
             "爆头后可见头部缺损和颈部断面。酸性弹致死有单独的头部和腿部效果。丧尸断腿后，残肢会留在地面，爬行时可留下拖痕。F6 切换这些视觉效果，不改变伤害。猎杀者致命攻击的斩首表现可单独关闭。"
+          ],
+          [
+            "血量和伤害数字",
+            "在「辅助功能」中可常显敌人血量，或只在受伤后显示约 3 秒。血量和伤害数字默认关闭，开启血量会同时开启数字，之后可分别设置。"
           ]
         ]
       },
@@ -211,7 +227,7 @@ const playerGuides = {
   },
   "zh-TW": {
     "heading": "從美版 PS2 到 Windows 原生版",
-    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.19 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
+    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.53 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
     "sections": [
       {
         "title": "畫面與音效",
@@ -231,6 +247,14 @@ const playerGuides = {
           [
             "高畫質影片與選單",
             "movies 包提供 1080p、約 59.94 FPS 的高畫質 CG，保留影片比例並與原版音軌同步。缺少對應檔案時會播放原版影片。ui 包更新選單、道具圖示和介面貼圖，audio 包可換用日版標題語音。可選立體聲或單聲道。"
+          ],
+          [
+            "高清場景與角色",
+            "與高清介面及寬螢幕背景分開安裝，請另留至少 6 GiB。按 F11 暫時切換原版與高清貼圖。"
+          ],
+          [
+            "音樂鑑賞",
+            "在「音樂鑑賞」中收藏曲目、拖曳進度列，或按左右鍵跳轉 10 秒。支援清單循環及背景播放，部分曲目附同步歌詞。"
           ]
         ]
       },
@@ -247,7 +271,7 @@ const playerGuides = {
           ],
           [
             "控制器與按鍵配置",
-            "經典與現代模式可分別儲存鍵鼠和控制器的配置，每個動作最多可設三組按鍵。可調整滑鼠靈敏度、搖桿死區、扳機觸發門檻，並選擇按住或點按奔跑。支援控制器震動與按鍵圖示。系統辨識到 PS5 DualSense 後，現代模式的自適應扳機會依武器改變瞄準和射擊時的阻力，可與震動分開關閉。"
+            "經典與現代模式可分別儲存鍵鼠和控制器的配置，每個動作最多可設三組按鍵。可調整滑鼠靈敏度、搖桿死區、扳機觸發門檻，並選擇按住或點按奔跑。支援控制器震動與按鍵圖示。系統辨識到 PS5 DualSense 後，現代模式的自適應扳機會依武器改變瞄準和射擊時的阻力，可與震動分開關閉。 越肩鏡頭在牆角會拉近，在狹窄通道瞄準時可自動換肩。可指定控制器，並分別反轉滑鼠與搖桿的水平及垂直軸。"
           ],
           [
             "語言與字幕",
@@ -269,6 +293,10 @@ const playerGuides = {
           [
             "開門、樓梯與劇情",
             "開門及上下樓梯的動畫可完整播放、手動略過或自動略過，預設為手動。按 F4 切換模式。另可略過開場或自動略過劇情。無法直接略過的演出會快轉，到需要操作時交還控制權。"
+          ],
+          [
+            "現代存檔與歷史",
+            "可以操控角色時按 F2，或暫停後選「遊戲管理 → 讀取現代存檔」。依房間名稱、編號或備註搜尋，再比對縮圖、遊戲時長和本機儲存時間。可篩選同一工作階段或版本。想再次穿過某扇門，請先收藏出發房間的記錄。"
           ]
         ]
       },
@@ -281,7 +309,7 @@ const playerGuides = {
           ],
           [
             "戰鬥模式與傭兵模式",
-            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.19 選取傭兵模式後只會播放提示音，無法進入。"
+            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.53 選取傭兵模式後只會播放提示音，無法進入。"
           ],
           [
             "槍械與隨機爆頭",
@@ -290,6 +318,10 @@ const playerGuides = {
           [
             "命中與斷肢效果",
             "爆頭後能看見頭部缺損與頸部斷面。硫酸彈致死時有專屬的頭部與腿部效果。殭屍斷腿後，殘肢會留在地上，爬行時可能留下拖痕。按 F6 切換這些視覺效果，傷害不變。獵殺者致命攻擊的斬首演出可單獨關閉。"
+          ],
+          [
+            "敵人血量與傷害數字",
+            "在「輔助功能」中可持續顯示敵人血量，或只在受傷後顯示約 3 秒。血量與傷害數字預設關閉，開啟血量會連帶開啟數字，之後可個別設定。"
           ]
         ]
       },
@@ -419,7 +451,7 @@ const playerGuides = {
   },
   "en": {
     "heading": "What changes from the US PS2 release?",
-    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.19. It uses the default controls and mentions some enemies and story scenes.",
+    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.53. It uses the default controls and mentions some enemies and story scenes.",
     "sections": [
       {
         "title": "Picture and sound",
@@ -439,6 +471,14 @@ const playerGuides = {
           [
             "Cutscenes, menus and audio",
             "The movies pack plays 1080p cinematics at about 59.94 FPS, preserving their aspect ratio and syncing to the original audio. The disc version plays when an HD clip is missing. The ui pack replaces menu and item art. The audio pack adds the Japanese title call. Choose stereo or mono output."
+          ],
+          [
+            "HD environments and characters",
+            "Separate from the HD interface and widescreen backgrounds. Allow at least 6 GiB extra and press F11 to switch temporarily between original and HD textures."
+          ],
+          [
+            "Music player",
+            "Save favorites in the music player, drag the seek bar or press left or right to jump 10 seconds. Loop the playlist or listen in the background, with synced lyrics on select tracks."
           ]
         ]
       },
@@ -455,7 +495,7 @@ const playerGuides = {
           ],
           [
             "Custom bindings and DualSense",
-            "Classic and Modern each have separate keyboard and mouse and gamepad layouts. Bind up to three inputs to an action. Adjust sensitivity, stick dead zones and trigger thresholds, and choose hold or toggle for running. Button prompts and rumble are supported. When Windows recognizes a compatible PS5 DualSense, aim and fire resistance varies by weapon in Modern. Adaptive triggers and vibration have separate switches."
+            "Classic and Modern each have separate keyboard and mouse and gamepad layouts. Bind up to three inputs to an action. Adjust sensitivity, stick dead zones and trigger thresholds, and choose hold or toggle for running. Button prompts and rumble are supported. When Windows recognizes a compatible PS5 DualSense, aim and fire resistance varies by weapon in Modern. Adaptive triggers and vibration have separate switches. The over-the-shoulder camera pulls in near walls and can switch shoulders when aiming in tight spaces. Choose a controller and invert each mouse or stick axis independently."
           ],
           [
             "Languages and subtitles",
@@ -477,6 +517,10 @@ const playerGuides = {
           [
             "Doors, stairs and cutscenes",
             "Press F4 to cycle between playing transitions in full, skipping on request (the default) and skipping automatically. Press Space for a manual skip. You can also skip the intro or enable automatic scene skipping. Scripts without a skip point fast-forward until they need your input."
+          ],
+          [
+            "Modern saves and history",
+            "Press F2 while you control your character, or pause and choose Session → Load modern save. Search by room name, number or note. Compare thumbnails, play time and local timestamps, or filter by session or build. To retry a doorway transition, mark the room you left as a favorite."
           ]
         ]
       },
@@ -489,7 +533,7 @@ const playerGuides = {
           ],
           [
             "Battle Game and The Mercenaries",
-            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.19 plays an alert sound and leaves you at the menu."
+            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.53 plays an alert sound and leaves you at the menu."
           ],
           [
             "Random critical hits",
@@ -498,6 +542,10 @@ const playerGuides = {
           [
             "Headshots and limb damage",
             "Headshots can leave a visible neck wound. Fatal acid rounds have distinct head and leg effects. Severed zombie legs can remain on the floor, and crawling zombies can leave drag marks. F6 toggles the visuals without changing damage. The Hunter’s fatal decapitation effect has its own switch."
+          ],
+          [
+            "Enemy health and damage",
+            "Under Accessibility, show enemy health all the time or for about three seconds after a hit. Both health and damage numbers are off by default. Enabling health turns on both, then you can adjust them separately."
           ]
         ]
       },
@@ -627,7 +675,7 @@ const playerGuides = {
   },
   "ja": {
     "heading": "北米 PS2 版から変わったところ",
-    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.19 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
+    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.53 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
     "sections": [
       {
         "title": "映像と音声",
@@ -647,6 +695,14 @@ const playerGuides = {
           [
             "ムービーとメニュー",
             "movies パックでは 1080p、約 59.94 FPS のムービーを縦横比を保ったまま原音に同期して再生します。該当する高画質版がなければディスクの映像を使います。ui はメニューやアイテムの画像、audio は日本版のタイトルコールを追加します。音声出力はステレオとモノラルから選べます。"
+          ],
+          [
+            "HD背景・キャラクター",
+            "HD画面表示やワイド画面用背景とは別のパックです。追加で6 GiB以上の空き容量を確保してください。F11でオリジナルとHDテクスチャを一時的に切り替えられます。"
+          ],
+          [
+            "サウンドプレイヤー",
+            "音楽鑑賞では曲をお気に入りに登録し、バーのドラッグや左右キーでの10秒送り・戻しができます。リストのリピート再生やバックグラウンド再生に対応し、一部の曲では歌詞も同期します。"
           ]
         ]
       },
@@ -663,7 +719,7 @@ const playerGuides = {
           ],
           [
             "ボタン配置と DualSense",
-            "クラシックとモダンでキーボード・マウスとパッドの設定を個別に保存できます。各操作に最大 3 つまで割り当てられます。マウス感度、スティックの遊び、トリガーの反応位置、走るときの長押しと切り替えも調整できます。ボタンアイコンと振動に対応。PS5 の DualSense を対応機器として認識すると、モダンでは構えと射撃のトリガーの重さが武器ごとに変わります。振動とは別にオフにできます。"
+            "クラシックとモダンでキーボード・マウスとパッドの設定を個別に保存できます。各操作に最大 3 つまで割り当てられます。マウス感度、スティックの遊び、トリガーの反応位置、走るときの長押しと切り替えも調整できます。ボタンアイコンと振動に対応。PS5 の DualSense を対応機器として認識すると、モダンでは構えと射撃のトリガーの重さが武器ごとに変わります。振動とは別にオフにできます。 肩越しカメラは壁際で近づき、狭い場所で構えると自動で左右を切り替えます。コントローラーを指定でき、マウスとスティックの各軸を個別に反転できます。"
           ],
           [
             "言語と字幕",
@@ -685,6 +741,10 @@ const playerGuides = {
           [
             "ドア・階段・イベント",
             "ドアと階段の演出は全編再生、手動スキップ、常時スキップを F4 で切り替えます。初期設定は手動で、スペースキーで飛ばせます。起動時の映像やイベントも個別に省略できます。直接飛ばせないイベントは操作が必要なところまで早送りします。"
+          ],
+          [
+            "モダンセーブと履歴",
+            "操作中に F2 を押すか、一時停止して「ゲーム管理 → モダンセーブを読む」を選びます。部屋名、番号、メモで検索し、画像、プレイ時間、保存日時を見比べてください。同じセッションやバージョンで絞り込めます。ドアの通過からやり直すには、移動前の部屋をお気に入りに登録します。"
           ]
         ]
       },
@@ -697,7 +757,7 @@ const playerGuides = {
           ],
           [
             "バトルゲームとマーセナリーズ",
-            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.19 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
+            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.53 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
           ],
           [
             "銃器と確率によるヘッドショット",
@@ -706,6 +766,10 @@ const playerGuides = {
           [
             "被弾時の演出",
             "ヘッドショットでは頭部の欠損と首の断面を表現します。硫酸弾で倒したときは頭部と脚に専用の演出があります。切断された脚が床に残り、ゾンビがはうと引きずった跡が残ることがあります。F6 は演出だけを切り替え、ダメージには影響しません。ハンターの即死攻撃による首切り演出は個別にオフにできます。"
+          ],
+          [
+            "敵の体力とダメージ表示",
+            "補助機能では敵の体力を常時、または被弾後約3秒間表示できます。体力とダメージ数値は初期設定ではどちらもオフで、体力をオンにすると数値も表示され、その後は個別に設定できます。"
           ]
         ]
       },
@@ -835,7 +899,7 @@ const playerGuides = {
   },
   "ko": {
     "heading": "북미 PS2판에서 Windows 네이티브 버전으로",
-    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.19의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
+    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.53의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
     "sections": [
       {
         "title": "화면과 사운드",
@@ -855,6 +919,14 @@ const playerGuides = {
           [
             "HD 영상과 메뉴",
             "movies 팩은 1080p, 약 59.94 FPS의 CG 영상을 원래 비율로 재생하고 원본 오디오에 맞춰 동기화합니다. 해당 HD 파일이 없으면 디스크 영상을 재생합니다. ui 팩은 메뉴와 아이템 그림, UI 텍스처를 교체하며 audio 팩은 일본판 타이틀 음성을 제공합니다. 스테레오와 모노를 선택할 수 있습니다."
+          ],
+          [
+            "HD 배경 및 캐릭터",
+            "HD 인터페이스 및 와이드 화면 배경과 별개입니다. 최소 6 GiB의 여유 공간을 추가로 확보하고 F11로 원본과 HD 텍스처를 일시적으로 전환하세요."
+          ],
+          [
+            "음악 감상",
+            "음악 감상에서 곡을 즐겨찾기에 추가하고 진행 막대를 끌거나 좌우 키로 10초씩 이동하세요. 목록 반복과 백그라운드 재생을 지원하며 일부 곡은 가사가 동기화됩니다."
           ]
         ]
       },
@@ -871,7 +943,7 @@ const playerGuides = {
           ],
           [
             "컨트롤러와 키 설정",
-            "클래식과 모던은 키보드·마우스와 컨트롤러 설정을 각각 저장합니다. 동작마다 최대 세 가지 입력을 지정할 수 있습니다. 마우스 감도, 스틱 데드존, 트리거 입력 기준과 달리기 방식(길게 누르기 또는 전환)을 조정하세요. 진동과 버튼 아이콘을 지원합니다. 시스템에서 PS5 DualSense를 인식하면 모던 모드에서 무기에 따라 조준 및 발사 시 트리거 저항이 달라집니다. 적응형 트리거와 진동은 따로 끌 수 있습니다."
+            "클래식과 모던은 키보드·마우스와 컨트롤러 설정을 각각 저장합니다. 동작마다 최대 세 가지 입력을 지정할 수 있습니다. 마우스 감도, 스틱 데드존, 트리거 입력 기준과 달리기 방식(길게 누르기 또는 전환)을 조정하세요. 진동과 버튼 아이콘을 지원합니다. 시스템에서 PS5 DualSense를 인식하면 모던 모드에서 무기에 따라 조준 및 발사 시 트리거 저항이 달라집니다. 적응형 트리거와 진동은 따로 끌 수 있습니다. 어깨 너머 카메라는 벽 가까이에서 당겨지고 좁은 곳에서 조준할 때 자동으로 어깨를 바꿉니다. 컨트롤러를 지정하고 마우스와 스틱의 각 축을 개별적으로 반전할 수 있습니다."
           ],
           [
             "언어와 자막",
@@ -893,6 +965,10 @@ const playerGuides = {
           [
             "문, 계단, 이벤트",
             "문을 열거나 계단을 오르내리는 연출은 모두 재생, 수동 건너뛰기(기본), 자동 건너뛰기 중에서 F4로 전환합니다. 오프닝과 스토리 영상도 따로 건너뛸 수 있습니다. 바로 넘길 수 없는 이벤트는 빠르게 재생하다가 조작이 필요한 순간 멈춥니다."
+          ],
+          [
+            "모던 저장과 저장 기록",
+            "캐릭터를 조작할 수 있을 때 F2를 누르거나 일시 정지 후 게임 관리 → 모던 저장 불러오기를 선택하세요. 방 이름, 번호나 메모로 검색하고 미리 보기, 플레이 시간과 저장 시각을 비교하세요. 같은 세션이나 버전으로 좁힐 수도 있습니다. 문을 다시 통과하려면 출발한 방의 기록을 즐겨찾기에 추가하세요."
           ]
         ]
       },
@@ -905,7 +981,7 @@ const playerGuides = {
           ],
           [
             "배틀 모드와 머서너리즈",
-            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.19에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
+            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.53에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
           ],
           [
             "총기와 확률 헤드샷",
@@ -914,6 +990,10 @@ const playerGuides = {
           [
             "피격과 신체 절단 효과",
             "헤드샷은 머리 손상과 목의 절단면을 표현합니다. 유산탄으로 처치하면 머리와 다리에 전용 효과가 나타납니다. 좀비의 잘린 다리는 바닥에 남고 기어갈 때 흔적이 생길 수 있습니다. F6은 시각 효과만 전환하며 피해량은 같습니다. 헌터의 치명타로 목이 잘리는 연출은 따로 끌 수 있습니다."
+          ],
+          [
+            "적 체력과 피해량",
+            "접근성 설정에서 적 체력을 항상 표시하거나 피격 후 약 3초만 표시할 수 있습니다. 체력과 피해 수치는 기본적으로 꺼져 있으며 체력을 켜면 피해 수치도 켜지고 이후에는 따로 설정할 수 있습니다."
           ]
         ]
       },
@@ -1043,7 +1123,7 @@ const playerGuides = {
   },
   "ar": {
     "heading": "من نسخة PS2 الأمريكية إلى نسخة Windows الأصلية",
-    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.19، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
+    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.53، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
     "sections": [
       {
         "title": "الصورة والصوت",
@@ -1063,6 +1143,14 @@ const playerGuides = {
           [
             "المشاهد والقوائم عالية الدقة",
             "تقدّم حزمة movies مشاهد بدقة 1080p ونحو 59.94 إطارًا في الثانية مع الحفاظ على أبعاد الصورة والتزامن مع الصوت الأصلي. عند غياب الملف تُشغّل اللعبة مشهد القرص الأصلي. تحدّث حزمة ui القوائم وصور الأدوات وخامات الواجهة، وتتيح حزمة audio سماع اسم اللعبة بصوت النسخة اليابانية في شاشة العنوان. يتوفر صوت ستيريو أو أحادي."
+          ],
+          [
+            "البيئات والشخصيات عالية الدقة",
+            "هذه الحزمة مستقلة عن واجهة HD وخلفيات الشاشة العريضة. وفّر مساحة إضافية لا تقل عن 6 GiB واضغط F11 للتبديل مؤقتًا بين الخامات الأصلية وعالية الدقة."
+          ],
+          [
+            "مشغل الموسيقى",
+            "أضف المقاطع إلى المفضلة واسحب شريط التشغيل أو اضغط يمينًا أو يسارًا للتنقل 10 ثوانٍ. يدعم المشغّل تكرار القائمة والتشغيل في الخلفية، وتظهر كلمات متزامنة لبعض الأغاني."
           ]
         ]
       },
@@ -1079,7 +1167,7 @@ const playerGuides = {
           ],
           [
             "وحدة التحكم وتخصيص الأزرار",
-            "يحفظ كل نمط إعدادات منفصلة للوحة المفاتيح والماوس ووحدة التحكم، ويمكن ربط كل حركة بثلاثة أزرار. اضبط حساسية الماوس والمنطقة الميتة للعصا وعتبة الزناد، واختر الركض بضغطة أو بالضغط المستمر. تتوفر رموز الأزرار والاهتزاز. إذا تعرّف النظام على وحدة PS5 DualSense، تتغيّر مقاومة الزناد في النمط الحديث بحسب السلاح عند التصويب والإطلاق. يمكنك إيقاف الزناد التكيفي بمعزل عن الاهتزاز."
+            "يحفظ كل نمط إعدادات منفصلة للوحة المفاتيح والماوس ووحدة التحكم، ويمكن ربط كل حركة بثلاثة أزرار. اضبط حساسية الماوس والمنطقة الميتة للعصا وعتبة الزناد، واختر الركض بضغطة أو بالضغط المستمر. تتوفر رموز الأزرار والاهتزاز. إذا تعرّف النظام على وحدة PS5 DualSense، تتغيّر مقاومة الزناد في النمط الحديث بحسب السلاح عند التصويب والإطلاق. يمكنك إيقاف الزناد التكيفي بمعزل عن الاهتزاز. تقترب الكاميرا من الشخصية قرب الجدران وتبدّل الكتف تلقائيًا عند التصويب في الممرات الضيقة. يمكنك اختيار وحدة التحكم وعكس كل محور للفأرة وعصي التحكم على حدة."
           ],
           [
             "اللغة وترجمة الحوارات",
@@ -1101,6 +1189,10 @@ const playerGuides = {
           [
             "الأبواب والسلالم والمشاهد",
             "يبدّل F4 بين عرض حركات الأبواب والسلالم كاملة وتخطّيها يدويًا، وهو الخيار الافتراضي، أو تلقائيًا. يمكنك أيضًا تخطّي المقدمة وتفعيل التخطّي التلقائي لمشاهد القصة. تتسارع المشاهد التي لا يمكن تخطّيها مباشرة إلى أن تتطلب اللعبة تدخّلك."
+          ],
+          [
+            "الحفظ الحديث وسجل الحفظ",
+            "اضغط F2 أثناء التحكم بالشخصية، أو أوقف اللعب مؤقتًا واختر «تحميل حفظ حديث» من «إدارة الجلسة». ابحث باسم الغرفة أو رقمها أو بملاحظة. قارن الصور ومدة اللعب ووقت الحفظ المحلي، أو اعرض سجلات الجلسة أو الإصدار نفسه. لتكرار المرور من باب، أضف سجل الغرفة التي غادرتها إلى المفضلة."
           ]
         ]
       },
@@ -1113,7 +1205,7 @@ const playerGuides = {
           ],
           [
             "طور المعركة وطور المرتزقة",
-            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.19 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
+            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.53 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
           ],
           [
             "الأسلحة واحتمال إصابة الرأس",
@@ -1122,6 +1214,10 @@ const playerGuides = {
           [
             "تأثيرات الإصابة وبتر الأطراف",
             "قد تُظهر إصابة الرأس تلفًا في الرأس وموضع القطع عند الرقبة. للقضاء على الزومبي بقذيفة حمضية تأثيرات خاصة على الرأس والساقين. تبقى الساق المبتورة على الأرض وقد يترك الزومبي أثرًا عند الزحف. يبدّل F6 هذه المؤثرات البصرية دون تغيير الضرر. يمكنك تعطيل مشهد قطع الرأس عند تلقي ضربة قاتلة من الهانتر بشكل منفصل."
+          ],
+          [
+            "صحة الأعداء والضرر",
+            "من خيارات تسهيل الاستخدام، اعرض صحة العدو دائمًا أو لنحو ثلاث ثوانٍ بعد الإصابة. عرض الصحة وأرقام الضرر معطّل افتراضيًا، وعند تفعيل الصحة يظهر الاثنان ثم يمكنك ضبط كل منهما على حدة."
           ]
         ]
       },
@@ -1251,7 +1347,7 @@ const playerGuides = {
   },
   "cs": {
     "heading": "Od americké verze pro PS2 k nativní verzi pro Windows",
-    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.19. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
+    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.53. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
     "sections": [
       {
         "title": "Obraz a zvuk",
@@ -1271,6 +1367,14 @@ const playerGuides = {
           [
             "HD videa a nabídky",
             "Balíček movies nabízí videa v 1080p při zhruba 59,94 snímku za sekundu se zachováním poměru stran a synchronizace s původním zvukem. Chybí-li HD soubor, přehraje se video z disku. Balíček ui vylepšuje nabídky, obrázky předmětů a rozhraní. Balíček audio přidává japonské namluvení názvu hry. Vyberte stereo nebo mono."
+          ],
+          [
+            "Prostředí a postavy v HD",
+            "Balíček je nezávislý na HD rozhraní a širokoúhlých pozadích. Vyhraďte dalších alespoň 6 GiB a klávesou F11 dočasně přepínejte mezi původními a HD texturami."
+          ],
+          [
+            "Přehrávač hudby",
+            "V přehrávači si uložte oblíbené skladby, přetáhněte posuvník nebo se šipkami vlevo a vpravo přesuňte o 10 sekund. Seznam lze opakovat a přehrávat na pozadí, některé skladby mají synchronizovaný text."
           ]
         ]
       },
@@ -1287,7 +1391,7 @@ const playerGuides = {
           ],
           [
             "Ovladače a vlastní přiřazení",
-            "Oba režimy mají vlastní nastavení klávesnice, myši a ovladače. Každé akci přiřadíte až tři vstupy. Upravte citlivost myši, mrtvé zóny páček, práh spouští a běh podržením nebo stiskem. Hra podporuje vibrace a ikony tlačítek. Pokud Windows rozpozná DualSense pro PS5, odpor spouští se v moderním režimu při míření a střelbě mění podle zbraně. Adaptivní spouště lze vypnout nezávisle na vibracích."
+            "Oba režimy mají vlastní nastavení klávesnice, myši a ovladače. Každé akci přiřadíte až tři vstupy. Upravte citlivost myši, mrtvé zóny páček, práh spouští a běh podržením nebo stiskem. Hra podporuje vibrace a ikony tlačítek. Pokud Windows rozpozná DualSense pro PS5, odpor spouští se v moderním režimu při míření a střelbě mění podle zbraně. Adaptivní spouště lze vypnout nezávisle na vibracích. Kamera přes rameno se u stěn přiblíží a při míření v úzkých prostorách může změnit stranu. Můžete vybrat ovladač a obrátit každou osu myši i páček zvlášť."
           ],
           [
             "Jazyk a titulky",
@@ -1309,6 +1413,10 @@ const playerGuides = {
           [
             "Dveře, schody a příběhové scény",
             "Klávesou F4 zvolte přehrávání celých animací dveří a schodů, výchozí ruční přeskakování nebo automatické přeskočení. Můžete přeskočit i úvod a automaticky přeskakovat příběhové scény. Scény bez možnosti přeskočení se zrychlí až do dalšího zásahu hráče."
+          ],
+          [
+            "Moderní ukládání a historie",
+            "Při ovládání postavy stiskni F2 nebo v pauze vyber Správa hry → Načíst moderní pozici. Hledej podle názvu či čísla místnosti nebo poznámky. Porovnej náhledy, herní čas a místní čas uložení. Můžeš omezit výběr na stejnou relaci či verzi. Chceš-li znovu projít dveřmi, přidej do oblíbených místnost, ze které jsi vyšel."
           ]
         ]
       },
@@ -1321,7 +1429,7 @@ const playerGuides = {
           ],
           [
             "Bojový režim a Žoldáci",
-            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.19 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
+            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.53 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
           ],
           [
             "Náhodné zásahy do hlavy",
@@ -1330,6 +1438,10 @@ const playerGuides = {
           [
             "Zásahy a ztráta končetin",
             "Po zásahu hlavy může zůstat viditelná rána na krku. Smrtící zásahy kyselinou mají vlastní efekty na hlavě a nohách. Oddělené nohy zůstávají na zemi a plazící se zombie mohou zanechat stopy. F6 přepíná efekty bez vlivu na poškození. Stětí při smrtícím útoku Huntera vypnete samostatně."
+          ],
+          [
+            "Zdraví nepřátel a poškození",
+            "V nastavení přístupnosti můžete zobrazit zdraví nepřátel stále nebo asi na tři sekundy po zásahu. Zdraví i čísla poškození jsou ve výchozím stavu vypnutá, zapnutím zdraví se zobrazí obojí a dál je lze nastavit zvlášť."
           ]
         ]
       },
@@ -1459,7 +1571,7 @@ const playerGuides = {
   },
   "de": {
     "heading": "Von der US-Fassung für PS2 zur nativen Windows-Version",
-    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.19 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
+    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.53 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
     "sections": [
       {
         "title": "Bild und Ton",
@@ -1479,6 +1591,14 @@ const playerGuides = {
           [
             "HD-Videos und Menüs",
             "Das Paket movies enthält Videos in 1080p mit rund 59,94 Bildern pro Sekunde, im richtigen Seitenverhältnis und synchron zum Originalton. Fehlt eine HD-Datei, läuft das Video von der Disc. ui verbessert Menüs, Objektbilder und Oberflächen. Mit audio hörst du die japanische Titelansage. Die Ausgabe ist in Stereo oder Mono möglich."
+          ],
+          [
+            "HD-Umgebungen und Figuren",
+            "Unabhängig von HD-Oberfläche und Breitbildhintergründen. Halte mindestens 6 GiB zusätzlich frei und wechsle mit F11 vorübergehend zwischen Original- und HD-Texturen."
+          ],
+          [
+            "Musikplayer",
+            "Markiere Favoriten im Musikplayer, ziehe die Zeitleiste oder springe mit Links und Rechts um zehn Sekunden. Die Wiedergabeliste lässt sich wiederholen und im Hintergrund abspielen, einige Titel haben synchronisierte Liedtexte."
           ]
         ]
       },
@@ -1495,7 +1615,7 @@ const playerGuides = {
           ],
           [
             "Controller und Tastenbelegung",
-            "Beide Modi speichern eigene Belegungen für Maus, Tastatur und Controller. Pro Aktion sind drei Eingaben möglich. Passe Mausempfindlichkeit, Stick-Totzonen, Triggerschwellen und Rennen per Halten oder Umschalten an. Vibration und Tastensymbole werden unterstützt. Erkennt Windows den PS5-DualSense, variiert bei moderner Steuerung der Widerstand beim Zielen und Schießen je nach Waffe. Die adaptiven Trigger lassen sich unabhängig von der Vibration abschalten."
+            "Beide Modi speichern eigene Belegungen für Maus, Tastatur und Controller. Pro Aktion sind drei Eingaben möglich. Passe Mausempfindlichkeit, Stick-Totzonen, Triggerschwellen und Rennen per Halten oder Umschalten an. Vibration und Tastensymbole werden unterstützt. Erkennt Windows den PS5-DualSense, variiert bei moderner Steuerung der Widerstand beim Zielen und Schießen je nach Waffe. Die adaptiven Trigger lassen sich unabhängig von der Vibration abschalten. Die Schulterkamera rückt an Wänden näher heran und kann beim Zielen in engen Gängen die Seite wechseln. Wähle einen Controller und kehre die Achsen von Maus und Sticks einzeln um."
           ],
           [
             "Sprache und Untertitel",
@@ -1517,6 +1637,10 @@ const playerGuides = {
           [
             "Türen, Treppen und Zwischensequenzen",
             "Mit F4 wählst du, ob Tür- und Treppenanimationen ganz abgespielt, per Tastendruck oder automatisch übersprungen werden. Standard ist die manuelle Variante. Intro und Zwischensequenzen lassen sich separat überspringen. Bei Szenen ohne Sprungfunktion läuft das Spiel bis zur nächsten Eingabe im Schnellvorlauf."
+          ],
+          [
+            "Moderne Spielstände und Speicherverlauf",
+            "Drücke F2, während du die Figur steuerst, oder wähle im Pausenmenü Sitzung → Modernen Spielstand laden. Suche nach Raumname, Nummer oder Notiz. Vergleiche Vorschaubilder, Spielzeit und lokale Speicherzeit oder filtere nach Sitzung und Version. Willst du erneut durch eine Tür gehen, markiere den Ausgangsraum als Favoriten."
           ]
         ]
       },
@@ -1529,7 +1653,7 @@ const playerGuides = {
           ],
           [
             "Kampfmodus und The Mercenaries",
-            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.19 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
+            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.53 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
           ],
           [
             "Zufällige Kopftreffer",
@@ -1538,6 +1662,10 @@ const playerGuides = {
           [
             "Treffereffekte und abgetrennte Gliedmaßen",
             "Kopftreffer können eine offene Halswunde hinterlassen. Tödliche Säuretreffer haben eigene Kopf- und Beineffekte. Abgetrennte Beine bleiben liegen, kriechende Zombies können Schleifspuren hinterlassen. F6 schaltet diese Effekte ohne Änderung des Schadens um. Die Enthauptung durch einen tödlichen Hunter-Angriff lässt sich separat abschalten."
+          ],
+          [
+            "Gegner-LP und Schaden",
+            "Unter Barrierefreiheit lässt sich die Lebensenergie der Gegner dauerhaft oder für etwa drei Sekunden nach einem Treffer anzeigen. Lebensenergie und Schadenszahlen sind zunächst aus. Mit der Lebensenergie werden beide aktiviert und lassen sich danach getrennt einstellen."
           ]
         ]
       },
@@ -1667,7 +1795,7 @@ const playerGuides = {
   },
   "es": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.19. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.53. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -1687,6 +1815,14 @@ const playerGuides = {
           [
             "Vídeos y menús en HD",
             "El pack movies ofrece cinemáticas a 1080p y unos 59,94 FPS, con el formato original y el sonido sincronizado del disco. Si falta un vídeo en HD, se reproduce el del disco. El pack ui renueva menús, iconos de objetos y texturas de la interfaz. Con audio puedes oír la voz japonesa en la pantalla de título. Elige entre estéreo y mono."
+          ],
+          [
+            "Entornos y personajes en HD",
+            "Independiente de la interfaz HD y los fondos panorámicos. Reserva al menos 6 GiB adicionales y pulsa F11 para alternar temporalmente entre las texturas originales y las HD."
+          ],
+          [
+            "Reproductor de música",
+            "Guarda favoritos en el reproductor, arrastra la barra de progreso o usa izquierda y derecha para saltar diez segundos. Puedes repetir la lista y escucharla en segundo plano, con letras sincronizadas en algunos temas."
           ]
         ]
       },
@@ -1703,7 +1839,7 @@ const playerGuides = {
           ],
           [
             "Mando y asignación de botones",
-            "Cada modo guarda sus propios ajustes de teclado, ratón y mando. Asigna hasta tres controles a cada acción. Ajusta la sensibilidad del ratón, la zona muerta de los sticks y el umbral de los gatillos. Puedes correr con una pulsación o manteniendo el botón. Hay vibración e iconos de botones. Si Windows reconoce un DualSense de PS5 compatible, en el modo moderno la resistencia de los gatillos al apuntar y disparar cambia según el arma. Puedes desactivarla sin perder la vibración."
+            "Cada modo guarda sus propios ajustes de teclado, ratón y mando. Asigna hasta tres controles a cada acción. Ajusta la sensibilidad del ratón, la zona muerta de los sticks y el umbral de los gatillos. Puedes correr con una pulsación o manteniendo el botón. Hay vibración e iconos de botones. Si Windows reconoce un DualSense de PS5 compatible, en el modo moderno la resistencia de los gatillos al apuntar y disparar cambia según el arma. Puedes desactivarla sin perder la vibración. La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos estrechos. Elige el mando e invierte por separado cada eje del ratón y de las palancas."
           ],
           [
             "Idiomas y subtítulos",
@@ -1725,6 +1861,10 @@ const playerGuides = {
           [
             "Puertas, escaleras y escenas",
             "F4 alterna entre ver las animaciones completas, saltarlas a mano (opción predeterminada) y omitirlas automáticamente. También puedes saltar la introducción u omitir las escenas de la historia. Las que no se pueden saltar se aceleran hasta que vuelvas a tener que intervenir."
+          ],
+          [
+            "Guardado moderno e historial de partidas",
+            "Pulsa F2 mientras controlas al personaje o pon el juego en pausa y elige Sesión → Cargar guardado moderno. Busca por nombre de sala, número o nota. Compara las miniaturas, el tiempo de juego y la hora local de guardado, o filtra por sesión y versión. Para volver a cruzar una puerta, añade a favoritas la partida de la sala de origen."
           ]
         ]
       },
@@ -1737,7 +1877,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.19 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.53 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -1746,6 +1886,10 @@ const playerGuides = {
           [
             "Impactos y desmembramientos",
             "Los disparos críticos pueden dejar visible la herida del cuello. Las muertes por granadas ácidas tienen efectos propios en cabeza y piernas. Las piernas amputadas quedan en el suelo y los zombis pueden dejar rastros al arrastrarse. F6 cambia estos efectos sin alterar el daño. La decapitación por un ataque mortal de un Hunter se puede desactivar aparte."
+          ],
+          [
+            "Salud enemiga y daño",
+            "En Accesibilidad puedes mostrar la salud enemiga siempre o durante unos tres segundos tras cada impacto. La salud y las cifras de daño vienen desactivadas. Al activar la salud aparecen ambas opciones y después puedes ajustarlas por separado."
           ]
         ]
       },
@@ -1875,7 +2019,7 @@ const playerGuides = {
   },
   "es-419": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.19. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.53. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -1895,6 +2039,14 @@ const playerGuides = {
           [
             "Vídeos y menús en HD",
             "El paquete movies ofrece cinemáticas a 1080p y unos 59.94 FPS, con el formato original y el sonido sincronizado del disco. Si falta un vídeo en HD, se reproduce el del disco. El paquete ui renueva menús, iconos de objetos y texturas de la interfaz. Con audio puedes oír la voz japonesa en la pantalla de título. Elige entre estéreo y mono."
+          ],
+          [
+            "Entornos y personajes en HD",
+            "Independiente de la interfaz HD y los fondos de pantalla ancha. Reserva al menos 6 GiB adicionales y presiona F11 para alternar temporalmente entre las texturas originales y las HD."
+          ],
+          [
+            "Reproductor de música",
+            "Guarda favoritos en el reproductor, arrastra la barra de progreso o usa izquierda y derecha para avanzar o retroceder diez segundos. Puedes repetir la lista y escucharla en segundo plano, con letras sincronizadas en algunas canciones."
           ]
         ]
       },
@@ -1911,7 +2063,7 @@ const playerGuides = {
           ],
           [
             "Control y asignación de botones",
-            "Cada modo guarda sus propios ajustes de teclado, mouse y control. Asigna hasta tres controles a cada acción. Ajusta la sensibilidad del mouse, la zona muerta de los joysticks y el umbral de los gatillos. Puedes correr con una sola pulsación o manteniendo presionado el botón. Hay vibración e íconos de botones. Si Windows reconoce un DualSense de PS5 compatible, en el modo moderno la resistencia de los gatillos al apuntar y disparar cambia según el arma. Puedes desactivarla sin perder la vibración."
+            "Cada modo guarda sus propios ajustes de teclado, mouse y control. Asigna hasta tres controles a cada acción. Ajusta la sensibilidad del mouse, la zona muerta de los joysticks y el umbral de los gatillos. Puedes correr con una sola pulsación o manteniendo presionado el botón. Hay vibración e íconos de botones. Si Windows reconoce un DualSense de PS5 compatible, en el modo moderno la resistencia de los gatillos al apuntar y disparar cambia según el arma. Puedes desactivarla sin perder la vibración. La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos angostos. Elige el control e invierte por separado cada eje del mouse y de las palancas."
           ],
           [
             "Idiomas y subtítulos",
@@ -1933,6 +2085,10 @@ const playerGuides = {
           [
             "Puertas, escaleras y escenas",
             "Con F4 puedes alternar entre ver las animaciones completas, omitirlas a mano (opción predeterminada) o saltarlas automáticamente. También puedes omitir la introducción o saltar las escenas de la historia en automático. Las que no se pueden omitir se aceleran hasta que tengas que intervenir."
+          ],
+          [
+            "Guardado moderno e historial de partidas",
+            "Presiona F2 mientras controlas al personaje o pausa el juego y elige Sesión → Cargar guardado moderno. Busca por nombre de sala, número o nota. Compara las imágenes, el tiempo de juego y la hora local de guardado o filtra por sesión y versión. Para volver a cruzar una puerta, agrega a favoritas la partida de la sala de donde saliste."
           ]
         ]
       },
@@ -1945,7 +2101,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.19 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.53 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -1954,6 +2110,10 @@ const playerGuides = {
           [
             "Impactos y desmembramientos",
             "Los disparos críticos pueden dejar visible la herida del cuello. Las muertes por granadas ácidas tienen efectos propios en cabeza y piernas. Las piernas amputadas quedan en el suelo y los zombis pueden dejar rastros al arrastrarse. F6 cambia estos efectos sin alterar el daño. La decapitación por un ataque mortal de un Hunter se puede desactivar aparte."
+          ],
+          [
+            "Vida del enemigo y daño",
+            "En Accesibilidad puedes mostrar la salud enemiga siempre o durante unos tres segundos después de un impacto. La salud y las cifras de daño vienen desactivadas. Al activar la salud se muestran ambas y luego puedes ajustarlas por separado."
           ]
         ]
       },
@@ -2083,7 +2243,7 @@ const playerGuides = {
   },
   "fr": {
     "heading": "De la version PS2 américaine à la version native pour Windows",
-    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.19. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
+    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.53. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
     "sections": [
       {
         "title": "Image et son",
@@ -2103,6 +2263,14 @@ const playerGuides = {
           [
             "Cinématiques HD et menus",
             "Le pack movies propose des cinématiques en 1080p à environ 59,94 images/s, au format d’origine et synchronisées avec le son original. En l’absence de version HD, le jeu lit la vidéo du disque. Le pack ui améliore les menus, les icônes d’objets et l’interface. Le pack audio ajoute l’annonce japonaise du titre. Sortie stéréo ou mono au choix."
+          ],
+          [
+            "Décors et personnages HD",
+            "Ce pack est indépendant de l’interface HD et des arrière-plans panoramiques. Prévoyez au moins 6 GiB de plus et appuyez sur F11 pour alterner temporairement entre les textures d’origine et les textures HD."
+          ],
+          [
+            "Lecteur de musique",
+            "Ajoutez des favoris dans le lecteur, déplacez le curseur ou utilisez les flèches gauche et droite pour avancer ou reculer de dix secondes. La lecture en boucle et en arrière-plan est possible, avec des paroles synchronisées sur certains titres."
           ]
         ]
       },
@@ -2119,7 +2287,7 @@ const playerGuides = {
           ],
           [
             "Manettes et personnalisation",
-            "Chaque mode conserve ses réglages de clavier, souris et manette, avec trois raccourcis par action. Ajustez la sensibilité, les zones mortes, le seuil des gâchettes et la course par pression ou maintien. Le jeu gère les vibrations et les icônes des touches. Si Windows reconnaît votre DualSense de PS5, les gâchettes adaptatives opposent une résistance différente selon l’arme en mode moderne, à la visée comme au tir. Désactivez-les séparément des vibrations."
+            "Chaque mode conserve ses réglages de clavier, souris et manette, avec trois raccourcis par action. Ajustez la sensibilité, les zones mortes, le seuil des gâchettes et la course par pression ou maintien. Le jeu gère les vibrations et les icônes des touches. Si Windows reconnaît votre DualSense de PS5, les gâchettes adaptatives opposent une résistance différente selon l’arme en mode moderne, à la visée comme au tir. Désactivez-les séparément des vibrations. La caméra à l’épaule se rapproche près des murs et peut changer de côté quand vous visez dans un passage étroit. Choisissez votre manette et inversez chaque axe de la souris et des sticks séparément."
           ],
           [
             "Langues et sous-titres",
@@ -2141,6 +2309,10 @@ const playerGuides = {
           [
             "Portes, escaliers et scènes",
             "F4 alterne entre lecture intégrale, passage manuel par défaut et passage automatique des animations de portes et d’escaliers. Vous pouvez aussi passer l’introduction et les cinématiques. Si une scène ne peut être passée, le jeu l’accélère jusqu’à la prochaine interaction."
+          ],
+          [
+            "Sauvegardes modernes et historique",
+            "Appuyez sur F2 quand vous contrôlez le personnage, ou faites pause puis choisissez Session → Charger (moderne). Cherchez par nom ou numéro de salle, ou par note. Comparez les aperçus, la durée de jeu et l’heure locale, ou filtrez par session et par version. Pour repasser une porte, ajoutez la salle de départ aux favoris."
           ]
         ]
       },
@@ -2153,7 +2325,7 @@ const playerGuides = {
           ],
           [
             "Mode Combat et Mercenaires",
-            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.19, sélectionner le mode Mercenaires produit uniquement un signal sonore."
+            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.53, sélectionner le mode Mercenaires produit uniquement un signal sonore."
           ],
           [
             "Tirs critiques aléatoires",
@@ -2162,6 +2334,10 @@ const playerGuides = {
           [
             "Impacts et démembrement",
             "Les tirs à la tête peuvent exposer la plaie du cou. Les tirs acides mortels ont des effets propres à la tête et aux jambes. Une jambe sectionnée reste au sol et un zombie qui rampe peut laisser une traînée. F6 active ou masque ces effets sans modifier les dégâts. La décapitation lors d’une attaque mortelle de Hunter se désactive séparément."
+          ],
+          [
+            "Santé des ennemis et dégâts",
+            "Dans les options d’accessibilité, affichez la santé des ennemis en permanence ou pendant environ trois secondes après un coup. La santé et les dégâts chiffrés sont masqués par défaut. En activant la santé, vous affichez les deux, puis vous pouvez les régler séparément."
           ]
         ]
       },
@@ -2291,7 +2467,7 @@ const playerGuides = {
   },
   "it": {
     "heading": "Dall’edizione americana per PS2 alla versione nativa per Windows",
-    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.19. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
+    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.53. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
     "sections": [
       {
         "title": "Grafica e audio",
@@ -2311,6 +2487,14 @@ const playerGuides = {
           [
             "Filmati e menu in HD",
             "Il pacchetto movies offre filmati in 1080p a circa 59,94 fotogrammi al secondo, nelle proporzioni corrette e sincronizzati con l’audio originale. Se manca un filmato HD, viene riprodotto quello del disco. ui aggiorna menu, immagini degli oggetti e interfaccia. audio aggiunge l’annuncio del titolo in giapponese. Puoi scegliere l’uscita stereo o mono."
+          ],
+          [
+            "Ambienti e personaggi in HD",
+            "Indipendente dall’interfaccia HD e dagli sfondi panoramici. Riserva almeno 6 GiB in più e premi F11 per passare temporaneamente dalle texture originali a quelle HD e viceversa."
+          ],
+          [
+            "Lettore musicale",
+            "Salva i preferiti nel lettore musicale, trascina la barra o usa le frecce sinistra e destra per spostarti di dieci secondi. Puoi ripetere la playlist e ascoltarla in sottofondo, con testi sincronizzati per alcuni brani."
           ]
         ]
       },
@@ -2327,7 +2511,7 @@ const playerGuides = {
           ],
           [
             "Controller e personalizzazione",
-            "Ogni modalità salva configurazioni separate per mouse e tastiera e per controller, con tre comandi per azione. Regola sensibilità, zone morte, soglia dei grilletti e corsa a pressione singola o prolungata. Sono supportati vibrazione e simboli dei tasti. Se Windows riconosce il DualSense di PS5, in modalità moderna la resistenza dei grilletti cambia a seconda dell’arma quando miri o spari. Puoi disattivarla lasciando attiva la vibrazione."
+            "Ogni modalità salva configurazioni separate per mouse e tastiera e per controller, con tre comandi per azione. Regola sensibilità, zone morte, soglia dei grilletti e corsa a pressione singola o prolungata. Sono supportati vibrazione e simboli dei tasti. Se Windows riconosce il DualSense di PS5, in modalità moderna la resistenza dei grilletti cambia a seconda dell’arma quando miri o spari. Puoi disattivarla lasciando attiva la vibrazione. La telecamera sulla spalla si avvicina in prossimità dei muri e può cambiare lato quando miri in spazi stretti. Scegli il controller e inverti separatamente ciascun asse del mouse e delle levette."
           ],
           [
             "Lingue e sottotitoli",
@@ -2349,6 +2533,10 @@ const playerGuides = {
           [
             "Porte, scale e sequenze narrative",
             "Con F4 scegli se vedere per intero le animazioni di porte e scale, saltarle a mano come da impostazione iniziale o automaticamente. Puoi anche saltare l’introduzione e le sequenze narrative. Le scene senza opzione di salto avanzano rapidamente fino al prossimo intervento del giocatore."
+          ],
+          [
+            "Salvataggi moderni e cronologia",
+            "Premi F2 quando controlli il personaggio oppure metti in pausa e scegli Sessione → Carica salvataggio moderno. Cerca per nome o numero della stanza o per nota. Confronta le anteprime, il tempo di gioco e l’ora locale o filtra per sessione e versione. Per riattraversare una porta, aggiungi ai preferiti il salvataggio della stanza di partenza."
           ]
         ]
       },
@@ -2361,7 +2549,7 @@ const playerGuides = {
           ],
           [
             "Modalità Battaglia e Mercenari",
-            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.19, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
+            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.53, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
           ],
           [
             "Colpi alla testa casuali",
@@ -2370,6 +2558,10 @@ const playerGuides = {
           [
             "Impatti e smembramenti",
             "Un colpo alla testa può lasciare scoperta la ferita al collo. I colpi acidi letali hanno effetti specifici su testa e gambe. Le gambe recise restano a terra e gli zombi che strisciano possono lasciare tracce. F6 cambia gli effetti visivi senza alterare i danni. La decapitazione causata da un attacco letale degli Hunter si disattiva a parte."
+          ],
+          [
+            "Salute dei nemici e danni",
+            "In Accessibilità puoi mostrare la salute dei nemici sempre o per circa tre secondi dopo un colpo. Salute e danni numerici sono disattivati all’inizio. Attivando la salute compaiono entrambi e poi puoi regolarli separatamente."
           ]
         ]
       },
@@ -2499,7 +2691,7 @@ const playerGuides = {
   },
   "pl": {
     "heading": "Od amerykańskiej wersji na PS2 do natywnej wersji na Windows",
-    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.19. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
+    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.53. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
     "sections": [
       {
         "title": "Obraz i dźwięk",
@@ -2519,6 +2711,14 @@ const playerGuides = {
           [
             "Filmy HD i menu",
             "Pakiet movies zawiera filmy w 1080p przy około 59,94 kl./s, z zachowaniem proporcji i synchronizacji z oryginalnym dźwiękiem. Gdy brakuje wersji HD, gra odtwarza film z płyty. Pakiet ui odświeża menu, grafiki przedmiotów i interfejs. Pakiet audio dodaje japońską zapowiedź tytułu. Dźwięk może być stereo lub mono."
+          ],
+          [
+            "Otoczenie i postacie HD",
+            "Pakiet niezależny od interfejsu HD i panoramicznych teł. Zarezerwuj co najmniej 6 GiB dodatkowego miejsca i przełączaj tymczasowo tekstury oryginalne i HD klawiszem F11."
+          ],
+          [
+            "Odtwarzacz muzyki",
+            "Dodawaj utwory do ulubionych, przeciągaj suwakiem lub używaj strzałek w lewo i w prawo, by przewijać o dziesięć sekund. Możesz odtwarzać listę w pętli i w tle, a niektóre utwory mają zsynchronizowane teksty."
           ]
         ]
       },
@@ -2535,7 +2735,7 @@ const playerGuides = {
           ],
           [
             "Kontrolery i przypisanie przycisków",
-            "Każdy tryb ma własne ustawienia klawiatury, myszy i kontrolera. Jednej akcji przypiszesz do trzech przycisków. Ustaw czułość myszy, martwe strefy, progi spustów i bieg po naciśnięciu lub przytrzymaniu. Gra obsługuje wibracje i ikony przycisków. Gdy Windows rozpozna kontroler DualSense z PS5, w trybie nowoczesnym opór spustów przy celowaniu i strzelaniu zależy od broni. Adaptacyjne spusty możesz wyłączyć niezależnie od wibracji."
+            "Każdy tryb ma własne ustawienia klawiatury, myszy i kontrolera. Jednej akcji przypiszesz do trzech przycisków. Ustaw czułość myszy, martwe strefy, progi spustów i bieg po naciśnięciu lub przytrzymaniu. Gra obsługuje wibracje i ikony przycisków. Gdy Windows rozpozna kontroler DualSense z PS5, w trybie nowoczesnym opór spustów przy celowaniu i strzelaniu zależy od broni. Adaptacyjne spusty możesz wyłączyć niezależnie od wibracji. Kamera znad ramienia zbliża się przy ścianach i może zmienić stronę podczas celowania w ciasnych przejściach. Wybierz kontroler i odwróć każdą oś myszy oraz drążków osobno."
           ],
           [
             "Język i napisy",
@@ -2557,6 +2757,10 @@ const playerGuides = {
           [
             "Drzwi, schody i przerywniki",
             "F4 pozwala oglądać animacje drzwi i schodów w całości, pomijać je ręcznie jak w ustawieniu domyślnym lub automatycznie. Możesz również pominąć intro i automatycznie pomijać przerywniki. Sceny bez opcji pominięcia zostaną przyspieszone do chwili, gdy gra znów wymaga twojej reakcji."
+          ],
+          [
+            "Nowoczesne zapisy i historia",
+            "Podczas sterowania postacią naciśnij F2 albo wstrzymaj grę i wybierz Sesja → Wczytaj nowoczesny zapis. Szukaj po nazwie lub numerze pomieszczenia albo treści notatki. Porównaj miniatury, czas gry i lokalny czas zapisu lub filtruj według sesji i wersji. Aby przejść przez drzwi ponownie, dodaj do ulubionych zapis z poprzedniego pomieszczenia."
           ]
         ]
       },
@@ -2569,7 +2773,7 @@ const playerGuides = {
           ],
           [
             "Tryb walki i Najemnicy",
-            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.19 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
+            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.53 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
           ],
           [
             "Losowe trafienia w głowę",
@@ -2578,6 +2782,10 @@ const playerGuides = {
           [
             "Efekty trafień i utraty kończyn",
             "Po trafieniu w głowę może być widoczna rana szyi. Śmiertelne trafienia kwasem mają osobne efekty dla głowy i nóg. Oderwane nogi zostają na ziemi, a pełzające zombie mogą pozostawiać ślady. F6 przełącza efekty bez zmiany obrażeń. Ścięcie głowy po śmiertelnym ataku Łowcy można wyłączyć osobno."
+          ],
+          [
+            "Zdrowie wrogów i obrażenia",
+            "W opcjach dostępności możesz wyświetlać zdrowie wroga stale lub przez około trzy sekundy po trafieniu. Zdrowie i liczby obrażeń są domyślnie ukryte. Włączenie zdrowia pokazuje oba wskaźniki, które potem można ustawiać oddzielnie."
           ]
         ]
       },
@@ -2707,7 +2915,7 @@ const playerGuides = {
   },
   "pt-BR": {
     "heading": "Da edição americana de PS2 à versão nativa para Windows",
-    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.19. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
+    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.53. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -2727,6 +2935,14 @@ const playerGuides = {
           [
             "Vídeos e menus em HD",
             "O pacote movies traz cenas em 1080p a cerca de 59,94 FPS, na proporção original e em sincronia com o áudio do disco. Se faltar um vídeo em HD, o jogo usa o do disco. O pacote ui atualiza os menus, os ícones dos itens e as texturas da interface. Com o pacote audio, você pode ouvir a voz japonesa na tela de título. Escolha entre som estéreo e mono."
+          ],
+          [
+            "Cenários e personagens em HD",
+            "Independente da interface HD e dos fundos em tela ampla. Reserve pelo menos mais 6 GiB e pressione F11 para alternar temporariamente entre as texturas originais e as HD."
+          ],
+          [
+            "Reprodutor de música",
+            "Salve suas favoritas no reprodutor, arraste a barra de progresso ou use as setas para a esquerda e a direita para pular dez segundos. Você pode repetir a lista e ouvir em segundo plano, com letras sincronizadas em algumas faixas."
           ]
         ]
       },
@@ -2743,7 +2959,7 @@ const playerGuides = {
           ],
           [
             "Controle e remapeamento de botões",
-            "Cada modo salva seus próprios ajustes de teclado, mouse e controle. Atribua até três comandos a cada ação. Ajuste a sensibilidade do mouse, a zona morta dos analógicos e o limite de ativação dos gatilhos. Para correr, escolha entre apertar uma vez ou segurar o botão. Há vibração e ícones dos botões. Quando o Windows reconhece um DualSense de PS5 compatível, a resistência dos gatilhos ao mirar e atirar varia conforme a arma no modo moderno. É possível desligá-la sem perder a vibração."
+            "Cada modo salva seus próprios ajustes de teclado, mouse e controle. Atribua até três comandos a cada ação. Ajuste a sensibilidade do mouse, a zona morta dos analógicos e o limite de ativação dos gatilhos. Para correr, escolha entre apertar uma vez ou segurar o botão. Há vibração e ícones dos botões. Quando o Windows reconhece um DualSense de PS5 compatível, a resistência dos gatilhos ao mirar e atirar varia conforme a arma no modo moderno. É possível desligá-la sem perder a vibração. A câmera sobre o ombro se aproxima junto às paredes e pode trocar de lado ao mirar em corredores estreitos. Escolha o controle e inverta cada eixo do mouse e dos analógicos separadamente."
           ],
           [
             "Idiomas e legendas",
@@ -2765,6 +2981,10 @@ const playerGuides = {
           [
             "Portas, escadas e cenas",
             "Use F4 para alternar entre ver as animações completas, pulá-las manualmente (padrão) ou pulá-las automaticamente. Você também pode pular a abertura ou as cenas da história. As sequências que não podem ser puladas são aceleradas até exigirem sua intervenção."
+          ],
+          [
+            "Salvamento moderno e histórico",
+            "Pressione F2 enquanto controla o personagem ou pause o jogo e escolha Sessão → Carregar salvamento moderno. Busque pelo nome ou número da sala ou por uma nota. Compare as miniaturas, o tempo de jogo e o horário local ou filtre por sessão e versão. Para atravessar uma porta de novo, adicione aos favoritos o salvamento da sala de origem."
           ]
         ]
       },
@@ -2777,7 +2997,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.19, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.53, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -2786,6 +3006,10 @@ const playerGuides = {
           [
             "Impactos e desmembramento",
             "Os tiros na cabeça podem expor o ferimento no pescoço. Mortes por granadas de ácido têm efeitos próprios na cabeça e nas pernas. Pernas decepadas ficam no chão e os zumbis podem deixar rastros ao se arrastar. F6 alterna esses efeitos visuais sem mudar o dano. A decapitação por um ataque fatal de um Hunter pode ser desativada separadamente."
+          ],
+          [
+            "Vida dos inimigos e dano",
+            "Em Acessibilidade, exiba a vida dos inimigos sempre ou por cerca de três segundos após um acerto. A vida e os números de dano ficam ocultos por padrão. Ao ativar a vida, os dois aparecem e depois podem ser ajustados separadamente."
           ]
         ]
       },
@@ -2915,7 +3139,7 @@ const playerGuides = {
   },
   "pt-PT": {
     "heading": "Da edição americana da PS2 à versão nativa para Windows",
-    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.19. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
+    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.53. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -2935,6 +3159,14 @@ const playerGuides = {
           [
             "Vídeos e menus em HD",
             "O pacote movies inclui sequências em 1080p a cerca de 59,94 FPS, no formato original e sincronizadas com o som do disco. Se faltar o vídeo em HD, é reproduzido o do disco. O pacote ui renova menus, ícones de objetos e texturas da interface. O pacote audio permite ouvir a voz japonesa no ecrã de título. Escolhe som estéreo ou mono."
+          ],
+          [
+            "Cenários e personagens em HD",
+            "Independente da interface HD e dos fundos panorâmicos. Reserva pelo menos mais 6 GiB e prime F11 para alternar temporariamente entre as texturas originais e as HD."
+          ],
+          [
+            "Leitor de música",
+            "Guarda os teus favoritos no leitor de música, arrasta a barra de progresso ou usa as setas para a esquerda e para a direita para saltar dez segundos. Podes repetir a lista e ouvir em segundo plano, com letras sincronizadas em algumas faixas."
           ]
         ]
       },
@@ -2951,7 +3183,7 @@ const playerGuides = {
           ],
           [
             "Comando e atribuição de botões",
-            "Cada modo guarda definições próprias para teclado, rato e comando. Atribui até três teclas ou botões a cada ação. Ajusta a sensibilidade do rato, a zona morta dos manípulos e o limiar dos gatilhos. Escolhe se preferes premir uma vez ou manter o botão premido para correr. Há vibração e ícones dos botões. Se o Windows detetar um DualSense da PS5 compatível, no modo moderno a resistência dos gatilhos ao apontar e disparar varia com a arma. Podes desligá-la sem perder a vibração."
+            "Cada modo guarda definições próprias para teclado, rato e comando. Atribui até três teclas ou botões a cada ação. Ajusta a sensibilidade do rato, a zona morta dos manípulos e o limiar dos gatilhos. Escolhe se preferes premir uma vez ou manter o botão premido para correr. Há vibração e ícones dos botões. Se o Windows detetar um DualSense da PS5 compatível, no modo moderno a resistência dos gatilhos ao apontar e disparar varia com a arma. Podes desligá-la sem perder a vibração. A câmara sobre o ombro aproxima-se junto às paredes e pode mudar de lado ao apontar em corredores estreitos. Escolhe o comando e inverte cada eixo do rato e dos manípulos separadamente."
           ],
           [
             "Idiomas e legendas",
@@ -2973,6 +3205,10 @@ const playerGuides = {
           [
             "Portas, escadas e cenas",
             "Com F4 podes ver as animações completas, saltá-las manualmente (predefinição) ou ignorá-las automaticamente. Podes ainda saltar a introdução ou ignorar as cenas da história. As sequências que não permitem saltar avançam depressa até ser necessária a tua intervenção."
+          ],
+          [
+            "Gravações modernas e histórico",
+            "Prime F2 enquanto controlas a personagem ou faz uma pausa e escolhe a opção de carregar uma gravação moderna em Sessão. Pesquisa pelo nome ou número da sala ou por uma nota. Compara as miniaturas, o tempo de jogo e a hora local ou filtra por sessão e versão. Para voltares a passar por uma porta, adiciona às favoritas a gravação da sala de onde saíste."
           ]
         ]
       },
@@ -2985,7 +3221,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.19, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.53, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -2994,6 +3230,10 @@ const playerGuides = {
           [
             "Impactos e desmembramento",
             "Os tiros na cabeça podem expor a ferida no pescoço. As mortes por granadas de ácido têm efeitos próprios na cabeça e nas pernas. As pernas decepadas ficam no chão e os zombies podem deixar rastos ao rastejar. F6 alterna estes efeitos sem alterar o dano. Podes desligar à parte a decapitação provocada por um ataque fatal de um Hunter."
+          ],
+          [
+            "Vida dos inimigos e dano",
+            "Em Acessibilidade, mostra a vida dos inimigos sempre ou por cerca de três segundos após um acerto. A vida e os valores de dano estão ocultos por predefinição. Ao ativar a vida, ambos aparecem e depois podes ajustá-los em separado."
           ]
         ]
       },
@@ -3123,7 +3363,7 @@ const playerGuides = {
   },
   "ru": {
     "heading": "От американской версии для PS2 к игре для Windows",
-    "intro": "Что изменилось в v1.0.19 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
+    "intro": "Что изменилось в v1.0.53 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
     "sections": [
       {
         "title": "Изображение и звук",
@@ -3143,6 +3383,14 @@ const playerGuides = {
           [
             "Ролики и меню в HD",
             "Пакет movies содержит ролики в 1080p с частотой около 59,94 кадра/с. Сохраняются пропорции кадра и синхронизация с оригинальным звуком. Если HD-файла нет, воспроизводится ролик с диска. Пакет ui обновляет меню, изображения предметов и текстуры интерфейса, а audio добавляет японскую озвучку названия игры. Доступны стерео и моно."
+          ],
+          [
+            "Окружение и персонажи в HD",
+            "Пакет не зависит от HD-интерфейса и широкоформатных фонов. Оставьте ещё минимум 6 GiB и переключайтесь между исходными и HD-текстурами клавишей F11 до выхода из игры."
+          ],
+          [
+            "Музыкальный плеер",
+            "Добавляйте треки в избранное, перетаскивайте ползунок или перематывайте на десять секунд стрелками влево и вправо. Доступны повтор списка и фоновое воспроизведение, у некоторых песен есть синхронный текст."
           ]
         ]
       },
@@ -3159,7 +3407,7 @@ const playerGuides = {
           ],
           [
             "Геймпад и назначение кнопок",
-            "В каждом режиме отдельно сохраняются раскладки геймпада и клавиатуры с мышью. На действие можно назначить до трёх кнопок. Настройте чувствительность мыши, мёртвую зону стиков, порог срабатывания курков и бег по нажатию или удержанию. Есть вибрация и значки кнопок. Если система распознала PS5 DualSense, в современном режиме сопротивление курков при прицеливании и стрельбе зависит от оружия. Эффект отключается отдельно от вибрации."
+            "В каждом режиме отдельно сохраняются раскладки геймпада и клавиатуры с мышью. На действие можно назначить до трёх кнопок. Настройте чувствительность мыши, мёртвую зону стиков, порог срабатывания курков и бег по нажатию или удержанию. Есть вибрация и значки кнопок. Если система распознала PS5 DualSense, в современном режиме сопротивление курков при прицеливании и стрельбе зависит от оружия. Эффект отключается отдельно от вибрации. У стен камера приближается к персонажу, а при прицеливании в узких проходах может сменить плечо. Можно выбрать геймпад и отдельно инвертировать каждую ось мыши и стиков."
           ],
           [
             "Язык и субтитры",
@@ -3181,6 +3429,10 @@ const playerGuides = {
           [
             "Двери, лестницы и сцены",
             "Клавиша F4 переключает показ переходов целиком, ручной пропуск (по умолчанию) и автоматический пропуск. Отдельно можно пропустить вступление и автоматически пропускать сюжетные сцены. Эпизоды без прямого пропуска перематываются до момента, когда нужно вмешательство игрока."
+          ],
+          [
+            "Современные сохранения и история",
+            "Когда вы управляете персонажем, нажмите F2 или на паузе выберите «Сеанс → Загрузить новое сохранение». Ищите по названию или номеру комнаты либо по заметке. Сравните снимки, игровое время и местное время записи. Можно отобрать записи одного сеанса или версии. Чтобы снова пройти через дверь, добавьте в избранное запись из комнаты, откуда вы вышли."
           ]
         ]
       },
@@ -3193,7 +3445,7 @@ const playerGuides = {
           ],
           [
             "Боевой режим и «Наёмники»",
-            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.19 при выборе режима «Наёмники» слышен только звуковой сигнал."
+            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.53 при выборе режима «Наёмники» слышен только звуковой сигнал."
           ],
           [
             "Оружие и случайные попадания в голову",
@@ -3202,6 +3454,10 @@ const playerGuides = {
           [
             "Эффекты ранений",
             "Удачный выстрел в голову может оставить видимый срез на шее. У кислотных гранат особые эффекты поражения головы и ног при гибели. Отсечённые ноги зомби остаются на полу, а ползущий зомби может оставлять след. F6 переключает эффекты без изменения урона. Обезглавливание при смертельном ударе охотника отключается отдельно."
+          ],
+          [
+            "Здоровье врагов и урон",
+            "В специальных возможностях можно включить показ здоровья врага постоянно или примерно на три секунды после попадания. Здоровье и числа урона по умолчанию скрыты. При включении здоровья появляются оба показателя, затем их можно настроить отдельно."
           ]
         ]
       },
@@ -3331,7 +3587,7 @@ const playerGuides = {
   },
   "tr": {
     "heading": "ABD PS2 sürümünden Windows’a özel sürüme",
-    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.19’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
+    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.53’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
     "sections": [
       {
         "title": "Görüntü ve ses",
@@ -3351,6 +3607,14 @@ const playerGuides = {
           [
             "HD videolar ve menüler",
             "movies paketi ara sahneleri 1080p çözünürlükte ve yaklaşık 59,94 FPS hızında, özgün görüntü oranıyla ve disk sesiyle eşzamanlı oynatır. HD dosya yoksa diskteki video kullanılır. ui paketi menüleri, eşya simgelerini ve arayüz dokularını yeniler. audio paketiyle başlık ekranında Japonca seslendirmeyi seçebilirsiniz. Ses çıkışı stereo veya mono olabilir."
+          ],
+          [
+            "HD ortamlar ve karakterler",
+            "HD arayüzden ve geniş ekran arka planlarından bağımsızdır. En az 6 GiB ek alan ayır ve özgün dokularla HD dokular arasında geçici olarak geçiş yapmak için F11’e bas."
+          ],
+          [
+            "Müzik çalar",
+            "Müzik çalarda favorilerini kaydet, ilerleme çubuğunu sürükle veya sol ve sağ tuşlarıyla on saniye atla. Listeyi tekrarlayabilir ve arka planda dinleyebilirsin. Bazı şarkılarda sözler müzikle eş zamanlı gösterilir."
           ]
         ]
       },
@@ -3367,7 +3631,7 @@ const playerGuides = {
           ],
           [
             "Oyun kumandası ve tuş atamaları",
-            "Her modun klavye, fare ve kumanda ayarları ayrıdır. Her eyleme üç tuşa kadar atama yapabilirsiniz. Fare hassasiyetini, çubukların ölü bölgesini ve tetik eşiğini ayarlayın. Koşmak için tuşa bir kez basmayı veya tuşu basılı tutmayı seçin. Titreşim ve tuş simgeleri desteklenir. Windows uyumlu bir PS5 DualSense algıladığında modern modda nişan alma ve ateş etme sırasında tetik direnci silaha göre değişir. Titreşimi koruyarak bu özelliği kapatabilirsiniz."
+            "Her modun klavye, fare ve kumanda ayarları ayrıdır. Her eyleme üç tuşa kadar atama yapabilirsiniz. Fare hassasiyetini, çubukların ölü bölgesini ve tetik eşiğini ayarlayın. Koşmak için tuşa bir kez basmayı veya tuşu basılı tutmayı seçin. Titreşim ve tuş simgeleri desteklenir. Windows uyumlu bir PS5 DualSense algıladığında modern modda nişan alma ve ateş etme sırasında tetik direnci silaha göre değişir. Titreşimi koruyarak bu özelliği kapatabilirsiniz. Omuz kamerası duvarların yanında yaklaşır ve dar alanlarda nişan alırken taraf değiştirebilir. Kontrol cihazını seçebilir, farenin ve analog çubukların her eksenini ayrı ayrı ters çevirebilirsin."
           ],
           [
             "Diller ve altyazılar",
@@ -3389,6 +3653,10 @@ const playerGuides = {
           [
             "Kapılar, merdivenler ve ara sahneler",
             "F4 ile kapı ve merdiven animasyonlarını tam izleme, elle atlama (varsayılan) ve otomatik atlama arasında geçiş yapın. Açılışı veya hikâye sahnelerini otomatik atlayabilirsiniz. Doğrudan atlanamayan sahneler, oyuncu müdahalesi gerekene kadar hızlandırılır."
+          ],
+          [
+            "Modern kayıtlar ve kayıt geçmişi",
+            "Karakteri kontrol ederken F2’ye bas veya oyunu duraklatıp Oturum → Modern kaydı yükle seçeneğini kullan. Oda adı, numarası veya notla ara. Önizlemeleri, oyun süresini ve yerel kayıt saatini karşılaştır ya da oturuma ve sürüme göre filtrele. Bir kapıdan tekrar geçmek için çıktığın odanın kaydını favorilere ekle."
           ]
         ]
       },
@@ -3401,7 +3669,7 @@ const playerGuides = {
           ],
           [
             "Savaş modu ve Paralı Askerler",
-            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.19’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
+            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.53’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
           ],
           [
             "Ateşli silahlar ve rastgele kafadan vuruşlar",
@@ -3410,6 +3678,10 @@ const playerGuides = {
           [
             "İsabet ve uzuv kaybı efektleri",
             "Kafadan vuruşlar başın bir kısmını kopararak boyun yarasını açığa çıkarabilir. Asit mermileriyle ölümlerde baş ve bacak efektleri farklıdır. Kopan bacaklar yerde kalır ve sürünen zombiler iz bırakabilir. F6 bu efektleri hasarı değiştirmeden açıp kapatır. Hunter’ın ölümcül saldırısında başın kopması ayrıca kapatılabilir."
+          ],
+          [
+            "Düşman sağlığı ve hasar",
+            "Erişilebilirlik ayarlarında düşman sağlığını sürekli veya isabetten sonra yaklaşık üç saniye gösterebilirsin. Sağlık ve hasar sayıları varsayılan olarak kapalıdır. Sağlığı açtığında ikisi de görünür, ardından ayrı ayrı ayarlanabilir."
           ]
         ]
       },
@@ -3539,7 +3811,7 @@ const playerGuides = {
   },
   "uk": {
     "heading": "Від американського видання для PS2 до версії для Windows",
-    "intro": "Як у v1.0.19 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
+    "intro": "Як у v1.0.53 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
     "sections": [
       {
         "title": "Зображення та звук",
@@ -3559,6 +3831,14 @@ const playerGuides = {
           [
             "Відео й меню в HD",
             "У пакеті movies є ролики з роздільною здатністю 1080p й частотою близько 59,94 кадру/с. Збережено пропорції кадру та синхронізацію з оригінальним звуком. Якщо HD-файлу немає, гра відтворює відео з диска. Пакет ui оновлює меню, малюнки предметів і текстури інтерфейсу, а audio додає японське озвучення назви гри. Доступні стерео й моно."
+          ],
+          [
+            "Оточення й персонажі в HD",
+            "Пакет незалежний від HD-інтерфейсу й широкоформатних фонів. Залиште щонайменше 6 GiB додаткового місця й натискайте F11 для тимчасового перемикання між оригінальними та HD-текстурами."
+          ],
+          [
+            "Музичний програвач",
+            "Додавайте композиції до улюблених, перетягуйте повзунок або перемотуйте на десять секунд стрілками ліворуч і праворуч. Можна повторювати список і слухати музику у фоновому режимі, деякі пісні мають синхронізований текст."
           ]
         ]
       },
@@ -3575,7 +3855,7 @@ const playerGuides = {
           ],
           [
             "Геймпад і призначення кнопок",
-            "У кожному режимі окремо зберігаються налаштування геймпада й клавіатури з мишею. Для кожної дії можна призначити до трьох кнопок. Налаштуйте чутливість миші, мертву зону стіків, поріг спрацьовування курків і біг за натисканням або утриманням. Є вібрація та піктограми кнопок. Якщо система розпізнала PS5 DualSense, у сучасному режимі опір курків під час прицілювання й стрільби залежить від зброї. Цей ефект вимикається окремо від вібрації."
+            "У кожному режимі окремо зберігаються налаштування геймпада й клавіатури з мишею. Для кожної дії можна призначити до трьох кнопок. Налаштуйте чутливість миші, мертву зону стіків, поріг спрацьовування курків і біг за натисканням або утриманням. Є вібрація та піктограми кнопок. Якщо система розпізнала PS5 DualSense, у сучасному режимі опір курків під час прицілювання й стрільби залежить від зброї. Цей ефект вимикається окремо від вібрації. Біля стін камера наближається до персонажа, а під час прицілювання у вузьких проходах може змінити плече. Можна вибрати контролер і окремо інвертувати кожну вісь миші та стіків."
           ],
           [
             "Мова й субтитри",
@@ -3597,6 +3877,10 @@ const playerGuides = {
           [
             "Двері, сходи й сюжетні сцени",
             "F4 перемикає повний показ переходів, ручний пропуск (типово) й автоматичний пропуск. Окремо можна пропустити вступ і автоматично пропускати сюжетні сцени. Епізоди без прямого пропуску відтворюються пришвидшено, доки не буде потрібна дія гравця."
+          ],
+          [
+            "Сучасні збереження та історія",
+            "Коли керуєте персонажем, натисніть F2 або на паузі виберіть «Сеанс → Завантажити сучасне збереження». Шукайте за назвою чи номером кімнати або нотаткою. Порівняйте знімки, тривалість гри й місцевий час запису або відфільтруйте записи за сеансом чи версією. Щоб знову пройти крізь двері, додайте до обраного запис із кімнати, з якої вийшли."
           ]
         ]
       },
@@ -3609,7 +3893,7 @@ const playerGuides = {
           ],
           [
             "Бойовий режим і «Найманці»",
-            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.19 під час вибору режиму «Найманці» лунає лише сигнал."
+            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.53 під час вибору режиму «Найманці» лунає лише сигнал."
           ],
           [
             "Зброя й випадкові влучання в голову",
@@ -3618,6 +3902,10 @@ const playerGuides = {
           [
             "Ефекти поранень",
             "Після влучання в голову можна побачити пошкодження й зріз на шиї. Кислотні гранати мають окремі ефекти ураження голови й ніг під час загибелі. Відтяті ноги зомбі лишаються на підлозі, а зомбі, що повзе, може залишати слід. F6 перемикає ефекти без зміни шкоди. Обезголовлення від смертельного удару мисливця вимикається окремо."
+          ],
+          [
+            "Здоров’я ворогів і шкода",
+            "У налаштуваннях доступності можна показувати здоров’я ворогів постійно або приблизно три секунди після влучання. Здоров’я та числа шкоди типово приховані. Увімкнення здоров’я показує обидва індикатори, які потім можна налаштувати окремо."
           ]
         ]
       },

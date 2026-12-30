@@ -329,6 +329,12 @@ typedef struct RecvxPlayerActionWork {
     uint8_t examine_pending;
     uint16_t examine_camera, examine_key;
     uint32_t examine_attributes;
+    /* Local edge, never serialized into EXP_WORK or replayed into Pad. */
+    uint64_t pickup_generation;
+    uint32_t pickup_frame, pickup_record;
+    uint16_t pickup_item;
+    uint8_t pickup_target;
+    int pickup_floor;
 } RecvxPlayerActionWork;
 /* bhCPM2_act_cro action phase. State/callback are independent SYS owners.
  * Caller must publish motion/model and collision before committing the tick. */
@@ -405,6 +411,9 @@ typedef struct RecvxPlayerBasicFrameInput {
     RecvxShoulderCommand shoulder;
     int push_walk; /* WallEx contact on an ordinary local forward step. */
     int crossbow_triple;
+    int classic_aim_memory;
+    int pickup_assist;
+    uint32_t gameplay_frame;
     int manual_reload; /* One accepted firearm invocation, independent of camera. */
     int scope_look; /* Mouse/right stick replaces directions for act_scp only. */
     RecvxPlayerWeaponActionFlags weapon_action_flags;

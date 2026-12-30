@@ -2,19 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · **Português (Portugal)** · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.19 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
 
 Regressa à ilha Rockfort no Windows. Explora com as clássicas câmaras fixas ou muda para a perspetiva sobre o ombro para apontar com precisão.
 
-[Transferir para Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Pacotes opcionais](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guia do jogador ↗](https://recvx.com/?lang=pt-PT#features)
+[Transferir para Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Pacotes opcionais](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guia do jogador ↗](https://recvx.com/?lang=pt-PT#features)
 
 > 187 MB · É necessária uma ISO do teu disco de PS2 dos EUA (`SLUS-20184`)
 
-**[Notas da versão · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　Corrigimos erros que podiam ocorrer no fim da contagem decrescente do gás ou da autodestruição, a apresentação das opções em inglês no monitor de vigilância e texto a mais em páginas vazias do inventário. Podes atribuir atalhos diferentes a armas do mesmo modelo. O pacote de texto v1.0.18 continua compatível.
+**[Notas da versão · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Foi corrigido o erro 78 ao consultar o monitor do centro de treino, usar o painel hidráulico da ponte do aeroporto ou voltar à zona dos dois cães. Melhorámos os acertos em zombies que se levantam e a mudança de alvo após um abate, adicionámos o histórico de gravações com imagens em F2 e restaurámos oito retratos de família no pacote HD.
+
+A câmara sobre o ombro aproxima-se junto às paredes e pode mudar de lado ao apontar em corredores estreitos. Escolhe o comando e inverte cada eixo do rato e dos manípulos separadamente.
+
+[Restauro dos oito retratos de família](https://recvx.com/?lang=pt-PT#portraits) · [Gravações modernas e histórico](https://recvx.com/?lang=pt-PT#history)
 
 ## Da edição americana da PS2 à versão nativa para Windows
 
-Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.19. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.
+Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.53. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.
 
 ## Imagem e som
 
@@ -33,6 +37,10 @@ O jogo usa Direct3D 11 por predefinição. Suporta filtragem de texturas, inclui
 ### Vídeos e menus em HD
 
 O pacote `movies` inclui sequências em 1080p a cerca de 59,94 FPS, no formato original e sincronizadas com o som do disco. Se faltar o vídeo em HD, é reproduzido o do disco. O pacote `ui` renova menus, ícones de objetos e texturas da interface. O pacote `audio` permite ouvir a voz japonesa no ecrã de título. Escolhe som estéreo ou mono.
+
+### Leitor de música
+
+Guarda os teus favoritos no leitor de música, arrasta a barra de progresso ou usa as setas para a esquerda e para a direita para saltar dez segundos. Podes repetir a lista e ouvir em segundo plano, com letras sincronizadas em algumas faixas.
 
 ## Câmara e controlos
 
@@ -88,7 +96,21 @@ Guarda com Alt direito e 1–7 na fila superior do teclado. Carrega com Ctrl dir
 
 Com `F4` podes ver as animações completas, saltá-las manualmente (predefinição) ou ignorá-las automaticamente. Podes ainda saltar a introdução ou ignorar as cenas da história. As sequências que não permitem saltar avançam depressa até ser necessária a tua intervenção.
 
+## Gravações modernas e histórico
+
+No modo História, ativa as gravações modernas nas Opções e guarda as definições. Esta função vem desativada. Depois de a ativares, o jogo guarda o progresso à entrada de cada sala. Mesmo que graves manualmente depois de um combate, ao carregar voltas ao momento da entrada. Não gastas fitas de tinta.
+
+Prime F2 enquanto controlas a personagem ou faz uma pausa e escolhe a opção de carregar uma gravação moderna em Sessão. Pesquisa pelo nome ou número da sala ou por uma nota. Compara as miniaturas, o tempo de jogo e a hora local ou filtra por sessão e versão. Para voltares a passar por uma porta, adiciona às favoritas a gravação da sala de onde saíste.
+
+Muda de espaço com − e +. F7 grava e F8 carrega. Usa Alt direito com os números 1–7 da fila superior para gravar diretamente e Ctrl direito com 0–9 para carregar. As gravações automáticas ocupam os espaços 8, 9 e 0 por esta ordem. Depois, a mais recente fica no 0 e as anteriores passam para o histórico. Podes guardar 3, 10 (predefinição), 30, 100 ou todas. As gravações manuais e favoritas ficam de fora da contagem.
+
+A limpeza só elimina as gravações automáticas arquivadas que correspondem aos filtros e não estão nas favoritas. Uma nota por si só não as protege. Partilha o ficheiro .rqz exportado para manteres as notas privadas. Carrega as gravações importadas a partir das favoritas. Para fazeres uma cópia de segurança, fecha o jogo e copia toda a pasta saves/states/, incluindo history/ e exports/.
+
 ## Desafios e combate
+
+### Vida dos inimigos e dano
+
+Em Acessibilidade, mostra a vida dos inimigos sempre ou por cerca de três segundos após um acerto. A vida e os valores de dano estão ocultos por predefinição. Ao ativar a vida, ambos aparecem e depois podes ajustá-los em separado.
 
 ### Dificuldade Difícil
 
@@ -96,7 +118,7 @@ Escolhe Difícil ao iniciar um novo jogo. Em relação ao modo Normal, os zombie
 
 ### Modo Batalha e Os Mercenários
 
-Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.19, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar.
+Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.53, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar.
 
 ### Armas de fogo e tiros críticos na cabeça
 
@@ -142,23 +164,28 @@ O disco 1 recupera o penteado e os retratos originais de Steve, as fotos de Wesk
 
 Recomendamos Windows 10/11 x64, Direct3D 11 com nível de funcionalidade 11_0 e Visual C++ v14 x64. Reserva 20 GB e espaço temporário adicional para a conversão.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Guarda o EXE e os dois ficheiros de verificação abaixo na mesma pasta. Executa `Verify-SHA256.cmd` e confirma que aparece «SHA-256 OK».
 2. Abre o instalador e escolhe uma pasta com permissões de escrita. Seleciona a ISO criada a partir do teu disco de PS2 dos EUA, se a lei o permitir. Os restantes discos são opcionais.
 3. Seleciona os pacotes que pretendes. Usa o atalho do ambiente de trabalho ou abre `NativeLauncher.exe` para escolheres o idioma e a resolução e iniciares o jogo.
 
-[Versão anterior · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · Transfere as duas partes e os ficheiros de verificação. Depois de verificares os ficheiros, extrai a primeira parte com o 7-Zip.
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.
 
 ## Pacotes opcionais
 
 [Abrir o Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Seleciona as funcionalidades que pretendes e transfere do Google Drive os ficheiros ZIP da lista. Mantém os nomes originais e não descomprimas os ficheiros. Também podes adicionar pacotes mais tarde no iniciador.
 
-- **Traduções e legendas**  `recvx-text-v1.0.18.zip`
+- **Traduções e legendas**  `recvx-text-v1.0.53.zip`
 - **Ecrã panorâmico 16:9 e menus em HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Vídeos em HD**  `recvx-movies-v1.0.0.zip`
 - **Voz japonesa no ecrã de título**  `recvx-audio-v1.0.0.zip`
 - **Fotos da Dreamcast em HD**  `recvx-dc-hd-v1.0.0.zip`
+- **Cenários e personagens em HD**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+Independente da interface HD e dos fundos panorâmicos. Reserva pelo menos mais 6 GiB e prime F11 para alternar temporariamente entre as texturas originais e as HD.
+
+Alguns detalhes do pacote HD vêm de JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 Para usares as fotos em HD, importa primeiro o disco 1 da primeira edição para a Dreamcast.
 
