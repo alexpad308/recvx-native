@@ -8,12 +8,12 @@
 #include "versions/ps2/runtime/player_appearance.h"
 #include "platform/pc/modern/app/ui_text.h"
 
-enum class RecvxHostAction : unsigned { FpsOverlay, DoorSkip, HandgunHeadshots, HeadGore, ShoulderView, Count };
-inline constexpr const char *recvx_host_actions[]={"fps_overlay","door_skip","handgun_headshots","head_gore","shoulder_view"};
+enum class RecvxHostAction : unsigned { FpsOverlay, DoorSkip, HandgunHeadshots, HeadGore, ShoulderView, HdTextures, Count };
+inline constexpr const char *recvx_host_actions[]={"fps_overlay","door_skip","handgun_headshots","head_gore","shoulder_view","hd_textures"};
 
 // Host state commands are requests. The main thread accepts them between task scans.
 struct RecvxStateCommand {
-    enum class Kind { Save, Load, Select, Previous, Next, List, Info };
+    enum class Kind { Save, Load, Select, Previous, Next, List, Info, History };
     Kind kind = Kind::List;
     int slot = -1; // -1 means the selected slot; latest selects the newest automatic slot.
     bool latest = false;
@@ -23,7 +23,10 @@ enum RecvxStateModifiers : unsigned { RecvxStateShift = 1u, RecvxStateCtrl = 2u,
 struct RecvxStateBinding {
     unsigned key = 0, modifiers = 0;
 };
+inline constexpr const char *recvx_history_limits[]={"3","10","30","100","unlimited"};
 struct RecvxStateConfig {
+    std::string history_limit="10";
+    RecvxStateBinding history_key{VK_F2,0};
     bool autosave = true, protect_auto = true, autosave_overlay = true;
     std::wstring directory = L"source/runtime/saves/states";
     RecvxStateBinding load[10], save[10];
@@ -32,6 +35,8 @@ struct RecvxStateConfig {
 };
 
 inline constexpr const char *recvx_speedrun_layout_values[]={"compact","full","window","both"};
+inline constexpr const char *recvx_enemy_health_values[]={"off","always","damaged"};
+inline constexpr const char *recvx_enemy_health_style_values[]={"both","bar","number"};
 inline constexpr const char *recvx_speedrun_route_values[]={"chapters","boss","any","any-ds","rocket","rocket-ds","knife","knife-ds","srank","srank-ds","srank-glitch","rooms","custom"};
 inline constexpr const char *recvx_speedrun_position_values[]={"right","left"};
 inline constexpr const char *recvx_speedrun_opacity_values[]={"90","100","75","60","45"};
@@ -76,18 +81,25 @@ struct RecvxKeyboardConfig
     // PC-only action, never composed into the original Pad packet.
     unsigned soft_reset[4] = {VK_F9};
     // Host-only toggles. These keys never enter the source Pad packet.
-    unsigned host_keys[unsigned(RecvxHostAction::Count)] = {VK_F3, VK_F4, VK_F5, VK_F6, VK_F10};
+    unsigned host_keys[unsigned(RecvxHostAction::Count)] = {VK_F3, VK_F4, VK_F5, VK_F6, VK_F10, VK_F11};
     bool shoulder_view = false;
     bool adaptive_triggers=true;
     bool pad_vibration=true;
     unsigned mouse_sensitivity=125;
+    bool mouse_invert_x=false,mouse_invert_y=false;
+    bool stick_move_invert_x=false,stick_move_invert_y=false;
+    bool stick_look_invert_x=false,stick_look_invert_y=false;
     bool classic_run_toggle=false,modern_run_toggle=true,modern_saves=false;
+    bool classic_aim_memory=true;
     bool classic_default_run=false,modern_default_run=false;
     bool classic_3d_default_run=true,classic_3d_run_toggle=true;
     bool terminal_keyboard=true, auto_skip_cutscenes=false, skip_intro=false;
     bool quick_weapons=true, speedrun_timer=false;
     bool speedrun_link=false;
     std::string speedrun_layout="compact";
+    std::string enemy_health="off";
+    std::string enemy_health_style="both";
+    bool enemy_damage_numbers=false;
     std::string speedrun_route="chapters";
     std::string speedrun_position="right";
     std::string speedrun_opacity="90";
@@ -97,6 +109,7 @@ struct RecvxKeyboardConfig
     std::array<unsigned,recvx_wii_count> wii_cast{};
     int door_skip_mode = 0; // -1 disabled, 0 manual, 1 automatic
     bool fps_overlay = false, shadow_lighting_debug = false;
+    bool aim_debug = false;
     bool reduced_fog = true;
     bool enhanced_lighting = true;
     unsigned lighting_quality = 1;
@@ -112,6 +125,7 @@ struct RecvxKeyboardConfig
     recvx::GraphicsOptions graphics;
     unsigned width = 1920, height = 1080;
     bool wide_aspect = true;
+    bool hd_ui = true; // Select replacement artwork before the startup aspect check.
     bool wide_available = true; // Session capability, never serialized.
     bool fullscreen = false; // Borderless desktop fullscreen; no display-mode switch.
     // Host presentation cadence only. PS2 gameplay/input/audio remain 30 Hz.
