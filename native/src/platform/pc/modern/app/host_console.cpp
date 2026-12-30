@@ -112,11 +112,21 @@ std::vector<Setting> settings()
         {"debug.fps_overlay",L"Presentation FPS counter: true/false",L"显示实际呈现帧率：true/false",L"描画FPS表示：true/false",true},
 #ifndef RECVX_DISTRIBUTION
         {"debug.shadow_lighting",L"Character shadow light debug geometry/text: true/false",L"人物阴影光源/方向调试绘制与文字：true/false",L"人物影の光源・方向デバッグ表示：true/false",true},
+#ifdef _DEBUG
+        {"debug.aim_ray",L"Show shot rays and hit markers in shoulder view. (true/false)",L"越肩瞄准时显示射击路径和命中标记。可选 true/false",L"肩越し照準時に弾道と命中位置を表示します。true/false",true,L"越肩瞄準時顯示射擊路徑和命中標記。可選 true/false"},
+#endif
 #endif
         {"gameplay.player_appearance",L"Switch character or model. Close Home to apply, then reopen to save. original restores the story character.",L"切换操作角色或外观。按 Home 关闭控制台后生效，切换成功后可重新打开并用 save 保存。original 恢复剧情角色。",L"操作キャラクターまたは外見を切り替えます。Home で閉じると反映されます。切り替え後に再度開いて save で保存できます。original で本編のキャラクターに戻します。",true},
         {"gameplay.mouse_sensitivity",L"Mouse look and aim, 25–300 percent",L"鼠标镜头与瞄准灵敏度，25–300%",L"マウス視点と照準感度 25–300%",true},
+        {"gameplay.mouse_invert_x",L"Invert mouse look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的鼠标方向。",L"肩越しの視点移動と照準、スコープでマウス操作を反転します。",true,L"反轉越肩觀察、舉槍和開鏡時的滑鼠方向。"},
+        {"gameplay.mouse_invert_y",L"Invert mouse look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的鼠标方向。",L"肩越しの視点移動と照準、スコープでマウス操作を反転します。",true,L"反轉越肩觀察、舉槍和開鏡時的滑鼠方向。"},
+        {"gameplay.stick_move_invert_x",L"Invert stick movement in classic 3D and shoulder view only.",L"仅反转经典 3D 和越肩模式下的摇杆移动。",L"クラシックの3D移動と肩越し移動でのみスティック操作を反転します。",true,L"僅反轉經典 3D 和越肩模式下的搖桿移動。"},
+        {"gameplay.stick_move_invert_y",L"Invert stick movement in classic 3D and shoulder view only.",L"仅反转经典 3D 和越肩模式下的摇杆移动。",L"クラシックの3D移動と肩越し移動でのみスティック操作を反転します。",true,L"僅反轉經典 3D 和越肩模式下的搖桿移動。"},
+        {"gameplay.stick_look_invert_x",L"Invert stick look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的摇杆方向。",L"肩越しの視点移動と照準、スコープでスティック操作を反転します。",true,L"反轉越肩觀察、舉槍和開鏡時的搖桿方向。"},
+        {"gameplay.stick_look_invert_y",L"Invert stick look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的摇杆方向。",L"肩越しの視点移動と照準、スコープでスティック操作を反転します。",true,L"反轉越肩觀察、舉槍和開鏡時的搖桿方向。"},
         {"gameplay.classic_default_run",L"Default movement in classic view. Run switches speeds.",L"经典视角下的默认移动方式。用跑步键切换走跑。",L"従来視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"經典視角下的預設移動方式。用跑步鍵切換走跑。"},
         {"gameplay.classic_run_toggle",L"Classic run toggle instead of hold",L"经典跑步切换，关闭为长按",L"従来の走行切替、オフで長押し",true},
+        {"gameplay.classic_aim_memory",L"Reacquire the last target behind you when aiming in classic view.",L"经典视角下再次举枪时，可转身瞄准上次锁定的敌人。",L"従来視点で再び構えると、背後にいる前回の標的に振り向きます。",true,L"經典視角下再次舉槍時，可轉身瞄準上次鎖定的敵人。"},
         {"gameplay.classic_3d_default_run",L"Classic 3D movement. Choose walk or run for the left stick and keypad.",L"设置经典视角下左摇杆和小键盘 3D 移动的默认速度。",L"左スティックとテンキーでの3D移動時に歩くか走るかを選びます。",true,L"設定經典視角下左搖桿和數字鍵盤 3D 移動的預設速度。"},
         {"gameplay.classic_3d_run_toggle",L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.",L"经典 3D 移动时，点按跑步键切换走跑，或仅在按住时改变速度。",L"3D移動中に走行ボタンで切り替えるか、押している間だけ変更します。",true,L"經典 3D 移動時，點按跑步鍵切換走跑，或僅在按住時改變速度。"},
         {"gameplay.modern_default_run",L"Default movement in modern view. Run switches speeds.",L"现代视角下的默认移动方式。用跑步键切换走跑。",L"モダン視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"現代視角下的預設移動方式。用跑步鍵切換走跑。"},
@@ -124,6 +134,7 @@ std::vector<Setting> settings()
         {"gameplay.adaptive_triggers",L"Weapon resistance on supported triggers in modern controls",L"现代模式按武器调整自适应扳机阻力",L"モダン操作で武器に応じてトリガーの重さを調整",true},
         {"gameplay.modern_saves",L"Default room snapshots use RCtrl + 0–9 to load, RAlt + 1–7 to save.",L"进房快照默认右 Ctrl 加 0–9 读档，右 Alt 加 1–7 存档。",L"右 Ctrl＋0–9 で読込、右 Alt＋1–7 で保存。",true},
         {"gameplay.shoulder_view",L"Over-the-shoulder camera and free aim. true/false",L"越肩视角、自由移动和摇杆瞄准。true/false",L"肩越し視点と自由照準。true/false",true},
+        {"hotkeys.hd_textures",L"HD world shortcut (F11 by default, None to disable)",L"切换高清场景与角色。默认 F11，None 禁用",L"高解像度テクスチャの切替。標準 F11、None で無効",true,L"切換高畫質場景與角色。預設 F11，None 停用"},
         {"hotkeys.shoulder_view",L"View shortcut or None",L"切换越肩视角。默认 F10，None 禁用",L"肩越し視点の切替。標準 F10、None で無効",true},
         {"gameplay.auto_skip_doors",L"Door skip: off/manual/auto",L"跳过开门：off 关闭 / manual 手动 / auto 自动",L"ドア演出：off 無効 / manual 手動 / auto 自動",true},
         {"gameplay.terminal_keyboard",L"Type terminal passwords with the keyboard (true/false)",L"用键盘直接输入终端密码（true/false）",L"キーボードで端末に直接入力（true/false）",true},
@@ -149,6 +160,9 @@ std::vector<Setting> settings()
         {"handgun_kills.all",L"Global handgun test for supported enemies. Use help on each enemy key to see its hit threshold. When off, use individual switches.",L"已接入敌人的全局手枪测试。各敌人的命中阈值见独立项帮助。关闭后按独立开关生效。",L"対応済みの敵へのハンドガンテスト。必要な命中数は各敵の設定ヘルプを参照。オフ時は個別設定が有効。",true},
         {"gameplay.invincible",L"Ignore player hits and instant death. Overrides lock_hp. true/false",L"无敌，免受攻击和即死，优先于锁血。true/false",L"無敵。攻撃と即死を無効化。HP固定より優先。true/false",true},
         {"gameplay.lock_hp",L"off/full/caution/one. Full prevents poison. Floors of 30/1 HP allow poison. All active modes prevent instant death.",L"off 关闭，full 始终满血并免疫中毒，caution 橙血保底（30），one 1 血保底。两种保底均可中毒，开启后均防即死。",L"off 無効、full 常に全快・毒無効、caution HP30 保障、one HP1 保障。保障時は毒有効。全モードで即死を防止（off を除く）。",true},
+        {"gameplay.enemy_health",L"Show enemy HP continuously or for 3 seconds after damage. (always|damaged|off)",L"持续显示敌人血量，或在敌人受伤后显示 3 秒。 (always|damaged|off)",L"敵のHPを常に表示するか、ダメージを受けてから3秒間表示します。 (always|damaged|off)",true,L"持續顯示敵人血量，或在敵人受傷後顯示 3 秒。 (always|damaged|off)"},
+        {"gameplay.enemy_health_style",L"Show a bar, remaining HP or both above each enemy. (both|bar|number)",L"在敌人头顶显示血条、剩余生命值或两者。 (both|bar|number)",L"敵の頭上にゲージ、残りHP、または両方を表示します。 (both|bar|number)",true,L"在敵人頭頂顯示血條、剩餘生命值或兩者。 (both|bar|number)"},
+        {"gameplay.enemy_damage_numbers",L"Enabling enemy HP also turns on damage numbers. You can toggle them separately. (true/false)",L"开启敌人血量时一并开启伤害数字，之后可单独开关。 (true/false)",L"敵のHPを表示するとダメージ数値もオンになります。個別に変更できます。 (true/false)",true,L"開啟敵人血量時同時開啟傷害數字，之後可單獨開關。 (true/false)"},
         {"gameplay.infinite_healing",L"Keep healing items after use. Mixing still consumes ingredients.",L"使用恢复药品时不消耗，合成仍消耗材料。",L"回復アイテムは使用しても減りません。調合時は材料を消費します。",true,L"使用恢復藥品時不消耗，合成仍消耗材料。"},
         {"gameplay.infinite_ammo",L"Unlimited shots without consuming loaded ammo. true/false",L"无限弹，射击不消耗已装弹药。true/false",L"弾数無限。発射しても装填弾を消費しない。true/false",true},
         {"gameplay.handgun_random_headshot",L"Bullet critical kills for zombies/dogs: true/false (handgun_kills takes priority)",L"丧尸/犬类概率致死：true/false（handgun_kills优先）",L"ゾンビ・犬への確率即死：true/false（handgun_killsが優先）",true},
@@ -170,6 +184,7 @@ std::vector<Setting> settings()
 
         {"controller.enabled",L"Controller game input: true/false",L"手柄游戏输入：true/false",L"コントローラー操作：true/false",true},
         {"controller.switch_hint",L"Input switch notification: true/false",L"输入切换提示：true/false",L"入力切替通知：true/false",true},
+        {"controller.device",L"Controller selection (default or local key)",L"指定手柄（default 或本机设备键）",L"パッド選択（default またはローカルキー）",true,L"指定控制器（default 或本機裝置鍵）"},
         {"controller.backend",L"Controller driver: auto/xinput/directinput",L"手柄驱动：auto/xinput/directinput",L"入力ドライバー：auto/xinput/directinput",false},
         {"controller.device_index",L"Controller index: 0..15",L"手柄序号：0..15",L"デバイス番号：0..15",false},
         {"controller.deadzone",L"Stick dead zone: 0..50 percent",L"摇杆死区：0..50%",L"スティックのデッドゾーン：0..50%",true},
@@ -193,6 +208,8 @@ std::vector<Setting> settings()
         {"graphics.dlss_quality",L"quality/balanced/performance/ultra_performance",L"quality/balanced/performance/ultra_performance",L"quality/balanced/performance/ultra_performance",false},
         {"graphics.xess_quality",L"quality/balanced/performance/ultra_performance",L"quality/balanced/performance/ultra_performance",L"quality/balanced/performance/ultra_performance",false},
         {"graphics.fsr_quality",L"quality/balanced/performance",L"quality/balanced/performance",L"quality/balanced/performance",false},
+        {"textures.hd_ui",L"HD interface and backgrounds (true/false). Off uses 4:3 after restart.",L"高清界面与背景（true/false）。关闭后重启使用 4:3。",L"HD UI と背景（true/false）。オフで再起動後は 4:3。",false,L"高畫質介面與背景（true/false）。關閉後重新啟動使用 4:3。"},
+        {"textures.hd",L"Use installed HD world textures (true/false)",L"使用已安装的高清场景与角色贴图（true/false）",L"導入済みの高解像度テクスチャを使用（true/false）",true,L"使用已安裝的高畫質場景與角色貼圖（true/false）"},
         {"textures.filter",L"World texture filter: authored/nearest/linear",L"场景纹理过滤：authored/nearest/linear",L"テクスチャフィルター：authored/nearest/linear",false},
         {"textures.anisotropy",L"Anisotropic filtering: 1/2/4/8/16",L"各向异性过滤：1/2/4/8/16",L"異方性フィルター：1/2/4/8/16",false},
         {"postprocess.preset",L"original/neutral/balanced/shadow_clarity",L"original/neutral/balanced/shadow_clarity",L"original/neutral/balanced/shadow_clarity",true},
@@ -216,9 +233,11 @@ std::vector<Setting> settings()
         (three_hits) ? L"all=false 時はハンドガンの有効命中3発。" : L"all=false 時はハンドガンの有効命中1発。",true});
     RECVX_HANDGUN_ENEMIES(RECVX_CONSOLE_HANDGUN)
 #undef RECVX_CONSOLE_HANDGUN
+    result.push_back({"states.history_limit",L"Autosaves to keep, excluding favorites. 3/10/30/100/unlimited",L"自动快照保留数量，收藏不计入。3/10/30/100/unlimited",L"お気に入りを除く自動保存数。3/10/30/100/unlimited",true,L"自動快照保留數量，收藏不計入。3/10/30/100/unlimited"});
+    result.push_back({"states.history_key",L"Open save history in game. None disables.",L"游戏中打开存档历史。None 禁用。",L"ゲーム中に保存履歴を開く。None で無効。",true,L"遊戲中開啟存檔歷史。None 停用。"});
     result.push_back({"states.autosave",L"Room autosaves fill 8, 9, then 0. Once full, 0 holds the newest. (true/false)",L"进房自动快照依次写入 8、9、0 槽。写满后，0 槽最新。（true/false）",L"入室時に８、９、０の順に自動保存。以降は０が最新です。（true/false）",true});
     result.push_back({"states.protect_auto",L"Block manual saves in slots 8, 9 and 0. (true/false)",L"禁止手动覆盖自动槽 8、9、0。（true/false）",L"スロット８、９、０への手動保存を禁止します。（true/false）",true});
-    result.push_back({"states.overlay",L"Show the auto-save notice in the top-left overlay: true/false",L"在左上角显示自动存档提示：true/false",L"左上オーバーレイに自動保存通知を表示：true/false",true});
+    result.push_back({"states.overlay",L"Show the autosave notice and preview. (true/false)",L"显示自动快照提示与底部预览。（true/false）",L"自動保存の通知とプレビューを表示します。（true/false）",true});
     result.push_back({"states.directory",L"State directory, relative to this INI; active after the next request",L"快照目录，相对当前INI；下次请求使用新目录",L"INI基準の保存先。次の要求から使用",true});
     for(unsigned slot=0;slot<10;++slot) {
         result.push_back({"states.load_"+std::to_string(slot),L"Load room entry with RCtrl + digit by default. None disables.",L"读取进房快照，默认右 Ctrl 加数字键。None 禁用。",L"入室時の状態を読み込みます。初期設定は右 Ctrl と数字。None で無効。",true});
@@ -273,6 +292,9 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     if(key=="debug.fps_overlay")return boolean(c.fps_overlay);
 #ifndef RECVX_DISTRIBUTION
     if(key=="debug.shadow_lighting")return boolean(c.shadow_lighting_debug);
+#ifdef _DEBUG
+    if(key=="debug.aim_ray")return boolean(c.aim_debug);
+#endif
 #endif
     for(unsigned i=0;i<RECVX_NPC_COUNT;++i)
         if(key==recvx_npc_keys[i])return recvx_player_appearance_name(c.npc_appearance[i]);
@@ -285,8 +307,15 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     RECVX_HANDGUN_ENEMIES(RECVX_VALUE_HANDGUN)
 #undef RECVX_VALUE_HANDGUN
     if(key=="gameplay.mouse_sensitivity")return std::to_string(c.mouse_sensitivity);
+    if(key=="gameplay.mouse_invert_x")return boolean(c.mouse_invert_x);
+    if(key=="gameplay.mouse_invert_y")return boolean(c.mouse_invert_y);
+    if(key=="gameplay.stick_move_invert_x")return boolean(c.stick_move_invert_x);
+    if(key=="gameplay.stick_move_invert_y")return boolean(c.stick_move_invert_y);
+    if(key=="gameplay.stick_look_invert_x")return boolean(c.stick_look_invert_x);
+    if(key=="gameplay.stick_look_invert_y")return boolean(c.stick_look_invert_y);
     if(key=="gameplay.classic_default_run")return boolean(c.classic_default_run);
     if(key=="gameplay.classic_run_toggle")return boolean(c.classic_run_toggle);
+    if(key=="gameplay.classic_aim_memory")return boolean(c.classic_aim_memory);
     if(key=="gameplay.classic_3d_default_run")return boolean(c.classic_3d_default_run);
     if(key=="gameplay.classic_3d_run_toggle")return boolean(c.classic_3d_run_toggle);
     if(key=="gameplay.modern_default_run")return boolean(c.modern_default_run);
@@ -313,6 +342,9 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
         if(key.substr(8)==recvx_host_actions[i])return recvx_keyboard_key_name(c.host_keys[i]);
     if(key=="gameplay.invincible")return boolean(c.invincible);
     if(key=="gameplay.lock_hp")return recvx_hp_protection_name(c.lock_hp);
+    if(key=="gameplay.enemy_health")return c.enemy_health;
+    if(key=="gameplay.enemy_health_style")return c.enemy_health_style;
+    if(key=="gameplay.enemy_damage_numbers")return boolean(c.enemy_damage_numbers);
     if(key=="gameplay.infinite_healing")return boolean(c.infinite_healing);
     if(key=="gameplay.infinite_ammo")return boolean(c.infinite_ammo);
     if(key=="gameplay.handgun_random_headshot")return boolean(c.handgun_random_headshot);
@@ -346,6 +378,7 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     if(key=="controller.vibration")return boolean(c.pad_vibration);
     if(key=="controller.enabled")return boolean(c.controller.enabled);
     if(key=="controller.switch_hint")return boolean(c.controller.switch_hint);
+    if(key=="controller.device")return c.controller.device;
     if(key=="controller.backend")return c.controller.backend==0?"auto":c.controller.backend==1?"xinput":"directinput";
     if(key=="controller.device_index")return std::to_string(c.controller.device_index);
     if(key=="controller.deadzone")return std::to_string(c.controller.deadzone);
@@ -368,6 +401,8 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     if(key=="graphics.dlss_quality")return quality[c.graphics.dlss_quality];
     if(key=="graphics.xess_quality")return quality[c.graphics.xess_quality];
     if(key=="graphics.fsr_quality")return quality[c.graphics.fsr_quality];
+    if(key=="textures.hd_ui")return boolean(c.hd_ui);
+    if(key=="textures.hd")return boolean(c.graphics.hd_textures);
     if(key=="textures.filter") {const char *v[]={"authored","nearest","linear"};return v[unsigned(c.graphics.texture_filter)];}
     if(key=="textures.anisotropy")return std::to_string(c.graphics.anisotropy);
     if(key=="postprocess.enabled")return boolean(c.graphics.post.enabled);
@@ -394,12 +429,19 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.display_offset_x=from.display_offset_x;
     to.display_offset_y=from.display_offset_y;
     to.language=from.language;to.subtitles=from.subtitles;to.fps_overlay=from.fps_overlay;to.shadow_lighting_debug=from.shadow_lighting_debug;to.door_skip_mode=from.door_skip_mode;
+    to.aim_debug=from.aim_debug;
     to.handgun_kill_all=from.handgun_kill_all;to.handgun_kill_enemies=from.handgun_kill_enemies;to.head_gore=from.head_gore;
     to.hunter_decapitation=from.hunter_decapitation;
     to.handgun_random_headshot=from.handgun_random_headshot;
     to.invincible=from.invincible;
     to.shoulder_view=from.shoulder_view;
     to.mouse_sensitivity=from.mouse_sensitivity;
+    to.mouse_invert_x=from.mouse_invert_x;
+    to.mouse_invert_y=from.mouse_invert_y;
+    to.stick_move_invert_x=from.stick_move_invert_x;
+    to.stick_move_invert_y=from.stick_move_invert_y;
+    to.stick_look_invert_x=from.stick_look_invert_x;
+    to.stick_look_invert_y=from.stick_look_invert_y;
     to.adaptive_triggers=from.adaptive_triggers;
     to.modern_saves=from.modern_saves;
     to.quick_weapons=from.quick_weapons;
@@ -422,6 +464,7 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.custom_controls=from.custom_controls;
     to.classic_default_run=from.classic_default_run;
     to.classic_run_toggle=from.classic_run_toggle;
+    to.classic_aim_memory=from.classic_aim_memory;
     to.classic_3d_default_run=from.classic_3d_default_run;
     to.classic_3d_run_toggle=from.classic_3d_run_toggle;
     to.modern_default_run=from.modern_default_run;
@@ -437,6 +480,9 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     }
     for(unsigned i=0;i<unsigned(RecvxHostAction::Count);++i)to.host_keys[i]=from.host_keys[i];
     to.lock_hp=from.lock_hp;
+    to.enemy_health=from.enemy_health;
+    to.enemy_health_style=from.enemy_health_style;
+    to.enemy_damage_numbers=from.enemy_damage_numbers;
     to.infinite_healing=from.infinite_healing;
     to.infinite_ammo=from.infinite_ammo;
     to.player_appearance=from.player_appearance;
@@ -445,6 +491,7 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.enhanced_lighting=from.enhanced_lighting;
     to.lighting_quality=from.lighting_quality;
     to.reduced_fog=from.reduced_fog;
+    to.graphics.hd_textures=from.graphics.hd_textures;
     to.graphics.character_shadows=from.graphics.character_shadows;
     to.enabled=from.enabled;to.render_fps=from.render_fps;
     to.fps_row=from.fps_row;to.input_row=from.input_row;
@@ -460,6 +507,16 @@ bool read_file(const std::filesystem::path &path,std::string &out)
 {
     std::ifstream f(path,std::ios::binary);if(!f)return false;std::ostringstream s;s<<f.rdbuf();out=s.str();return !f.bad();
 }
+// Only the transition from off enables numbers. Explicit edits in the same
+// transaction take precedence, including an independent opt-out.
+void pair_enemy_display(const RecvxKeyboardConfig &config,RecvxHostConsole::Edits &edits)
+{
+    const auto mode=edits.find("gameplay.enemy_health");
+    if(mode==edits.end())return;
+    const bool enable=config.enemy_health=="off" && mode->second!="off";
+    edits.emplace("gameplay.enemy_damage_numbers",enable || config.enemy_damage_numbers?"true":"false");
+}
+
 // Normalize both keys before validating a draft. An unrelated save must
 // never copy a startup fallback or a CLI override into the user's INI.
 bool pair_render_settings(const RecvxKeyboardConfig &config,RecvxHostConsole::Edits &edits)
@@ -616,6 +673,7 @@ bool RecvxHostConsole::load_config(const std::filesystem::path &path,const std::
             return false;
         }
     }
+    pair_enemy_display(base,edits);
     if(!pair_render_settings(base,edits)) {error="Invalid --set aspect or render size";return false;}
     if(!edits.empty() && !recvx_keyboard_load_text(document(text,edits),path.c_str(),base,error)) {
         error="Invalid --set combination: "+error;
@@ -795,6 +853,7 @@ RecvxHostConsole::SaveResult RecvxHostConsole::save_options(RecvxKeyboardConfig 
     const Edits &requested,const Edits &expected)
 {
     auto edits=requested;
+    pair_enemy_display(config,edits);
     if(!pair_render_settings(config,edits))return SaveResult::Invalid;
     // Three views: disk, the console's pending restart choices, and this launch
     // (including hotkeys and CLI overrides). Never serialize the latter two.
@@ -979,6 +1038,7 @@ void RecvxHostConsole::execute(RecvxKeyboardConfig &config,const std::function<v
         const auto setting=find(key);if(setting==registry.end()) {append(5,{},key);return;}
         if(v.find_first_of("\r\n;#")!=std::string::npos || v.find('\0')!=std::string::npos) {append(6,{},key);return;}
         Edits replaced={{key,v}};
+        pair_enemy_display(config,replaced);
         if(!pair_render_settings(config,replaced)){append(6,{},key);return;}
         auto edits=changes_;
         for(const auto &item:replaced)edits[item.first]=item.second;

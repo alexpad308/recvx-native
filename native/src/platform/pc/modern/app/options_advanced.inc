@@ -29,11 +29,11 @@
         if(group=="display.resolution")return key==group || key=="graphics.internal_resolution" ||
             key=="display.render_fps" || key=="gameplay.mouse_sensitivity";
         if(group=="states.load_0")return key.substr(0,7)=="states." && key!="states.directory" &&
-            key!="states.autosave" && key!="states.protect_auto" && key!="states.overlay";
+            key!="states.history_limit" && key!="states.autosave" && key!="states.protect_auto" && key!="states.overlay";
         if(group=="hotkeys.fps_overlay")return key.substr(0,8)=="hotkeys." || key=="keyboard.soft_reset";
         if(group=="keyboard.up")return (key.substr(0,9)=="keyboard." && key!="keyboard.enabled" &&
             key!="keyboard.soft_reset") || key.substr(0,18)=="shoulder_keyboard.";
-        if(group=="controller.up")return key.substr(0,11)=="controller." && key!="controller.backend" &&
+        if(group=="controller.up")return key.substr(0,11)=="controller." && key!="controller.backend" && key!="controller.device" &&
             key!="controller.enabled" && key!="controller.region" && key!="controller.vibration" &&
             key!="controller.deadzone" && key!="controller.device_index" && key!="controller.switch_hint" &&
             key!="controller.trigger_threshold" && key!="controller.left_x" && key!="controller.left_y" &&
@@ -50,6 +50,7 @@
         const Row &item;
         std::vector<std::string> keys;
         std::string key,text;
+        bool history=false;
         void select_key(HWND dialog) {
             const auto index=SendDlgItemMessageW(dialog,RECVX_SETTING_KEY,CB_GETCURSEL,0,0);
             if(index<0 || size_t(index)>=keys.size())return;
@@ -65,6 +66,15 @@
                 SetWindowTextW(dialog,form.item.label.get());
                 SetDlgItemTextW(dialog,IDOK,Label{L"OK",L"确认",L"確認",L"決定"}.get());
                 SetDlgItemTextW(dialog,IDCANCEL,Label{L"Cancel",L"取消",L"取消",L"キャンセル"}.get());
+                if(form.history) {
+                    ShowWindow(GetDlgItem(dialog,RECVX_SETTING_KEY),SW_HIDE);
+                    SetDlgItemTextW(dialog,RECVX_SETTING_HINT,form.item.label.get());
+                    SendDlgItemMessageW(dialog,RECVX_SETTING_VALUE,EM_SETLIMITTEXT,128,0);
+                    SetDlgItemTextW(dialog,RECVX_SETTING_VALUE,RecvxHostConsole::decode(form.text).c_str());
+                    SendDlgItemMessageW(dialog,RECVX_SETTING_VALUE,EM_SETSEL,0,-1);
+                    SetFocus(GetDlgItem(dialog,RECVX_SETTING_VALUE));
+                    return FALSE;
+                }
                 for(const auto &name:form.keys) {
                     const auto title=RecvxHostConsole::decode(name);
                     if(SendDlgItemMessageW(dialog,RECVX_SETTING_KEY,CB_ADDSTRING,0,
@@ -87,7 +97,7 @@
                 std::wstring buffer(32768,L'\0');
                 buffer.resize(GetDlgItemTextW(dialog,RECVX_SETTING_VALUE,buffer.data(),int(buffer.size())));
                 form->text=RecvxHostConsole::encode(buffer);
-                if((!buffer.empty() && form->text.empty()) || form->text.find_first_of(";\r\n#")!=std::string::npos) {
+                if((!buffer.empty() && form->text.empty()) || form->text.find_first_of(form->history?"\r\n":";\r\n#")!=std::string::npos) {
                     MessageBeep(MB_ICONWARNING);
                     return TRUE;
                 }

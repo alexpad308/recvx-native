@@ -67,6 +67,9 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
     const bool keyboard=config.enabled;
     const bool has_pad=connected!=0;
     memory.pad_connected=has_pad;
+    // A direct replacement can leave has_pad true. Do not commit a quick
+    // weapon on the old D-pad's apparent release, or disturb keyboard holds.
+    if(physical.handoff && state.quick.pad_hold && state.quick.held)state.quick.cancel();
     if(!connected)recvx_xinput_packet(XINPUT_GAMEPAD{},packet);
     if(keyboard)connected=1;
     // The legacy controller packet is also used by isolated source callers.
@@ -119,20 +122,25 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
     for(unsigned j=1;j<=148;++j)if(!physical.pressure[j]) {
         memory.blocked.pressure[j]=0;
         memory.pre_menu_pad[j]=false;
+        memory.run_used_pad[j]=false;
     }
-    for(unsigned j=1;j<256;++j)
-        if(!held[j] || state.key_pressed[j])memory.pre_menu_key[j]=false;
+    for(unsigned j=1;j<256;++j)if(!held[j] || state.key_pressed[j]) {
+        memory.pre_menu_key[j]=false;
+        memory.run_used_key[j]=false;
+    }
     for(unsigned j=1;j<258;++j)
         if(j>=256 || !held[j] || state.key_pressed[j])memory.claimed[j]=false;
     if(panel) {
-        if(held[VK_LBUTTON])memory.claimed[VK_LBUTTON]=true;
-        if(held[VK_RBUTTON])memory.claimed[VK_RBUTTON]=true;
+        for(unsigned vk:{unsigned(VK_LBUTTON),unsigned(VK_RBUTTON)})if(held[vk]) {
+            memory.claimed[vk]=true;
+            if(!memory.pre_menu_key[vk])memory.run_used_key[vk]=true;
+        }
     }
-    const auto block_pad=[&](unsigned code) {
-        memory.blocked.pressure[code]=1;
-        // XInput and Sony expose a trigger both as an axis and a button.
-        if(code==7 || code==139)memory.blocked.pressure[7]=memory.blocked.pressure[139]=1;
-        if(code==8 || code==141)memory.blocked.pressure[8]=memory.blocked.pressure[141]=1;
+    // XInput and Sony expose a trigger both as an axis and a button.
+    const auto mark_pad=[](auto &flags,unsigned code) {
+        flags[code]=true;
+        if(code==7 || code==139)flags[7]=flags[139]=true;
+        if(code==8 || code==141)flags[8]=flags[141]=true;
     };
     const auto remember=[&]() {
         memory.previous=physical;
@@ -151,12 +159,14 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
             }
             if(pressed && state.capture_ready && !state.captured_pad) {
                 state.captured_pad=pressed;
-                block_pad(pressed);
             }
         }
         // Quarantine the key that opened the editor and any extra held buttons.
-        for(unsigned j=1;j<=148;++j)if(physical.pressure[j])memory.blocked.pressure[j]=1;
-        for(unsigned j=1;j<256;++j)if(held[j])memory.claimed[j]=true;
+        for(unsigned j=1;j<=148;++j)if(physical.pressure[j]) {
+            mark_pad(memory.blocked.pressure,j);
+            mark_pad(memory.run_used_pad,j);
+        }
+        for(unsigned j=1;j<256;++j)if(held[j])memory.claimed[j]=memory.run_used_key[j]=true;
         remember();
         recvx_xinput_packet(XINPUT_GAMEPAD{},packet);
         return true;
@@ -182,40 +192,66 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         !state.exit_modal && !state.console.open() && !recvx_monitor_terminal_open();
     const bool shortcut=shoulder_control && config.quick_weapons && !recvx_monitor_scope_active();
     bool reserve_pov=false;
-    const auto read=[&](A action,unsigned mask=0u,bool press=false,bool consume=false,int *travel=nullptr) {
+    // Rx+ and Ry+ normally alias triggers. A generic DirectInput pad can
+    // explicitly assign these centered axes to a stick instead.
+    const auto centered_trigger_axis=[&](unsigned code) {
+        if(recvx_input_pad_family(config.controller)!=RecvxInputDevice::DirectInput)return false;
+        for(const auto &axis:config.controller.axes) {
+            if(code==139u ? (axis=="rx" || axis=="-rx") : (axis=="ry" || axis=="-ry"))return true;
+        }
+        return false;
+    };
+    const auto read=[&](A action,unsigned mask=0u,bool press=false,bool consume=false,int *travel=nullptr,
+                        bool invert_stick=false) {
         // Preserve held levels across modal input. Edge actions remain
         // quarantined so closing a menu cannot synthesize a fresh command.
         const bool continuous=!modal && !press && continuous_action(action);
-        // In classic layouts Run also closes menus. A new Cancel held
-        // across the return to gameplay must not toggle a movement speed.
+        // Keep the original packet quarantine for the shared Run/Cancel
+        // bit. The movement owner also gets the current physical level,
+        // even if the hold started during a door or a menu transition.
         const bool needs_prior_hold=action==A::Interact || (!shoulder && action==A::Run);
         int strength=0;
         for(unsigned code:pad[unsigned(action)]) {
             if(reserve_pov && code>=129 && code<=132)continue;
-            if(!code || (memory.blocked.pressure[code] &&
-                (!continuous || (needs_prior_hold && !memory.pre_menu_pad[code]))))continue;
-            if(travel && code>=133 && code!=139 && code!=141) {
+            if(!code)continue;
+            if(action==A::Run && physical.pressure[code] && !memory.run_used_pad[code]) {
+                memory.run_held=true;
+                if(!memory.previous.pressure[code] && !memory.blocked.pressure[code])memory.run_pressed=true;
+            }
+            if(memory.blocked.pressure[code] &&
+               (!continuous || (needs_prior_hold && !memory.pre_menu_pad[code])))continue;
+            if(travel && code>=133 && ((code!=139 && code!=141) ||
+               (invert_stick && centered_trigger_axis(code)))) {
                 *travel=(std::max)(*travel,int(physical.travel[code-133]));
                 continue;
             }
             if(!physical.pressure[code])continue;
             const bool edge=!memory.previous.pressure[code];
             if(press && !edge)continue;
-            if(consume)block_pad(code);
+            if(consume)mark_pad(memory.blocked.pressure,code);
+            if(modal || consume)mark_pad(memory.run_used_pad,code);
             pad_edge|=edge;
             pad_mask|=mask;
             strength=(std::max)(strength,int(physical.pressure[code]));
         }
         for(unsigned vk:kb[unsigned(action)]) {
-            if(!vk || !held[vk] || (memory.claimed[vk] &&
-                (!continuous || (needs_prior_hold && (vk>=256 || !memory.pre_menu_key[vk])))))continue;
-            const bool edge=vk>=256 || !memory.held[vk] || state.key_pressed[vk];
+            if(!vk || !held[vk])continue;
+            // A missing previous sample after focus loss is not a new turn.
+            const bool pressed=vk>=256 || state.key_pressed[vk];
+            const bool edge=pressed || (!memory.held[vk] && action!=A::QuickTurn);
+            if(action==A::Run && (vk>=256 || !memory.run_used_key[vk])) {
+                memory.run_held=true;
+                if(pressed && !memory.claimed[vk])memory.run_pressed=true;
+            }
+            if(memory.claimed[vk] &&
+               (!continuous || (needs_prior_hold && (vk>=256 || !memory.pre_menu_key[vk]))))continue;
             if(press && !edge)continue;
             if(shoulder && cinematic_callback && action==A::Skip) {
                 const auto &confirm=kb[unsigned(A::Confirm)];
                 if(std::find(confirm.begin(),confirm.end(),vk)!=confirm.end() &&
                    recvx_monitor_event_confirm_wait())continue;
             }
+            if((modal || consume) && vk<256)memory.run_used_key[vk]=true;
             if(consume) {
                 memory.claimed[vk]=true;
                 if(movie_buttons && vk<256) {
@@ -249,10 +285,12 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         const unsigned mask=recvx_game_pad_action_mask(action);
         return mask & (0u-mask);
     };
-    const auto axis_pair=[&](A minus,A plus,unsigned lane,unsigned low,unsigned high) {
+    const auto axis_pair=[&](A minus,A plus,unsigned lane,unsigned low,unsigned high,bool invert=false) {
         int negative=0,positive=0;
-        const int down=read(minus,low,false,false,&negative);
-        const int up=read(plus,high,false,false,&positive);
+        const int down=read(minus,low,false,false,&negative,invert);
+        const int up=read(plus,high,false,false,&positive,invert);
+        // Only swap analog travel. Digital bindings keep their action and PS2 mask.
+        if(invert)std::swap(negative,positive);
         if(!low && down)negative=128;
         if(!high && up)positive=127;
         if(panel && low && high) {
@@ -264,8 +302,11 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         } else packet[lane]=uint8_t(std::clamp(128+positive-negative,0,255));
     };
     const auto directions=[&](bool ui,bool vertical) {
-        if(vertical)axis_pair(ui?A::MenuUp:A::Forward,ui?A::MenuDown:A::Back,7,0x1000,0x4000);
-        axis_pair(ui?A::MenuLeft:A::Left,ui?A::MenuRight:A::Right,6,0x8000,0x2000);
+        const bool modern_move=shoulder && !ui;
+        if(vertical)axis_pair(ui?A::MenuUp:A::Forward,ui?A::MenuDown:A::Back,7,0x1000,0x4000,
+                              modern_move && config.stick_move_invert_y);
+        axis_pair(ui?A::MenuLeft:A::Left,ui?A::MenuRight:A::Right,6,0x8000,0x2000,
+                  modern_move && config.stick_move_invert_x);
     };
     bool quick_modal=false;
     RecvxQuickBag live{};
@@ -330,7 +371,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         memory.fire_weapon=0;
         // 隔离仍按住的按键直到松开，避免编辑操作传给角色或背包。
         for(unsigned j=1;j<=148;++j)if(physical.pressure[j]) {
-            block_pad(j);memory.pre_menu_pad[j]=false;
+            mark_pad(memory.blocked.pressure,j);memory.pre_menu_pad[j]=false;
         }
         for(unsigned j=1;j<256;++j)if(held[j]) {
             memory.claimed[j]=true;memory.pre_menu_key[j]=false;
@@ -367,7 +408,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
                 if(!held[vk] || memory.claimed[vk] || (memory.held[vk] && !state.key_pressed[vk]))continue;
                 key_mask|=ok?ok:0x40u;
                 key_edge=true;
-                memory.claimed[vk]=true;
+                memory.claimed[vk]=memory.run_used_key[vk]=true;
             }
         }
         read(A::Cancel,back?back:0x20u);
@@ -438,8 +479,8 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         if(!shoulder && !aiming && !scoped && !state.playing_title_demo) {
             // Keep digital tank inputs on the original lanes. Classic
             // free movement uses the spare pair on this same pad sample.
-            axis_pair(A::MoveLeft,A::MoveRight,4,0,0);
-            axis_pair(A::MoveUp,A::MoveDown,5,0,0);
+            axis_pair(A::MoveLeft,A::MoveRight,4,0,0,config.stick_move_invert_x);
+            axis_pair(A::MoveUp,A::MoveDown,5,0,0,config.stick_move_invert_y);
         } else if(!shoulder && aiming) {
             // Keep analog horizontal aim with the factory split stick.
             int left=0,right=0;
@@ -448,10 +489,18 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
             if(left || right)packet[6]=uint8_t(std::clamp(128+right-left,0,255));
         }
         if(shoulder) {
-            axis_pair(A::LookLeft,A::LookRight,4,0,0);
-            axis_pair(A::LookUp,A::LookDown,5,0,0);
+            axis_pair(A::LookLeft,A::LookRight,4,0,0,config.stick_look_invert_x);
+            axis_pair(A::LookUp,A::LookDown,5,0,0,config.stick_look_invert_y);
         }
         read(A::Inventory,bit(14));read(A::Map,bit(13));read(A::Options,bit(15));
+        if(state.history.shortcut && config.modern_saves && !state.extra_session &&
+           !state.playing_title_demo && recvx_monitor_player_control_available()) {
+            // Project the normal Options edge through the current Pad layout.
+            key_mask|=bit(15);
+            key_edge=true;
+            state.history.opening=true;
+            state.history.shortcut=false;
+        }
         const bool turn=!shoulder && !aiming && read(A::QuickTurn,0,true);
         recvx_monitor_weapon_input(mode?weapon:0u,swap,reload,scope,zoom,turn);
     }

@@ -29,6 +29,7 @@
 #include "versions/ps2/runtime/room_checkpoint.h"
 #include "versions/ps2/runtime/room_directory.h"
 #include "versions/ps2/runtime/room_state_store.h"
+#include "versions/ps2/runtime/room_history.h"
 #include "versions/ps2/runtime/expand.h"
 #include "versions/ps2/runtime/room_resource.h"
 #include "versions/ps2/runtime/actor_graph_room_api.h"
@@ -76,6 +77,13 @@
 #include "versions/ps2/cri/title_load.h"
 #endif
 #include <windows.h>
+#ifdef RECVX_TITLE_STATE
+#include <objbase.h>
+#include <wincodec.h>
+#include <commdlg.h>
+#pragma comment(lib, "comdlg32.lib")
+#include <wrl/client.h>
+#endif
 #include "platform/pc/modern/client_paths.h"
 #include "host/disc/hash.h"
 #include <bcrypt.h>
@@ -311,6 +319,20 @@ struct MercFade {
     }
 };
 #include "quick_weapons.inc"
+#include "room_state_strip.inc"
+struct HistoryTicket {
+    room_history::Request request;
+    room_history::Reply reply;
+    RoomStateStrip::Photo picture;
+    std::wstring directory;
+    bool queued=false,ready=false,ok=false;
+};
+struct HistoryPanelState {
+    bool shortcut=false,opening=false,active=false;
+    std::shared_ptr<HistoryTicket> ticket;
+    room_history::Entry selected;
+    std::wstring directory;
+};
 #endif
 class TitleOptions;
 struct WindowState
@@ -329,12 +351,16 @@ struct WindowState
     int door_skip_mode = 0;
 #ifdef RECVX_TITLE_STATE
     std::wstring startup_state;
+    bool hd_textures_available = false;
     bool state_session = false;
     RunSession run;
     MercArenaHud arena_hud;
     MercFade arena_fade;
     recvx::Quad arena_vote{};
     QuickWeapons quick;
+    unsigned state_slot=RECVX_ROOM_STATE_MANUAL_FIRST;
+    RoomStateStrip state_strip;
+    HistoryPanelState history;
     WeaponSheet::Cache weapon_icons;
     HudFade status_fade{30000,200,1500};
     bool skipping_scene=false, exit_modal=false;
@@ -371,6 +397,10 @@ struct WindowState
         RecvxPhysicalPad previous{},blocked{};
         bool held[258]={},claimed[258]={};
         bool pre_menu_key[256]={},pre_menu_pad[149]={};
+        // A transition masks edges. Only an input actually used by the UI
+        // or a binding editor must also wait for release before running.
+        bool run_used_key[256]={},run_used_pad[149]={};
+        bool run_held=false,run_pressed=false;
         bool aiming=false,menu=false,pad_connected=false;
         unsigned keyboard_actions=0,context=0;
         unsigned fire_weapon=0;
@@ -642,6 +672,19 @@ bool host_overlay_frame(void *context,recvx::QuadRenderer &renderer,unsigned wid
        !recvx_monitor_inventory_room_hidden() && !recvx_monitor_map_frame() &&
        !recvx_monitor_terminal_open() && !recvx_monitor_typewriter_menu() &&
        !state.run.panel->draw(renderer,state.keyboard,width,height))return false;
+    if(state.state_session && state.keyboard.modern_saves && state.state_strip.fade.fade_at &&
+       !state.extra_session && !state.playing_title_demo && !covered && !state.console.open() &&
+       !state.exit_modal && !state.suspended && state.state_blackout<=0 &&
+       state.wardrobe_prompt.right<=state.wardrobe_prompt.left &&
+       !recvx_monitor_options_active() && !recvx_monitor_inventory_ui_active() &&
+       !recvx_monitor_typewriter_menu() && !recvx_monitor_terminal_open() &&
+       !recvx_monitor_map_frame() && !recvx_monitor_door_active() && !recvx_monitor_door_blackout() &&
+       !recvx_monitor_gameover_draw() && !recvx_monitor_cinematic_input() &&
+#ifdef RECVX_MOVIE_DECODER
+       !recvx_movie_runtime_active(nullptr) &&
+#endif
+       !state.state_strip.gameplay(renderer,width,height,state.keyboard.quick_weapons && state.keyboard.shoulder_view,
+                                   state.keyboard.states.protect_auto))return false;
 #endif
     if(!state.overlay.draw(renderer,width,height))return false;
 #ifdef RECVX_TITLE_STATE
@@ -776,6 +819,9 @@ void apply_console_settings(HWND window,WindowState &state)
         recvx_title_required("Native audio output matrix update failed");
     recvx_title_vibration_enable(state.keyboard.pad_vibration?1:0);
     apply_extra_assets(state.keyboard);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    recvx_monitor_set_aim_debug(state.keyboard.aim_debug);
+#endif
     if (state.playing_title_demo) return; // Defer gameplay settings to the next player session.
     recvx_monitor_set_door_skip_always(state.door_skip_mode);
     if(state.extra_session) {
@@ -784,8 +830,10 @@ void apply_console_settings(HWND window,WindowState &state)
         state.console.synchronize(state.keyboard);
     }
     recvx_monitor_set_shoulder_view(state.keyboard.shoulder_view);
+    recvx_monitor_enemy_hud_enabled(state.keyboard.enemy_health!="off" || state.keyboard.enemy_damage_numbers);
     recvx_actor_set_handgun_kills(state.keyboard.handgun_kill_all,state.keyboard.handgun_kill_enemies);
     recvx_actor_set_random_headshots(state.keyboard.handgun_random_headshot);
+    recvx_monitor_set_classic_aim_memory(state.keyboard.classic_aim_memory);
     recvx_actor_set_head_gore(state.keyboard.head_gore);
     recvx_actor_set_hunter_decapitation(state.keyboard.hunter_decapitation);
     recvx_actor_set_player_tests(state.keyboard.invincible,state.keyboard.lock_hp,
@@ -858,6 +906,8 @@ void clear_console_input(WindowState &state)
     memset(state.state_key_consumed,0,sizeof(state.state_key_consumed));
     memset(state.keypad_owner,0,sizeof(state.keypad_owner));
     recvx_monitor_terminal_clear();
+    recvx_monitor_clear_run_input();
+    state.history.shortcut=false;
     state.controls={};
     state.quick.hide();
 #endif
@@ -954,6 +1004,9 @@ bool attach_host_window(recvx::QuadRenderer &renderer,HWND window)
 #ifdef RECVX_INPUT
     auto *state=reinterpret_cast<WindowState *>(GetWindowLongPtrW(window,GWLP_USERDATA));
     if(!state || !renderer.attach_window(window,&state->debug_fps))return false;
+#ifdef RECVX_TITLE_STATE
+    state->hd_textures_available=renderer.hd_textures_available();
+#endif
     renderer.host_overlay(host_overlay_frame,state);
     return renderer.display_adjust(state->keyboard.display_offset_x,state->keyboard.display_offset_y);
 #else
@@ -1065,6 +1118,19 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
             state->key_pressed[wp]=state->key_down[wp]=false;
             return 0;
         }
+    }
+    if(state && (message==WM_KILLFOCUS || (message==WM_SIZE && wp==SIZE_MINIMIZED))) {
+#ifdef RECVX_INPUT
+        // A minimized window can skip all subsequent input ticks. Retire
+        // the active route now without sampling hardware or advancing Pad.
+        if(!state->input_trace) {
+            uint8_t neutral[32]{};
+            int disconnected=0;
+            recvx_controller_sample(state->keyboard.controller,false,neutral,disconnected);
+        }
+#endif
+        recvx_monitor_clear_run_input();
+        recvx_monitor_terminal_clear();
     }
     // Focus loss may suspend menu scans until the pointer is back inside.
     if(state && (message==WM_MOUSELEAVE || message==WM_KILLFOCUS ||
@@ -1208,7 +1274,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
         if(recvx_keyboard_state_action(state->keyboard,unsigned(wp),modifiers,command)) {
             state->state_key_consumed[wp]=true;
             state->key_down[wp]=state->key_pressed[wp]=false;
-            if(!(lp&(1LL<<30)) && !state->key_blocked[wp] && state->state_handler)
+            if(!state->history.active && !(lp&(1LL<<30)) && !state->key_blocked[wp] && state->state_handler)
                 state->state_handler(command);
             return 0;
         }
@@ -1247,6 +1313,23 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
             return 0;
         }
 #if defined(RECVX_INPUT) && defined(RECVX_TITLE_STATE)
+        if (host_action == unsigned(RecvxHostAction::HdTextures)) {
+            if(!(lp&(1LL<<30)) && !state->suspended && GetForegroundWindow()==window &&
+               !state->exit_modal && !state->binding_capture && !recvx_monitor_options_active()) {
+                auto &enabled=state->keyboard.graphics.hd_textures;
+                enabled=!enabled;
+                state->console.changed_hotkey(state->keyboard,"textures.hd");
+                const auto notice=!enabled?
+                    recvx_host_localized(L"Original world textures",L"原版场景与角色",L"オリジナルテクスチャ"):
+                    state->hd_textures_available?
+                    recvx_host_localized(L"HD world textures",L"高清场景与角色",L"高解像度テクスチャ"):
+                    recvx_host_localized(L"HD pack unavailable. Using originals.",L"高清贴图包不可用，沿用原图",L"HD パックを使用できないため原版を表示します");
+                state->overlay.put("hd-textures",notice,1,2.0);
+                fprintf(stderr,"Native HD textures: requested=%u available=%u key=0x%02x origin=hotkey persistence=process\n",
+                    unsigned(enabled),unsigned(state->hd_textures_available),static_cast<unsigned>(wp));
+            }
+            return 0;
+        }
         if (host_action == unsigned(RecvxHostAction::ShoulderView)) {
             if(state->extra_session)return 0;
             if (!(lp & (1LL<<30)) && !state->suspended && GetForegroundWindow()==window) {
@@ -1323,10 +1406,6 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
             state->key_blocked[button]=(GetAsyncKeyState(int(button))&0x8000)!=0;
         }
     }
-#ifdef RECVX_TITLE_STATE
-    if(state && (message==WM_KILLFOCUS || (message==WM_SIZE && wp==SIZE_MINIMIZED)))
-        recvx_monitor_terminal_clear();
-#endif
     if (state && message == WM_KILLFOCUS)
     {
         memset(state->key_down, 0, sizeof(state->key_down));
@@ -1338,6 +1417,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
         recvx_monitor_map_pressure(0);
         release_shoulder_mouse(*state);
         state->menu_mouse={};state->wheel_remainder=0;
+        state->history.shortcut=state->history.opening=false;
         state->controls={};state->captured_pad=0;
         state->quick.hide();
         state->capture_literal=false;
@@ -1505,11 +1585,15 @@ RecvxExitDecision host_exit_prompt(HWND window, WindowState &state,
         release_shoulder_mouse(state);
         for (unsigned key = 0; key < 256; ++key) {
             if(gameplay) {
-                if(state.key_down[key])controls.claimed[key]=true;
+                if(state.key_down[key]) {
+                    controls.claimed[key]=true;
+                    if(!controls.pre_menu_key[key])controls.run_used_key[key]=true;
+                }
             } else if(state.key_down[key])state.key_blocked[key]=true;
             state.key_pressed[key] = false;
         }
         controls.wheel=0;
+        recvx_monitor_clear_run_input();
         uint8_t neutral[32];recvx_xinput_packet(XINPUT_GAMEPAD{},neutral);
         recvx_pad_tick(neutral,1);
         recvx_pad_tick(neutral,1);
@@ -2224,6 +2308,27 @@ static const RecvxRoomActorMorphView *g_actor_morph_view = nullptr;
 static unsigned g_actor_morph_slot = UINT32_MAX;
 static bool g_actor_morph_rendering = false;
 
+#ifdef RECVX_INPUT
+// Keep values only. Main-view model capture may precede Present, and morph
+// passes can contribute more than one part to the same source allocation.
+struct EnemyBounds {
+    uint64_t generation=0,serial=0;
+    RecvxEnemyHealth health{};
+    float lo[3]{},hi[3]{},head[3]{};
+    bool valid=false,has_head=false;
+
+    void include(float x,float y,float z) {
+        const float p[3]={x,y,z};
+        for(unsigned i=0;i<3;++i) {
+            lo[i]=valid?(std::min)(lo[i],p[i]):p[i];
+            hi[i]=valid?(std::max)(hi[i],p[i]):p[i];
+        }
+        valid=true;
+    }
+};
+static thread_local EnemyBounds enemy_bounds[RECVX_ROOM_RUNTIME_MAX_ENEMIES];
+#endif
+
 struct ActorMorphRenderContext {
     recvx::QuadRenderer *renderer;
     const RecvxRoomResourceView *resource;
@@ -2454,11 +2559,19 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
         recvx::QuadRenderer::MotionScope motion(renderer,0x100000000ull+pool_slot);
         if (pool_slot >= (linked?source_actor_count:runtime->enemy_pool_count)) return false;
         const auto &actor = linked?attachment.actor:runtime->actor_state[pool_slot];
+        const auto reject_actor=[&](const char *reason,unsigned node=UINT32_MAX,unsigned batch=UINT32_MAX) {
+            fprintf(stderr,"Native boundary failure: boundary=actor.draw.model caller=%s reason=%s "
+                "generation=%llu frame=%d slot=%u id=%u type=%u model=%u motion=%u index=%u block=%u\n",
+                enemy_objects?"bhDrawEneObject":"bhDrawEnemy",reason,static_cast<unsigned long long>(generation),
+                view_context->frame,pool_slot,unsigned(actor.id),unsigned(actor.type),
+                linked?unsigned(attachment.ordinal):unsigned(actor.model_number),unsigned(actor.motion_number),node,batch);
+            return false;
+        };
         float scanner_origin[3]={};
         const unsigned scanner_age=actor.id==11u?
             recvx_room_spotter_damage(runtime,pool_slot,scanner_origin):0u;
         if (actor.pool_slot != pool_slot || (!linked && actor.id != entity.id) ||
-            actor.model_number >= enemy.model_count) return false;
+            actor.model_number >= enemy.model_count) return reject_actor("model-identity");
         const uint32_t draw_system_flags=view_context->state_flags | ((renderer.source_target_active() || view_context->full_heat_scope)?0x20u:0u);
         auto entity_state=linked?attachment.entity:runtime->enemy_state[pool_slot];
         if(!linked)recvx_monitor_enemy_draw_visibility(visibility,pool_slot,&entity_state);
@@ -2527,7 +2640,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                 "room_generation=%llu reason=%s\n", enemy_index, entity.id,
                 entity.model_version, actor.model_number,
                 static_cast<unsigned long long>(generation), error);
-            return false;
+            return reject_actor("texture-owner");
         }
         if (!recvx_room_actor_enabled(&entity_state) && !animate_actor) {
             recvx_system_frame_log("Native actor suppressed: slot=%u pool=%u status=0x%08x\n",
@@ -2538,7 +2651,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
             pool_slot == g_actor_morph_slot ? g_actor_morph_view : nullptr;
         const unsigned geometry_ordinal = linked ? attachment.ordinal :
             (morph_view ? morph_view->model_ordinal : actor.model_number);
-        if (geometry_ordinal >= enemy.model_count) return false;
+        if (geometry_ordinal >= enemy.model_count) return reject_actor("geometry-ordinal");
         auto active = enemy.models[linked?attachment.ordinal:actor.model_number];
         if(linked) {
             active.object_work=attachment.work;
@@ -2591,7 +2704,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                 entity.id, pool_slot, actor.model_number, enemy.model_count,
                 active_stream, stream_offset, stream_next, stream_word,
                 active_texture_model.texture_offset, texture_names, texture_count, geometry_ordinal);
-            return false;
+            return reject_actor("model-texture-link");
         }
         // The source selects one TEXLIST per actor. Queued draws retain their SRVs
         // before the next actor reuses this range.
@@ -2621,7 +2734,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
         }
         if (recvx_room_actor_graph_model_resource(runtime,linked?runtime->enemy_pool_slot[enemy_index]:pool_slot,geometry_ordinal,&model_resource)) {
             fprintf(stderr,"Actor %u source material view required\n",enemy_index);
-            return false;
+            return reject_actor("material-view");
         }
         const RecvxRoomObjectWork *work = active.object_work;
         const RecvxRoomSkinVertex *skin_vertices = active.skinned_vertices;
@@ -2635,14 +2748,14 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
         unsigned count = linked ? attachment.count :
             (morph_view ? morph_view->node_count : geometry_model.object_count);
         if (linked && attachment.skin_pose) {
-            if(!active.skin || !active.skin_vertices) return false;
+            if(!active.skin || !active.skin_vertices) return reject_actor("skin-owner");
             animated_vertices.resize(active.skin->vertex_count);
             if(recvx_room_skin_evaluate(active.skin,active.skin_vertices,attachment.skin_pose,
                  work,count,0,entity_state.position,animated_vertices.data(),animated_vertices.size(),
                  error,sizeof(error))) {
                 fprintf(stderr,"Actor attachment skin evaluation failed: slot=%u id=%u reason=%s\n",
                     pool_slot,actor.id,error);
-                return false;
+                return reject_actor("skin-evaluate");
             }
             skin_vertices=animated_vertices.data();
             std::copy_n(entity_state.position,3,active.skinned_origin);
@@ -2766,6 +2879,29 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
         std::vector<RecvxHeadCutSegment> neck_segments;
         unsigned head_triangles=0, head_removed=0;
         unsigned actor_draws = 0, actor_batches = 0, lighting_batches = 0;
+#ifdef RECVX_INPUT
+        EnemyBounds *bounds=nullptr;
+        if(!diagnostic && body_model && !renderer.source_target_active() && !view_context->mirror_phase) {
+            if(const auto *health=recvx_monitor_enemy_health(view_context,pool_slot,actor.id)) {
+                bounds=&enemy_bounds[health->slot];
+                if(bounds->generation!=view_context->generation || bounds->serial!=view_context->view_serial ||
+                   bounds->health.slot_generation!=health->slot_generation) {
+                    *bounds={};
+                    bounds->generation=view_context->generation;
+                    bounds->serial=view_context->view_serial;
+                    bounds->health=*health;
+                }
+                if(!linked && !sever_head && (actor.id==1u || actor.id==4u)) {
+                    for(unsigned joint=0;joint<count;++joint) {
+                        if((use_mask?active.face_hierarchy->source_nodes[joint]:joint)!=head_joint)continue;
+                        std::copy_n(work[joint].matrix+12,3,bounds->head);
+                        bounds->has_head=true;
+                        break;
+                    }
+                }
+            }
+        }
+#endif
         bool wii_body=false;
         static unsigned last_geometry_clip[RECVX_ROOM_RUNTIME_MAX_ENEMIES] = {};
         static bool geometry_clip_seen[RECVX_ROOM_RUNTIME_MAX_ENEMIES] = {};
@@ -2798,8 +2934,8 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
             if(actor.id==31u && node==1u && recvx_room_axe_detached(runtime,pool_slot))continue;
             const unsigned source = linked?attachment.first+node:((animate_actor || use_mask) ? active.face_hierarchy->source_nodes[node] : node);
             RecvxMldObjectView object = {};
-            if (recvx_effect_mld_object(&model_resource.model, source, &object)) return false;
-            if (!active.node_flags.values || source >= active.node_flags.count) return false;
+            if (recvx_effect_mld_object(&model_resource.model, source, &object)) return reject_actor("node-owner",source);
+            if (!active.node_flags.values || source >= active.node_flags.count) return reject_actor("node-flags",source);
             // Geometry ownership uses disk nodes; visibility uses active nodes.
             const unsigned flags = linked?attachment.flags[node]:((animate_actor || use_mask) ?
                 active.face_hierarchy->eval_flags[node] :
@@ -2810,9 +2946,9 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
             const auto *decoded=geometry_cache.get(recvx_monitor_room_generation(),model_resource,source,error,sizeof(error),checked_model);
             if (!decoded) {
                 fprintf(stderr, "Actor %u node %u geometry failed: %s\n", enemy_index, source, error);
-                return false;
+                return reject_actor("geometry",source);
             }
-            if (!recvx::cnk::valid_counts(*decoded)) return false;
+            if (!recvx::cnk::valid_counts(*decoded)) return reject_actor("geometry-counts",source);
             std::vector<uint8_t> node_pixels_before;
             const bool trace_node_pixels = node_pixel_trace && actor.id == node_pixel_actor;
             if (trace_node_pixels) {
@@ -2851,7 +2987,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
             const RecvxRoomSkinGroup *group = nullptr;
             if (!claw && active.skin) for (const auto &candidate : active.skin->groups)
                 if (candidate.vertex_count && candidate.owner_node == source) group = &candidate;
-            if (group && (!skin_vertices || group->vertex_count != decoded->vertex_count)) return false;
+            if (group && (!skin_vertices || group->vertex_count != decoded->vertex_count)) return reject_actor("skin-shape",source);
             if(source==1u && group && !linked && (!morph_view || npc) && !sever_head && !leg_result &&
                (!animate_actor || (!recvx_monitor_cinematic_player(actor.id,nullptr,nullptr) &&
                                    !recvx::story_cast::Session::find(actor.id))) &&
@@ -2862,12 +2998,19 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                     enemy_objects,actor.draw_type,camera,room_fog,fog_state,*view_context,stats))return false;
                 total_vertices+=stats.vertices;total_indices+=stats.indices;
                 actor_batches+=stats.batches;++actor_draws;
+#ifdef RECVX_INPUT
+                // The optional replacement uses this same animated body rig.
+                if(bounds && stats.batches)for(unsigned joint=0;joint<count;++joint) {
+                    const auto *p=work[joint].matrix+12;
+                    bounds->include(p[0],p[1],p[2]);
+                }
+#endif
                 if(light_frame || renderer.source_target_active() || view_context->full_heat_scope)
                     lighting_batches+=stats.batches;
                 wii_body=true;
                 continue;
             }
-            if (!node_scratch.begin(*decoded)) return false;
+            if (!node_scratch.begin(*decoded)) return reject_actor("vertex-storage",source);
             auto *vertices = node_scratch.positions();
             // MdlPut 的 bit31 只保留角色平移。爪刃仍优先使用自己的矩阵。
             const float actor_translation[16] = {
@@ -2893,7 +3036,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                     auto s = decoded->vertices[v];
                     if (morph_view && !npc) {
                         float lanes[8] = {};
-                        if (!read_actor_morph_vertex(morph_view, source, v, lanes)) return false;
+                        if (!read_actor_morph_vertex(morph_view, source, v, lanes)) return reject_actor("morph-vertex",source);
                         s.x = lanes[0]; s.y = lanes[1]; s.z = lanes[2];
                         s.nx = lanes[4]; s.ny = lanes[5]; s.nz = lanes[6];
                     }
@@ -2943,10 +3086,10 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                 const auto &batch = decoded->batches[b];
                 const unsigned texture = batch.texture_word & 0xfffu;
                 if ((recvx_room_primitive_textured(batch.primitive_opcode) && (texture >= textures.count || (batch.texture_word & 0x2000u) ||
-                    (batch.texture_word>>14) > 1)) || (batch.material_blend != 0x25u && batch.material_blend != 0x21u)) return false;
+                    (batch.texture_word>>14) > 1)) || (batch.material_blend != 0x25u && batch.material_blend != 0x21u)) return reject_actor("material",source,b);
                 if (!node_scratch.expand(*decoded, b, [&](unsigned, recvx::RoomVertex &v) {
                     return recvx::cnk::sample_fog(v, camera, fog_state, room_fog.enabled, error, sizeof(error));
-                })) return false;
+                })) return reject_actor("expand-fog",source,b);
                 const auto *corners = node_scratch.corners();
                 // 裁剪统计仅供诊断，关闭时不再逐角判断。
                 if (trace_geometry) {
@@ -2980,7 +3123,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                 /* bhDrawEneObject precedes bhSetHalfLight and uses room ambient. */
                 if (lit && !auxiliary && !recvx_native_material_lighting(*light_frame, runtime->state,
                     batch.ambient_bgra, enemy_objects?runtime->state.ambient_room:runtime->state.ambient_character,
-                    enemy_objects?1.0f:0.5f,character_lighting)) return false;
+                    enemy_objects?1.0f:0.5f,character_lighting)) return reject_actor("lighting",source,b);
                 RecvxHeadClip head_filter{};
                 RecvxHeadClipContext filter_context{&head_filter,&neck_segments,&head_triangles,&head_removed};
                 if(cut_node) {
@@ -3029,7 +3172,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                     fitted?wardrobe::Layer::visible:nullptr;
                 void *context=fitted?static_cast<void *>(&outerwear):static_cast<void *>(&filter_context);
                 if(!recvx_native_cnk_packet_present(renderer,*decoded,b,corners,batch.index_count,
-                    camera,*view_context,material,filter,context))return false;
+                    camera,*view_context,material,filter,context))return reject_actor("packet",source,b);
                 if(cut_node)for(unsigned side=0;side<2u;++side)if(collect[side]) {
                     auto &piece=leg_materials[side].back();
                     if(piece.vertices.empty()) {leg_materials[side].pop_back();continue;}
@@ -3091,7 +3234,17 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                     "changed_rgb_pixels=%u bounds=%u,%u..%u,%u scope=explicit-node-readback\n",
                     actor.id, node, source, changed, min_x, min_y, max_x, max_y);
             }
-            if (submitted != decoded->index_count) return false;
+            if (submitted != decoded->index_count) return reject_actor("index-count",source);
+#ifdef RECVX_INPUT
+            if(bounds && submitted && !claw) {
+                for(unsigned v=0;v<decoded->vertex_count;++v)
+                    bounds->include(vertices[v].x,vertices[v].y,vertices[v].z);
+                if(actor.id==14u && bounds->health.id==13u) {
+                    std::copy_n(work[0].matrix+12,3,bounds->head);
+                    bounds->has_head=true;
+                }
+            }
+#endif
             if(!outerwear.draw(renderer,camera,room_fog,fog_state,*view_context))return false;
             total_vertices += decoded->vertex_count; total_indices += decoded->index_count; ++actor_draws;
         }
@@ -3136,7 +3289,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
             geometry_clip_seen[pool_slot] = true;
             last_geometry_clip[pool_slot] = actor.motion_number;
         }
-        if(!model_snapshot.finish())return false;
+        if(!model_snapshot.finish())return reject_actor("snapshot");
         const auto *head_part = npc ? (npc->part.installed ? &npc->part : nullptr) :
             (cinematic_player && !cinematic_player->appearance_data ? recvx_monitor_player_hair() : nullptr);
         if (!wii_body && head_part && actor_draws && (view_context->part_flags & 4u) && count > 5u &&
@@ -3336,6 +3489,9 @@ bool render_player_hands(recvx::QuadRenderer &renderer,
 }
 
 #include "shoulder_hud.inc"
+#ifdef RECVX_INPUT
+#include "enemy_hud.inc"
+#endif
 
 struct MessageTextureCache
 {
@@ -3834,15 +3990,22 @@ bool render_effects_3d(RecvxNativeRoomEffectPresenter &owner, const RecvxRoomCam
     const RecvxEffect3DPresentation *frozen_presentation=nullptr)
 {
     const unsigned count = recvx_monitor_effect_3d_draws(nullptr, 0, nullptr);
-    if(count==UINT32_MAX)return false;
+    const auto reject=[count](const char *reason,unsigned result) {
+        fprintf(stderr,"Native boundary failure: boundary=effect.3d.collect caller=render_effects_3d "
+            "reason=%s generation=%llu count=%u result=%u\n",reason,
+            static_cast<unsigned long long>(recvx_monitor_room_generation()),count,result);
+        return false;
+    };
+    if(count==UINT32_MAX)return reject("query",count);
     RecvxEffect3DPresentation presentation{};
     const auto *view=recvx_monitor_draw_view_context();
-    if(!owner.renderer || !view)return false;
+    if(!owner.renderer || !view)return reject("view-owner",0u);
     if(frozen_presentation)presentation=*frozen_presentation;
     else if(!recvx_monitor_effect_packets_prepared(view) &&
-       !owner.renderer->source_effect_clip(scene_sample,presentation.scale,presentation.shift))return false;
+       !owner.renderer->source_effect_clip(scene_sample,presentation.scale,presentation.shift))return reject("scene-clip",0u);
     std::vector<RecvxEffect3DDraw> draws(count);
-    if (recvx_monitor_effect_3d_draws(draws.data(), count, &presentation) != count) return false;
+    const unsigned filled=recvx_monitor_effect_3d_draws(draws.data(),count,&presentation);
+    if(filled!=count)return reject("fill",filled);
     return recvx_native_room_effect_present(owner, recvx_monitor_room_generation(), draws.data(), count, camera);
 }
 
@@ -4109,7 +4272,10 @@ try {
             const float rgba[4]={((color>>16)&255)/255.0f,((color>>8)&255)/255.0f,
                 (color&255)/255.0f,(color>>24)/255.0f};
             const uint16_t indices[6]={0,1,2,0,2,3};
-            if (!renderer.draw_room(vertices,4,indices,6,projection,rgba,-1,false,false,nullptr,nullptr,false,
+            // FILE dividers are interleaved with their folder models. Publish
+            // the opaque tabs' own depth before the next folder is drawn.
+            const bool solid_tab=resource->display_resource_id==139u && (color>>24)==255u;
+            if (!renderer.draw_room(vertices,4,indices,6,projection,rgba,-1,false,false,nullptr,nullptr,solid_tab,
                 recvx::QuadRenderer::TextureAlphaRange::Byte255,false,false,&scissor)) return false;
             continue;
         }
@@ -4181,6 +4347,12 @@ try {
             const bool linear = (batch.texture_word>>14)!=0;
             const bool lit = recvx_native_material_uses_lighting(batch.primitive_opcode,batch.strip_flags) != 0;
             const bool additive = batch.material_blend==0x21u;
+            // Items 60 and 116 use display resource 60. Only the opaque glaze
+            // has reduced alpha at the atlas seam. Keep the contents separate.
+            const bool ceramic_shell = textured && resource->textures &&
+                resource->display_resource_id==60u && batch.primitive_opcode==0x42u &&
+                batch.strip_flags==0x0au && batch.material_blend==0x25u && diffuse==0xffb2b2b2u &&
+                resource->textures[texture].info.global_index==30611u;
             if (jewel_display && textured && (batch.strip_flags&8u)!=0) {
                 // Ps2AddPrim3DExI ViewType 2 orders by the largest packed GS Z
                 // per triangle. The source strips here all fit its split limit.
@@ -4203,7 +4375,7 @@ try {
                 item_batches.push_back({{},{color[0],color[1],color[2],color[3]},texture_slot,linear,lit,additive});
                 if (batch.index_count) item_batches.back().corners.assign(corners, corners + batch.index_count);
             } else if (!renderer.draw_room(corners,batch.index_count,recvx::cnk::linear_indices(),
-                batch.index_count,projection,color,texture_slot,(batch.strip_flags&8u)!=0,
+                batch.index_count,projection,color,texture_slot,(batch.strip_flags&8u)!=0 && !ceramic_shell,
                 linear,nullptr,lit?&lighting:nullptr,true,recvx::QuadRenderer::TextureAlphaRange::Byte128,
                 additive,true,&scissor)) return false;
             ++batches;
@@ -5594,6 +5766,8 @@ static void report_room_frame_failure(recvx::QuadRenderer &renderer, const char 
                                       const RoomFrameFailureContext &context = room_frame_failure_context())
 {
     stopped_frame=context;
+    // All callers pass fixed stage labels. Keep a bounded copy for runtime.log.
+    snprintf(stopped_frame.stage,sizeof(stopped_frame.stage),"%s",stage);
     fprintf(stderr,"Native boundary failure: boundary=room.frame.host caller=render_attached_room "
         "stage=%s room=%u/%u/%u frame=%d generation=%llu view=%llu draw=%llu "
         "tick=%u task=%d script_pc=0x%x tasks=0x%08x suppressed=0x%08x renderer=%s monitor=%s\n",
@@ -6027,6 +6201,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
     /* Ordinary and full main use the same committed scene and flush point,
      * with separate source invocation identities. Small/mirror stay bounded. */
+    effect_present_stage="modifier-volumes";
     std::vector<recvx::ModifierVolume> modifier_volumes,mirror_modifier_volumes;
     unsigned modifier_cursor=0;
     for(;;) {
@@ -6044,6 +6219,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
     if(!renderer.modifier_volume_views(modifier_volumes.data(),static_cast<unsigned>(modifier_volumes.size()),
         mirror_modifier_volumes.data(),static_cast<unsigned>(mirror_modifier_volumes.size())))return false;
+    effect_present_stage="source-ot-begin";
     const bool source_ot_main=prepared_main || full_snapshot_main;
     recvx::QuadRenderer::SourceDrawScope source_ot_scope{};uint64_t source_ot_serial=0;
     if(source_ot_main && (!recvx_native_source_ot_identity(*view_context,source_ot_scope,source_ot_serial) ||
@@ -6055,6 +6231,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     RecvxEffect3DPresentation full_presentation{};
     if(full_snapshot_main && !prepared_main && !renderer.source_effect_clip(scene_sample,
         full_presentation.scale,full_presentation.shift))return false;
+    effect_present_stage="shadow-setup";
     struct ShadowFrameCleanup {
         recvx::QuadRenderer &renderer;
         ~ShadowFrameCleanup() { renderer.cancel_character_shadows(); }
@@ -6134,6 +6311,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 static_cast<unsigned long long>(recvx_monitor_room_generation()),
                 unsigned(recvx_monitor_room_frame_ready()),frame?1u:0u);
     } else deferred_single_light_generation=0;
+    effect_present_stage="room-geometry";
     if (movie_fog >= 0)
         recvx_system_frame_log("Native Movie restoration render: fog=%u background=0x%08x source=host-state\n",
                 unsigned(room_fog.enabled), background_color);
@@ -6396,8 +6574,13 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 }
             }
             const uint32_t diffuse = batch.diffuse_bgra;
+            // The hearth ironwork already has coverage in the atlas. Remove
+            // the extra half-opacity only from this two-triangle material.
+            const bool hearth_grate = diffuse==0x7fb2b2b2u && batch.primitive_opcode==0x42u &&
+                batch.strip_flags==0x0au && batch.material_blend==0x25u && batch.index_count==6u &&
+                texture<textures.count && textures.textures[texture].global_index==14222u;
             const float color[4] = {((diffuse>>16)&255)/255.0f, ((diffuse>>8)&255)/255.0f,
-                                     (diffuse&255)/255.0f, (diffuse>>24)/255.0f};
+                                     (diffuse&255)/255.0f, hearth_grate ? 1.0f : (diffuse>>24)/255.0f};
             recvx::RoomLighting lighting = {};
             const auto *light_frame = view_context && view_context->light.valid ? &view_context->light : nullptr;
             const auto *runtime = recvx_monitor_room_runtime();
@@ -6501,6 +6684,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         }
     }
     const auto *draw_runtime=recvx_monitor_room_runtime();
+    effect_present_stage="room-props";
     unsigned water_index;
     if(!draw_runtime || !general_purpose_water_index(*view_context,*draw_runtime,water_index))return false;
     if (!source_ot_main && water_index!=4u &&
@@ -6598,6 +6782,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
             return false;
         }
     // Every source item record owns its texture lifetime and retains source draw gates.
+    effect_present_stage="room-items";
     const auto *item_runtime=recvx_monitor_room_runtime();
     if(!item_runtime || item_runtime->item_count>RECVX_ROOM_RUNTIME_MAX_ITEMS)return false;
     if(!view_context->model_snapshot_scope)for(unsigned item=0;item<item_runtime->item_count;++item)
@@ -6623,13 +6808,18 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
          * therefore follows the reached source family order. */
         /* The full legacy3D facade also serves independent actor/fire/weapon/
          * blood owners. Monitor excludes the prepared source queues here. */
-    effect_present_stage="effects-ready";
-        const bool effects_ready=prepared_main?
-            ((!full_snapshot_main || render_effects_3d(effects,*camera,scene_sample)) &&
-             recvx_native_room_effect_frame_present3d(effects) &&
-             recvx_native_room_effect_frame_present2d(effects)):
-            (render_effects_3d(effects,*camera,scene_sample,&full_presentation) && render_effects_2d(effects));
-        if(!effects_ready)return false;
+        effect_present_stage="effects-ready-3d";
+        if(prepared_main) {
+            if(full_snapshot_main && !render_effects_3d(effects,*camera,scene_sample))return false;
+            effect_present_stage="effects-packet-3d";
+            if(!recvx_native_room_effect_frame_present3d(effects))return false;
+            effect_present_stage="effects-packet-2d";
+            if(!recvx_native_room_effect_frame_present2d(effects))return false;
+        } else {
+            if(!render_effects_3d(effects,*camera,scene_sample,&full_presentation))return false;
+            effect_present_stage="effects-ready-2d";
+            if(!render_effects_2d(effects))return false;
+        }
 #ifndef RECVX_DISTRIBUTION
         if(time_room_passes)QueryPerformanceCounter(&ot_effects_end);
 #endif
@@ -6647,6 +6837,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         if(time_room_passes)QueryPerformanceCounter(&ot_models_end);
 #endif
     }
+    effect_present_stage="player-body";
     std::vector<uint8_t> enemy_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
     if ((sample_attachments && !renderer.readback(enemy_pixels_rgba.data(), enemy_pixels_rgba.size())) ||
         (!view_context->model_snapshot_scope && !recvx_native_player_model_present(renderer, *camera, room_fog, fog_state))) {
@@ -6656,12 +6847,14 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #ifndef RECVX_DISTRIBUTION
     if(time_room_passes)QueryPerformanceCounter(&body_end);
 #endif
+    effect_present_stage="player-hair";
     std::vector<uint8_t> body_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
     if ((sample_attachments && !renderer.readback(body_pixels_rgba.data(), body_pixels_rgba.size())) ||
         (!source_ot_main && !recvx_native_player_model_present(renderer, *camera, room_fog, fog_state, 4))) {
         fprintf(stderr, "Native room actor ponytail failed: camera_cut=%u\n", camera->cut_index);
         return false;
     }
+    effect_present_stage="player-hands";
     std::vector<uint8_t> hair_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
     if ((sample_attachments && !renderer.readback(hair_pixels_rgba.data(), hair_pixels_rgba.size())) ||
         (!source_ot_main && !render_player_hands(renderer, *camera, room_fog, fog_state))) return false;
@@ -6676,8 +6869,10 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #ifndef RECVX_DISTRIBUTION
     if(time_room_passes)QueryPerformanceCounter(&water_end);
 #endif
+    effect_present_stage="character-shadows";
     if(!renderer.end_character_shadows())return false;
 #if defined(RECVX_INPUT) && defined(RECVX_TITLE_STATE)
+    effect_present_stage="player-mount";
     if(!visibility_scope.mount.draw(renderer,*camera,room_fog,fog_state))return false;
 #endif
 #ifndef RECVX_DISTRIBUTION
@@ -6690,6 +6885,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     QueryPerformanceCounter(&timing_player);
 #endif
     /* Actor evidence precedes the source screen fade. */
+    effect_present_stage="actor-readback";
     std::vector<uint8_t> actor_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
     if (sample_attachments &&
         !renderer.readback(actor_pixels_rgba.data(), actor_pixels_rgba.size())) return false;
@@ -6732,10 +6928,12 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         effect_present_stage="surface";
         if(!recvx_native_screen_surface_present(renderer,*surface,*camera,true))return false;
     }
+    effect_present_stage="lighter";
     if (!render_lighter_effect(renderer, *camera, sample_attachments)) {
         fprintf(stderr, "Native room lighter effect failed: camera_cut=%u\n", camera->cut_index);
         return false;
     }
+    effect_present_stage="gun-sparks";
     for(unsigned slot=0;slot<RECVX_EFFECT_INSTANCE_CAPACITY;++slot) {
         const auto *spark=recvx_monitor_gun_spark(slot);
         if(!spark)continue;
@@ -6747,7 +6945,12 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 lines[count++]={p[0],p[1],p[2],spark->colors[particle][endpoint]};
             }
         }
-        if(count && !renderer.draw_lines(lines,count,camera->view_projection))return false;
+        if(count && !renderer.draw_lines(lines,count,camera->view_projection)) {
+            fprintf(stderr,"Native boundary failure: boundary=weapon.spark.draw caller=render_attached_room "
+                "generation=%llu frame=%d slot=%u count=%u\n",
+                static_cast<unsigned long long>(view_context->generation),view_context->frame,slot,count);
+            return false;
+        }
         recvx_system_frame_log("Native spark lines submitted: slot=%u lines=%u device=accepted raster=native-line GS-parity=pending\n",
             slot,count/2);
     }
@@ -6792,6 +6995,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #ifndef RECVX_DISTRIBUTION
     if(time_room_passes && source_ot_main)QueryPerformanceCounter(&flush_begin);
 #endif
+    effect_present_stage="source-ot-flush";
     if(source_ot_main && !renderer.flush_source_ot())return false;
 #ifndef RECVX_DISTRIBUTION
     if(time_room_passes && source_ot_main)QueryPerformanceCounter(&flush_end);
@@ -6802,8 +7006,12 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     if(full_snapshot_main) {
     effect_present_stage="full-heat";
         if(!recvx_native_screen_heat_present(effects,full_snapshot,scene_sample))return false;
-        if(view_context->mirror_draw_serial && (!recvx_native_room_mirror_frame_present(effects) ||
-            !renderer.flush_source_ot()))return false;
+        if(view_context->mirror_draw_serial) {
+            effect_present_stage="full-mirror";
+            if(!recvx_native_room_mirror_frame_present(effects))return false;
+            effect_present_stage="full-ot-flush";
+            if(!renderer.flush_source_ot())return false;
+        }
     } else if(screen && (screen_game_flags&0x100u) && !recvx_native_screen_heat_present(renderer,*screen,
             view_context->depth_coefficients[0],view_context->depth_coefficients[1]))return false;
 #ifndef RECVX_DISTRIBUTION
@@ -6822,9 +7030,13 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
 #endif
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
-    if(view_context->shoulder_aim && view_context->shoulder_trace.weapon &&
+    if(recvx_monitor_aim_debug() && view_context->shoulder_aim && view_context->shoulder_trace.weapon &&
        !full_snapshot_main && !view_context->mirror_phase && !recvx_monitor_inventory_ui_active() &&
        !ShoulderHud::draw_trace(renderer,*camera,view_context->shoulder_trace))return false;
+#endif
+#ifdef RECVX_INPUT
+    float enemy_projection[16];
+    renderer.world_projection(camera->view_projection,enemy_projection);
 #endif
     if(framing)framing->restore(); // Inventory models/UI and later passes own their framing.
     effect_present_stage="finish-scene";
@@ -6838,6 +7050,18 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         !recvx_monitor_inventory_ui_active();
     if (!renderer.finish_scene()) return false;
     visibility_scope.restore();
+#ifdef RECVX_INPUT
+    if(auto *client=reinterpret_cast<WindowState *>(GetWindowLongPtrW(window,GWLP_USERDATA))) {
+        if(client->state_session && client->keyboard.modern_saves && !client->extra_session &&
+           !client->playing_title_demo && !client->skipping_scene && !client->suspended &&
+           !client->console.open() && !client->exit_modal && !view_context->mirror_phase)
+            client->state_strip.entry.capture(renderer,*view_context);
+        effect_present_stage="enemy-hud";
+        if(!client->playing_title_demo && !client->skipping_scene && !client->suspended &&
+           !client->exit_modal && !EnemyHud::draw(renderer,*view_context,enemy_projection,client->keyboard))
+            return false;
+    }
+#endif
     effect_present_stage="shoulder-hud";
     float status_opacity=1.0f;
     auto *hud_icons=&fonts.standalone_icons;
@@ -7504,6 +7728,7 @@ bool run_startup_media_boundary(HWND window, RecvxDisc &disc, recvx::QuadRendere
     return true;
 }
 
+#include "room_state_photos.inc"
 #include "room_states_host.inc"
 #include "mercenaries_records.inc"
 #include "mercenaries_menu.inc"
@@ -7543,6 +7768,8 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
         fprintf(stderr, "Startup renderer: %s\n", backend.renderer.error());
         return 1;
     }
+    recvx_monitor_set_shoulder_output(state.keyboard.graphics.internal_width,
+        state.keyboard.graphics.internal_height);
     // Apply after a completed frame and before the next projection is issued.
     // A retained-only Present must never see a freshly allocated empty target.
     const auto sync_scene_size=[&]() {
@@ -7554,9 +7781,13 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
         if(busy(owner.frame.state) || busy(owner.mirror.state) || busy(owner.full_heat.state) ||
            backend.renderer.source_ot_pending() || backend.renderer.source_target_active())return true;
         const auto &g=state.keyboard.graphics;
+        backend.renderer.hd_textures(g.hd_textures);
         if(backend.renderer.apply_postprocess(g.post) &&
            backend.renderer.resize_scene(g.internal_width?g.internal_width:640u*g.internal_scale,
-                                         g.internal_height?g.internal_height:480u*g.internal_scale))return true;
+                                         g.internal_height?g.internal_height:480u*g.internal_scale)) {
+            recvx_monitor_set_shoulder_output(g.internal_width,g.internal_height);
+            return true;
+        }
         fprintf(stderr,"Native live graphics update failed: %s\n",backend.renderer.error());
         return false;
     };
@@ -7608,7 +7839,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
         recvx_title_state_close();
         return 1;
     }
-    NativeRoomStates room_states(state);
+    NativeRoomStates room_states(state,backend.renderer);
     if (!room_states.initialize(disc)) {recvx_title_state_close();return 1;}
     state.state_session=!smoke;
     state.state_handler=[&](const RecvxStateCommand &command) {return room_states.request(command);};
@@ -7624,6 +7855,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             window.shoulder_fog={};
             window.state_session=false;window.state_handler={};window.console.bind_state_handler({});
             window.weapon_icons={};
+            window.state_strip={};window.history={};
             window.quick.clear();window.status_fade.clear();window.run.stop(window.overlay);
             memset(window.state_key_consumed,0,sizeof(window.state_key_consumed));
         }
@@ -8134,6 +8366,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             recvx_monitor_set_door_skip_always(0);
             recvx_actor_set_handgun_kills(0,0u);
             recvx_actor_set_random_headshots(0);
+            recvx_monitor_set_classic_aim_memory(0);
             recvx_actor_set_player_tests(0,0,0,0);
             recvx_monitor_set_shoulder_view(0);
             fprintf(stderr,"Title timeout: SYSTEM.AFS entry=%u selector=%u pdm_no=%d\n",
@@ -8189,6 +8422,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
         bool load_cancelled = false;
 #ifndef RECVX_DISTRIBUTION
         unsigned previous_keyboard_actions = 0;
+        unsigned previous_run_sample=0,previous_input_context=0;
 #endif
         recvx::story_cast::Session story_cast;
         wardrobe::StoryJackets story_jackets(!demo_play && result!=6 && !merc_session ?
@@ -8268,9 +8502,13 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                 return true;
             }
             if(state.keyboard.modern_saves) {
+                if(action==Action::History) {
+                    room_states.request_history();
+                    return false;
+                }
                 // The regular scan certifies the room before the next service pass.
                 RecvxStateCommand command;
-                command.kind=action==Action::Load?RecvxStateCommand::Kind::Load:RecvxStateCommand::Kind::Save;
+                command.kind=RecvxStateCommand::Kind::Save;
                 command.slot=slot;
                 room_states.request(command);
             }
@@ -8327,6 +8565,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                 recvx_system_continue();
             } else {
                 game_options.tick();
+                if(!recvx_monitor_options_active())state.history.opening=false;
             }
             if(!smoke && !demo_play && !merc_session && !room_states.rebuilding() && !room_states.has_load())
                 state.run.tick(state.keyboard,state.overlay);
@@ -8359,6 +8598,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             return host_exit_prompt(window,state,backend.renderer,gameplay);
         };
         auto sample_continuation_input = [&]() {
+            state.controls.run_held=state.controls.run_pressed=false;
             recvx_monitor_weapon_input(0,0,0,0,0,0);
             if(!smoke && !demo_play && !room_states.rebuilding())state.icons.update(window);
             if(state.extra_session) {
@@ -8411,6 +8651,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                         keys,packet,connected,shoulder,demo_play,map_active?&zoom_pressure:nullptr,
                         &lamp_button,lamp_active,nullptr,!demo_play)) return false;
                 if(state.wardrobe_request) {
+                    state.controls.run_held=state.controls.run_pressed=false;
                     recvx_xinput_packet(XINPUT_GAMEPAD{},packet);
                     state.controls.keyboard_actions=0;
                     lamp_button=false;
@@ -8425,10 +8666,26 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                 if(map_active)recvx_monitor_map_pressure(zoom_pressure);
 #ifndef RECVX_DISTRIBUTION
                 const unsigned keyboard_actions=state.controls.keyboard_actions;
+                const auto &controls=state.controls;
+                const unsigned profile=shoulder?1u:0u;
+                const unsigned run=unsigned(RecvxControl::Run);
+                bool used=false;
+                for(unsigned key:state.keyboard.controls[profile][run])
+                    if(key && key<256 && controls.run_used_key[key])used=true;
+                for(unsigned code:state.keyboard.controls[profile+2][run])
+                    if(code && code<=148 && controls.run_used_pad[code])used=true;
+                const unsigned sample=unsigned(controls.run_held) | (unsigned(controls.run_pressed)<<1) |
+                    (unsigned(used)<<2);
                 if (!input_owner_observed || previous_input_focus != focused ||
-                    previous_keyboard_actions != keyboard_actions) {
-                    fprintf(stderr, "Native continuation input owner: focused=%u keyboard_actions=0x%04x connected=%d source=window-message-keyboard-controller\n",
-                            focused ? 1u : 0u, keyboard_actions, connected);
+                    previous_keyboard_actions != keyboard_actions || previous_run_sample!=sample ||
+                    previous_input_context!=controls.context) {
+                    fprintf(stderr, "Native continuation input owner: focused=%u keyboard_actions=0x%04x connected=%d "
+                        "source=window-message-keyboard-controller context=%u run_held=%u run_pressed=%u "
+                        "run_used=%u generation=%llu\n",focused ? 1u : 0u,keyboard_actions,connected,
+                        controls.context,unsigned(controls.run_held),unsigned(controls.run_pressed),
+                        unsigned(used),static_cast<unsigned long long>(recvx_monitor_room_generation()));
+                    previous_run_sample=sample;
+                    previous_input_context=controls.context;
                     input_owner_observed = true;
                     previous_input_focus = focused;
                     previous_keyboard_actions = keyboard_actions;
@@ -8469,7 +8726,8 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             }
             const float speed=state.keyboard.enabled?float(state.keyboard.mouse_sensitivity)*0.01f:0.0f;
             if(state.quick.editing() || recvx_monitor_quick_busy())mouse={};
-            recvx_monitor_shoulder_mouse(mouse.dx*speed,mouse.dy*speed);
+            recvx_monitor_shoulder_mouse(mouse.dx*(state.keyboard.mouse_invert_x ? -speed : speed),
+                                         mouse.dy*(state.keyboard.mouse_invert_y ? -speed : speed));
             const bool reset_run=smoke || demo_play || state.suspended || state.console.open() ||
                 room_states.rebuilding() || recvx_monitor_door_active() || recvx_monitor_map_frame() ||
                 recvx_monitor_typewriter_menu() ||
@@ -8497,9 +8755,11 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             recvx_monitor_run_mode(reset_run?-1:int(state.keyboard.shoulder_view?
                 state.keyboard.modern_run_toggle:state.keyboard.classic_run_toggle),
                 state.keyboard.shoulder_view?state.keyboard.modern_default_run:state.keyboard.classic_default_run,
-                state.keyboard.classic_3d_run_toggle,state.keyboard.classic_3d_default_run);
+                state.keyboard.classic_3d_run_toggle,state.keyboard.classic_3d_default_run,
+                state.controls.run_held,state.controls.run_pressed);
             mouse.dx=mouse.dy=0;
             // Source Pad task consumes the previous snapshot, as in Title.
+            state.history.shortcut=false;
             return recvx_pad_tick(packet,connected)!=0;
         };
         LARGE_INTEGER continuation_last={};
@@ -9569,14 +9829,18 @@ static int native_application(int argc, wchar_t **argv)
     bool subtitle_override = false;
     auto subtitle_override_value = RecvxSubtitleMode::Automatic;
     int lighting_override=-1, lighting_quality_override=-1;
-    int fog_override=-1, hd_movies_override=-1, movie_focus_override=-1, hunter_decapitation_override=-1;
+    int fog_override=-1, hd_ui_override=-1, hd_textures_override=-1, hd_movies_override=-1, movie_focus_override=-1, hunter_decapitation_override=-1;
     int mouse_override=0,classic_toggle=-1,modern_toggle=-1,saves_override=-1,triggers_override=-1;
+    int classic_aim_override=-1;
     int shoulder_override=-1, invincible_override=-1, lock_hp_override=-1, infinite_ammo_override=-1;
     int infinite_healing_override=-1,classic_move=-1,modern_move=-1;
     int classic_3d_move=-1,classic_3d_toggle=-1;
     bool handgun_cli=false, handgun_cli_all=true;unsigned handgun_cli_enemies=0;
     bool shadow_override = false; recvx::CharacterShadows shadow_override_value = recvx::CharacterShadows::Original;
     bool shadow_debug_override = false, shadow_debug_override_value = false;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    int aim_debug_override=-1;
+#endif
 #endif
 #ifdef RECVX_TITLE_DRAW
     bool fade_cycle = false;
@@ -9609,16 +9873,23 @@ static int native_application(int argc, wchar_t **argv)
               "|zombie-anatomist|zombie-scripted-prisoner|zombie-<model>]"
               " [zombie models: 01-10,21,31-42]"
               " [--handgun-kills all|none|ENEMY[,ENEMY...]] [--hunter-decapitation on|off]"
-              " [--invincible on|off] [--lock-hp off|full|caution|one] [--infinite-ammo on|off] [--infinite-healing on|off] [--shoulder-view on|off] [--flashlight-key KEY|None] [--mouse-sensitivity 25..300]"
+              " [--invincible on|off] [--lock-hp off|full|caution|one] [--infinite-ammo on|off] [--infinite-healing on|off] [--shoulder-view on|off] [--classic-aim-memory on|off] [--flashlight-key KEY|None] [--mouse-sensitivity 25..300]"
+              " [--set gameplay.mouse_invert_x=true|false] [--set gameplay.mouse_invert_y=true|false]"
+              " [--set gameplay.enemy_health=always|damaged|off] [--set gameplay.enemy_health_style=both|bar|number]"
+              " [--set gameplay.enemy_damage_numbers=true|false]"
+              " [--set gameplay.stick_move_invert_x=true|false] [--set gameplay.stick_move_invert_y=true|false]"
+              " [--set gameplay.stick_look_invert_x=true|false] [--set gameplay.stick_look_invert_y=true|false]"
+              " [--set controller.device=default|w-<32hex>|d-<32hex>]"
               " [--audio-output stereo|mono] [--display-offset X Y] (each -10..10) [--vibration on|off]"
               " [--pad-region auto|jp|us] [--bind PROFILE.ACTION=KEY[,KEY,KEY]] (repeatable, e.g. --bind modern_keys.scope=Mouse3,V)"
               " [--classic-default-move walk|run] [--modern-default-move walk|run]"
               " [--classic-3d-default-move walk|run] [--classic-3d-run hold|toggle]"
               " [--classic-run hold|toggle] [--modern-run hold|toggle] [--modern-saves on|off] [--adaptive-triggers on|off]"
               " [--aspect 16:9|4:3] [--language auto|en|zh-CN|ja|zh-TW|fr|de|es|ru|ko|it|pt-BR|pl|tr|uk|es-419|pt-PT|cs|ar]"
-              " [--subtitles auto|on|off] [--hd-movies on|off] [--movie-focus on|off] [--character-shadows original|silhouette] [--reduced-fog on|off]"
+              " [--subtitles auto|on|off] [--hd-textures on|off] [--hd-ui on|off] [--set hotkeys.hd_textures=F11|None] [--hd-movies on|off] [--movie-focus on|off] [--character-shadows original|silhouette] [--reduced-fog on|off]"
               " [--enhanced-lighting on|off] [--lighting-quality low|medium|high|ultra]"
               " [--terminal-keyboard on|off] [--auto-skip-cutscenes on|off] [--skip-intro on|off] [--quick-weapons on|off] [--speedrun-timer on|off] [--speedrun-link on|off] [--speedrun-layout compact|full|window|both] [--speedrun-route chapters|boss|any|any-ds|rocket|rocket-ds|knife|knife-ds|srank|srank-ds|srank-glitch|rooms|custom] [--speedrun-position right|left] [--speedrun-opacity 90|100|75|60|45] [--dc-steve on|off] [--dc-wesker on|off] [--dc-duel on|off] [--wii-cast off|on|alt] [--wii-claire 0|1|2] [--wii-chris 0|1|2] [--wii-steve 0|1|2] [--wii-alfred 0|1] [--wii-alexia 0|1] [--wii-alexia-form 0|1]"
+              " [--set states.history_limit=3|10|30|100|unlimited] [--set states.history_key=F2|None]"
               " [--state-dir DIR] [--autosave on|off] [--state-protect-auto on|off]\n",stderr);
     };
 #endif
@@ -9737,8 +10008,8 @@ static int native_application(int argc, wchar_t **argv)
 #ifdef _DEBUG
         else if (!wcscmp(argv[i],L"--aim-debug") && i+1<argc) {
             const wchar_t *value=argv[++i];
-            if(!wcscmp(value,L"on"))recvx_monitor_set_aim_debug(1);
-            else if(!wcscmp(value,L"off"))recvx_monitor_set_aim_debug(0);
+            if(!wcscmp(value,L"on"))aim_debug_override=1;
+            else if(!wcscmp(value,L"off"))aim_debug_override=0;
             else {fputs("--aim-debug requires on/off.\n",stderr);return 2;}
         }
 #endif
@@ -9795,7 +10066,7 @@ static int native_application(int argc, wchar_t **argv)
             else return 2;
         }
         else if ((!wcscmp(argv[i],L"--vibration") || !wcscmp(argv[i],L"--adaptive-triggers") || !wcscmp(argv[i],L"--modern-saves") || !wcscmp(argv[i],L"--invincible") || !wcscmp(argv[i],L"--lock-hp") ||
-                  !wcscmp(argv[i],L"--shoulder-view") || !wcscmp(argv[i],L"--infinite-ammo") ||
+                  !wcscmp(argv[i],L"--classic-aim-memory") || !wcscmp(argv[i],L"--shoulder-view") || !wcscmp(argv[i],L"--infinite-ammo") ||
                   !wcscmp(argv[i],L"--infinite-healing")) && i+1<argc) {
             const wchar_t *key=argv[i];
             const wchar_t *value=argv[++i];
@@ -9803,6 +10074,7 @@ static int native_application(int argc, wchar_t **argv)
                 !wcscmp(key,L"--adaptive-triggers") ? triggers_override :
                 !wcscmp(key,L"--modern-saves") ? saves_override :
                 !wcscmp(key,L"--shoulder-view") ? shoulder_override :
+                !wcscmp(key,L"--classic-aim-memory") ? classic_aim_override :
                 !wcscmp(key,L"--invincible") ? invincible_override :
                 !wcscmp(key,L"--infinite-healing") ? infinite_healing_override :
                 !wcscmp(key,L"--lock-hp") ? lock_hp_override : infinite_ammo_override;
@@ -9818,6 +10090,14 @@ static int native_application(int argc, wchar_t **argv)
             if (!wcscmp(value,L"on") || !wcscmp(value,L"true")) hunter_decapitation_override=1;
             else if (!wcscmp(value,L"off") || !wcscmp(value,L"false")) hunter_decapitation_override=0;
             else { fputs("--hunter-decapitation requires on/off.\n",stderr); return 2; }
+        }
+        else if ((!wcscmp(argv[i], L"--hd-textures") || !wcscmp(argv[i], L"--hd-ui")) && i+1<argc) {
+            const wchar_t *key=argv[i];
+            int &target=!wcscmp(key,L"--hd-ui")?hd_ui_override:hd_textures_override;
+            const wchar_t *value=argv[++i];
+            if (!wcscmp(value,L"on") || !wcscmp(value,L"true")) target=1;
+            else if (!wcscmp(value,L"off") || !wcscmp(value,L"false")) target=0;
+            else { fprintf(stderr,"%ls requires on/off.\n",key); return 2; }
         }
         else if (!wcscmp(argv[i], L"--hd-movies") && i+1<argc) {
             const wchar_t *value=argv[++i];
@@ -10084,21 +10364,35 @@ static int native_application(int argc, wchar_t **argv)
     if (fog_override>=0)keyboard.reduced_fog=fog_override!=0;
     if (shadow_override)keyboard.graphics.character_shadows=shadow_override_value;
     if (shadow_debug_override)keyboard.shadow_lighting_debug=shadow_debug_override_value;
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    if(aim_debug_override>=0) {
+        keyboard.aim_debug=aim_debug_override!=0;
+        launch_settings["debug.aim_ray"]=keyboard.aim_debug?"true":"false";
+    }
+#endif
     if (language_override) keyboard.language = requested_language;
+    if(hd_ui_override>=0) {
+        keyboard.hd_ui=hd_ui_override!=0;
+        launch_settings["textures.hd_ui"]=keyboard.hd_ui?"true":"false";
+    }
     if(aspect_override>=0)recvx_select_aspect(keyboard,aspect_override!=0);
 #ifdef RECVX_TITLE_STATE
     // A missing optional axe must not expose an invisible pickup. Existing
     // saves still keep their variant word and can use the stock item views.
     recvx_room_axe_assets(recvx::art::axe_mesh()!=nullptr);
-    keyboard.wide_available=recvx::art::wide_ready();
+    keyboard.wide_available=recvx::art::initialize_ui_art(keyboard.hd_ui);
     if(keyboard.wide_aspect && !keyboard.wide_available) {
         recvx_select_aspect(keyboard,false);
-        fprintf(stderr,"Native display: required HD artwork unavailable, using 4:3 %ux%u for this session\n",
+        fprintf(stderr,"Native display: HD interface disabled or unavailable, using 4:3 %ux%u for this session\n",
             keyboard.graphics.internal_width,keyboard.graphics.internal_height);
     }
 #endif
     if (subtitle_override)
         keyboard.subtitles = subtitle_override_value;
+    if (hd_textures_override>=0) {
+        keyboard.graphics.hd_textures=hd_textures_override!=0;
+        launch_settings["textures.hd"]=keyboard.graphics.hd_textures?"true":"false";
+    }
     if (hd_movies_override>=0) keyboard.hd_movies=hd_movies_override!=0;
     if (movie_focus_override>=0) keyboard.graphics.post.movie_focus=movie_focus_override!=0;
     if (hunter_decapitation_override>=0) keyboard.hunter_decapitation=hunter_decapitation_override!=0;
@@ -10111,6 +10405,10 @@ static int native_application(int argc, wchar_t **argv)
     if(classic_3d_toggle>=0)keyboard.classic_3d_run_toggle=classic_3d_toggle!=0;
     if(modern_toggle>=0)keyboard.modern_run_toggle=modern_toggle!=0;
     if(classic_toggle>=0)keyboard.classic_run_toggle=classic_toggle!=0;
+    if(classic_aim_override>=0) {
+        keyboard.classic_aim_memory=classic_aim_override!=0;
+        launch_settings["gameplay.classic_aim_memory"]=keyboard.classic_aim_memory?"true":"false";
+    }
     if(triggers_override>=0)keyboard.adaptive_triggers=triggers_override!=0;
     if(mono_override>=0)keyboard.mono_output=mono_override!=0;
     if(vibration_override>=0)keyboard.pad_vibration=vibration_override!=0;
@@ -10170,6 +10468,7 @@ static int native_application(int argc, wchar_t **argv)
         unsigned(keyboard.handgun_kill_all),keyboard.handgun_kill_enemies);
 #endif
     recvx_actor_set_random_headshots(keyboard.handgun_random_headshot);
+    recvx_monitor_set_classic_aim_memory(keyboard.classic_aim_memory);
 #ifndef RECVX_DISTRIBUTION
     fprintf(stderr,"Native configured critical option: handgun_random_headshot=%u\n",unsigned(keyboard.handgun_random_headshot));
 #endif
@@ -10178,6 +10477,10 @@ static int native_application(int argc, wchar_t **argv)
     recvx_actor_set_player_tests(keyboard.invincible,keyboard.lock_hp,keyboard.infinite_ammo,keyboard.infinite_healing);
     recvx_monitor_set_door_skip_always(keyboard.door_skip_mode);
     recvx_monitor_set_shoulder_view(keyboard.shoulder_view);
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    recvx_monitor_set_aim_debug(keyboard.aim_debug);
+#endif
+    recvx_monitor_enemy_hud_enabled(keyboard.enemy_health!="off" || keyboard.enemy_damage_numbers);
 #ifndef RECVX_DISTRIBUTION
     fprintf(stderr,"Native shoulder view: enabled=%u key=0x%02x origin=%s\n",
         unsigned(keyboard.shoulder_view),keyboard.host_keys[unsigned(RecvxHostAction::ShoulderView)],

@@ -1,3 +1,13 @@
+struct HealthTint { float red,green,blue; };
+
+static HealthTint health_tint(float ratio,bool poisoned)
+{
+    const float red=poisoned ? 189.0f/255.0f : 1.0f-0.78f*(std::max)(0.0f,(ratio-0.45f)/0.55f);
+    const float green=poisoned ? 0.0f : 0.035f+0.965f*(std::min)(1.0f,ratio/0.56f);
+    const float blue=poisoned ? 140.0f/255.0f : 0.06f+0.32f*ratio;
+    return {red,green,blue};
+}
+
 // A single straight-alpha atlas in the lifetime of this renderer. Keeping
 // the reticle in the same atlas avoids a state change on the aiming pass.
 struct ShoulderHud : WeaponSheet {
@@ -291,9 +301,7 @@ struct ShoulderHud : WeaponSheet {
         // PulseInit health 4 uses 0xBD008C. Keep the HP-based fill,
         // heartbeat and critical warning independent of the status tint.
         const bool poisoned=view.shoulder_poisoned!=0;
-        const float red=poisoned ? 189.0f/255.0f : 1.0f-0.78f*(std::max)(0.0f,(ratio-0.45f)/0.55f);
-        const float green=poisoned ? 0.0f : 0.035f+0.965f*(std::min)(1.0f,ratio/0.56f);
-        const float blue=poisoned ? 140.0f/255.0f : 0.06f+0.32f*ratio;
+        const auto [red,green,blue]=health_tint(ratio,poisoned);
         // Keep a visible sliver for the final point even inside the 12 o'clock gap.
         const float fill=(std::max)(health>0?0.007f:0.0f,display_health(view,ratio));
         // 状态栏隐藏时仍跟踪生命值变化，准星和心跳保持各自的控制条件。

@@ -33,6 +33,7 @@ struct RoomFrameFailureContext {
     uint64_t generation, view, draw;
     uint32_t tick, script_pc;
     int task;
+    char stage[48]{};
 };
 
 // 帧拒绝可能撤下当前视图，保留进入绘制前已复制的数值。
@@ -65,12 +66,13 @@ void native_fault_record(RecvxFault id,const char *boundary,RecvxFaultAction lev
 #if defined(RECVX_DISTRIBUTION) && defined(NDEBUG) && !defined(_DEBUG)
     SYSTEMTIME utc{};
     GetSystemTime(&utc);
-    char line[320];
+    char line[384];
     const int length=snprintf(line,sizeof(line),
-        "%04u-%02u-%02uT%02u:%02u:%02uZ L%u %s action=%s room=%u/%u/%u gen=%llu frame=%d tick=%u task=%d pc=%x detail=%u count=%u\r\n",
+        "%04u-%02u-%02uT%02u:%02u:%02uZ L%u %s action=%s room=%u/%u/%u gen=%llu frame=%d tick=%u task=%d pc=%x detail=%u count=%u%s%s\r\n",
         unsigned(utc.wYear),unsigned(utc.wMonth),unsigned(utc.wDay),unsigned(utc.wHour),
         unsigned(utc.wMinute),unsigned(utc.wSecond),unsigned(level),boundary,actions[action],
-        stage,room,variant,gen,frame,tick,task,pc,detail,count);
+        stage,room,variant,gen,frame,tick,task,pc,detail,count,
+        frame_failure?" stage=":"",frame_failure?stopped_frame.stage:"");
     if(length>0 && size_t(length)<sizeof(line))append_fault_record(line,DWORD(length));
 #else
     fprintf(stderr,"Native runtime fault: level=L%u boundary=%s action=%s room=%u/%u/%u "

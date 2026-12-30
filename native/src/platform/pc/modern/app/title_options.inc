@@ -5,7 +5,8 @@ class TitleOptions {
     using Result=RecvxHostConsole::SaveResult;
     enum class SettingText { Media, Audio, Stereo, Mono, Vibration, Enabled, Disabled,
         Horizontal, Vertical, MoveX, MoveY, Mix, Rumble, Region, Restore, Again,
-        Automatic, Japan, America, RegionHelp, SaveShortcut, LoadShortcut, SlotShortcutHelp, Count };
+        Automatic, Japan, America, RegionHelp, SaveShortcut, LoadShortcut, SlotShortcutHelp,
+        ControllerChoice, FollowDriver, Offline, ControllerHelp, Count };
     static const wchar_t *setting_text(SettingText key) {
         static constexpr const wchar_t *copy[][recvx_ui_columns]={
 #include "settings_text.inc"
@@ -50,8 +51,8 @@ class TitleOptions {
         default:return L"Resident Evil CODE: Veronica X - Native+ (PC Port)";
         }
     }
-    enum class Kind { Toggle, Subtitles, Advanced, Axis, Costume, Jacket, Cast, WiiClaire, WiiChris, WiiSteve, WiiSingle, Appearance, Position, Device, Number, GraphicsApi, ViewKey, Run, DefaultMove, Speed, Door, Health, TimerLayout, TimerRoute, TimerCorner, TimerAlpha, Aspect, Language, Size, Rate, Shadow, Lighting, Filter, Aniso, Samples,
-        Temporal, Upscale, Grade, Exposure, Percent, Gamma, Quality, SpatialQuality, Deadzone, Trigger, Driver, Region, Audio, Offset, Vibration, ClassicKeys, ShoulderKeys, PadKeys, ModernPad,
+    enum class Kind { Toggle, Subtitles, Advanced, Axis, Costume, Jacket, Cast, WiiClaire, WiiChris, WiiSteve, WiiSingle, Appearance, Position, Device, Number, GraphicsApi, ViewKey, Run, DefaultMove, Speed, Door, Health, EnemyHealth, EnemyHealthStyle, TimerLayout, TimerRoute, TimerCorner, TimerAlpha, HistoryLimit, Aspect, Language, Size, Rate, Shadow, Lighting, Filter, Aniso, Samples,
+        Temporal, Upscale, Grade, Exposure, Percent, Gamma, Quality, SpatialQuality, Deadzone, Trigger, Driver, ControllerChoice, Region, Audio, Offset, Vibration, ClassicKeys, ShoulderKeys, PadKeys, ModernPad,
     };
     struct Row {const char *key;Label label;Kind kind=Kind::Toggle;};
     struct Page {Label name,help;std::vector<Row> rows;};
@@ -85,6 +86,8 @@ class TitleOptions {
                 {"graphics.fsr_quality",{L"FSR 1 quality",L"FSR 1 质量",L"FSR 1 品質",L"FSR 1 品質"},Kind::SpatialQuality},
                 {"graphics.dlss_quality",{L"DLSS quality",L"DLSS 质量",L"DLSS 品質",L"DLSS 品質"},Kind::Quality},
                 {"graphics.xess_quality",{L"XeSS quality",L"XeSS 质量",L"XeSS 品質",L"XeSS 品質"},Kind::Quality},
+                {"textures.hd",{L"HD world textures",L"高清场景与角色",L"高畫質場景與角色",L"高解像度テクスチャ"}},
+                {"textures.hd_ui",{L"HD UI and backgrounds",L"高清界面与背景",L"高畫質介面與背景",L"HD UI と背景"}},
                 {"textures.filter",{L"Filtering",L"纹理过滤",L"材質過濾",L"フィルター"},Kind::Filter},
                 {"textures.anisotropy",{L"Anisotropy",L"各向异性",L"非等向性",L"異方性"},Kind::Aniso},
                 {"graphics.backend",{L"Graphics API",L"图形接口",L"圖形介面",L"描画 API"},Kind::GraphicsApi},
@@ -145,36 +148,55 @@ class TitleOptions {
                 {"controller.switch_hint",{L"Input hints",L"输入切换提示",L"輸入切換提示",L"入力切替通知"}},
                 {"overlay.input_row",{L"Hint position",L"输入提示行",L"輸入提示列",L"入力通知の行"},Kind::Position}
             }},
-            {{L"Game",L"游戏与存档",L"遊戲與存檔",L"ゲーム"},
-             {L"Manual slots 1–7. Room autosaves fill 8, 9, then 0.",L"手动存档用 1–7 槽，进房自动存档依次写入 8、9、0 槽。",L"手動存檔用 1–7 欄，進房自動存檔依序寫入 8、9、0 欄。",L"手動保存は 1–7、入室時の自動保存は 8・9・0 の順です。"},{
+            {{L"Game",L"游戏",L"遊戲",L"ゲーム"},
+             {L"Game",L"游戏",L"遊戲",L"ゲーム"},{
                 {"gameplay.shoulder_view",{L"Shoulder view",L"越肩视角",L"越肩視角",L"肩越し視点"}},
+                {"gameplay.classic_aim_memory",{L"Classic aim memory",L"经典瞄准记忆",L"經典瞄準記憶",L"従来視点の照準記憶"}},
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+                {"debug.aim_ray",{L"Aim debug rays",L"弹道调试射线",L"彈道偵錯射線",L"弾道デバッグ表示"}},
+#endif
                 {"gameplay.quick_weapons",{L"Quick weapons",L"快捷武器槽",L"快捷武器欄",L"武器の切替"}},
                 {"gameplay.claire_costume",{L"Claire · Story outfit",L"克莱尔剧情服装",L"克蕾兒劇情服裝",L"クレアの本編衣装"},Kind::Costume},
                 {"gameplay.auto_skip_doors",{L"Skip doors",L"跳过开门动画",L"略過開門動畫",L"ドア演出省略"},Kind::Door},
                 {"gameplay.auto_skip_cutscenes",{L"Auto-skip scenes",L"自动跳过过场动画",L"自動略過過場動畫",L"イベント自動スキップ"}},
+                {"graphics.head_gore",{L"Head gore",L"爆头表现",L"爆頭表現",L"頭部欠損"}},
+                {"graphics.hunter_decapitation",{L"Hunter finish",L"猎杀者斩首",L"獵殺者斬首",L"ハンターの即死演出"}}
+            }},
+            {{L"Modern saves",L"现代存档",L"現代存檔",L"モダンセーブ"},
+             {L"Manual slots 1–7. Room autosaves fill 8, 9, then 0.",L"手动存档用 1–7 槽，进房自动存档依次写入 8、9、0 槽。",L"手動存檔用 1–7 欄，進房自動存檔依序寫入 8、9、0 欄。",L"手動保存は 1–7、入室時の自動保存は 8・9・0 の順です。"},{
                 {"gameplay.modern_saves",{L"Modern saves",L"现代存档",L"現代存檔",L"モダンセーブ"}},
                 {"states.autosave",{L"Room autosave",L"进房自动快照",L"進房自動快照",L"入室時に自動保存"}},
                 {"states.protect_auto",{L"Protect slots",L"保护自动槽位",L"保護自動欄位",L"上書き保護"}},
                 {"states.overlay",{L"Save notice",L"自动快照提示",L"自動快照提示",L"保存通知"}},
-                {"graphics.head_gore",{L"Head gore",L"爆头表现",L"爆頭表現",L"頭部欠損"}},
-                {"graphics.hunter_decapitation",{L"Hunter finish",L"猎杀者斩首",L"獵殺者斬首",L"ハンターの即死演出"}}
+                {"states.history_limit",{L"Keep autosaves",L"自动快照保留数",L"自動快照保留數",L"自動保存数"},Kind::HistoryLimit},
+                {"states.history_key",{L"History key",L"存档历史快捷键",L"存檔歷史快捷鍵",L"保存履歴キー"},Kind::ViewKey},
+                {"states.save_current",localized(SettingText::SaveShortcut),Kind::ViewKey},
+                {"states.load_current",localized(SettingText::LoadShortcut),Kind::ViewKey},
+                {"states.directory",{L"Snapshot folder",L"快照目录",L"快照目錄",L"保存フォルダー"},Kind::Advanced},
+                {"states.load_0",{L"Snapshot shortcuts",L"快照快捷键",L"快照快捷鍵",L"保存と読込のキー"},Kind::Advanced},
             }},
             {{L"Controls",L"操作",L"操作",L"操作"},
              {L"Each layout has its own bindings and defaults.",L"每种键位可单独修改和恢复默认值。",L"每種按鍵配置可單獨修改及恢復預設值。",L"操作ごとにキーの変更と初期化ができます。"},{
                 {"controller.region",localized(SettingText::Region),Kind::Region},
+                {"controller.device",localized(SettingText::ControllerChoice),Kind::ControllerChoice},
                 {"modern_keys.aim",{L"Modern keys / mouse",L"现代越肩 · 键鼠",L"現代越肩 · 鍵鼠",L"肩越し・キーボード"},Kind::ShoulderKeys},
                 {"modern_pad.aim",{L"Modern controller",L"现代越肩 · 手柄",L"現代越肩 · 控制器",L"肩越し・パッド"},Kind::ModernPad},
                 {"classic_keys.aim",{L"Classic keys / mouse",L"经典模式 · 键鼠",L"經典模式 · 鍵鼠",L"従来・キーボード"},Kind::ClassicKeys},
                 {"classic_pad.aim",{L"Classic controller",L"经典模式 · 手柄",L"經典模式 · 控制器",L"従来・パッド"},Kind::PadKeys},
+                {"hotkeys.hd_textures",{L"HD texture shortcut",L"高清贴图快捷键",L"高畫質貼圖快捷鍵",L"テクスチャ切替キー"},Kind::ViewKey},
                 {"hotkeys.shoulder_view",{L"View shortcut",L"切换视角快捷键",L"切換視角快捷鍵",L"視点切替キー"},Kind::ViewKey},
                 {"hotkeys.fps_overlay",{L"FPS shortcut",L"帧率显示快捷键",L"幀率顯示快捷鍵",L"FPS 表示キー"},Kind::ViewKey},
                 {"hotkeys.door_skip",{L"Door shortcut",L"过门模式快捷键",L"過門模式快捷鍵",L"ドア省略キー"},Kind::ViewKey},
                 {"hotkeys.handgun_headshots",{L"Handgun shortcut",L"手枪强化快捷键",L"手槍強化快捷鍵",L"ハンドガン強化キー"},Kind::ViewKey},
                 {"hotkeys.head_gore",{L"Gore shortcut",L"爆头表现快捷键",L"爆頭表現快捷鍵",L"頭部演出キー"},Kind::ViewKey},
-                {"states.save_current",localized(SettingText::SaveShortcut),Kind::ViewKey},
-                {"states.load_current",localized(SettingText::LoadShortcut),Kind::ViewKey},
                 {"keyboard.soft_reset",{L"Soft reset",L"软复位快捷键",L"軟重設快捷鍵",L"ソフトリセット"},Kind::ViewKey},
                 {"gameplay.mouse_sensitivity",{L"Mouse speed",L"鼠标灵敏度",L"滑鼠靈敏度",L"マウス感度"},Kind::Speed},
+                {"gameplay.mouse_invert_x",{L"Invert mouse X",L"鼠标视角横轴反转",L"滑鼠視角橫軸反轉",L"マウス視点の横軸反転"}},
+                {"gameplay.mouse_invert_y",{L"Invert mouse Y",L"鼠标视角纵轴反转",L"滑鼠視角縱軸反轉",L"マウス視点の縦軸反転"}},
+                {"gameplay.stick_move_invert_x",{L"Invert stick move X",L"摇杆移动横轴反转",L"搖桿移動橫軸反轉",L"スティック移動の横軸反転"}},
+                {"gameplay.stick_move_invert_y",{L"Invert stick move Y",L"摇杆移动纵轴反转",L"搖桿移動縱軸反轉",L"スティック移動の縦軸反転"}},
+                {"gameplay.stick_look_invert_x",{L"Invert stick look X",L"摇杆视角横轴反转",L"搖桿視角橫軸反轉",L"スティック視点の横軸反転"}},
+                {"gameplay.stick_look_invert_y",{L"Invert stick look Y",L"摇杆视角纵轴反转",L"搖桿視角縱軸反轉",L"スティック視点の縦軸反転"}},
                 {"gameplay.modern_default_run",{L"Modern default movement",L"现代默认移动",L"現代預設移動",L"モダンの通常移動"},Kind::DefaultMove},
                 {"gameplay.modern_run_toggle",{L"Modern run",L"现代模式跑步",L"現代模式跑步",L"モダン走行"},Kind::Run},
                 {"gameplay.classic_default_run",{L"Classic tank movement",L"经典坦克式默认移动",L"經典坦克式預設移動",L"従来のラジコン移動"},Kind::DefaultMove},
@@ -199,6 +221,9 @@ class TitleOptions {
              {L"Invincibility takes priority over HP protection.",L"无敌优先于生命保护，手枪强化优先于随机爆头。",L"無敵優先於生命保護，手槍強化優先於隨機爆頭。",L"無敵は HP 保護より優先されます。"},{
                 {"gameplay.invincible",{L"Invincibility",L"无敌",L"無敵",L"無敵"}},
                 {"gameplay.lock_hp",{L"HP protection",L"生命保护",L"生命保護",L"HP 保護"},Kind::Health},
+                {"gameplay.enemy_health",{L"Enemy HP",L"敌人血量",L"敵人血量",L"敵のHP"},Kind::EnemyHealth},
+                {"gameplay.enemy_health_style",{L"Enemy HP display",L"敌人血量样式",L"敵人血量樣式",L"敵のHP表示形式"},Kind::EnemyHealthStyle},
+                {"gameplay.enemy_damage_numbers",{L"Damage numbers",L"伤害数字",L"傷害數字",L"ダメージ数値"}},
                 {"gameplay.infinite_ammo",{L"Infinite ammo",L"无限弹药",L"無限彈藥",L"弾数無限"}},
                 {"gameplay.infinite_healing",{L"Infinite healing items",L"无限恢复药品",L"無限恢復藥品",L"回復アイテム無限"}},
                 {"gameplay.handgun_random_headshot",{L"Random crits",L"随机爆头",L"隨機爆頭",L"確率即死"}},
@@ -263,8 +288,6 @@ class TitleOptions {
              L"选择配置键并输入值，确认后回到设置页统一保存。",L"選擇設定鍵並輸入值，確認後返回設定頁儲存。",
              L"項目を選び値を入力します。決定後にオプションで保存してください。"},{
             {"display.resolution",{L"Exact values",L"精确数值",L"精確數值",L"数値入力"},Kind::Advanced},
-            {"states.directory",{L"Snapshot folder",L"快照目录",L"快照目錄",L"保存フォルダー"},Kind::Advanced},
-            {"states.load_0",{L"Snapshot shortcuts",L"快照快捷键",L"快照快捷鍵",L"保存と読込のキー"},Kind::Advanced},
             {"hotkeys.fps_overlay",{L"Custom shortcuts",L"自定义快捷键",L"自訂快捷鍵",L"ショートカット"},Kind::Advanced},
             {"keyboard.up",{L"Legacy keys",L"旧版键鼠映射",L"舊版鍵鼠對應",L"旧キーボード設定"},Kind::Advanced},
             {"controller.up",{L"Legacy pad",L"旧版手柄映射",L"舊版控制器對應",L"旧パッド設定"},Kind::Advanced},
@@ -296,8 +319,11 @@ class TitleOptions {
         case Kind::TimerLayout:return {std::begin(recvx_speedrun_layout_values),std::end(recvx_speedrun_layout_values)};
         case Kind::TimerRoute:return {std::begin(recvx_speedrun_route_values),std::end(recvx_speedrun_route_values)};
         case Kind::TimerCorner:return {std::begin(recvx_speedrun_position_values),std::end(recvx_speedrun_position_values)};
+        case Kind::HistoryLimit:return {std::begin(recvx_history_limits),std::end(recvx_history_limits)};
         case Kind::TimerAlpha:return {std::begin(recvx_speedrun_opacity_values),std::end(recvx_speedrun_opacity_values)};
         case Kind::Health:return {"off","full","caution","one"};
+        case Kind::EnemyHealth:return {std::begin(recvx_enemy_health_values),std::end(recvx_enemy_health_values)};
+        case Kind::EnemyHealthStyle:return {std::begin(recvx_enemy_health_style_values),std::end(recvx_enemy_health_style_values)};
         case Kind::Door:return {"off","manual","auto"};
         case Kind::Language:
             for(unsigned n=0;n<=recvx_ui_columns;++n)v.emplace_back(recvx_ui_language_code(RecvxUiLanguage(n)));
@@ -339,6 +365,10 @@ class TitleOptions {
         case Kind::ViewKey:return {"None","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"};
         case Kind::Region:return {"auto","jp","us"};
         case Kind::Driver:return {"auto","xinput","directinput"};
+        case Kind::ControllerChoice:
+            v.push_back("default");
+            for(const auto &pad:pad_choices_)v.push_back(pad.key);
+            return v;
         case Kind::Speed:
             for(unsigned n=25;n<=300;n+=5)v.push_back(std::to_string(n));
             return v;
@@ -412,6 +442,7 @@ class TitleOptions {
             for(unsigned n=1;n<=recvx_ui_columns;++n)
                 if(v==recvx_ui_language_code(RecvxUiLanguage(n)))return names[n];
         }
+        if(kind==Kind::HistoryLimit && v=="unlimited")return Label{L"Unlimited",L"无限",L"無限",L"無制限"}.get();
         if(kind==Kind::TimerLayout) {
             if(v=="compact")return Label{L"Compact",L"精简",L"精簡",L"簡易"}.get();
             if(v=="full")return Label{L"Detailed",L"专业",L"專業",L"詳細"}.get();
@@ -431,6 +462,16 @@ class TitleOptions {
             if(v=="75")return Label{L"75%",L"75%",L"75%",L"75%"}.get();
             if(v=="60")return Label{L"60%",L"60%",L"60%",L"60%"}.get();
             if(v=="45")return Label{L"45%",L"45%",L"45%",L"45%"}.get();
+        }
+        if(kind==Kind::EnemyHealth) {
+            if(v=="always")return Label{L"Always show",L"持续显示",L"持續顯示",L"常に表示"}.get();
+            if(v=="damaged")return Label{L"After damage",L"受伤显示",L"受傷顯示",L"ダメージ時"}.get();
+            return Label{L"Off",L"关闭",L"關閉",L"オフ"}.get();
+        }
+        if(kind==Kind::EnemyHealthStyle) {
+            if(v=="both")return Label{L"Bar and number",L"血条和数字",L"血條和數字",L"ゲージと数値"}.get();
+            if(v=="bar")return Label{L"Bar only",L"仅血条",L"僅血條",L"ゲージのみ"}.get();
+            return Label{L"Number only",L"仅数字",L"僅數字",L"数値のみ"}.get();
         }
         if(kind==Kind::Health) {
             if(v=="full")return Label{L"Always full",L"始终满血",L"始終滿血",L"常に全快"}.get();
@@ -612,6 +653,8 @@ class TitleOptions {
             {"graphics.fsr_quality",{L"Only used with FSR 1. Performance lowers input resolution.",L"仅在开启 FSR 1 时生效。性能优先会降低输入分辨率。",L"僅在開啟 FSR 1 時生效。效能優先會降低輸入解析度。",L"FSR 1 使用時のみ有効。性能優先では入力解像度が下がります。"}},
             {"graphics.dlss_quality",{L"Only used when DLSS is enabled at launch.",L"仅在启动时启用 DLSS 后生效，不会自动启用 DLSS。",L"僅在啟動時啟用 DLSS 後生效，不會自動啟用 DLSS。",L"起動時に DLSS が有効な場合のみ反映されます。"}},
             {"graphics.xess_quality",{L"Only used when XeSS is enabled at launch.",L"仅在启动时启用 XeSS 后生效，不会自动启用 XeSS。",L"僅在啟動時啟用 XeSS 後生效，不會自動啟用 XeSS。",L"起動時に XeSS が有効な場合のみ反映されます。"}},
+            {"textures.hd",{L"Use the optional HD pack. Missing textures use originals.",L"使用独立高清贴图包。未安装或缺图时沿用原图。",L"使用獨立高畫質貼圖包。未安裝或缺圖時沿用原圖。",L"追加パックを使用。ない画像は原版で表示します。"}},
+            {"textures.hd_ui",{L"Title, results and inventory. Off uses 4:3 after restart.",L"标题、结算和道具栏。关闭后重启使用 4:3。",L"標題、結算和道具欄。關閉後重新啟動使用 4:3。",L"タイトル・リザルト・持ち物。オフで再起動後は 4:3。"}},
             {"textures.filter",{L"Original follows the filtering specified by each texture.",L"原版模式按每张纹理的原始设置过滤。",L"原版模式依各材質原始設定過濾。",L"オリジナルでは各テクスチャの設定に従います。"}},
             {"textures.anisotropy",{L"Improves oblique surfaces. 1x disables this filter.",L"提高斜视表面的清晰度。1x 关闭各向异性过滤。",L"提高斜視表面的清晰度。1x 關閉非等向性過濾。",L"斜めから見た面を鮮明にします。1x で無効になります。"}},
             {"postprocess.enabled",{L"Bypass grading without losing adjustments.",L"关闭调色可对照原始画面，保留手动参数。",L"關閉調色可對照原始畫面，保留手動參數。",L"補正を切っても調整値は保持されます。"}},
@@ -627,6 +670,12 @@ class TitleOptions {
             {"ui.subtitles",{L"Auto hides subtitles in English and shows them in other languages.",L"自动模式下，英文关闭字幕，其他语言开启字幕。",L"自動模式下，英文關閉字幕，其他語言開啟字幕。",L"自動では英語のときだけ字幕を非表示にします。"}},
             {"controller.switch_hint",{L"Show a notice when the active input device changes.",L"切换键盘或手柄时显示提示。",L"切換鍵盤或控制器時顯示提示。",L"入力機器の切り替え時に通知を表示します。"}},
             {"gameplay.mouse_sensitivity",{L"Adjust free look and aim speed.",L"调整转动镜头和瞄准时的鼠标速度。",L"調整轉動鏡頭和瞄準時的滑鼠速度。",L"視点と照準の速度を調整します。"}},
+            {"gameplay.mouse_invert_x",{L"Invert mouse look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的鼠标方向。",L"反轉越肩觀察、舉槍和開鏡時的滑鼠方向。",L"肩越しの視点移動と照準、スコープでマウス操作を反転します。"}},
+            {"gameplay.mouse_invert_y",{L"Invert mouse look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的鼠标方向。",L"反轉越肩觀察、舉槍和開鏡時的滑鼠方向。",L"肩越しの視点移動と照準、スコープでマウス操作を反転します。"}},
+            {"gameplay.stick_move_invert_x",{L"Invert stick movement in classic 3D and shoulder view only.",L"仅反转经典 3D 和越肩模式下的摇杆移动。",L"僅反轉經典 3D 和越肩模式下的搖桿移動。",L"クラシックの3D移動と肩越し移動でのみスティック操作を反転します。"}},
+            {"gameplay.stick_move_invert_y",{L"Invert stick movement in classic 3D and shoulder view only.",L"仅反转经典 3D 和越肩模式下的摇杆移动。",L"僅反轉經典 3D 和越肩模式下的搖桿移動。",L"クラシックの3D移動と肩越し移動でのみスティック操作を反転します。"}},
+            {"gameplay.stick_look_invert_x",{L"Invert stick look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的摇杆方向。",L"反轉越肩觀察、舉槍和開鏡時的搖桿方向。",L"肩越しの視点移動と照準、スコープでスティック操作を反転します。"}},
+            {"gameplay.stick_look_invert_y",{L"Invert stick look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的摇杆方向。",L"反轉越肩觀察、舉槍和開鏡時的搖桿方向。",L"肩越しの視点移動と照準、スコープでスティック操作を反転します。"}},
             {"gameplay.modern_default_run",{L"Default movement in modern view. Run switches speeds.",L"现代视角下的默认移动方式。用跑步键切换走跑。",L"現代視角下的預設移動方式。用跑步鍵切換走跑。",L"モダン視点の通常移動。走行ボタンで歩きと走りを切り替えます。"}},
             {"gameplay.classic_default_run",{L"Default movement in classic view. Run switches speeds.",L"经典视角下的默认移动方式。用跑步键切换走跑。",L"經典視角下的預設移動方式。用跑步鍵切換走跑。",L"従来視点の通常移動。走行ボタンで歩きと走りを切り替えます。"}},
             {"gameplay.infinite_healing",{L"Keep healing items after use. Mixing still consumes ingredients.",L"使用恢复药品时不消耗，合成仍消耗材料。",L"使用恢復藥品時不消耗，合成仍消耗材料。",L"回復アイテムは使用しても減りません。調合時は材料を消費します。"}},
@@ -651,9 +700,14 @@ class TitleOptions {
             {"gameplay.dc_wesker",{L"Use the original Battle photos and submarine ending picture.",L"下次进入战斗模式时使用初版证件照和潜艇结算图。",L"下次進入戰鬥模式時使用初版證件照和潛艇結算圖。",L"バトルゲームの写真と潜水艦のリザルト画像を初期版に変更します。"}},
             {"gameplay.skip_intro",{L"Go straight to the title screen on next launch.",L"下次启动时直接进入标题画面。",L"下次啟動時直接進入標題畫面。",L"次の起動時にタイトル画面を直接表示します。"}},
             {"gameplay.shoulder_view",{L"Free movement and aiming.",L"启用越肩移动和瞄准。",L"啟用越肩移動和瞄準。",L"肩越し視点で移動と照準。"}},
+            {"gameplay.classic_aim_memory",{L"Reacquire the last target behind you when aiming in classic view.",L"经典视角下再次举枪时，可转身瞄准上次锁定的敌人。",L"經典視角下再次舉槍時，可轉身瞄準上次鎖定的敵人。",L"従来視点で再び構えると、背後にいる前回の標的に振り向きます。"}},
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+            {"debug.aim_ray",{L"Show shot rays and hit markers in shoulder view.",L"越肩瞄准时显示射击路径和命中标记。",L"越肩瞄準時顯示射擊路徑和命中標記。",L"肩越し照準時に弾道と命中位置を表示します。"}},
+#endif
             {"controller.deadzone",{L"Movement inside the dead zone is ignored and cannot switch devices.",L"死区内的摇杆移动不会触发操作或切换输入设备。",L"死區內的搖桿移動不會觸發操作或切換輸入裝置。",L"遊びの範囲内では操作も入力機器の切り替えも行いません。"}},
             {"controller.trigger_threshold",{L"Lower values register a lighter trigger press.",L"数值越低，轻按扳机就能触发。",L"數值越低，輕按扳機就能觸發。",L"値を下げると軽く引くだけで反応します。"}},
             {"controller.region",localized(SettingText::RegionHelp)},
+            {"controller.device",localized(SettingText::ControllerHelp)},
             {"controller.backend",{L"Auto detects available devices. Keep keyboard access.",L"自动检测可用设备。更换驱动前请确保键盘可用。",L"自動偵測可用裝置。更換驅動前請確保鍵盤可用。",L"自動で入力機器を検出。変更時はキーボードを用意してください。"}},
             {"gameplay.adaptive_triggers",{L"Modern controls adjust trigger resistance by weapon on DualSense.",L"现代模式下，DualSense 扳机阻力随武器变化。",L"現代模式下，DualSense 扳機阻力隨武器變化。",L"モダン操作では武器に応じて DualSense のトリガーの重さが変わります。"}},
             {"controller.vibration",localized(SettingText::Rumble)},
@@ -661,10 +715,15 @@ class TitleOptions {
             {"display.offset_x",localized(SettingText::MoveX)},
             {"display.offset_y",localized(SettingText::MoveY)},
             {"gameplay.auto_skip_doors",{L"Play doors and stairs in full, skip on input, or skip automatically.",L"开门和楼梯动画可完整播放、按键跳过或自动跳过。",L"開門及樓梯動畫可完整播放、按鍵略過或自動略過。",L"ドアと階段の演出をすべて見るか、手動または自動でスキップします。"}},
+            {"states.history_limit",{L"Autosaves to keep, excluding favorites. 3/10/30/100/unlimited",L"保留最近的自动快照，含快捷槽。收藏不计入上限。",L"保留最近的自動快照，含快捷欄。收藏不計入上限。",L"お気に入りを除く自動保存数。3/10/30/100/unlimited"}},
+            {"states.history_key",{L"Open save history in game. None disables.",L"游戏中打开存档历史，选择「关」可禁用。",L"遊戲中開啟存檔歷史，選擇「關」可停用。",L"ゲーム中に保存履歴を開く。オフで無効。"}},
             {"states.autosave",{L"Room autosaves fill 8, 9, then 0. After that, 0 holds the newest.",L"进房时依次写入 8、9、0 槽。写满后，最新自动快照始终在 0 槽。",L"進房時依序寫入 8、9、0 欄。寫滿後，最新自動快照一律在 0 欄。",L"入室時に８、９、０の順に自動保存。以降は０が最新です。"}},
             {"states.protect_auto",{L"Prevent manual saves in slots 8, 9 and 0.",L"开启后，不能手动覆盖自动存档槽 8、9、0。",L"開啟後，不能手動覆寫自動存檔欄位 8、9、0。",L"スロット 8・9・0 への手動保存を禁止します。"}},
-            {"states.overlay",{L"Show the room autosave notice in the upper left.",L"在左上角显示进房自动快照提示。",L"在左上角顯示進房自動快照提示。",L"入室時の自動保存通知を左上に表示します。"}},
+            {"states.overlay",{L"Show the room autosave notice and preview.",L"进房自动保存成功时，显示左上角提示和底部预览。",L"進房自動儲存成功時，顯示左上角提示和底部預覽。",L"入室時の自動保存通知とプレビューを表示します。"}},
             {"gameplay.lock_hp",{L"Normal damage, poison and instant death rules apply.",L"受伤、中毒和即死按原版规则处理。",L"受傷、中毒和即死按原版規則處理。",L"ダメージ、毒、即死は通常どおりです。"}},
+            {"gameplay.enemy_health",{L"Show enemy HP continuously or for 3 seconds after damage.",L"持续显示敌人血量，或在敌人受伤后显示 3 秒。",L"持續顯示敵人血量，或在敵人受傷後顯示 3 秒。",L"敵のHPを常に表示するか、ダメージを受けてから3秒間表示します。"}},
+            {"gameplay.enemy_health_style",{L"Show a bar, remaining HP or both above each enemy.",L"在敌人头顶显示血条、剩余生命值或两者。",L"在敵人頭頂顯示血條、剩餘生命值或兩者。",L"敵の頭上にゲージ、残りHP、または両方を表示します。"}},
+            {"gameplay.enemy_damage_numbers",{L"Enabling enemy HP also turns on damage numbers. You can toggle them separately.",L"开启敌人血量时一并开启伤害数字，之后可单独开关。",L"開啟敵人血量時同時開啟傷害數字，之後可單獨開關。",L"敵のHPを表示するとダメージ数値もオンになります。個別に変更できます。"}},
             {"handgun_kills.all",{L"Off uses individual enemy rules. Bosses have separate limits.",L"关闭后仍按各敌人的独立设置生效。部分首领需多次命中。",L"關閉後仍依各敵人的獨立設定生效。部分頭目需多次命中。",L"オフ時は敵ごとの設定を使用。ボスごとに必要命中数は異なります。"}},
             {"gameplay.handgun_random_headshot",{L"Applies to zombies and dogs. Handgun boost takes priority.",L"仅对丧尸和犬类生效。手枪强化优先。",L"僅對喪屍和犬類生效。手槍強化優先。",L"ゾンビと犬が対象。ハンドガン強化が優先されます。"}}
         };
@@ -677,18 +736,18 @@ class TitleOptions {
     recvx::QuadRenderer &renderer_;
     bool in_game_=false;
 public:
-    enum class Session { Resume, Typewriter, Load, Save, Inventory, Travel, Title, Quit };
+    enum class Session { Resume, Typewriter, History, Save, Inventory, Travel, Title, Quit };
 private:
     struct SessionRow {Session action;Label label;};
     Session requested_=Session::Resume;
-    int slot_=RECVX_ROOM_STATE_MANUAL_FIRST;
+    int requested_slot_=RECVX_ROOM_STATE_MANUAL_FIRST;
     bool armed_=false;
     bool session_page() const {return in_game_ && page_==last_page();}
     std::vector<SessionRow> session_rows() const {
         static const SessionRow entries[]={
             {Session::Resume,{L"Continue",L"继续游戏",L"繼續遊戲",L"ゲームを続ける"}},
             {Session::Typewriter,{L"Load typewriter save",L"读取打字机存档",L"讀取打字機存檔",L"タイプライターの記録を読む"}},
-            {Session::Load,{L"Load modern save",L"读取现代存档",L"讀取現代存檔",L"モダンセーブを読む"}},
+            {Session::History,{L"Load modern save",L"读取现代存档",L"讀取現代存檔",L"モダンセーブを読む"}},
             {Session::Save,{L"Save room entry",L"保存现代存档",L"儲存現代存檔",L"モダンセーブに保存"}},
             {Session::Title,{L"Return to title",L"回到标题界面",L"回到標題畫面",L"タイトルへ戻る"}},
             {Session::Quit,{L"Quit game",L"退出游戏",L"退出遊戲",L"ゲームを終了"}}
@@ -703,15 +762,21 @@ private:
         rows.push_back(entries[4]);rows.push_back(entries[5]);
         return rows;
     }
-    static bool uses_slot(Session action) {return action==Session::Save || action==Session::Load;}
+    static bool uses_slot(Session action) {return action==Session::Save || action==Session::History;}
     int session_input(bool up,bool down,bool left,bool right,bool confirm) {
         const auto rows=session_rows();
         if(row_>=rows.size())row_=0;
         const auto action=rows[row_].action;
         if(up || down)row_=cycle(row_,rows.size(),down);
-        else if((left || right) && uses_slot(action))slot_=(slot_+(right?1:9))%10;
+        else if((left || right) && uses_slot(action)) {
+            state_.state_slot=(state_.state_slot+(right?1u:9u))%RECVX_ROOM_STATE_SLOTS;
+            armed_=false;
+            return RECVX_OPTIONS_PAGE;
+        }
         else if(confirm) {
-            if(action==Session::Save && recvx_room_state_is_auto(unsigned(slot_)) && get("states.protect_auto")=="true") {
+            if(action==Session::History)return history_open();
+            if(uses_slot(action) && state_.keyboard.modern_saves)state_.state_strip.show(state_.state_slot);
+            if(action==Session::Save && recvx_room_state_is_auto(state_.state_slot) && get("states.protect_auto")=="true") {
                 message_=Label{L"Protected slot",L"自动存档槽已保护",L"自動存檔欄位已保護",L"保護されたスロット"}.get();
                 return RECVX_OPTIONS_BACK;
             }
@@ -721,6 +786,7 @@ private:
             }
             armed_=false;
             requested_=action;
+            requested_slot_=int(state_.state_slot);
             const int reply=finish();
             return reply==RECVX_OPTIONS_LEAVE?RECVX_OPTIONS_SAVED:reply;
         } else return RECVX_OPTIONS_STAY;
@@ -729,6 +795,23 @@ private:
     }
     RecvxUiTextTexture text_;
     Edits edits_,expected_,grade_preview_;
+    std::vector<RecvxPadChoice> pad_choices_;
+    std::wstring pad_choice(const std::string &key) const {
+        if(key.size()<6 || key=="default") {
+            const auto count=pad_choices_.size();
+            return std::wstring(setting_text(SettingText::FollowDriver))+L" ("+std::to_wstring(count)+L")";
+        }
+        const auto found=std::find_if(pad_choices_.begin(),pad_choices_.end(),
+            [&](const auto &entry){return entry.key==key;});
+        std::wstring name=found==pad_choices_.end()?std::wstring(setting_text(SettingText::Offline)):found->name;
+        if(name.empty())name=key.front()=='w'?L"Windows":L"DirectInput";
+        if(name.size()>19) {
+            name.resize(18);
+            if(IS_HIGH_SURROGATE(name.back()))name.pop_back();
+            name+=L"…";
+        }
+        return (key.front()=='w'?L"W ":L"DI ")+std::wstring(key.begin()+2,key.begin()+6)+L" · "+name;
+    }
     std::vector<std::string> samples_{"1"};
     size_t page_=0,row_=0,first_row_=0,choice_=0;
     enum class Focus { Pages, Rows, Prompt };
@@ -760,24 +843,10 @@ private:
     }
     const std::vector<Row> &visible_rows() const {
         const auto &rows=pages()[page_].rows;
-        if(std::none_of(rows.begin(),rows.end(),[](const Row &item) {
-            return std::string_view(item.key)=="gameplay.modern_saves";
-        }))return rows;
-        // Keep unrelated options in the same order. The modern switch stays
-        // reachable in story and at Title, even with its dependent rows hidden.
-        const auto without_slots=[&rows](bool include_switch) {
-            std::vector<Row> result;
-            for(const auto &item:rows) {
-                const std::string_view key=item.key;
-                if(key.substr(0,7)=="states." || (!include_switch && key=="gameplay.modern_saves"))continue;
-                result.push_back(item);
-            }
-            return result;
-        };
-        static const auto extra=without_slots(false);
-        static const auto basic=without_slots(true);
-        if(state_.extra_session || (in_game_ && sys->gm_mode==3))return extra;
-        return get("gameplay.modern_saves")=="true"?rows:basic;
+        if(rows.empty() || std::string_view(rows.front().key)!="gameplay.modern_saves")return rows;
+        // Keep shortcuts editable even when room snapshots are disabled.
+        static const std::vector<Row> basic{rows.front()};
+        return state_.extra_session || (in_game_ && sys->gm_mode==3)?basic:rows;
     }
     static constexpr size_t row_count=8;
     static constexpr int row_top=89,row_step=32,row_height=30;
@@ -802,7 +871,7 @@ private:
         return true;
     }
     bool dragging_=false;
-    enum class List { None, Tabs, Settings, Bindings, Manual, Saves, Music,
+    enum class List { None, Tabs, Settings, Bindings, Manual, Contents, Saves, Music,
     };
     List list_drag_=List::None;
     int list_grab_=0;
@@ -892,8 +961,10 @@ private:
     size_t tab_count() const {return last_page()+1;}
 #include "options_travel.inc"
 #include "options_inventory.inc"
-    static constexpr size_t guide_offsets[]={4,17,30,41,52,67,80,91};
+    static constexpr size_t guide_offsets[]={4,19,32,47,62,73,92,111,124,135,144,157,168,177,188,199};
+    static constexpr unsigned guide_art[]={0,1,2,3,4,4,5,5,5,5,5,4,1,0,7};
     static constexpr size_t chapters=std::size(guide_offsets)-1;
+    static_assert(std::size(guide_art)==chapters);
     static constexpr size_t guide_controls=guide_offsets[chapters];
     static const wchar_t *manual_text(size_t row) {
         static constexpr const wchar_t *copy[][recvx_ui_columns]={
@@ -913,6 +984,8 @@ private:
             int(tab_count()),int(visible_tabs),int(first_tab_)};
         case List::Music:return {601,music_top,music_step*int(MusicGallery::rows)-1,
             int(gallery_.count()),int(MusicGallery::rows),int(gallery_.first)};
+        case List::Contents:return {606,guide_top,guide_step*guide_visible-2,
+            int(chapters),guide_visible,guide_first_};
         case List::Manual:return {426,body_top,track_height,guide_rows_,visible_lines,guide_scroll_};
         case List::Bindings:return {606,106,int(visible_keys)*25,int(rows_.size()),int(visible_keys),int(scroll_)};
         case List::Settings:return {606,row_top,row_step*int(row_count)-2,
@@ -969,6 +1042,9 @@ private:
             music_tools_=false;
             music_transport_=-1;
             gallery_.scroll(first);
+            break;
+        case List::Contents:
+            scroll_contents(index);
             break;
         case List::Manual:guide_scroll_=index;break;
         case List::Bindings:
@@ -1033,11 +1109,13 @@ private:
         consume_game_key_edges(state_);
     }
 #include "options_advanced.inc"
+#include "options_history.inc"
     int change(const Row &item,bool forward) {
         const auto access=resources(item);
         if(access.disabled())return RECVX_OPTIONS_STAY;
         if(item.kind==Kind::Advanced)return edit_advanced(item);
-        if(state_.extra_session && item.key && std::string(item.key)=="gameplay.shoulder_view") {
+        if((state_.extra_session && item.key && std::string(item.key)=="gameplay.shoulder_view") ||
+           ((state_.extra_session || (in_game_ && sys->gm_mode==3)) && std::string_view(item.key)=="gameplay.modern_saves")) {
             message_=Label{L"Setting unavailable",L"当前设置不可用",L"目前設定不可用",L"設定できません"}.get();
             return RECVX_OPTIONS_BACK;
         }
@@ -1059,7 +1137,8 @@ private:
         const auto base=baseline(item.key);
         // Keep custom window sizes, FPS caps and legacy scales reachable
         // when cycling back. Returning to the base drops the draft edit.
-        if(item.kind!=Kind::Cast && !base.empty() && std::find(v.begin(),v.end(),base)==v.end())v.push_back(base);
+        if(item.kind!=Kind::Cast && item.kind!=Kind::ControllerChoice && !base.empty() &&
+           std::find(v.begin(),v.end(),base)==v.end())v.push_back(base);
         // Filter after restoring custom defaults so a stale INI cannot
         // reintroduce an absent outfit, including through the all-cast preset.
         if(access.import_hint) {
@@ -1073,6 +1152,12 @@ private:
         }
         const auto it=std::find(v.begin(),v.end(),old);
         const auto &next=v[it==v.end()?(forward?0:v.size()-1):cycle(size_t(it-v.begin()),v.size(),forward)];
+        if(item.kind==Kind::EnemyHealth && old=="off" && next!="off")
+            draft("gameplay.enemy_damage_numbers","true");
+        if(item.kind==Kind::ControllerChoice && old=="default" && v.size()==1) {
+            message_=setting_text(SettingText::Offline);
+            return RECVX_OPTIONS_STAY;
+        }
         if(item.kind==Kind::Cast) {
             for(unsigned i=0;i<recvx_wii_count;++i)
                 draft(recvx_wii_keys[i],i>=3 && next=="2"?"1":next);
@@ -1089,7 +1174,8 @@ private:
             message_=Label{L"Choose controller 0–3 for XInput.",L"请先将手柄序号设为 0–3。",L"請先將控制器編號設為 0–3。",L"XInput は 0～3 を選択してください。"}.get();
             return RECVX_OPTIONS_BACK;
         }
-        if((item.kind==Kind::Driver || item.kind==Kind::Device) && get("keyboard.enabled")=="false") {
+        if((item.kind==Kind::Driver || item.kind==Kind::Device || item.kind==Kind::ControllerChoice) &&
+           get("keyboard.enabled")=="false") {
             message_=Label{L"Enable keyboard input before changing the pad driver.",L"请先启用键盘，再更改手柄设备。",L"請先啟用鍵盤，再變更控制器裝置。",L"入力ドライバーを変更する前にキーボードを有効にしてください。"}.get();
             return RECVX_OPTIONS_BACK;
         }
@@ -1152,10 +1238,16 @@ private:
     int commit() {
         if(binding_collision())return save_rejected("bindings");
         auto settings=edits_,expected=expected_;
+        // Preserve an explicit opt-out even when it equals the disk default.
+        if(settings.count("gameplay.enemy_health") && !settings.count("gameplay.enemy_damage_numbers")) {
+            const auto damage=current("gameplay.enemy_damage_numbers").value;
+            settings.emplace("gameplay.enemy_damage_numbers",damage);
+            expected.emplace("gameplay.enemy_damage_numbers",damage);
+        }
         if(settings.count("keyboard.enabled") && get("keyboard.enabled")=="false" &&
            (!state_.keyboard.controller.enabled || !state_.controls.pad_connected ||
             get("controller.enabled")!="true" || settings.count("controller.backend") ||
-            settings.count("controller.device_index"))) {
+            settings.count("controller.device_index") || settings.count("controller.device"))) {
             message_=Label{L"Connect a controller before disabling the keyboard.",
                 L"关闭键盘前请先启用并连接手柄，并保留当前手柄设备。",
                 L"關閉鍵盤前請先啟用並連接控制器，並保留目前的控制器裝置。",
@@ -1185,8 +1277,17 @@ private:
     }
     int input(int action) {
         visible_=true;
+        if(state_.state_strip.menu_slot>=0 && state_.state_strip.menu_slot!=int(state_.state_slot)) {
+            armed_=false;
+            message_=nullptr;
+        }
         if(travel_page_available() && !travel_generation_)travel_sync_current();
         if(action==RECVX_OPTIONS_PREVIEW) {stop_drag();return RECVX_OPTIONS_STAY;}
+        if(in_game_ && state_.history.opening) {
+            state_.history.opening=false;
+            return history_open(true);
+        }
+        if(in_game_ && state_.history.active)return history_input(action);
         if(dragging_ || music_drag_) {
             if(action==RECVX_OPTIONS_IDLE && !click_)return drag_input();
             stop_drag();
@@ -1200,6 +1301,7 @@ private:
         else if(list_input(reading_?List::Manual:keys_open_?
                 (diagram_ || state_.binding_capture?List::None:List::Bindings):
                 focus_==Focus::Prompt?List::None:
+                page_==manual_page()?List::Contents:
                 music_open()?List::Music:page_<pages().size()?List::Settings:List::None))return RECVX_OPTIONS_STAY;
         if(reading_)return read_input(action);
         if(keys_open_)return key_input(action);
@@ -1233,7 +1335,7 @@ private:
         // stay in the list. Left or Back returns focus to the settings tabs.
         if(page_==manual_page() && focus_==Focus::Pages) {
             if(action==RECVX_OPTIONS_RIGHT && guide_hover_<0) {
-                guide_hover_=0;
+                guide_hover_=guide_first_;
                 return RECVX_OPTIONS_MOVE;
             }
             if(guide_hover_>=0) {
@@ -1243,6 +1345,7 @@ private:
                 }
                 if(action==RECVX_OPTIONS_UP || action==RECVX_OPTIONS_DOWN) {
                     guide_hover_=int(cycle(size_t(guide_hover_),chapters,action==RECVX_OPTIONS_DOWN));
+                    frame_contents();
                     return RECVX_OPTIONS_MOVE;
                 }
                 if(action==RECVX_OPTIONS_RIGHT)action=RECVX_OPTIONS_CONFIRM;
@@ -1296,7 +1399,7 @@ private:
             if(up || down) {page_=cycle(page_,tab_count(),down);row_=first_row_=0;}
             else if(confirm || (right && is_travel_page())) {
                 if(page_==manual_page()) {
-                    open_chapter(guide_hover_>=0?size_t(guide_hover_):0);
+                    open_chapter(size_t(guide_hover_>=0?guide_hover_:guide_first_));
                     return RECVX_OPTIONS_ACCEPT;
                 }
                 if(!in_game_ && page_==last_page())return finish();
@@ -1334,6 +1437,7 @@ public:
         gallery_.leave();
         stop_drag();capture(false);
         if(state_.options_panel==this) {
+            if(state_.history.active)history_close();
             state_.options_panel=nullptr;
             release_shoulder_mouse(state_);
         }
@@ -1417,8 +1521,22 @@ public:
         recvx_monitor_options_page(nullptr,nullptr);
         if(!visible_ || !music_open() || (in_game_ && !recvx_monitor_options_active()))gallery_.leave();
         if(!visible_ && (list_drag_!=List::Saves || !recvx_monitor_typewriter_menu()))stop_drag();
+        if(in_game_) {
+            int preview=-1;
+            bool saving=false;
+            if(!state_.history.active && state_.keyboard.modern_saves && visible_ && session_page() && focus_==Focus::Rows && recvx_monitor_options_active()) {
+                const auto rows=session_rows();
+                if(row_<rows.size() && uses_slot(rows[row_].action)) {
+                    preview=int(state_.state_slot);
+                    saving=rows[row_].action==Session::Save;
+                }
+            }
+            state_.state_strip.menu(preview,saving);
+        }
         if(in_game_ && was_active && !recvx_monitor_options_active()) {
             release_shoulder_mouse(state_);
+            if(state_.history.active)history_close();
+            state_.history.opening=false;
             if(!release(renderer_))recvx_title_required("Game Options panel texture retirement");
             if(focus_==Focus::Prompt)requested_=Session::Resume;
             if(requested_!=Session::Travel)travel_generation_=0;
@@ -1426,7 +1544,7 @@ public:
             armed_=false;
             capture(false);reading_=keys_open_=visible_=false;message_=nullptr;
             edits_.clear();expected_.clear();focus_=Focus::Pages;
-            page_=first_tab_=row_=first_row_=choice_=0;guide_hover_=-1;
+            page_=first_tab_=row_=first_row_=choice_=0;guide_hover_=-1;guide_first_=0;
         }
     }
     void queue_inventory() {bag_wait_=60;}
@@ -1461,7 +1579,7 @@ public:
     }
     Session take_session(int &selected_slot) {
         if(recvx_monitor_options_active() || focus_==Focus::Prompt)return Session::Resume;
-        selected_slot=slot_;
+        selected_slot=requested_slot_;
         const auto result=requested_;
         requested_=Session::Resume;
         return result;
@@ -1494,8 +1612,10 @@ public:
         if(!release_plate(renderer))return false;
         recvx::menu::frame(lines);
         if(!box(0,0,640,480,0x9604070au) || !box(24,24,592,432,0xee10191fu) ||
-           !box(35,78,570,1,0xff756248u) ||
-           !box(35,394,570,1,0xff756248u))return false;
+           !box(35,78,570,1,0xff756248u))return false;
+        if(in_game_ && state_.history.active)
+            return history_draw(white,box,label) && recvx_ui_text_draw(renderer,slot,text_,lines);
+        if(!box(35,394,570,1,0xff756248u))return false;
         label(Label{L"Options",L"增强设置",L"增強設定",L"オプション"}.get(),40,32,125,38,24,gold,false,true);
         label(port_title(),165,edits_.empty()?36:26,435,27,14,muted,false,true);
         lines.back().right_aligned=true;
@@ -1546,10 +1666,14 @@ public:
             }
             if(page_==manual_page()) {
                 label(manual_text(0),205,89,390,36,22,gold,true,true);
-                if(guide_hover_>=0 && !box(206,guide_top+guide_hover_*guide_step,388,26,0xff345052u))return false;
-                for(size_t n=0;n<chapters;++n)
-                    label(L"0"+std::to_wstring(n+1)+L"    "+manual_text(guide_offsets[n]),
-                          215,guide_top+int(n)*guide_step,375,26,16,int(n)==guide_hover_?gold:ink);
+                if(!list_bar(List::Contents).draw(box,0xffd5b27cu))return false;
+                for(int index=guide_first_;index<guide_first_+guide_visible && index<int(chapters);++index) {
+                    const int y=guide_top+(index-guide_first_)*guide_step;
+                    const bool selected=index==guide_hover_;
+                    if(selected && !box(206,y,388,26,0xff345052u))return false;
+                    label(guide_number(size_t(index)+1)+L"    "+manual_text(guide_offsets[index]),
+                          215,y,375,26,16,selected?gold:ink);
+                }
                 recvx_ui_badge(lines,recvx_ui_prompt(ok_mask_),399,352,46,30);
             } else if(music_open()) {
                 if(!music_draw(box,label,lines))return false;
@@ -1562,17 +1686,23 @@ public:
                     if(selected && !box(197,y,407,36,0xff345052u))return false;
                     option_text(lines,rows[n].label.get(),212,y,245,36,14,selected?gold:ink);
                     if(uses_slot(action)) {
-                        option_text(lines,std::to_wstring(slot_),488,y,76,36,14,selected?gold:muted,true);
+                        option_text(lines,std::to_wstring(state_.state_slot),488,y,76,36,14,selected?gold:muted,true);
                         for(int x:{461,567}) {
                             if(!box(x,y+5,arrow_width,26,selected?0xff745731u:0xff29383du))return false;
                             label(x==461?L"<":L">",x,y,arrow_width,36,17,selected?gold:muted,true);
                         }
                     }
                 }
-                if(armed_)label(Label{L"Confirm again to proceed",L"再次确认以执行此操作",L"再次確認以執行此操作",L"もう一度決定すると実行します"}.get(),200,350,399,30,15,gold,true);
+                const bool preview=state_.state_strip.menu_slot>=0;
+                if(preview && !state_.state_strip.draw(renderer,400,388,154,1,
+                        get("states.protect_auto")=="true",true))return false;
+                if(preview && !renderer.select_texture(white))return false;
+                if(armed_ && !preview)label(Label{L"Confirm again to proceed",L"再次确认以执行此操作",L"再次確認以執行此操作",L"もう一度決定すると実行します"}.get(),200,350,399,30,15,gold,true);
                 if(focus_==Focus::Rows && row_<rows.size() && uses_slot(rows[row_].action)) {
                     static const Label slots{L"Left / right selects a slot. Manual 1–7, auto 8, 9, 0.",L"左右选择槽位。手动存档 1–7，自动存档 8、9、0。",L"左右選擇欄位。手動存檔 1–7，自動存檔 8、9、0。",L"左右で選択。手動保存は 1–7、自動保存は 8・9・0。"};
-                    hint=&slots;
+                    static const Label again{L"Confirm again to proceed",L"再次确认以执行此操作",L"再次確認以執行此操作",L"もう一度決定すると実行します"};
+                    static const Label history_hint{L"Confirm to browse saves. Left/right previews quick slots.",L"确认打开存档历史，左右预览快捷槽。",L"確認開啟存檔歷史，左右預覽快捷欄。",L"決定で履歴を開く。左右でスロットをプレビュー。"};
+                    hint=rows[row_].action==Session::History?&history_hint:armed_?&again:&slots;
                 }
             } else if(is_bag_page()) {
                 if(!bag_.live.generation)bag_sync();
@@ -1587,6 +1717,12 @@ public:
                 const auto &page=pages()[page_];
                 const auto &items=visible_rows();
                 frame_row(items.size());
+                if(std::any_of(items.begin(),items.end(),[](const Row &entry){
+                    return entry.kind==Kind::ControllerChoice;
+                })) {
+                    pad_choices_=recvx_controller_devices();
+                    if(!pad_choices_.empty() && message_==setting_text(SettingText::Offline))message_=nullptr;
+                }
                 if(focus_==Focus::Rows && items[row_].kind!=Kind::Advanced)hint=help(items[row_].key);
                 if(!hint)hint=&page.help;
                 const int height=row_height;
@@ -1620,7 +1756,13 @@ public:
                         continue;
                     }
                     if(edited && !box(197,y+5,3,height-10,teal))return false;
-                    option_field(lines,option_name(item),181,y,height,active);
+                    auto caption=option_name(item);
+                    if(std::string_view(item.key)=="textures.hd") {
+                        const auto shortcut=get("hotkeys.hd_textures");
+                        if(!shortcut.empty() && shortcut!="None")
+                            caption+=L" · "+std::wstring(shortcut.begin(),shortcut.end());
+                    }
+                    option_field(lines,caption,181,y,height,active);
                     if(item.kind==Kind::Advanced) {
                         option_text(lines,edited?Label{L"Edited",L"已修改",L"已修改",L"変更済み"}.get():
                             Label{L"Edit…",L"编辑…",L"編輯…",L"編集…"}.get(),413,y,164,height,14,edited?teal:muted,true);
@@ -1638,7 +1780,8 @@ public:
                     }
                     const bool missing=access.missing(selected);
                     if(active && access.import_hint)hint=access.import_hint;
-                    option_text(lines,missing?std::wstring(missing_asset().get()):display(item.kind,selected),
+                    option_text(lines,missing?std::wstring(missing_asset().get()):
+                                item.kind==Kind::ControllerChoice?pad_choice(selected):display(item.kind,selected),
                                 413,y,164,param?height-6:height,item.kind==Kind::Language?13u:14u,
                                 edited?teal:active?gold:muted,true);
                     if(item.kind==Kind::Language && selected!="auto") {
@@ -1662,8 +1805,13 @@ public:
                         const Label nextRun{L"Next run",L"下一局生效",L"下一局生效",L"次回から反映"};
                         const bool delayed=items[row_].kind==Kind::TimerRoute ||
                             (std::string_view(items[row_].key)=="gameplay.speedrun_link" && get(items[row_].key)=="true");
-                        label((duel?nextRoom:delayed?nextRun:live?onSave:restart).get(),202,351,311,31,15,
-                              live && !delayed?teal:gold,true);
+                        const auto &row=items[row_];
+                        const bool driver=row.kind==Kind::Driver || row.kind==Kind::Device;
+                        if(driver && get("controller.device")!="default")
+                            label(setting_text(SettingText::ControllerChoice)+std::wstring(L" · ")+
+                                  pad_choice(get("controller.device")),202,351,311,31,14,gold,true);
+                        else label((duel?nextRoom:delayed?nextRun:live?onSave:restart).get(),202,351,311,31,15,
+                                   live && !delayed?teal:gold,true);
                     }
                 } else {
                     label(Label{L"Press OK to edit",L"按确认键进入本页",L"按確認鍵進入本頁",L"決定で項目を選択"}.get(),

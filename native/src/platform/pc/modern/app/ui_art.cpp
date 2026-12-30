@@ -25,6 +25,8 @@ namespace recvx::art {
 namespace {
 using Microsoft::WRL::ComPtr;
 using Path = std::filesystem::path;
+// Fixed for this process. Native-only screens and embedded prompts have no PS2 counterpart.
+bool replacements = true;
 
 Path locate(const Path &relative)
 {
@@ -95,12 +97,17 @@ bool load(const char *tree, const char *group, const std::string &id, Image &out
 }
 }
 
-bool travel_banners(Image &out)
+static bool resource_png(unsigned id,Image &out,unsigned width,unsigned height)
 {
-    HRSRC info=FindResourceW(nullptr,MAKEINTRESOURCEW(204),MAKEINTRESOURCEW(10));
+    HRSRC info=FindResourceW(nullptr,MAKEINTRESOURCEW(id),MAKEINTRESOURCEW(10));
     HGLOBAL blob=info?LoadResource(nullptr,info):nullptr;
     auto *data=blob?static_cast<unsigned char *>(LockResource(blob)):nullptr;
-    return data && embedded_png(data,SizeofResource(nullptr,info),out,810,888);
+    return data && embedded_png(data,SizeofResource(nullptr,info),out,width,height);
+}
+
+bool travel_banners(Image &out)
+{
+    return resource_png(204,out,810,888);
 }
 
 bool travel_view(unsigned stage,unsigned room,unsigned variant,unsigned position,Image &out)
@@ -126,7 +133,9 @@ bool manual_plate(unsigned page,Image &out)
         "d25e33578749186a275785de75d06126ee5b9a4b6e6983ba4c0483071f6eb689",
         "f723cd598517bbfdfa62dbbfce58bb2fe5ce65110bc26ead77ed54d97b0ca6ec",
     };
-    return page<sizeof(keys)/sizeof(keys[0]) && load("ui","manual",keys[page],out,1776,1176);
+    if(page>=std::size(keys))return false;
+    if(load("ui","manual",keys[page],out,1776,1176))return true;
+    return false;
 }
 
 // ITEM1/2[145] ItemSet weapon pages. HUD can appear before the first
@@ -186,6 +195,12 @@ bool embedded_png(unsigned char *data,unsigned size,Image &out,unsigned width,un
 }
 
 #include "ui_plates.inc"
+
+bool initialize_ui_art(bool enabled)
+{
+    replacements=enabled;
+    return enabled && wide_ready();
+}
 
 const wchar_t *condition_label(bool poisoned,bool danger)
 {
@@ -255,6 +270,7 @@ static bool atlas_by_key(const char *group, const std::string &id, TexturePixels
                          std::vector<uint8_t> *png = nullptr, bool *complete = nullptr)
 {
     storage = {};
+    if(!replacements)return false;
     const auto *plate = find_plate(group, id, source);
     if (plate) {
         Image candidate;
@@ -361,7 +377,7 @@ bool publish_inventory(QuadRenderer &renderer, const TexturePixels *images, unsi
     std::array<std::vector<uint8_t>, capacity> png;
     size_t compressed = 32u * 1024u * 1024u;
     size_t budget = 84u * 1024u * 1024u;
-    bool complete = count == capacity;
+    bool complete = replacements && count == capacity;
     for (unsigned i = 0; i < count; ++i) {
         const auto &image = images[i];
         auto &identity = next->textures[i];
@@ -504,12 +520,13 @@ bool battle_result(unsigned profile,bool racing,Image &out)
 
 bool battle_background(const TexturePixels &source,Image &storage)
 {
-    return source.width==512u && source.height==256u &&
+    return replacements && source.width==512u && source.height==256u &&
         load("wide","battle",key(source),storage,1920,1080);
 }
 
 bool wallpaper(const char *group,const TexturePixels *pair,Image &storage)
 {
+    if(!replacements)return false;
     // Both source tiles participate. Never match a reused left half by itself.
     const auto left=key(pair[0]),right=key(pair[1]);
     char digest[65]{};
@@ -533,20 +550,21 @@ bool startup_brand(Image &out)
 
 bool startup_background(const TexturePixels &source,Image &out)
 {
-    return key(source)=="ccb058b56121154d15c1f50bcdb1998f9e10a91be1e0557603f8b5f9a0a3006d" &&
+    return replacements && key(source)=="ccb058b56121154d15c1f50bcdb1998f9e10a91be1e0557603f8b5f9a0a3006d" &&
         decode(locate("textures/wide/startup/warning.png"),out,1920,1080);
 }
 
 bool startup(const TexturePixels &source,Image &out)
 {
     const auto id=key(source);
-    return load("wide","startup",id,out,1920,1080) ||
-           load("wide","adv",id,out,1920,1080);
+    return replacements && (load("wide","startup",id,out,1920,1080) ||
+           load("wide","adv",id,out,1920,1080));
 }
 
 bool title(QuadRenderer &renderer,const TexturePixels &source,std::vector<uint8_t> &voice)
 {
     voice.clear();
+    if(!replacements)return release_title(renderer);
     const auto id=key(source);
     Image background,west,east;
     if(id!="435d1f626f4656d213c3361826bc7ada860c230fbc615b3c7412bd7fd195d330" ||
