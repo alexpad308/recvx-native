@@ -607,45 +607,41 @@ typedef struct { short key[3]; } NJS_MKEY_A_MOD;
         if target:
             mask = "0x8002" if name == "bhSearchNearEnemyB" else "0x2"
             gate = f"(!({target}->flg & {mask}))"
-            combat.append((gate, f"({gate} && !recvx_actor_terminal(recvx_actor_source_active, {target}))"))
+            check = "recvx_actor_aim_dead" if name in (
+                "bhSearchNearEnemy", "bhSearchNextEnemy", "bhSearchEnemy") else "recvx_actor_terminal"
+            reject = f"{check}(recvx_actor_source_active, {target})"
+            if name == "bhSearchNearEnemy":
+                reject = f"(full_circle ? {reject} : recvx_actor_terminal(recvx_actor_source_active, {target}))"
+            combat.append((gate, f"({gate} && !{reject})"))
         if name == "bhSearchNearEnemy":
+            # Only the player's unbounded raise bypasses the strict rear dot test.
+            # Keep the original range and zero sentinel for non-player searches.
+            combat.append(("ar = *r;", """ar = *r;
+    const int full_circle = pp == plp && ar == 0 && recvx_actor_source_active->classic_auto_aim;
+    float best_facing = 0.0f;"""))
             combat.append(("if ((njInnerProduct(&vc0, &vc1) < er) && (bhCheckC2WallN(&cap, 0x40000400) == 0) && ((ln < nr) || (nr == 0)))",
-                "const float facing = njInnerProduct(&vc0, &vc1);\n"
-                "            const int memory = pp == plp && recvx_actor_source_active->classic_aim_memory;\n"
-                "            const int recalled = memory && facing > 0.0f && recvx_actor_recalled(epp);\n"
-                "            if ((recalled || (facing < er && (!memory || facing <= 0.0f))) &&\n"
-                "                (bhCheckC2WallN(&cap, 0x40000400) == 0) && (recalled || (ln < nr) || (nr == 0)))"))
-            combat.append(("idx = i;", "idx = i;\n                if (recalled) break;"))
-        if name in ("bhSearchNearEnemy", "bhSearchNextEnemy"):
-            remember = "recvx_actor_remember(epp);" if name == "bhSearchNearEnemy" else "if (pp == plp) recvx_actor_remember(epp);"
-            indent = "            " if name == "bhSearchNearEnemy" else "        "
-            combat.append(("epp->stflg |= 0x800;", "epp->stflg |= 0x800;\n" + indent + remember))
+                """const float facing = njInnerProduct(&vc0, &vc1);
+            if ((full_circle || facing < er) && (bhCheckC2WallN(&cap, 0x40000400) == 0) &&
+                (full_circle ? (idx < 0 || ln < nr || (ln == nr && facing < best_facing))
+                             : (ln < nr || nr == 0)))"""))
+            combat.append(("idx = i;", "idx = i;\n                best_facing = facing;"))
+        if name == "bhCalcLockEneYR":
+            combat.append(("return 10430.381f * atan2f(-vec.x, -vec.z);",
+                "return recvx_actor_lock_yaw(pp, ewp, (int)(10430.381f * atan2f(-vec.x, -vec.z)));"))
+        if name == "bhSearchEnemy":
+            combat.append(("p_cs = njCos(rng);", """p_cs = njCos(rng);
+    const int full_circle = rng == 32768 && recvx_actor_source_active->classic_auto_aim;"""))
+            combat.append(("if ((p_cs * dst) <= njInnerProduct(&vct0, &vct1))",
+                           "if (full_circle || (p_cs * dst) <= njInnerProduct(&vct0, &vct1))"))
+            combat.append(("lstP->dir = (int)(10430.381f * atan2f(vct1.x, vct1.z)) + 32768;",
+                           """lstP->dir = full_circle && vct1.x == 0.0f && vct1.z == 0.0f
+                        ? pwP->ay : (int)(10430.381f * atan2f(vct1.x, vct1.z)) + 32768;"""))
+            combat.append(("if (scnP->dst >= dst)", """if (scnP->dst > dst || (scnP->dst == dst && (!full_circle ||
+                            recvx_actor_turn_distance(lstP->dir, pwP->ay) < recvx_actor_turn_distance(scnP->dir, pwP->ay))))"""))
         if name == "SetLockOnDirection":
-            combat.append(("if (topP != NULL)", """if (mode == 0 && recvx_actor_source_active->classic_aim_memory)
-    {
-        search **link = &ppP->sch_hed.nextP;
-        search *rear = NULL;
-        while (*link)
-        {
-            search *node = *link;
-            const short delta = (short)((unsigned)node->dir - (unsigned)pwP->ay);
-            if (delta < -16384 || delta > 16384)
-            {
-                *link = node->nextP;
-                if (recvx_actor_recalled(node->ewP)) rear = node;
-            }
-            else link = &node->nextP;
-        }
-        if (rear)
-        {
-            rear->nextP = ppP->sch_hed.nextP;
-            ppP->sch_hed.nextP = rear;
-        }
-        topP = ppP->sch_hed.nextP;
-    }
-
-    if (topP != NULL)"""))
-            combat.append(("*ppP->endPP++ = topP->ewP;", "*ppP->endPP++ = topP->ewP;\n        recvx_actor_remember(topP->ewP);"))
+            # Only the split-arm branch uses a second target to compute the yaw.
+            combat.append(("*ppP->endPP++ = topP->ewP;", """*ppP->endPP++ = topP->ewP;
+        recvx_actor_weapon_lock(topP->ewP, (ppP->mode & 0x10) && tgtP ? tgtP->ewP : NULL);"""))
         before_combat = new
         for gate, replacement in combat:
             if new.count(gate) != 1:

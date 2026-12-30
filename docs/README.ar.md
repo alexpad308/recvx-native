@@ -8,7 +8,7 @@
 
 <div dir="rtl">
 
-**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.53 · Windows x64
+**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.69 · Windows x64
 
 </div>
 
@@ -18,7 +18,7 @@
 
 </div>
 
-[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
+[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
 
 <div dir="rtl">
 
@@ -28,9 +28,9 @@
 
 <div dir="rtl">
 
-**[ملاحظات الإصدار · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　أصلحنا الخطأ 78 الذي قد يظهر عند استخدام شاشة مركز التدريب أو لوحة التحكم الهيدروليكية على جسر المطار أو العودة إلى منطقة الكلبين. تحسّن احتساب الإصابات أثناء نهوض الزومبي وانتقال التصويب عن الأعداء القتلى، وأصبح F2 يفتح سجل الحفظ المصوّر، ورُمّمت ثماني لوحات لرؤساء العائلة في حزمة HD.
+**[ملاحظات الإصدار · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　عند رفع السلاح في المنظور الكلاسيكي يستهدف اللاعب أقرب عدو في المدى حتى لو كان خلفه ما لم يحجب الجدار الهدف. قلّ تبديل الكتف قرب الجدران ويمكن إيقاف التبديل التلقائي من الإعدادات.
 
-تقترب الكاميرا من الشخصية قرب الجدران وتبدّل الكتف تلقائيًا عند التصويب في الممرات الضيقة. يمكنك اختيار وحدة التحكم وعكس كل محور للفأرة وعصي التحكم على حدة.
+استمر في ضغط زر الركض عند إغلاق الحقيبة أو الخريطة لمواصلة الركض. تحفظ لقطات دخول الغرفة ونقاط إعادة المحاولة في القصة وضع إطلاق القوس. تصحح حزمة النصوص ظهور الإنجليزية في وصف أربعة أغراض باليابانية.
 
 [ترميم ثماني لوحات لرؤساء العائلة](https://recvx.com/?lang=ar#portraits) · [الحفظ الحديث وسجل الحفظ](https://recvx.com/?lang=ar#history)
 
@@ -40,7 +40,7 @@
 
 <div dir="rtl">
 
-يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.53، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
+يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.69، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
 
 </div>
 
@@ -268,7 +268,7 @@
 
 <div dir="rtl">
 
-في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.53 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
+في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.69 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
 
 </div>
 
@@ -404,7 +404,7 @@
 
 </div>
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 <div dir="rtl">
 
@@ -414,7 +414,7 @@
 
 </div>
 
-[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.
+[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.
 
 <div dir="rtl">
 
@@ -426,7 +426,7 @@
 
 <div dir="rtl">
 
-- **ترجمة النصوص والحوارات**  `recvx-text-v1.0.53.zip`
+- **ترجمة النصوص والحوارات**  `recvx-text-v1.0.69.zip`
 - **شاشة عريضة بنسبة 16:9 وقوائم عالية الدقة**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **مشاهد سينمائية عالية الدقة**  `recvx-movies-v1.0.0.zip`
 - **النطق الياباني لاسم اللعبة في شاشة العنوان**  `recvx-audio-v1.0.0.zip`

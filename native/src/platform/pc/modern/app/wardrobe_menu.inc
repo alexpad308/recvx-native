@@ -40,7 +40,7 @@ static RecvxExitDecision host_wardrobe_prompt(HWND window,WindowState &state,
     unsigned profiles[wardrobe::none]{},cancel_row=0;
     for(unsigned i=0;i<wardrobe::none;++i)if(mask&(1u<<i))profiles[cancel_row++]=i;
     const unsigned rows=cancel_row+1u;
-    // Room prompts change one profile. Only the flight prompt can equip both.
+    // Room prompts change one profile. Only the flight prompt can change both.
     const auto offer_jacket=[&](unsigned row) {
         return !midpoint && row<cancel_row && !(old&(1u<<profiles[row]));
     };
@@ -125,7 +125,8 @@ static RecvxExitDecision host_wardrobe_prompt(HWND window,WindowState &state,
                 else if((pressed&0x5000u) || wheel)selected^=1u;
             }
             if(published && (clicked || (pressed&confirm))) {
-                if(!selected)next=old|5u; // Yes equips Claire and Steve, preserving Chris.
+                // Explicit No removes both jackets. Cancel leaves the saved choice intact.
+                next=selected==0u?(old|mask):(old&~mask);
                 break;
             }
         } else {

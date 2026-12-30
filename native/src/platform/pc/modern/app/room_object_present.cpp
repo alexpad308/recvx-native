@@ -195,6 +195,39 @@ bool gas_mask_shift(const RecvxRoomRuntimeView &room,const RecvxPlayerResource &
 }
 }
 
+void recvx_native_player_fade(recvx::RoomFog &material,const RecvxMonitorDrawViewContext &view,
+    const RecvxRoomCameraView &camera,const recvx::QuadRenderer &renderer)
+{
+    if(!view.shoulder_view || !(view.shoulder_fade>0.0f) || view.event_camera_active ||
+       view.mirror_phase || view.full_heat_scope || renderer.source_target_active() ||
+       view.generation!=recvx_monitor_room_generation())return;
+
+    // The published chest and neck already follow the installed rig. Use the
+    // same pose even if the ponytail or a linked item is drawn before the skin.
+    material.shoulder_fade=view.shoulder_fade;
+    const float *eye=camera.source_view.eye;
+    std::copy_n(eye,3,material.shoulder_eye);
+    if(!view.chest_valid)return;
+    const auto &chest=view.chest_joints[0];
+    const auto &neck=view.chest_joints[1];
+    float length2=0.0f;
+    for(unsigned k=0;k<3u;++k) {
+        const float delta=neck[k]-chest[k];
+        length2+=delta*delta;
+    }
+    if(!(length2>0.0001f) || !std::isfinite(length2))return;
+    std::copy_n(chest,3,material.shoulder_chest);
+    std::copy_n(neck,3,material.shoulder_neck);
+    material.shoulder_neck[3]=1.0f/length2;
+    const float *vp=camera.view_projection;
+    const auto depth=[&](const float *joint) {
+        return joint[0]*vp[3]+joint[1]*vp[7]+joint[2]*vp[11]+vp[15];
+    };
+    material.shoulder_chest[3]=std::min(depth(chest),depth(neck));
+    const float dx=eye[0]-neck[0],dz=eye[2]-neck[2];
+    material.shoulder_eye[3]=std::clamp((5.5f-std::sqrt(dx*dx+dz*dz))*0.7f,0.0f,1.0f);
+}
+
 bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNativeRoomObjectPresenter &owner,
     const RecvxRoomResourceView &room, const RecvxRoomCameraView &camera,
     const recvx::RoomFog &fog, unsigned index, bool item, unsigned stored_group, bool general_purpose_water)
@@ -457,6 +490,10 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
     const bool worn_mask=item && entity.id==0x27u && linked && state.link_valid &&
         state.link_parent_kind==RECVX_ROOM_LINK_PLAYER && !state.link_parent_index && state.link_node==5u;
     const bool wii_mask=worn_mask && darkside::player_parts(renderer);
+    const bool worn_head=worn_mask || (player_link && !state.link_parent_index &&
+        state.link_node==5u && (entity.id==1200u || scene_glasses));
+    recvx::RoomFog head_fog=fog;
+    if(worn_head)recvx_native_player_fade(head_fog,*view_context,camera,renderer);
     RecvxNativeCnkModelScope model_snapshot((item?0x300000000ull:0x200000000ull)+index,
         draw_state.model_flags,(accepted_model.status&0x80u)!=0);
     const uint64_t generation=recvx_monitor_room_generation();
@@ -829,7 +866,11 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
             RecvxNativeCnkMaterial material{};std::copy_n(color,4,material.color);
             material.texture_slot=textured?int(first_texture+texture):-1;
             material.linear=textured && (batch.texture_word>>14)!=0;
-            material.fog=!stored_special && (draw_state.model_flags&0x10u) && (view_context->state_flags&2u)?nullptr:&fog;
+            material.fog=object_fog_disabled?nullptr:&fog;
+            if(worn_head && head_fog.shoulder_fade>0.0f) {
+                head_fog.enabled=fog_enabled;
+                material.fog=&head_fog;
+            }
             material.lighting=lit?&lighting:nullptr;
             material.camera_half_light=lit && inherit_half;
             material.camera_light=lit && (auxiliary || inherit_half);
@@ -1926,25 +1967,12 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
         fprintf(stderr,"Native boundary failure: boundary=renderer.view-context caller=player-model-present reason=completed-game-view-unavailable\n");
         return false;
     }
-    // Mark only the local body and its attached head. Equipment shares
-    // their motion history but is submitted separately. Freeze both wrists
-    // for skinned hands embedded in a single body mesh.
+    // Match embedded and separate heads. Only the body can carry skinned hands.
     recvx::RoomFog body_fog=fog;
     const bool head_part=model_index==4u && attachment && (attachment->flags&0x80u) && !attachment->enemy_room;
-    if (!egg && !cinematic_head && !severed && !steve_active && (!model_index || head_part) &&
-        view_context->shoulder_view && view_context->shoulder_fade>0.0f &&
-        view_context->generation==room_generation && !view_context->event_camera_active &&
-        !view_context->mirror_phase && !view_context->full_heat_scope && !renderer.source_target_active()) {
-        body_fog.shoulder_fade=view_context->shoulder_fade;
-        body_fog.shoulder_head=head_part;
-        // Body, coat and head must agree even when they use different meshes.
-        // Use the final camera, including shake, not the chest lamp origin.
-        const float *eye=camera.source_view.eye;
-        std::copy_n(eye,3,body_fog.shoulder_eye);
-        const float dx=eye[0]-entity_position[0],dz=eye[2]-entity_position[2];
-        const float gap=std::sqrt(dx*dx+dz*dz);
-        body_fog.shoulder_eye[3]=std::clamp((5.5f-gap)*0.7f,0.0f,1.0f);
-        if (!model_index) for (unsigned hand=0;hand<2u;++hand) {
+    if (!egg && !cinematic_head && !severed && !steve_active && (!model_index || head_part)) {
+        recvx_native_player_fade(body_fog,*view_context,camera,renderer);
+        if (!model_index && body_fog.shoulder_fade>0.0f) for (unsigned hand=0;hand<2u;++hand) {
             const unsigned source=9u+4u*hand;
             const int wrist=appearance?resource->appearance_target_nodes[source]:static_cast<int>(source);
             if (wrist<0 || static_cast<unsigned>(wrist)>=body.model.object_count) continue;
@@ -2119,8 +2147,6 @@ bool recvx_native_player_model_present(recvx::QuadRenderer &renderer,
         const bool fog_disabled=model_index==4u && (source_model_flags&0x10u) &&
             (view_context->state_flags&2u);
         recvx::RoomFog node_fog=body_fog;
-        if (!model_index && head_node>=0 && node==static_cast<unsigned>(head_node))
-            node_fog.shoulder_head=true;
         if (fog_disabled) node_fog.enabled=false;
         const auto prepare_vertex = [&](unsigned, recvx::RoomVertex &v) {
             return recvx::cnk::sample_fog(v, camera, fog_state, fog.enabled && !fog_disabled, error, sizeof(error));

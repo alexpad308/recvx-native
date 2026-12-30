@@ -397,8 +397,7 @@ struct WindowState
         RecvxPhysicalPad previous{},blocked{};
         bool held[258]={},claimed[258]={};
         bool pre_menu_key[256]={},pre_menu_pad[149]={};
-        // A transition masks edges. Only an input actually used by the UI
-        // or a binding editor must also wait for release before running.
+        // Editor, pointer and host captures quarantine a binding until release.
         bool run_used_key[256]={},run_used_pad[149]={};
         bool run_held=false,run_pressed=false;
         bool aiming=false,menu=false,pad_connected=false;
@@ -824,6 +823,7 @@ void apply_console_settings(HWND window,WindowState &state)
 #endif
     if (state.playing_title_demo) return; // Defer gameplay settings to the next player session.
     recvx_monitor_set_door_skip_always(state.door_skip_mode);
+    recvx_monitor_set_auto_shoulder_swap(state.keyboard.auto_shoulder_swap);
     if(state.extra_session) {
         state.keyboard.shoulder_view=recvx_monitor_merc_session()?
             recvx_monitor_merc_view()==RECVX_MERC_MODERN:recvx_monitor_battle_view()==RECVX_BATTLE_MODERN;
@@ -833,7 +833,6 @@ void apply_console_settings(HWND window,WindowState &state)
     recvx_monitor_enemy_hud_enabled(state.keyboard.enemy_health!="off" || state.keyboard.enemy_damage_numbers);
     recvx_actor_set_handgun_kills(state.keyboard.handgun_kill_all,state.keyboard.handgun_kill_enemies);
     recvx_actor_set_random_headshots(state.keyboard.handgun_random_headshot);
-    recvx_monitor_set_classic_aim_memory(state.keyboard.classic_aim_memory);
     recvx_actor_set_head_gore(state.keyboard.head_gore);
     recvx_actor_set_hunter_decapitation(state.keyboard.hunter_decapitation);
     recvx_actor_set_player_tests(state.keyboard.invincible,state.keyboard.lock_hp,
@@ -6873,7 +6872,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     if(!renderer.end_character_shadows())return false;
 #if defined(RECVX_INPUT) && defined(RECVX_TITLE_STATE)
     effect_present_stage="player-mount";
-    if(!visibility_scope.mount.draw(renderer,*camera,room_fog,fog_state))return false;
+    if(!visibility_scope.mount.draw(renderer,*camera,room_fog,fog_state,*view_context))return false;
 #endif
 #ifndef RECVX_DISTRIBUTION
 #ifdef RECVX_INPUT
@@ -8366,7 +8365,6 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             recvx_monitor_set_door_skip_always(0);
             recvx_actor_set_handgun_kills(0,0u);
             recvx_actor_set_random_headshots(0);
-            recvx_monitor_set_classic_aim_memory(0);
             recvx_actor_set_player_tests(0,0,0,0);
             recvx_monitor_set_shoulder_view(0);
             fprintf(stderr,"Title timeout: SYSTEM.AFS entry=%u selector=%u pdm_no=%d\n",
@@ -9831,7 +9829,6 @@ static int native_application(int argc, wchar_t **argv)
     int lighting_override=-1, lighting_quality_override=-1;
     int fog_override=-1, hd_ui_override=-1, hd_textures_override=-1, hd_movies_override=-1, movie_focus_override=-1, hunter_decapitation_override=-1;
     int mouse_override=0,classic_toggle=-1,modern_toggle=-1,saves_override=-1,triggers_override=-1;
-    int classic_aim_override=-1;
     int shoulder_override=-1, invincible_override=-1, lock_hp_override=-1, infinite_ammo_override=-1;
     int infinite_healing_override=-1,classic_move=-1,modern_move=-1;
     int classic_3d_move=-1,classic_3d_toggle=-1;
@@ -9873,7 +9870,8 @@ static int native_application(int argc, wchar_t **argv)
               "|zombie-anatomist|zombie-scripted-prisoner|zombie-<model>]"
               " [zombie models: 01-10,21,31-42]"
               " [--handgun-kills all|none|ENEMY[,ENEMY...]] [--hunter-decapitation on|off]"
-              " [--invincible on|off] [--lock-hp off|full|caution|one] [--infinite-ammo on|off] [--infinite-healing on|off] [--shoulder-view on|off] [--classic-aim-memory on|off] [--flashlight-key KEY|None] [--mouse-sensitivity 25..300]"
+              " [--invincible on|off] [--lock-hp off|full|caution|one] [--infinite-ammo on|off] [--infinite-healing on|off] [--shoulder-view on|off] [--flashlight-key KEY|None] [--mouse-sensitivity 25..300]"
+              " [--set gameplay.auto_shoulder_swap=true|false]"
               " [--set gameplay.mouse_invert_x=true|false] [--set gameplay.mouse_invert_y=true|false]"
               " [--set gameplay.enemy_health=always|damaged|off] [--set gameplay.enemy_health_style=both|bar|number]"
               " [--set gameplay.enemy_damage_numbers=true|false]"
@@ -10066,7 +10064,7 @@ static int native_application(int argc, wchar_t **argv)
             else return 2;
         }
         else if ((!wcscmp(argv[i],L"--vibration") || !wcscmp(argv[i],L"--adaptive-triggers") || !wcscmp(argv[i],L"--modern-saves") || !wcscmp(argv[i],L"--invincible") || !wcscmp(argv[i],L"--lock-hp") ||
-                  !wcscmp(argv[i],L"--classic-aim-memory") || !wcscmp(argv[i],L"--shoulder-view") || !wcscmp(argv[i],L"--infinite-ammo") ||
+                  !wcscmp(argv[i],L"--shoulder-view") || !wcscmp(argv[i],L"--infinite-ammo") ||
                   !wcscmp(argv[i],L"--infinite-healing")) && i+1<argc) {
             const wchar_t *key=argv[i];
             const wchar_t *value=argv[++i];
@@ -10074,7 +10072,6 @@ static int native_application(int argc, wchar_t **argv)
                 !wcscmp(key,L"--adaptive-triggers") ? triggers_override :
                 !wcscmp(key,L"--modern-saves") ? saves_override :
                 !wcscmp(key,L"--shoulder-view") ? shoulder_override :
-                !wcscmp(key,L"--classic-aim-memory") ? classic_aim_override :
                 !wcscmp(key,L"--invincible") ? invincible_override :
                 !wcscmp(key,L"--infinite-healing") ? infinite_healing_override :
                 !wcscmp(key,L"--lock-hp") ? lock_hp_override : infinite_ammo_override;
@@ -10405,10 +10402,6 @@ static int native_application(int argc, wchar_t **argv)
     if(classic_3d_toggle>=0)keyboard.classic_3d_run_toggle=classic_3d_toggle!=0;
     if(modern_toggle>=0)keyboard.modern_run_toggle=modern_toggle!=0;
     if(classic_toggle>=0)keyboard.classic_run_toggle=classic_toggle!=0;
-    if(classic_aim_override>=0) {
-        keyboard.classic_aim_memory=classic_aim_override!=0;
-        launch_settings["gameplay.classic_aim_memory"]=keyboard.classic_aim_memory?"true":"false";
-    }
     if(triggers_override>=0)keyboard.adaptive_triggers=triggers_override!=0;
     if(mono_override>=0)keyboard.mono_output=mono_override!=0;
     if(vibration_override>=0)keyboard.pad_vibration=vibration_override!=0;
@@ -10468,7 +10461,6 @@ static int native_application(int argc, wchar_t **argv)
         unsigned(keyboard.handgun_kill_all),keyboard.handgun_kill_enemies);
 #endif
     recvx_actor_set_random_headshots(keyboard.handgun_random_headshot);
-    recvx_monitor_set_classic_aim_memory(keyboard.classic_aim_memory);
 #ifndef RECVX_DISTRIBUTION
     fprintf(stderr,"Native configured critical option: handgun_random_headshot=%u\n",unsigned(keyboard.handgun_random_headshot));
 #endif
@@ -10477,6 +10469,7 @@ static int native_application(int argc, wchar_t **argv)
     recvx_actor_set_player_tests(keyboard.invincible,keyboard.lock_hp,keyboard.infinite_ammo,keyboard.infinite_healing);
     recvx_monitor_set_door_skip_always(keyboard.door_skip_mode);
     recvx_monitor_set_shoulder_view(keyboard.shoulder_view);
+    recvx_monitor_set_auto_shoulder_swap(keyboard.auto_shoulder_swap);
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
     recvx_monitor_set_aim_debug(keyboard.aim_debug);
 #endif

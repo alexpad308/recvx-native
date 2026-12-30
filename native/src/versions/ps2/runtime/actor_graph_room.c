@@ -314,6 +314,7 @@ int recvx_room_actor_graph_place_player(RecvxActorGraphRoomOwner *owner,
     owner->player_head_workspace = binding->head;
     owner->player_etc_workspace = binding->etc;
     owner->source.player_expansion = owner->player_expansion;
+    const int placed = (*binding->callback_flags & 0x800000u) || binding->room->position_count;
     const int result = source_finish_player_placement(owner, binding);
     /* Publish the accepted source prefix even if the later floor service refused. */
     *binding->floor = (int8_t)player->flr_no;
@@ -331,6 +332,9 @@ int recvx_room_actor_graph_place_player(RecvxActorGraphRoomOwner *owner,
     memcpy(view->previous_body_position, &owner->player_expansion->bpxb, sizeof(view->previous_body_position));
     view->angle_y = player->ay;
     view->floor = (int8_t)player->flr_no; view->previous_floor = (int8_t)player->flr_nob;
+    /* act_srt can request floor sound at frame zero, before the first
+     * post-model ground pass. Only saved/POS placement wrote fresh XZ. */
+    owner->source.player_basic_ground_position_valid = placed && result == RECVX_ROOM_OK;
     view->valid = (uint8_t)(result == RECVX_ROOM_OK);
     if (result && error && error_size)
         snprintf(error, error_size, "player.placement: source prefix retained; floor service result=%d", result);
@@ -666,8 +670,7 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
     s->effect_camera.ncut=(int)room->camera.cut_index;
     s->player_resource=resource;
     s->shoulder_aim=services && services->shoulder.aim ? &services->shoulder : NULL;
-    s->classic_aim_memory=services && services->classic_aim_memory && !s->shoulder_aim;
-    if(!s->classic_aim_memory)s->classic_target=(RecvxActorSourceRef){0};
+    s->classic_auto_aim=services && services->classic_auto_aim && !s->shoulder_aim && !s->recorded_demo;
     if (s->shoulder_aim) {
         /* Cancel a previous weapon lock when switching while raised. The
          * independent quick-turn cursor is never admitted to this mode. */
@@ -687,7 +690,7 @@ int recvx_room_actor_graph_player_firearm(RecvxRoomRuntimeView *room,
     const int result=recvx_actor_source_player_firearm(s,services && services->manual_reload,
         services ? services->held_fire_weapon : 0u);
     s->crossbow_triple=0;
-    s->classic_aim_memory=0;
+    s->classic_auto_aim=0;
     s->shoulder_aim=NULL;
     s->player_resource=NULL;
     /* act_wre clears directional Pad on its final frame. Publish this source
@@ -11342,9 +11345,14 @@ int recvx_room_actor_graph_player_head_pending(const RecvxRoomRuntimeView *room)
 void recvx_room_actor_graph_player_head_result(RecvxRoomRuntimeView *room,int accepted)
 {
     RecvxActorGraphRoomOwner *o=room?room->actor_graph_owner:NULL;
-    if(!o)return;
-    if(accepted==1 && !o->source.head_frame_failed)o->source.head_frame_prefix=0;
-    else if(!accepted && o->source.head_frame_prefix)o->source.head_frame_failed=1;
+    if(!o || !o->source.head_frame_prefix)return;
+    /* Basic, scripted, damage and stair Head all publish EXP1 in Game. */
+    if(accepted==1 && !o->source.head_frame_failed && !o->source.entered &&
+       o->room_generation && room->actor_graph_generation==o->room_generation &&
+       o->source.room_generation==o->room_generation) {
+        o->source.player_basic_head_position_valid=1;
+        o->source.head_frame_prefix=0;
+    } else if(!accepted)o->source.head_frame_failed=1;
 }
 
 void recvx_room_actor_graph_player_basic_frame_result(RecvxRoomRuntimeView *room,int accepted)

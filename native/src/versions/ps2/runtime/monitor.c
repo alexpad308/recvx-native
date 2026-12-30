@@ -795,7 +795,12 @@ static int monitor_countdown_set(void *context,unsigned mode);
 static int monitor_countdown_check(void);
 static void monitor_countdown_restore_after_load(const unsigned char *payload);
 static unsigned retry_loading;
-static struct { unsigned valid, sound_key, sound_valid; uint64_t generation; uint8_t bytes[RECVX_PS2_SAVE_PAYLOAD_SIZE]; } retry_checkpoint;
+static struct {
+    unsigned valid, sound_key, sound_valid;
+    int triple;
+    uint64_t generation;
+    uint8_t bytes[RECVX_PS2_SAVE_PAYLOAD_SIZE];
+} retry_checkpoint;
 static int fv_MonitorRoomRequest(uint32_t *mode);
 static int fv_MonitorRoomExpand(uint32_t *mode);
 static int fv_MonitorRoomRegister(uint32_t *mode, int registration_status);
@@ -1883,6 +1888,25 @@ static int monitor_draw_view_reserve_serial(uint64_t *serial)
 static uint64_t room_frame_generation;
 /* Derived attachment receipt. SYS and room_runtime remain the only owners. */
 static uint64_t room_publication_generation;
+
+/* Keep free-form diagnostics local. Only internal player identifiers fit
+ * the native report's reason field. */
+static const char *monitor_player_reason(const char *error)
+{
+    if(!strncmp(error,"player.",7)) {
+        const size_t length=strlen(error);
+        if(length>7 && length<=96 &&
+           strspn(error,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-")==length)
+            return error;
+    }
+    if(!strcmp(error,"item interaction owner required"))return "player.item-interaction.owner";
+    if(!strcmp(error,"lighter arm IK required"))return "player.lighter.arm-ik";
+    if(!strcmp(error,"floor sound records required"))return "player.floor-sound.records";
+    if(!strcmp(error,"player stair footstep delivery required"))return "player.footstep.delivery";
+    if(!strcmp(error,"bhSetMotion data/frame invalid"))return "player.motion.data-frame";
+    if(!strcmp(error,"bhGetFrameNum invalid motion frame range"))return "player.motion.frame-range";
+    return "unreported";
+}
 
 /* Only the PS2 aim and attack bits, never host key codes or input text.
  * This is a snapshot at refusal, not an attribution of the failing call. */
@@ -5156,6 +5180,34 @@ static int monitor_effect_draw_projection(void *context,RecvxEffect3DProjectionB
     *borrow=prepared;return 1;
 }
 
+/* The prepared phase is still being assembled. Only the legacy path
+ * requires a published view. Never use a previous view to fill a gap. */
+static void monitor_effect_3d_failure(const MonitorEffectDrawBorrow *borrow,int trs,
+    unsigned count,unsigned at,unsigned slot,const char *reason)
+{
+    const char *caller=trs?"bhDrawTrsEffect3D":"bhDrawOpqEffect3D";
+    const int id=slot<RECVX_EFFECT_INSTANCE_CAPACITY?(int)effect_instances.instances[slot].id:-1;
+    const RecvxMonitorDrawViewContext *view=borrow->phase?borrow->phase:recvx_monitor_draw_view_context();
+    if(view && view->generation==borrow->generation) {
+        fprintf(stderr,"Native boundary context: boundary=effect.3d.view caller=%s "
+            "stage=%u room=%u case=%u generation=%llu frame=%d tick=%u task=%d script_pc=0x%x "
+            "view_serial=%llu draw_serial=%llu cut=%u event_active=%u event_camera=%u "
+            "shoulder_view=%u mirror_phase=%u full_heat_scope=%u index=%u slot=%u id=%d\n",
+            caller,view->stage,view->room,view->room_case,(unsigned long long)view->generation,
+            view->frame,view->event_tick,view->task,view->script_pc,(unsigned long long)view->view_serial,
+            (unsigned long long)recvx_monitor_effect_packet_serial(view),view->cut,
+            (unsigned)view->event_camera_active,view->event_camera_number,(unsigned)view->shoulder_view,
+            view->mirror_phase,view->full_heat_scope,at,slot,id);
+    }
+    fprintf(stderr,"Native boundary failure: boundary=effect.%s.draw caller=%s "
+        "stage=%d room=%d case=%d generation=%llu resource_generation=%llu "
+        "tick=%u task=%d script_pc=0x%x count=%u index=%u slot=%u id=%d reason=%s "
+        "partial_writes=retained replay=refused\n",
+        trs?"trs":"bg",caller,sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)recvx_monitor_room_generation(),
+        (unsigned long long)borrow->generation,event_runtime.timer,event_runtime.task,event_runtime.pc,
+        count,at,slot,id,reason);
+}
+
 /* Consume retained source queue slots, never a draw-time ID scan.
  * The size query is read-only. Each emitted slot reserves one output record;
  * source-hidden slots publish a disabled record, preserving the queue count.
@@ -5171,7 +5223,7 @@ static unsigned monitor_source_3d_draws(RecvxEffect3DDraw *draws, unsigned capac
     if(count>RECVX_EFFECT_INSTANCE_CAPACITY || (count &&
         queue_generation!=recvx_monitor_room_generation())) {
         fprintf(stderr,"Native boundary failure: boundary=effect.%s.queue caller=%s "
-            "stage=%d room=%d case=%d generation=%llu queue_generation=%llu count=%u "
+            "stage=%d room=%d case=%d generation=%llu resource_generation=%llu count=%u "
             "tick=%u task=%d script_pc=0x%x reason=capacity-or-generation partial_writes=retained replay=refused\n",
             kind,caller,sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)recvx_monitor_room_generation(),
             (unsigned long long)queue_generation,count,event_runtime.timer,
@@ -5181,7 +5233,7 @@ static unsigned monitor_source_3d_draws(RecvxEffect3DDraw *draws, unsigned capac
     if(!draws && !phase)return count;
     if(capacity<count) {
         fprintf(stderr,"Native boundary failure: boundary=effect.%s.output caller=%s "
-            "stage=%d room=%d generation=%llu count=%u capacity=%u tick=%u task=%d script_pc=0x%x "
+            "stage=%d room=%d generation=%llu count=%u capacity=%u tick=%u task=%d script_pc=0x%x reason=output-capacity "
             "partial_writes=retained replay=refused\n",kind,caller,sys->stg_no,sys->rom_no,
             (unsigned long long)recvx_monitor_room_generation(),count,capacity,event_runtime.timer,
             event_runtime.task,event_runtime.pc);
@@ -5205,19 +5257,16 @@ static unsigned monitor_source_3d_draws(RecvxEffect3DDraw *draws, unsigned capac
             recvx_effect_source_bg_draw(&effect_instances,slot,game,special,draw,
                 texture,stored,monitor_effect_draw_projection,monitor_effect_parent,&borrow);
         if(result) {
-            fprintf(stderr,"Native boundary failure: boundary=effect.%s.draw caller=%s "
-                "stage=%d room=%d case=%d generation=%llu queue_generation=%llu "
-                "tick=%u task=%d script_pc=0x%x queue=%u slot=%u "
-                "partial_writes=retained replay=refused\n",
-                kind,caller,sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)recvx_monitor_room_generation(),
-                (unsigned long long)queue_generation,event_runtime.timer,
-                event_runtime.task,event_runtime.pc,at,slot);
+            monitor_effect_3d_failure(&borrow,trs,count,at,slot,
+                slot>=RECVX_EFFECT_INSTANCE_CAPACITY?"invalid-slot":"source-refused");
             monitor_failure="source ordinary 3D draw owner required";return UINT32_MAX;
         }
         if(phase && draw->draw_enabled) {
             draw->source_draw_serial=recvx_monitor_effect_packet_serial(phase);
             if(!borrow.token || effect_frame_host.emit3d(effect_frame_host_context,borrow.token,
                     trs?1u:2u,at,slot,draw)) {
+                monitor_effect_3d_failure(&borrow,trs,count,at,slot,
+                    borrow.token?"command-refused":"missing-token");
                 monitor_failure="source ordinary 3D command publication required";return UINT32_MAX;
             }
         }
@@ -8212,6 +8261,7 @@ static int monitor_finish_model_step(void *context, uint32_t i, uint32_t j,
                     fprintf(stderr, "Monitor enemy pose failed: %s\n", error);
                     return 0;
                 }
+                int skin_bytes = 0;
                 if (model->skin_size) {
                     model->skin = (RecvxRoomSkinView *)bhGetFreeMemory(sizeof(*model->skin), 32);
                     if (recvx_room_skin_parse(&block, room_view.data + model->skin_offset, model->skin_size,
@@ -8219,8 +8269,13 @@ static int monitor_finish_model_step(void *context, uint32_t i, uint32_t j,
                         fprintf(stderr, "Monitor enemy SKIN parse failed: %s\n", error);
                         return 0;
                     }
-                    model->skin_vertices = (RecvxRoomSkinVertex *)bhGetFreeMemory(
-                        model->skin->vertex_count * sizeof(*model->skin_vertices), 32);
+                    if (model->skin->vertex_count > INT_MAX / sizeof(*model->skin_vertices)) {
+                        fprintf(stderr, "Monitor enemy SKIN size invalid: slot=%u model=%u vertices=%u\n",
+                                i, j, model->skin->vertex_count);
+                        return 0;
+                    }
+                    skin_bytes = (int)(model->skin->vertex_count * sizeof(*model->skin_vertices));
+                    model->skin_vertices = (RecvxRoomSkinVertex *)bhGetFreeMemory(skin_bytes, 32);
                     if (recvx_room_skin_convert(&block, model->skin, model->skin_vertices,
                                                  model->skin->vertex_count, error, error_size)) {
                         fprintf(stderr, "Monitor enemy SKIN conversion failed: %s\n", error);
@@ -8233,14 +8288,13 @@ static int monitor_finish_model_step(void *context, uint32_t i, uint32_t j,
                             i, model->skin_vertices[0].position[0], model->skin_vertices[0].position[1],
                             model->skin_vertices[0].position[2], model->skin_vertices[0].packed_weight >> 24);
                 }
-    }
                 /* bhSetEnemy initializes ax/az=0 and copies only EGG ay.
                  * bhFinishRoom calls bhCalcModel on the active mlwP (model 0),
                  * even while it allocates work for the other model variants. */
                 const uint32_t pool_slot = room_runtime.enemy_pool_slot[i];
                 if (pool_slot >= room_runtime.enemy_pool_count) return 0;
                 RecvxRoomEntityState *entity_state = &room_runtime.enemy_state[pool_slot];
-                const RecvxRoomEnemyModel *active = &enemy->models[0];
+                RecvxRoomEnemyModel *active = &enemy->models[0];
                 if ((entity->flags & 0x1080u) ||
                     recvx_room_actor_graph_finish_model(enemy_work_owner, entity_state,
                         active, &room_view, error, error_size)) {
@@ -8258,23 +8312,25 @@ static int monitor_finish_model_step(void *context, uint32_t i, uint32_t j,
                         active->object_work[last].matrix[13],
                         active->object_work[last].matrix[14]);
                 }
-                if (enemy->models[0].skin) {
-                    RecvxRoomEnemyModel *model = &enemy->models[0];
+                /* mlwP can switch after spawn. Reserve output per SKIN, but
+                 * evaluate only the model whose matrices FinishRoom just set. */
+                if (skin_bytes)
+                    model->skinned_vertices = (RecvxRoomSkinVertex *)bhGetFreeMemory(skin_bytes, 32);
+                if (active->skin) {
                     const float position[3] = {entity->x, entity->y, entity->z};
-                    if (!model->skinned_vertices) model->skinned_vertices = (RecvxRoomSkinVertex *)bhGetFreeMemory(
-                        model->skin->vertex_count * sizeof(*model->skinned_vertices), 32);
-                    if (recvx_room_skin_evaluate(model->skin, model->skin_vertices, model->pose,
-                                                  model->object_work, model->object_count, 0, position,
-                                                  model->skinned_vertices, model->skin->vertex_count,
+                    if (recvx_room_skin_evaluate(active->skin, active->skin_vertices, active->pose,
+                                                  active->object_work, active->object_count, 0, position,
+                                                  active->skinned_vertices, active->skin->vertex_count,
                                                   error, error_size)) {
                         fprintf(stderr, "Monitor enemy skin evaluation failed: %s\n", error);
                         return 0;
                     }
-                    memcpy(model->skinned_origin, position, sizeof(model->skinned_origin));
-                    fprintf(stderr, "Monitor enemy skin evaluated: slot=%u vertices=%u first=%.6f,%.6f,%.6f pose=initial face_mode=false render_pending=true\n",
-                            i, model->skin->vertex_count, model->skinned_vertices[0].position[0],
-                            model->skinned_vertices[0].position[1], model->skinned_vertices[0].position[2]);
+                    memcpy(active->skinned_origin, position, sizeof(active->skinned_origin));
+                    fprintf(stderr, "Monitor enemy skin evaluated: slot=%u vertices=%u first=%.6f,%.6f,%.6f pose=initial model=0 face_mode=false render_pending=true\n",
+                            i, active->skin->vertex_count, active->skinned_vertices[0].position[0],
+                            active->skinned_vertices[0].position[1], active->skinned_vertices[0].position[2]);
                 }
+    }
     return 1;
 }
 
@@ -9233,8 +9289,10 @@ int recvx_monitor_apply_player_appearance(RecvxPlayerAppearance appearance,
     player_gpu_count = count;
     player_appearance = appearance;
     ++player_appearance_revision;
-    if(room_actor_graph_active)
-        room_actor_graph_active->source.classic_target=(RecvxActorSourceRef){0};
+    if(room_actor_graph_active) {
+        room_actor_graph_active->source.aim_primary=(RecvxActorSourceRef){0};
+        room_actor_graph_active->source.aim_secondary=(RecvxActorSourceRef){0};
+    }
     player_action_work.pickup_generation=0;
     fprintf(stderr, "Monitor player appearance applied: model=%u revision=%llu textures=%u\n",
         (unsigned)appearance, (unsigned long long)player_appearance_revision, count);
@@ -10049,7 +10107,8 @@ static int monitor_player_change_reset(void)
             result,(unsigned char)sys->ply_id,error);
         monitor_failure = "Monitor player-change bhResetPlayer owner required"; return 0;
     }
-    enemy_work_owner->source.classic_target=(RecvxActorSourceRef){0};
+    enemy_work_owner->source.aim_primary=(RecvxActorSourceRef){0};
+    enemy_work_owner->source.aim_secondary=(RecvxActorSourceRef){0};
     player_action_work.pickup_generation=0;
     fprintf(stderr,"Monitor player-change reset accepted: player=%u hp=%d status=0x%08x damage=%u source=prepared-BH_PWORK/EXP0\n",
         (unsigned char)sys->ply_id,player_hp,player_stflg,(unsigned)player_action_work.damage_level);
@@ -12411,6 +12470,12 @@ static void battle_card_input(void)
 
 int recvx_monitor_pointer_modal(void) {return monitor_mouse_owner()!=MouseNone;}
 
+int recvx_monitor_run_dialog(void)
+{
+    const enum MenuMouseOwner owner=monitor_mouse_owner();
+    return owner==MouseDialog || (owner==MouseNone && recvx_monitor_message_input());
+}
+
 void recvx_monitor_save_scroll(unsigned top)
 {
     if(top>RECVX_TYPEWRITER_SLOTS-RECVX_TYPEWRITER_ROWS || monitor_mouse_owner()!=MouseSave)return;
@@ -12761,6 +12826,7 @@ static int monitor_publish_retry_checkpoint(int midpoint)
     }
     if (midpoint) monitor_project_midpoint(payload);
     memcpy(retry_checkpoint.bytes, payload, sizeof(payload));
+    retry_checkpoint.triple = crossbow_triple;
     retry_checkpoint.valid = 1u;
     /* A midpoint retry loads the next stage. No originating bank, including
      * late acceptance by this generation, may follow it across the handoff. */
@@ -14423,11 +14489,9 @@ int recvx_monitor_game_tick(void)
         return monitor_source_sound_task_result(0);
     }
     if (player_control_executed) player_passes |= PLAYER_PASS_SCRIPT;
-    if(room_actor_graph_active) {
-        RecvxActorSourceState *classic_actors=&room_actor_graph_active->source;
-        BH_PWORK *target=recvx_actor_source_resolve(classic_actors,classic_actors->classic_target);
-        if(player_control_executed || !target || (target->flg&2u) || recvx_actor_terminal(classic_actors,target))
-            classic_actors->classic_target=(RecvxActorSourceRef){0};
+    if(player_control_executed && room_actor_graph_active) {
+        room_actor_graph_active->source.aim_primary=(RecvxActorSourceRef){0};
+        room_actor_graph_active->source.aim_secondary=(RecvxActorSourceRef){0};
     }
     if (!room_runtime.actor_graph_owner &&
         recvx_room_control_enemies(&room_runtime, sys->sp_flg, sys->gm_flg,
@@ -14694,7 +14758,10 @@ int recvx_monitor_game_tick(void)
                 memcpy(before_feet[foot],
                     player_host->models[0].work[foot ? 21u : 17u].matrix + 12,
                     sizeof(before_feet[foot]));
+        const unsigned before_mode0 = player_actor.mode[0];
+        const unsigned before_mode1 = player_actor.mode[1];
         const unsigned before_mode2 = player_actor.mode[2];
+        const unsigned before_mode3 = player_actor.mode[3];
         const unsigned before_hokan = player_actor.interpolation_count;
         const unsigned trace_nodes[3] = {5u, 17u, 21u};
         int32_t before_angles[3][3] = {{0}};
@@ -14775,7 +14842,7 @@ int recvx_monitor_game_tick(void)
             sys->p1per && player_gameplay_input_active() && !options_active && !retry_loading &&
             !title_return_owner.active && !(sys->ss_flg&0x400000u) && player_hp>=0 &&
             !recvx_monitor_cinematic_input();
-        input.classic_aim_memory=classic_aim_memory && local_gameplay && !shoulder_enabled && weapon>=3u &&
+        input.classic_auto_aim=local_gameplay && !shoulder_enabled && weapon>=3u &&
             battle_view!=RECVX_BATTLE_FIRST && !(input.weapon_flags&0x20u) &&
             (!merc_title_session || recvx_monitor_merc_view()!=RECVX_MERC_FIRST_PERSON);
         input.pickup_assist=local_gameplay && !merc_title_session && !input.shoulder.aim &&
@@ -14830,9 +14897,17 @@ int recvx_monitor_game_tick(void)
             monitor_attack_context(input.pad_on,input.pad_old,input.pad_press,weapon);
             fprintf(stderr, "Monitor player basic frame required: result=%d reason=%s\n",
                     player_result, player_error[0] ? player_error : "unreported");
-            fprintf(stderr, "Native boundary context: family=player.basic-frame caller=bhControlPlayer "
+            fprintf(stderr,"Native boundary context: boundary=player.basic-entry caller=bhControlPlayer "
+                "mode=%u/%u/%u/%u motion=%u frame=%d flags=0x%x flag=0x%x\n",
+                before_mode0,before_mode1,before_mode2,before_mode3,(unsigned)before_motion,before_frame,
+                input.pad_on&0x40fu,input.pad_old&0x40fu);
+            fprintf(stderr,"Native boundary failure: boundary=player.basic-frame caller=bhControlPlayer "
+                "reason=%s result=%d mode=%u/%u/%u/%u motion=%u sample=%d "
                 "room=%d/%d case=%d frame=%d tick=%u task=%d script_pc=0x%x generation=%llu "
                 "flags2=0x%08x floor_flags2=0x%08x foot_effect=%d turn_ticks=%d\n",
+                monitor_player_reason(player_error),player_result,(unsigned)player_actor.mode[0],
+                (unsigned)player_actor.mode[1],(unsigned)player_actor.mode[2],(unsigned)player_actor.mode[3],
+                (unsigned)player_actor.motion_number,player_actor.frame,
                 sys->stg_no,sys->rom_no,sys->rcase,sys->eor_ct,event_runtime.timer,event_runtime.task,event_runtime.pc,
                 (unsigned long long)room_resource_generation,player_actor.flags2,
                 player_floor_state.flags2,player_floor_state.foot_effect,player_action_work.turn_ticks);
@@ -15802,6 +15877,13 @@ int recvx_monitor_game_tick(void)
         &player_action_work,&message_pad,&movie_background,examine_error,sizeof(examine_error));
     if(examine_result) {
         monitor_failure="bhMainSequence fixed examine owner required";
+        fprintf(stderr,"Native boundary failure: boundary=camera.examine.tick caller=bhMainSequence "
+            "room=%d/%d case=%d generation=%llu frame=%d tick=%u script_pc=0x%x "
+            "index=%u mode=%u/%u flag=%u flags=0x%08x status=0x%08x result=%d\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room_resource_generation,
+            sys->eor_ct,event_runtime.timer,event_runtime.pc,(unsigned)event_runtime.etc_index,
+            (unsigned)sys->fixcno,(unsigned)sys->fixkno,(unsigned)message_pad.valid,
+            sys->state_flags,sys->cb_flg,examine_result);
         fprintf(stderr,"Monitor examine required: result=%d room=%u/%u generation=%llu record=%u camera=%u key=%u attr=0x%08x reason=%s\n",
             examine_result,(unsigned char)sys->stg_no,(unsigned char)sys->rom_no,
             (unsigned long long)recvx_monitor_room_generation(),event_runtime.etc_index,
@@ -15837,6 +15919,13 @@ int recvx_monitor_game_tick(void)
     message_pad.press&=~terminal_edge;
     if (message_result != RECVX_MESSAGE_OK) {
         monitor_failure = "bhMainSequence message modal/examine restoration required";
+        fprintf(stderr,"Native boundary failure: boundary=message.modal.game caller=bhMainSequence "
+            "room=%d/%d case=%d generation=%llu frame=%d tick=%u script_pc=0x%x "
+            "index=%u mode=%u/%u flags=0x%08x status=0x%08x result=%d\n",
+            sys->stg_no,sys->rom_no,sys->rcase,(unsigned long long)room_resource_generation,
+            sys->eor_ct,event_runtime.timer,event_runtime.pc,
+            message_runtime.index ? message_runtime.index-1u : UINT32_MAX,
+            (unsigned)message_pad.valid,(unsigned)message_runtime.valid,state_before,callback_before,message_result);
         fprintf(stderr,"Monitor Game message transition required: state=0x%08x callback=0x%08x "
                 "result=%d pad_valid=%u message_valid=%u message=%u\n",
                 state_before, callback_before, message_result, (unsigned)message_pad.valid,

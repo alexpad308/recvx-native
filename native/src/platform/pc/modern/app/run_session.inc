@@ -211,7 +211,7 @@ struct RunSession {
     bool at_goal=false,recorded=false,allow_link=false;
     Clock::time_point next_forecast{};
     unsigned rules() const {
-        // Keep existing LiveSplit categories. Online eligibility checks all reasons.
+        // Keep existing LiveSplit categories independent of online eligibility.
         return reasons&RecvxRunView?reasons&~unsigned(RecvxRunQuick):reasons;
     }
     void stop(RecvxHostOverlay &overlay) {
@@ -247,20 +247,16 @@ struct RunSession {
     const wchar_t *grade() const {
         if(reasons&RecvxRunTravel)return run_label(L"Practice · no records",L"练习模式 · 本局不计成绩",L"練習模式 · 本局不計成績",L"練習・記録対象外");
         if(reasons&RecvxRunContinue)return run_label(L"Continue",L"继续",L"繼續",L"続ける");
-        if(reasons&~unsigned(RecvxRunView))return run_label(L"Custom",L"自定义",L"自訂",L"カスタム");
+        if(recvx_run_restrictions(reasons))return run_label(L"Custom",L"自定义",L"自訂",L"カスタム");
         return run_label(L"Standard rules",L"标准规则",L"標準規則",L"標準ルール");
     }
     static const wchar_t *reason(unsigned bits) {
-        if(bits&RecvxRunQuick)return run_label(L"Quick switch",L"快捷切枪",L"快捷切換",L"武器切替");
         if(bits&RecvxRunGod)return run_label(L"Invincibility",L"无敌",L"無敵",L"無敵");
         if(bits&RecvxRunHealth)return run_label(L"HP protection",L"生命保护",L"生命保護",L"HP 保護");
         if(bits&RecvxRunHealing)return run_label(L"Infinite healing items",L"无限恢复药品",L"無限恢復藥品",L"回復アイテム無限");
         if(bits&RecvxRunAmmo)return run_label(L"Infinite ammo",L"无限弹药",L"無限彈藥",L"弾数無限");
         if(bits&RecvxRunBoost)return run_label(L"Handgun boost",L"手枪强化",L"手槍強化",L"ハンドガン強化");
         if(bits&mixed_view)return run_label(L"View changed",L"切换视角",L"切換視角",L"視点変更");
-        if(bits&RecvxRunModern)return run_label(L"Modern saves",L"现代存档",L"現代存檔",L"モダンセーブ");
-        if(bits&RecvxRunLook)return run_label(L"Character look",L"角色外观",L"角色外觀",L"外見変更");
-        if(bits&RecvxRunCrit)return run_label(L"Random crits off",L"随机爆头关闭",L"隨機爆頭關閉",L"確率即死オフ");
         return L"";
     }
     static std::wstring time_text(int64_t ms) {
@@ -402,7 +398,7 @@ struct RunSession {
                 if(cursor!=course->cursor) {next_draw={};next_forecast={};}
             }
             if(goal || finish) {at_goal=true;ended=now;split();}
-            const auto restrictions=reasons&~unsigned(RecvxRunView);
+            const auto restrictions=recvx_run_restrictions(reasons);
             if(announced!=restrictions) {
                 const auto fresh=restrictions&~announced;
                 announced=restrictions;

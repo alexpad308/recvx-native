@@ -308,7 +308,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
     bool audio_seen=false;
     bool sections[20] = {}, shoulder_seen[18] = {}, seen[18] = {}, display_seen[8] = {}, language_seen = false,
          subtitles_seen = false;
-    bool host_seen[host_count] = {}, option_seen[32] = {}, shadow_lighting_seen = false, aim_ray_seen = false;
+    bool host_seen[host_count] = {}, option_seen[33] = {}, shadow_lighting_seen = false, aim_ray_seen = false;
     bool classic_aim_seen=false;
     bool graphics_seen[10] = {}, character_shadows_seen = false, reduced_fog_seen = false;
     bool lighting_seen=false, quality_lights_seen=false;
@@ -649,7 +649,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
         if (section == 5 && name == "classic_aim_memory") {
             if (classic_aim_seen || (value != "true" && value != "false")) return false;
             classic_aim_seen=true;
-            parsed.classic_aim_memory=value=="true";
+            // Legacy setting. Validate old profiles without restoring target memory.
             continue;
         }
         if (section == 6 && (name == "shadow_lighting" || name == "aim_ray")) {
@@ -693,7 +693,8 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 section == 5 && name == "stick_move_invert_x" ? 28u :
                 section == 5 && name == "stick_move_invert_y" ? 29u :
                 section == 5 && name == "stick_look_invert_x" ? 30u :
-                section == 5 && name == "stick_look_invert_y" ? 31u : 32u;
+                section == 5 && name == "stick_look_invert_y" ? 31u :
+                section == 5 && name == "auto_shoulder_swap" ? 32u : 33u;
             if(option==6) {
                 if(option_seen[option])return false;
                 if(value=="off" || value=="false")parsed.lock_hp=RECVX_HP_OFF;
@@ -733,7 +734,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 &parsed.classic_3d_default_run,&parsed.classic_3d_run_toggle,
                 &parsed.mouse_invert_x,&parsed.mouse_invert_y,
                 &parsed.stick_move_invert_x,&parsed.stick_move_invert_y,
-                &parsed.stick_look_invert_x,&parsed.stick_look_invert_y};
+                &parsed.stick_look_invert_x,&parsed.stick_look_invert_y,&parsed.auto_shoulder_swap};
             static_assert(sizeof(options)/sizeof(*options)==sizeof(option_seen)/sizeof(*option_seen));
             *options[option] = value == "true";
             option_seen[option] = true;

@@ -2,23 +2,23 @@
 
 **简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**生化危机 代号：维罗妮卡 完全版** · v1.0.53 · Windows x64
+**生化危机 代号：维罗妮卡 完全版** · v1.0.69 · Windows x64
 
 重返洛克福特岛。在 Windows 上用经典固定镜头探索，或切换到越肩视角，亲自控制瞄准方向。
 
-[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
+[下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
 
 > 187 MB · 需自备美版 PS2 ISO（`SLUS-20184`）
 
-**[版本说明 · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　修正查看训练所监控、操作机场铁桥油压面板及折返双犬区域时可能出现的错误 78，改善丧尸起身时的命中判定和击杀后的目标切换。现代存档增加截图和 F2 历史列表，高清包精修了八幅家主肖像。
+**[版本说明 · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　经典视角每次举枪都会在四周选择射程内、未被墙挡住的最近有效目标。越肩瞄准减少了墙角的反复换肩，可在「增强设置 → 游戏」中关闭自动换肩。
 
-越肩镜头在墙角会收拢，窄道举枪时可自动换肩。可指定手柄，分别反转鼠标和摇杆的横纵轴。
+按住跑步键离开背包或地图即可续跑。现代快照保留进房时的弩枪模式，剧情重试点也会记住该模式。新版文字包修正了四件物品的日文说明翻页时混入英文的问题。
 
 [八幅家主肖像的修复](https://recvx.com/?lang=zh-CN#portraits) · [现代存档与历史](https://recvx.com/?lang=zh-CN#history)
 
 ## 从美版 PS2 到 Windows 原生版
 
-从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.53 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
+从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.69 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。
 
 ## 画面与声音
 
@@ -98,6 +98,8 @@
 
 ## 现代存档与历史
 
+弩枪的单发或连发模式以进房时为准。在房内切换后按 F7，读取时仍会恢复进房时的模式。旧快照默认单发，带连发标志的新快照需用 v1.0.69 或更高版本读取。打字机存档格式未变。
+
 **想重试一场战斗？** 在剧情模式打开「增强设置 → 现代存档」，开启总开关并保存设置。新装时总开关默认关闭，「进房自动快照」默认开启。进房后按 `F2`，选中这次入口并收藏。下次读取就能回到进门时，重新安排装备和行动。
 
 手动和自动快照都记录**本次进房时的状态**。即使战斗结束后才按保存，读档后也要重新战斗、拾取物品。快照不消耗色带，不增加存档或重试次数。重要进度请另用打字机保存。
@@ -142,7 +144,7 @@
 
 ### 战斗模式与佣兵模式
 
-战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.53 中选择佣兵模式时只播放提示音，无法进入。
+战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.69 中选择佣兵模式时只播放提示音，无法进入。
 
 ### 枪械与随机爆头
 
@@ -188,19 +190,19 @@
 
 建议 Windows 10/11 x64、Direct3D 11 功能级别 11_0、Visual C++ v14 x64。预留 20 GB 及临时转换空间。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 下载 EXE 和下方两份校验文件，放在同一目录。运行 `Verify-SHA256.cmd`，确认显示 SHA-256 OK。
 2. 运行安装器，选择可写目录和合法取得的 PS2 美版 ISO。其他镜像可以留空。
 3. 按需选择增强包。通过桌面快捷方式或 `NativeLauncher.exe` 选择语言与分辨率，启动游戏。
 
-[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · 把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。
+[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · 把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。
 
 ## 可选增强包
 
 [打开 Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 勾选想要的功能，按清单从 Google Drive 下载对应 ZIP。保留原名，无需解压。也可在启动器中补装。
 
-- **译文与字幕**  `recvx-text-v1.0.53.zip`
+- **译文与字幕**  `recvx-text-v1.0.69.zip`
 - **16:9 宽屏与高清界面**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **高清 CG 影片**  `recvx-movies-v1.0.0.zip`
 - **日版标题语音**  `recvx-audio-v1.0.0.zip`

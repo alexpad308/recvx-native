@@ -201,6 +201,12 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         }
         return false;
     };
+    // A gameplay dialog may consume a button edge, but the same physical
+    // hold must reach movement after control returns. Keep host UI,
+    // binding capture, pointer clicks and quick editing quarantined.
+    const bool resume_run=gameplay && !movie && !start_only && !state.binding_capture &&
+        (door || inventory || map_pressure || (cinematic_callback && !menu) ||
+         (menu && !recvx_monitor_options_active() && recvx_monitor_run_dialog()));
     const auto read=[&](A action,unsigned mask=0u,bool press=false,bool consume=false,int *travel=nullptr,
                         bool invert_stick=false) {
         // Preserve held levels across modal input. Edge actions remain
@@ -229,7 +235,8 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
             const bool edge=!memory.previous.pressure[code];
             if(press && !edge)continue;
             if(consume)mark_pad(memory.blocked.pressure,code);
-            if(modal || consume)mark_pad(memory.run_used_pad,code);
+            if((modal || consume) && !(resume_run && (modal || action==A::Skip)))
+                mark_pad(memory.run_used_pad,code);
             pad_edge|=edge;
             pad_mask|=mask;
             strength=(std::max)(strength,int(physical.pressure[code]));
@@ -251,7 +258,8 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
                 if(std::find(confirm.begin(),confirm.end(),vk)!=confirm.end() &&
                    recvx_monitor_event_confirm_wait())continue;
             }
-            if((modal || consume) && vk<256)memory.run_used_key[vk]=true;
+            if((modal || consume) && vk<256 && !(resume_run && (modal || action==A::Skip)))
+                memory.run_used_key[vk]=true;
             if(consume) {
                 memory.claimed[vk]=true;
                 if(movie_buttons && vk<256) {
@@ -408,7 +416,8 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
                 if(!held[vk] || memory.claimed[vk] || (memory.held[vk] && !state.key_pressed[vk]))continue;
                 key_mask|=ok?ok:0x40u;
                 key_edge=true;
-                memory.claimed[vk]=memory.run_used_key[vk]=true;
+                memory.claimed[vk]=true;
+                if(!resume_run)memory.run_used_key[vk]=true;
             }
         }
         read(A::Cancel,back?back:0x20u);

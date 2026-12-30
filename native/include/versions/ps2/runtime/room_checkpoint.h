@@ -6,9 +6,10 @@
 extern "C" {
 #endif
 
-/* Native room-entry checkpoint v1: explicit 0x838-byte PS2 SAVEFILE prefix,
- * followed by magic/schema/size, US CRT RNG, costume, source-disc selector and
- * the 64-byte expanded RDX SHA256. No pointers, device resources or system
+/* Native room-entry checkpoint: explicit 0x838-byte PS2 SAVEFILE prefix,
+ * followed by magic/schema/size, US CRT RNG, costume, entry flags and the
+ * 64-byte expanded RDX SHA256. Schema 2 flags also retain the sound branch,
+ * practice status and crossbow mode. No pointers, device resources or system
  * configuration are stored.
  * This rebuilds a room through the source saved-game path (retry semantics),
  * rather than restoring a frame or serializing transient actor/event state. */

@@ -2,23 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · **Français** · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.69 · Windows x64
 
 Retournez sur l’île de Rockfort sous Windows. Explorez les lieux avec les caméras fixes d’origine ou passez en vue à l’épaule pour viser librement.
 
-[Télécharger pour Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Packs facultatifs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guide de jeu ↗](https://recvx.com/?lang=fr#features)
+[Télécharger pour Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Packs facultatifs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guide de jeu ↗](https://recvx.com/?lang=fr#features)
 
 > 187 Mo · Image ISO de votre disque PS2 américain requise (`SLUS-20184`)
 
-**[Notes de version · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　L’erreur 78 a été corrigée sur le moniteur du centre d’entraînement, au panneau hydraulique du pont de l’aéroport et au retour dans la zone des deux chiens. Les tirs sur les zombies qui se relèvent et le changement de cible après une élimination sont plus fiables, F2 ouvre l’historique illustré des sauvegardes et le pack HD restaure huit portraits de famille.
+**[Notes de version · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　En vue classique, lever son arme cible l’ennemi à portée le plus proche, même derrière soi. Les murs bloquent la visée. La caméra change moins souvent d’épaule dans les coins et vous pouvez désactiver ce changement automatique.
 
-La caméra à l’épaule se rapproche près des murs et peut changer de côté quand vous visez dans un passage étroit. Choisissez votre manette et inversez chaque axe de la souris et des sticks séparément.
+Maintenez la touche de course en fermant la carte ou l’inventaire pour continuer à courir. Les instantanés à l’entrée et les points de reprise du scénario conservent le mode de tir de l’arbalète. Le nouveau pack de textes corrige les pages en anglais de quatre descriptions japonaises.
 
 [Restauration de huit portraits de famille](https://recvx.com/?lang=fr#portraits) · [Sauvegardes modernes et historique](https://recvx.com/?lang=fr#history)
 
 ## De la version PS2 américaine à la version native pour Windows
 
-Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.53. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.
+Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.69. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.
 
 ## Image et son
 
@@ -118,7 +118,7 @@ Choisissez Difficile en lançant une nouvelle partie. Par rapport au mode Normal
 
 ### Mode Combat et Mercenaires
 
-En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.53, sélectionner le mode Mercenaires produit uniquement un signal sonore.
+En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.69, sélectionner le mode Mercenaires produit uniquement un signal sonore.
 
 ### Tirs critiques aléatoires
 
@@ -164,19 +164,19 @@ Le disque 1 apporte la coiffure et les portraits d’origine de Steve ainsi que 
 
 Nous recommandons Windows 10 ou 11 x64, Direct3D 11 avec le niveau de fonctionnalité 11_0 et Visual C++ v14 x64. Prévoyez 20 Go d’espace libre et de l’espace temporaire pour la conversion.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Enregistrez le fichier EXE et les deux fichiers de vérification ci-dessous dans le même dossier. Lancez `Verify-SHA256.cmd` et vérifiez que « SHA-256 OK » s’affiche.
 2. Lancez le programme d’installation. Choisissez un dossier accessible en écriture et l’image ISO créée légalement à partir de votre disque PS2 américain. Les autres disques sont facultatifs.
 3. Sélectionnez les packs souhaités. Ouvrez le lanceur via le raccourci du bureau ou `NativeLauncher.exe`, réglez la langue et la résolution, puis lancez le jeu.
 
-[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.
+[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.
 
 ## Packs facultatifs
 
 [Ouvrir Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Cochez les options souhaitées et téléchargez les archives ZIP indiquées depuis Google Drive. Gardez leur nom d’origine et ne les décompressez pas. Vous pouvez aussi ajouter des packs plus tard depuis le lanceur.
 
-- **Traductions et sous-titres**  `recvx-text-v1.0.53.zip`
+- **Traductions et sous-titres**  `recvx-text-v1.0.69.zip`
 - **Écran large 16:9 et menus HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Cinématiques HD**  `recvx-movies-v1.0.0.zip`
 - **Annonce du titre en japonais**  `recvx-audio-v1.0.0.zip`

@@ -2,23 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · **Русский** · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.69 · Windows x64
 
 Вернитесь на остров Рокфорт. Исследуйте его на Windows с классическими фиксированными камерами или переключитесь на вид из-за плеча, чтобы целиться вручную.
 
-[Скачать для Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Дополнения](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Руководство игрока ↗](https://recvx.com/?lang=ru#features)
+[Скачать для Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Дополнения](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Руководство игрока ↗](https://recvx.com/?lang=ru#features)
 
 > 187 МБ · Нужен собственный ISO-образ американского издания для PS2 (`SLUS-20184`)
 
-**[О версии · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Исправлена ошибка 78 при просмотре монитора в учебном центре, работе с гидравликой моста в аэропорту и возвращении в зону с двумя собаками. Улучшены попадания по встающим зомби и смена цели после убийства, по F2 открывается история сохранений со снимками, а в HD-пакете восстановлены восемь семейных портретов.
+**[О версии · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　В классическом режиме при поднятии оружия выбирается ближайший противник в пределах дальности, даже за спиной. Стены блокируют прицеливание. В углах камера реже меняет плечо. Автосмену можно отключить.
 
-У стен камера приближается к персонажу, а при прицеливании в узких проходах может сменить плечо. Можно выбрать геймпад и отдельно инвертировать каждую ось мыши и стиков.
+Удерживайте кнопку бега при закрытии карты или инвентаря, чтобы продолжить бег. Снимки при входе и точки повтора сюжета сохраняют режим арбалета. Новый текстовый пакет исправляет английские страницы в четырёх японских описаниях предметов.
 
 [Реставрация восьми семейных портретов](https://recvx.com/?lang=ru#portraits) · [Современные сохранения и история](https://recvx.com/?lang=ru#history)
 
 ## От американской версии для PS2 к игре для Windows
 
-Что изменилось в v1.0.53 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.
+Что изменилось в v1.0.69 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.
 
 ## Изображение и звук
 
@@ -118,7 +118,7 @@
 
 ### Боевой режим и «Наёмники»
 
-В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.53 при выборе режима «Наёмники» слышен только звуковой сигнал.
+В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.69 при выборе режима «Наёмники» слышен только звуковой сигнал.
 
 ### Оружие и случайные попадания в голову
 
@@ -164,19 +164,19 @@
 
 Рекомендуем Windows 10 или 11 x64, видеокарту с поддержкой Direct3D 11 уровня функций 11_0 и Visual C++ v14 x64. Освободите 20 ГБ на диске и оставьте дополнительное место для временных файлов конвертации.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Сохраните EXE-файл и два файла проверки по ссылкам ниже в одной папке. Запустите `Verify-SHA256.cmd` и убедитесь, что на экране появилось «SHA-256 OK».
 2. Запустите установщик и выберите папку с правом записи. Укажите ISO-образ, законно созданный с собственного диска американского издания для PS2. Остальные диски необязательны.
 3. Выберите нужные дополнения. Откройте лаунчер через ярлык на рабочем столе или файл `NativeLauncher.exe`, настройте язык и разрешение и запустите игру.
 
-[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.
+[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.
 
 ## Дополнения
 
 [Открыть Google Диск](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Отметьте нужные функции и скачайте перечисленные ZIP-архивы с Google Диска. Не переименовывайте и не распаковывайте их. Дополнения можно установить позже через лаунчер.
 
-- **Перевод и субтитры**  `recvx-text-v1.0.53.zip`
+- **Перевод и субтитры**  `recvx-text-v1.0.69.zip`
 - **Широкий формат 16:9 и меню в HD**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **Видеоролики в HD**  `recvx-movies-v1.0.0.zip`
 - **Японская озвучка названия игры**  `recvx-audio-v1.0.0.zip`

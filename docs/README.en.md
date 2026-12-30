@@ -2,23 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.69 · Windows x64
 
 Return to Rockfort Island. Explore with classic fixed cameras or aim over the shoulder, directly on Windows.
 
-[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
+[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
 
 > 187 MB · Requires your own US PS2 ISO (`SLUS-20184`)
 
-**[Release notes · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Fixed error 78 when viewing the training facility monitor, using the airport bridge’s hydraulic panel or returning to the area with two dogs. Shots now register more reliably as zombies rise, aiming drops dead targets, F2 opens a visual save history and the HD pack restores eight family portraits.
+**[Release notes · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　Raise a gun in classic view to target the nearest eligible enemy within range, even behind you. Walls still block targeting. Shoulder aiming switches sides less often near corners. Turn off automatic switching in Gameplay to choose the side yourself.
 
-The over-the-shoulder camera pulls in near walls and can switch shoulders when aiming in tight spaces. Choose a controller and invert each mouse or stick axis independently.
+Hold Run as you close the inventory or map to keep moving. Modern snapshots restore the crossbow mode you had on room entry. Story retries remember it too. The updated text pack fixes four Japanese item descriptions that switched to English mid-page.
 
 [Restoring the eight family portraits](https://recvx.com/?lang=en#portraits) · [Modern saves and history](https://recvx.com/?lang=en#history)
 
 ## What changes from the US PS2 release?
 
-Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.53. It uses the default controls and mentions some enemies and story scenes.
+Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.69. It uses the default controls and mentions some enemies and story scenes.
 
 ## Picture and sound
 
@@ -98,6 +98,8 @@ Press `F4` to cycle between playing transitions in full, skipping on request (th
 
 ## Modern saves and history
 
+The crossbow uses the firing mode you had when you entered the room. Switching modes and pressing F7 in that room still saves the entry mode. Older snapshots load in single-shot mode. Snapshots with burst mode enabled require v1.0.69 or later. Typewriter saves are unchanged.
+
 **Want to practice a fight?** In Story mode, open **Options → Modern saves**, enable the feature and save your settings. On a fresh install, Modern saves is off and Room autosave is on. Enter the room, press `F2` and mark that visit as a favorite. Load it to try a different approach.
 
 Both manual and automatic snapshots restore **the moment you entered the room**. Even if you saved after the fight, you’ll need to fight again and pick up any items you collected there. Snapshots cost no ink ribbons and leave your save and retry counts unchanged. Use the typewriter for progress you want to keep.
@@ -142,7 +144,7 @@ Choose Hard when starting a new story. It builds on Normal, with roughly 1.7 tim
 
 ### Battle Game and The Mercenaries
 
-Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.53 plays an alert sound and leaves you at the menu.
+Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.69 plays an alert sound and leaves you at the menu.
 
 ### Random critical hits
 
@@ -188,19 +190,19 @@ Disc 1 adds Steve’s original hairstyle and portraits, plus Wesker’s Battle G
 
 Recommended Windows 10/11 x64, Direct3D 11 feature level 11_0 and Visual C++ v14 x64. Allow 20 GB plus temporary space for conversion.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Save the EXE and both verification files below in one folder. Run `Verify-SHA256.cmd` and check for SHA-256 OK.
 2. Run the installer. Choose a writable folder and a US PS2 ISO made from your own disc where permitted. Other discs are optional.
 3. Select any packs. Use the shortcut or `NativeLauncher.exe` to set language and resolution and start the game.
 
-[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.
+[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.
 
 ## Optional packs
 
 [Open Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · Select features and download the listed ZIPs from Google Drive. Keep their names and leave them compressed. You can add packs later in the launcher.
 
-- **Translations and subtitles**  `recvx-text-v1.0.53.zip`
+- **Translations and subtitles**  `recvx-text-v1.0.69.zip`
 - **16:9 widescreen and HD menus**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD movies**  `recvx-movies-v1.0.0.zip`
 - **Japanese title voice**  `recvx-audio-v1.0.0.zip`

@@ -151,7 +151,7 @@ class TitleOptions {
             {{L"Game",L"游戏",L"遊戲",L"ゲーム"},
              {L"Game",L"游戏",L"遊戲",L"ゲーム"},{
                 {"gameplay.shoulder_view",{L"Shoulder view",L"越肩视角",L"越肩視角",L"肩越し視点"}},
-                {"gameplay.classic_aim_memory",{L"Classic aim memory",L"经典瞄准记忆",L"經典瞄準記憶",L"従来視点の照準記憶"}},
+                {"gameplay.auto_shoulder_swap",{L"Auto shoulder swap",L"自动换肩",L"自動換肩",L"肩の自動切替"}},
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
                 {"debug.aim_ray",{L"Aim debug rays",L"弹道调试射线",L"彈道偵錯射線",L"弾道デバッグ表示"}},
 #endif
@@ -700,7 +700,7 @@ class TitleOptions {
             {"gameplay.dc_wesker",{L"Use the original Battle photos and submarine ending picture.",L"下次进入战斗模式时使用初版证件照和潜艇结算图。",L"下次進入戰鬥模式時使用初版證件照和潛艇結算圖。",L"バトルゲームの写真と潜水艦のリザルト画像を初期版に変更します。"}},
             {"gameplay.skip_intro",{L"Go straight to the title screen on next launch.",L"下次启动时直接进入标题画面。",L"下次啟動時直接進入標題畫面。",L"次の起動時にタイトル画面を直接表示します。"}},
             {"gameplay.shoulder_view",{L"Free movement and aiming.",L"启用越肩移动和瞄准。",L"啟用越肩移動和瞄準。",L"肩越し視点で移動と照準。"}},
-            {"gameplay.classic_aim_memory",{L"Reacquire the last target behind you when aiming in classic view.",L"经典视角下再次举枪时，可转身瞄准上次锁定的敌人。",L"經典視角下再次舉槍時，可轉身瞄準上次鎖定的敵人。",L"従来視点で再び構えると、背後にいる前回の標的に振り向きます。"}},
+            {"gameplay.auto_shoulder_swap",{L"Switch shoulders if your view is blocked while aiming. Turn off for manual switching only.",L"瞄准时视野受阻会自动换肩。关闭后仅手动换肩，仍会贴墙收近。",L"瞄準時視野受阻會自動換肩。關閉後僅手動換肩，仍會貼牆拉近。",L"照準中に視界が遮られると自動で肩を切り替えます。オフでも手動で切り替えられます。"}},
 #if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
             {"debug.aim_ray",{L"Show shot rays and hit markers in shoulder view.",L"越肩瞄准时显示射击路径和命中标记。",L"越肩瞄準時顯示射擊路徑和命中標記。",L"肩越し照準時に弾道と命中位置を表示します。"}},
 #endif

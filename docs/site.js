@@ -50,8 +50,8 @@ let choice = requested === 'auto' ? null : matchLocale(requested) || savedLocale
 let language, text;
 let verified = '';
 const packs = [['text'], ['ui', 'textures'], ['movies'], ['audio'], ['dc-hd'], ['hd-textures']];
-const packNames = {"audio": "recvx-audio-v1.0.0.zip", "textures": "recvx-textures-v1.0.0.zip", "ui": "recvx-ui-v1.0.0.zip", "dc-hd": "recvx-dc-hd-v1.0.0.zip", "hd-textures": "recvx-hd-textures-v1.2.0.zip", "text": "recvx-text-v1.0.53.zip", "movies": "recvx-movies-v1.0.0.zip"};
-const sizes = {"audio": 191883, "textures": 33327221, "ui": 320519843, "dc-hd": 4250713, "hd-textures": 5942603562, "text": 5004017, "movies": 4724944989};
+const packNames = {"audio": "recvx-audio-v1.0.0.zip", "textures": "recvx-textures-v1.0.0.zip", "ui": "recvx-ui-v1.0.0.zip", "dc-hd": "recvx-dc-hd-v1.0.0.zip", "hd-textures": "recvx-hd-textures-v1.2.0.zip", "text": "recvx-text-v1.0.69.zip", "movies": "recvx-movies-v1.0.0.zip"};
+const sizes = {"audio": 191883, "textures": 33327221, "ui": 320519843, "dc-hd": 4250713, "hd-textures": 5942603562, "text": 5004014, "movies": 4724944989};
 const checked = new Set();
 
 function size(bytes) {
@@ -222,7 +222,7 @@ $('input').onchange = async e => {
   $('status').textContent = text.checking;
   try {
     let matches = false;
-    if (file.size === 187129241) {
+    if (file.size === 187155500) {
       const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
       matches = hex === document.querySelector('#install code').textContent;
@@ -282,7 +282,7 @@ function metric(name, channel) {
     }
     if (name) {
       payload.name = name;
-      payload.data = {version:'1.0.53', locale:language};
+      payload.data = {version:'1.0.69', locale:language};
       if (channel) payload.data.channel = channel;
     }
     fetch('https://gateway.umami.is/api/send', {
@@ -334,7 +334,7 @@ function drawStats() {
   $('stars').textContent = starTotal === undefined ? '' : '★ ' + starTotal.toLocaleString(language);
 }
 async function loadStat(kind) {
-  const key = 'recvx.153.' + kind;
+  const key = 'recvx.169.' + kind;
   let cached;
   try { cached = JSON.parse(localStorage.getItem(key)); } catch { /* Missing cache. */ }
   const show = n => {
@@ -348,12 +348,12 @@ async function loadStat(kind) {
   }
   const abort = new AbortController(), timeout = setTimeout(()=>abort.abort(),6000);
   try {
-    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.53' : '';
+    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.69' : '';
     const response = await fetch('https://api.github.com/repos/alexpad308/recvx-native' + suffix,
       {signal:abort.signal, credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) return;
     const data = await response.json();
-    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-153-setup.exe' && x.size === 187129241);
+    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-169-setup.exe' && x.size === 187155500);
     const n = suffix ? asset?.download_count : data.stargazers_count;
     if (!Number.isSafeInteger(n) || n < 0) return;
     show(n);

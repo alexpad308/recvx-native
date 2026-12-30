@@ -2,25 +2,25 @@
 
 [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [العربية](docs/README.ar.md) · [Čeština](docs/README.cs.md) · [Deutsch](docs/README.de.md) · [Español (España)](docs/README.es.md) · [Español (Latinoamérica)](docs/README.es-419.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Polski](docs/README.pl.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Русский](docs/README.ru.md) · [Türkçe](docs/README.tr.md) · [Українська](docs/README.uk.md)
 
-**『バイオハザード CODE:Veronica 完全版』Windows ネイティブ移植** · v1.0.53 · Windows x64 · Direct3D 11
+**『バイオハザード CODE:Veronica 完全版』Windows ネイティブ移植** · v1.0.69 · Windows x64 · Direct3D 11
 
 ロックフォート島を、オリジナルの固定カメラでも、肩越し視点でも探索できます。Windows 上で直接動作し、エミュレーターは不要です。
 
-[Windows 版をダウンロード](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック（Google ドライブ）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [ソースからビルド](#ソースからビルド)
+[Windows 版をダウンロード](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック（Google ドライブ）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [ソースからビルド](#ソースからビルド)
 
 > **北米 PS2 版のディスクイメージ（SLUS-20184、ISO 形式）が必要です。** 法令の範囲内で、ご自身のディスクから作成してください。インストーラーとリポジトリにディスクイメージは含まれません。ドリームキャスト版と Wii 版は任意です。
 
-## [リリースノート · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)
+## [リリースノート · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)
 
-- 訓練所のモニター、空港の鉄橋の油圧パネル、犬が2匹いるエリアへの再入場で発生することがあったエラー78を修正。起き上がるゾンビへの命中判定と倒した敵からの照準切り替えを改善し、F2で開く画像付きセーブ履歴と、歴代当主の肖像画8点を修復したHDパックを追加しました。
+- クラシック視点では、銃を構えるたびに背後を含めて射程内の最も近い敵を狙います。壁の向こうは対象外です。肩越し視点で壁際の左右の揺れを抑え、設定で肩の自動切り替えをオフにできるようにしました。
 
-- 肩越しカメラは壁際で近づき、狭い場所で構えると自動で左右を切り替えます。コントローラーを指定でき、マウスとスティックの各軸を個別に反転できます。
+- 走るボタンを押したままアイテム画面やマップを閉じると走り続けます。入室時のスナップショットとストーリーのリトライ地点にボウガンの射撃モードを記録します。新しいテキストパックで、4種類のアイテム説明が途中で英語になる問題を修正しました。
 
 - 補助機能では敵の体力を常時、または被弾後約3秒間表示できます。体力とダメージ数値は初期設定ではどちらもオフで、体力をオンにすると数値も表示され、その後は個別に設定できます。
 
 - 音楽鑑賞では曲をお気に入りに登録し、バーのドラッグや左右キーでの10秒送り・戻しができます。リストのリピート再生やバックグラウンド再生に対応し、一部の曲では歌詞も同期します。
 
-[歴代当主の肖像画8点を修復](https://recvx.com/?lang=ja#portraits) · [モダンセーブと履歴](https://recvx.com/?lang=ja#history) · [Gitee · 7-Zip](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53)
+[歴代当主の肖像画8点を修復](https://recvx.com/?lang=ja#portraits) · [モダンセーブと履歴](https://recvx.com/?lang=ja#history) · [Gitee · 7-Zip](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69)
 
 ## 主な機能
 
@@ -29,11 +29,13 @@
 - **映像と音声**　ウィンドウと内部描画の解像度を別々に設定でき、4K、ワイド表示、高画質ムービーに対応。カットごとに霧を軽減し、周囲の照明や輪郭に沿った柔らかい影を追加できます。原作の 4:3 や影も選べます。
 - **操作と言語**　F10 で固定カメラと肩越し視点を切り替えます。キーとパッドの個別設定、肩切り替え、武器のショートカット、PS5 DualSense のアダプティブトリガーに対応。ゲーム、ランチャー、インストーラーは 18 言語に対応し、Windows の表示言語に合わせられます。
 - **セーブとスキップ**　従来のタイプライターに加え、リボンを使わず入室時の状態を保存できます。ドアと階段は手動または自動でスキップでき、イベントの省略は別に設定できます。
-- **戦闘と難易度**　ハードでは敵の体力や攻撃力を調整。確率によるヘッドショット、ハンドガン強化、頭部や脚の欠損演出を個別に設定できます。バトルゲームは 3 視点に対応。v1.0.53 ではマーセナリーズを選んでも警告音のみでプレイできません。
+- **戦闘と難易度**　ハードでは敵の体力や攻撃力を調整。確率によるヘッドショット、ハンドガン強化、頭部や脚の欠損演出を個別に設定できます。バトルゲームは 3 視点に対応。v1.0.69 ではマーセナリーズを選んでも警告音のみでプレイできません。
 - **タイムアタックと練習**　LiveSplit タイマーを内蔵し、区間タイムを自動計測します。無敵、体力保護、弾数無限を選べます。所持品の編集や部屋移動を使うと練習扱いになり、記録と報酬は無効になります。
 - **キャラクターと特典**　操作キャラクターと登場人物の外見を別々に指定できます。Wii 版の外見 9 種のほか、ドリームキャスト初版のスティーブの髪型、ウェスカーの写真、アレクシアとの対決演出を選べます。
 
 ## モダンセーブと履歴
+
+ボウガンの射撃モードも入室時の状態に戻ります。部屋の中で切り替えてから F7 を押しても同じです。旧スナップショットでは単発になり、連射フラグ付きの新しい記録には v1.0.69 以降が必要です。タイプライターのセーブ形式は変わりません。
 
 **同じ戦闘を何度も試したいときは**、ストーリーで「オプション → モダンセーブ」を開き、機能をオンにして設定を保存します。初期設定ではモダンセーブがオフ、「入室時に自動保存」がオンです。部屋に入ったら `F2` でその記録を「お気に入り」に登録しておくと、いつでも入口からやり直せます。
 
@@ -71,12 +73,12 @@
 
 推奨環境は Windows 10 または 11（x64）、Direct3D 11 機能レベル 11_0 対応の GPU、[Visual C++ v14 x64 ランタイム](https://aka.ms/vc14/vc_redist.x64.exe) です。20 GB の空き容量に加え、変換用の一時領域を確保してください。
 
-1. `recvx-native-public-153-setup.exe`、`SHA256SUMS.txt`、`Verify-SHA256.cmd` を同じフォルダーに保存します。確認用スクリプトを実行し、`SHA-256 OK` と表示されることを確認します。
+1. `recvx-native-public-169-setup.exe`、`SHA256SUMS.txt`、`Verify-SHA256.cmd` を同じフォルダーに保存します。確認用スクリプトを実行し、`SHA-256 OK` と表示されることを確認します。
 2. インストーラーで言語と書き込み可能な専用フォルダーを選び、ディスク選択画面で北米 PS2 版の ISO を指定します。
 3. 追加リソースの 2 ページで必要な ZIP を選びます。ファイル名は変更せず、展開もしないでください。デスクトップショートカットの作成は初期設定で有効です。
 4. 保存先を確認してインストールします。ショートカットまたは `NativeLauncher.exe` を開き、ゲームの言語、ウィンドウサイズ、描画解像度を選んで起動します。
 
-更新時はゲームとランチャーを終了し、`saves/`、`config.ini`、`launcher.lang` をバックアップしてから、公開版の既存フォルダーを指定します。取り込み済みのディスクデータはそのまま利用できます。翻訳と字幕には `recvx-text-v1.0.53.zip`、ほかの 5 パックには v1.0.0 を使用します。
+更新時はゲームとランチャーを終了し、`saves/`、`config.ini`、`launcher.lang` をバックアップしてから、公開版の既存フォルダーを指定します。取り込み済みのディスクデータはそのまま利用できます。翻訳と字幕には `recvx-text-v1.0.69.zip`、ほかの 5 パックには v1.0.0 を使用します。
 
 ## 追加パックとディスク
 

@@ -411,7 +411,7 @@ typedef struct RecvxPlayerBasicFrameInput {
     RecvxShoulderCommand shoulder;
     int push_walk; /* WallEx contact on an ordinary local forward step. */
     int crossbow_triple;
-    int classic_aim_memory;
+    int classic_auto_aim;
     int pickup_assist;
     uint32_t gameplay_frame;
     int manual_reload; /* One accepted firearm invocation, independent of camera. */

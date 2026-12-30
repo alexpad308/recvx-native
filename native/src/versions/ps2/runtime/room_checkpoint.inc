@@ -7,8 +7,9 @@
 static const uint8_t checkpoint_magic[8] = {'R','X','R','O','O','M','0','1'};
 
 /* Schema 2, offset 0x850. Repairing a sound branch must retain the
- * independent story and travel flags when the loaded image is re-saved. */
+ * independent story, travel and crossbow flags when the loaded image is re-saved. */
 #define RECVX_CHECKPOINT_TRAVEL_UNRANKED 0x20000u
+#define RECVX_CHECKPOINT_CROSSBOW_TRIPLE 0x40000u
 #define RECVX_CHECKPOINT_SOUND_FIELDS 0x10f00u
 
 static void monitor_checkpoint_put32(uint8_t *out, uint32_t value)
@@ -35,7 +36,7 @@ int recvx_monitor_checkpoint_validate(const uint8_t *data, size_t size)
         !monitor_player_pack_size(data[0x08], monitor_u32(data + 0x84c)) ||
         (monitor_u32(data + 0x840)==1u ? monitor_u32(data + 0x850)>1u :
             ((monitor_u32(data + 0x850) & ~(1u | RECVX_CHECKPOINT_SOUND_FIELDS |
-                RECVX_CHECKPOINT_TRAVEL_UNRANKED)) != 0u ||
+                RECVX_CHECKPOINT_TRAVEL_UNRANKED | RECVX_CHECKPOINT_CROSSBOW_TRIPLE)) != 0u ||
              ((monitor_u32(data + 0x850)>>8)&15u)>9u ||
              (!(monitor_u32(data + 0x850)&0x10000u) && (monitor_u32(data + 0x850)&0xf00u)))) ||
         !recvx_room_catalog_find(data[0x09], data[0x0a], data[0x0b], &archive_entry, &room_name))
@@ -97,6 +98,7 @@ static void monitor_checkpoint_prepare(void)
     /* Preserve travel record eligibility across manual and automatic reloads. */
     monitor_checkpoint_put32(candidate + 0x850, (sys->ss_flg & 1u) |
         (monitor_travel_practice ? RECVX_CHECKPOINT_TRAVEL_UNRANKED : 0u) |
+        (crossbow_triple ? RECVX_CHECKPOINT_CROSSBOW_TRIPLE : 0u) |
         (sound_valid ? 0x10000u | ((room_sound_resume.bank_key%10u)<<8) : 0u));
     memcpy(candidate + 0x854, digest, 64u);
     if (!recvx_monitor_checkpoint_validate(candidate, sizeof(candidate))) {
@@ -215,6 +217,8 @@ int recvx_monitor_checkpoint_load(const uint8_t *data, size_t size)
     native_load_applied = 0;
     sys->ss_flg = (sys->ss_flg & ~1u) | (monitor_u32(data + 0x850)&1u) | 0x200u;
     monitor_travel_practice = !!(monitor_u32(data + 0x850) & RECVX_CHECKPOINT_TRAVEL_UNRANKED);
+    /* Older snapshots have this bit clear. Restore before the retry point is captured. */
+    crossbow_triple = (monitor_u32(data + 0x850) & RECVX_CHECKPOINT_CROSSBOW_TRIPLE) != 0u;
     native_load_sound_valid=monitor_u32(data + 0x840)==2u && !!(monitor_u32(data + 0x850)&0x10000u);
     native_load_sound_key=(unsigned)data[0x09]*1000u+(unsigned)data[0x0a]*10u+
         ((monitor_u32(data + 0x850)>>8)&15u);

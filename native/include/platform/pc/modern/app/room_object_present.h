@@ -7,6 +7,10 @@
 #include "versions/ps2/runtime/actor_graph_room_api.h"
 #include "versions/ps2/runtime/weapon_resource.h"
 
+// Freeze the same local-player fade for body and separately submitted wearables.
+void recvx_native_player_fade(recvx::RoomFog &material,const RecvxMonitorDrawViewContext &view,
+    const RecvxRoomCameraView &camera,const recvx::QuadRenderer &renderer);
+
 struct RecvxHeadCutSegment;
 struct RecvxLegMaterial {
     std::vector<recvx::RoomVertex> vertices;

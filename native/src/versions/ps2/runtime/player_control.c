@@ -335,10 +335,23 @@ int recvx_player_speed_position(const float position[3], int32_t angle_y,
     return 0;
 }
 
+static unsigned player_step_group(const RecvxPlayerPadState *state)
+{
+    if (state->mode1 != 0u) return 0u;
+    if (state->mode2 >= 3u && state->mode2 <= 5u) return 3u; /* bhCPM2_act_wlk */
+    if (state->mode2 >= 9u && state->mode2 <= 11u) return 9u; /* bhCPM2_act_bak */
+    return 0u;
+}
+
 int recvx_player_pad_state(RecvxPlayerPadState *state, uint32_t pad_on, uint32_t pad_old)
 {
     if (!state) return -1;
+    const unsigned previous = player_step_group(state);
     source_bhControlPlayerPad(state, pad_on, pad_old);
+    /* A held direction can survive a modal or scripted handoff. Only
+     * variants of the same step may continue the previous motion phase. */
+    const unsigned next = player_step_group(state);
+    if (next && next != previous) state->mode3 = 0;
     return 0;
 }
 

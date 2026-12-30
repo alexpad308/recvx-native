@@ -611,7 +611,7 @@ extern "C"
 #endif
     void recvx_monitor_set_shoulder_output(unsigned width,unsigned height);
     void recvx_monitor_set_shoulder_view(int enabled);
-    void recvx_monitor_set_classic_aim_memory(int enabled);
+    void recvx_monitor_set_auto_shoulder_swap(int enabled);
     int recvx_monitor_scope_active(void);
     int recvx_monitor_cinematic_input(void);
     int recvx_monitor_player_control_available(void);
@@ -630,6 +630,7 @@ extern "C"
     void recvx_monitor_map_pressure(int pressure);
     void recvx_monitor_map_mouse(float x,float y,int click,int steps);
     int recvx_monitor_pointer_modal(void);
+    int recvx_monitor_run_dialog(void);
     enum {
         RECVX_BATTLE_FIRST, RECVX_BATTLE_CLASSIC, RECVX_BATTLE_MODERN,
         RECVX_CARD_LEFT=26, RECVX_CARD_TOP=113, RECVX_CARD_PITCH=200,

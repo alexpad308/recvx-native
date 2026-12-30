@@ -53,7 +53,8 @@ struct ChestLamp {
     }
 
     bool draw(recvx::QuadRenderer &renderer,const RecvxRoomCameraView &camera,
-              const recvx::RoomFog &fog,const RecvxRoomFogState *fog_state) const
+              const recvx::RoomFog &fog,const RecvxRoomFogState *fog_state,
+              const RecvxMonitorDrawViewContext &view) const
     {
         if(!mounted)return true;
         recvx::RoomVertex vertices[std::size(chest_mesh)]{};
@@ -84,6 +85,8 @@ struct ChestLamp {
         const float white[4]={1,1,1,1};
         recvx::QuadRenderer::MotionScope motion(renderer,0x4c414d5000000001ull);
         recvx::RoomFog material=fog;
+        // Fade the housing with the coat. The light source remains independent.
+        recvx_native_player_fade(material,view,camera,renderer);
         material.material_override=true;
         return renderer.draw_room(vertices,uint32_t(std::size(vertices)),chest_indices,
             uint32_t(std::size(chest_indices)),camera.view_projection,white,-1,false,true,&material);

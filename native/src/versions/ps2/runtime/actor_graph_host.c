@@ -725,6 +725,8 @@ void recvx_actor_player_scope_vibration(int attribute, int pattern)
         recvx_actor_source_require("player.firearm.scope-vibration");
 }
 
+static void check_weapon_lock(RecvxActorSourceState *s,unsigned weapon_flags);
+
 int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reload, unsigned held_weapon)
 {
     if (!s || !s->player_expansion || !s->player.exp1 || !s->player.exp2 ||
@@ -762,6 +764,7 @@ int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reloa
         s->player.mtn_md = 0;
         recvx_raw_player_firearm_entry();
         if (s->player.mode1 != 1) recvx_actor_source_require("player.firearm.action-owner");
+        check_weapon_lock(s,weapon_flags);
         if(s->player.wpnr_no==2) {
             const BH_PWORK *player=&s->player;
             const unsigned direction=player->at_flg&14u;
@@ -842,7 +845,17 @@ int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reloa
             default: recvx_actor_source_invalid("player.firearm.dual-reload-direction");
             }
         }
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+        const int trace_raise=s->classic_auto_aim && !s->player.mode3 &&
+            (s->player.mode2==64u || s->player.mode2==164u);
+#endif
         bhCPM1_act_atk();
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+        if(trace_raise && !s->aim_primary.slot_generation)
+            fprintf(stderr,"Classic weapon empty: room=%d/%d generation=%llu weapon=%d yaw=%d pool=%u\n",
+                s->system.stg_no,s->system.rom_no,(unsigned long long)s->room_generation,
+                s->player.wpnr_no,s->player.ay,(unsigned)s->system.ewk_n);
+#endif
         if (s->player.mtn_no >= s->player_motion_count ||
             !s->player.mnwP[s->player.mtn_no].frm_num)
             recvx_actor_source_require("player.firearm.motion-owner");
@@ -899,7 +912,7 @@ void recvx_actor_player_pouch_targets(void)
     if(s->system.ewk_n>128u)recvx_actor_source_invalid("player.firearm.pouch-enemy-pool");
     for(unsigned i=0;i<s->system.ewk_n;++i) {
         BH_PWORK *p=&s->actors[i];
-        if((p->flg&0x21u)!=0x21u || (p->flg&2u) || recvx_actor_terminal(s,p) || (p->flg2&0x10u) ||
+        if((p->flg&0x21u)!=0x21u || (p->flg&2u) || recvx_actor_aim_dead(s,p) || (p->flg2&0x10u) ||
            (p->stflg&0x41000000u))continue;
         if(p->flg&0x80u) {
             const O_WRK *parent=recvx_actor_source_link_parent(s,p);
@@ -1609,7 +1622,7 @@ void recvx_actor_room_enemy_project(RecvxActorSourceState *s)
     memset(s->tyrant_generation,0,sizeof(s->tyrant_generation));
     memset(s->tyrant_rap,0,sizeof(s->tyrant_rap));
     memset(s->aimed_weapon,0,sizeof(s->aimed_weapon));
-    s->classic_target=(RecvxActorSourceRef){0};
+    s->aim_primary=s->aim_secondary=(RecvxActorSourceRef){0};
     memset(s->tyrant_camera_position,0,sizeof(s->tyrant_camera_position));
     memset(s->tyrant_matrix,0,sizeof(s->tyrant_matrix));
     memset(s->worm,0,sizeof(s->worm));
@@ -3792,9 +3805,20 @@ void bhEne29(BH_PWORK *actor)
         stop(RECVX_ACTOR_SOURCE_REQUIRED,"tentacle.actor-mode-owner");
     const int initializing=actor->mode0==0u;
     const int slot=slot_of(s,actor);
+    const int creating_proxies=initializing && !actor->exp0;
     s->tentacle_prefix_failed=1;
     recvx_raw_bhEne29(actor);
     s->tentacle_prefix_failed=0;
+    /* SetDmgEne reserves DmgWrk[0] as the sentinel. Bind the five
+     * segments (no lkwkp) once, never on reinitialization or slot reuse. */
+    if(creating_proxies) {
+        for(unsigned i=1;i<=5u;++i) {
+            const BH_PWORK *segment=s->tentacle[slot].DmgWrk[i].ewP;
+            const int child=slot_of(s,segment);
+            if(child>=0 && segment->id==29u && segment->type==8u)
+                s->linked_parent[child]=reference(s,actor);
+        }
+    }
     if(!(actor->flg&4u))s->handgun_kill_pending[slot]=0;
     if(initializing)
         fprintf(stderr,"Native Tentacle source init: caller=bhEne29 generation=%llu slot=%d "
@@ -6227,16 +6251,195 @@ int recvx_actor_terminal(const RecvxActorSourceState *s,const BH_PWORK *a)
     }
 }
 
-int recvx_actor_recalled(BH_PWORK *actor)
+/* Weapon selection only. Damage, scripts and door persistence keep
+ * their original clocks. A negative HP value alone is not final. */
+int recvx_actor_aim_dead(const RecvxActorSourceState *s,const BH_PWORK *a)
 {
-    RecvxActorSourceState *s=recvx_actor_source_active;
-    return s->classic_aim_memory && recvx_actor_source_resolve(s,s->classic_target)==actor;
+    if(!s || s->recorded_demo || !a)return 0;
+    if(!s->classic_auto_aim)return recvx_actor_terminal(s,a);
+    if(a->flg&2u)return 1;
+    int slot=slot_of(s,a);
+    if(slot<0 || !s->slot_generation[slot])return 0;
+
+    /* A bomb and a tentacle damage segment borrow their owner's death.
+     * Spider hatchlings and other independently active children do not. */
+    const int segment=a->id==29u && a->type==8u;
+    if(segment || (a->id==36u && (a->flg&0x80u))) {
+        const RecvxActorSourceRef ref=s->linked_parent[slot];
+        if(ref.slot>=128u || ref.room_generation!=s->room_generation || !ref.slot_generation ||
+           ref.slot_generation!=s->slot_generation[ref.slot])return segment;
+        const BH_PWORK *parent=&s->actors[ref.slot];
+        if(segment) {
+            if(parent->id!=29u || parent->type>3u || !(parent->flg&1u))return 1;
+        } else if(parent->id!=1u || !(parent->flg&1u) ||
+                  a->lkwkp!=(const unsigned char *)parent)return 0;
+        a=parent;
+        slot=(int)ref.slot;
+        if(a->flg&2u)return 1;
+    }
+    switch(a->id) {
+    case 1:
+        if((a->flg&0x81u)!=1u || s->zombie[slot].owner_generation!=s->slot_generation[slot] ||
+           a->exp0!=s->zombie[slot].scalar.bytes || (*(const unsigned *)(a->exp0+0x40)&0x80000000u))
+            return 0;
+        if(a->mode0==4u || recvx_actor_terminal(s,a))return 1;
+        /* Both damage tables lead here. These branches finish in Die
+         * even when HP is assigned on the last frame (DG05/09). */
+        if(a->mode0==3u) {
+            const unsigned dg=(unsigned)a->mode2+(crawler_table(a)?10u:0u);
+            if((dg==3u && a->mode3==3u) ||
+               (dg==4u && a->mode3>=7u && a->mode3<=9u) ||
+               ((dg==5u || dg==9u || dg==11u) && a->mode3<=1u) ||
+               (dg==10u && a->mode3==2u))return 1;
+        }
+        if(a->hp>=0 || !regular_zombie(s,a,slot))return 0;
+        break;
+    case 4:
+        return a->mode0==4u || recvx_actor_terminal(s,a);
+    case 9: /* DG03..10 enter Die on lethal damage. */
+        return a->mode0==4u || (a->hp<0 && a->mode0==3u && a->mode2>=3u && a->mode2<=10u &&
+            s->bandersnatch[slot].owner_generation==s->slot_generation[slot] &&
+            a->exp0==s->bandersnatch[slot].scalar.bytes);
+    case 11:
+        return a->mode0==4u || (s->spotter[slot].owner_generation==s->slot_generation[slot] &&
+            a->exp0==s->spotter[slot].scalar.bytes && s->spotter[slot].disabled_ticks);
+    case 26: /* Anatomist has a separate damage table. */
+        return a->mode0==4u || (a->hp<0 && a->mode0==3u &&
+            (a->mode2==3u || a->mode2==4u || a->mode2==15u) &&
+            s->anatomist_generation[slot]==s->slot_generation[slot] &&
+            a->exp0==s->anatomist[slot].bytes);
+    case 29: {
+        const en29_freework *work=&s->tentacle[slot];
+        if(a->type>3u || s->tentacle_generation[slot]!=s->slot_generation[slot] ||
+           a->exp0!=(const unsigned char *)work)return 0;
+        return a->mode0==TC_PRG_DIE || work->br_mde0==TC_BR0_DIE ||
+               (a->hp<0 && work->dmg_lvl>=3);
+    }
+    /* Die is entry 4 in these tables. EN21 can set HP later, EN24
+     * can die by trampling and its mode 6 is a dummy. */
+    case 3: case 5: case 6: case 7: case 10: case 18: case 20:
+    case 21: case 22: case 24: case 27: case 30:
+        return a->mode0==4u;
+    default:
+        return 0;
+    }
+    if(a->mode0!=1u && a->mode0!=3u)return 0;
+    if(a->mode0==3u && !crawler_table(a) && a->mode2==6u)return 0;
+    if(s->zombie[slot].head_severed && *(const int *)(a->exp0+0x78)==-1)return 1;
+    if(a->mode0!=1u)return 0;
+    /* MV15 enters Die on completion. Ordinary MV04 case 5 sends a
+     * negative-HP body into DG03/04. MV14 and the worm keep their gates. */
+    if(crawler_table(a))return a->mode2==5u;
+    return a->mode2==15u || (a->mode2==4u && a->mode3==5u);
 }
 
-void recvx_actor_remember(BH_PWORK *actor)
+unsigned recvx_actor_turn_distance(int yaw,int facing)
+{
+    const unsigned delta=((unsigned)yaw-(unsigned)facing)&65535u;
+    return delta>32768u?65536u-delta:delta;
+}
+
+void recvx_actor_weapon_lock(BH_PWORK *primary,BH_PWORK *secondary)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
-    if(s->classic_aim_memory)s->classic_target=reference(s,actor);
+    if(!s->classic_auto_aim)return;
+    s->aim_primary=reference(s,primary);
+    s->aim_secondary=secondary?reference(s,secondary):(RecvxActorSourceRef){0};
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    fprintf(stderr,"Classic weapon lock: room=%d/%d generation=%llu weapon=%d slot=%u epoch=%llu id=%u type=%u "
+        "hp=%d mode=%u/%u/%u second=%d yaw=%d\n",s->system.stg_no,s->system.rom_no,
+        (unsigned long long)s->room_generation,s->player.wpnr_no,s->aim_primary.slot,
+        (unsigned long long)s->aim_primary.slot_generation,(unsigned)primary->id,(unsigned)primary->type,
+        primary->hp,(unsigned)primary->mode0,
+        (unsigned)primary->mode2,(unsigned)primary->mode3,secondary?slot_of(s,secondary):-1,s->player.ay);
+#endif
+}
+
+int recvx_actor_lock_yaw(BH_PWORK *player,BH_PWORK *actor,int anchored_yaw)
+{
+    RecvxActorSourceState *s=recvx_actor_source_active;
+    if(!s->classic_auto_aim || player!=&s->player)return anchored_yaw;
+    recvx_actor_weapon_lock(actor,NULL);
+    const float dx=0.5f*(actor->watr.c1.x+actor->watr.c2.x)-player->px;
+    const float dz=0.5f*(actor->watr.c1.z+actor->watr.c2.z)-player->pz;
+    const float distance=sqrtf(dx*dx+dz*dz);
+    if(distance==0.0f)return player->ay;
+    /* Preserve the source foot pivot unless its projected ray misses the
+     * horizontal target radius at contact. Never change the shot itself. */
+    const float radius=actor->watr.r;
+    if(radius>0.0f && distance<=radius+3.0f) {
+        float sine,cosine;
+        recvx_player_sincos(anchored_yaw,&sine,&cosine);
+        if(dx*sine+dz*cosine>=0.0f || fabsf(dx*cosine-dz*sine)>radius)
+            return (int)(10430.381f*atan2f(-dx,-dz));
+    }
+    return anchored_yaw;
+}
+
+static int weapon_lock_lost(RecvxActorSourceState *s,RecvxActorSourceRef ref)
+{
+    BH_PWORK *a=recvx_actor_source_resolve(s,ref);
+    if(!a)return 1;
+    if((a->flg&0x20u) && !(a->flg2&0x10u) && !(a->stflg&0x41000000u) &&
+       !recvx_actor_aim_dead(s,a))return 0;
+    a->stflg&=~0x800u;
+    return 1;
+}
+
+/* Called after the source entry and before the weapon actions and timed yaw.
+ * Only invalidate a current pose. Do not search again while the gun is up. */
+static void check_weapon_lock(RecvxActorSourceState *s,unsigned weapon_flags)
+{
+    BH_PWORK *p=&s->player;
+    const int raising=(p->mode2==64u || p->mode2==164u) && p->mode3==0u;
+    if(!s->classic_auto_aim || (p->mode2==68u && !(p->flg&0x100000u))) {
+        s->aim_primary=s->aim_secondary=(RecvxActorSourceRef){0};
+        return;
+    }
+    if(!s->aim_primary.slot_generation && !s->aim_secondary.slot_generation)return;
+    const int lost_main=s->aim_primary.slot_generation && weapon_lock_lost(s,s->aim_primary);
+    const int lost_other=s->aim_secondary.slot_generation && weapon_lock_lost(s,s->aim_secondary);
+    if(!raising && !lost_main && !lost_other)return;
+    PP_WORK *arms=(weapon_flags&0x800u)?recvx_actor_player_pouch_work(s):NULL;
+    const int left_main=arms && (arms->mode&8u);
+    const int drop_left=left_main?lost_main:lost_other;
+    const int drop_right=left_main?lost_other:lost_main;
+    const int pending=arms && p->mode2==169u && arms->gun_delay>=0;
+    if((p->flg&0x4100000u)==0x100000u) {
+        /* During a split turn the body points between two targets.
+         * Finish the existing turn toward the surviving arm's original
+         * bearing. Never acquire a third target or redirect a queued shot. */
+        if(!raising && !pending && arms && s->aim_primary.slot_generation &&
+           s->aim_secondary.slot_generation && lost_main!=lost_other) {
+            const int offset=drop_left?arms->arm_dr:arms->arm_dl;
+            p->ayp=(int)(((unsigned)p->ayp+(unsigned)offset)&65535u);
+            arms->arm_dr=arms->arm_dl=0;
+        } else {
+            p->flg&=~0x100000u;
+            p->stflg&=~0x800u;
+            p->ayp=p->ay;
+            s->player_expansion->yrct=0;
+        }
+    }
+    if(raising) {
+        s->aim_primary=s->aim_secondary=(RecvxActorSourceRef){0};
+        return;
+    }
+    if(arms) {
+        if(drop_right)arms->arm_dr=arms->arm_ar=0;
+        if(lost_main)arms->endPP=arms->LckTbl;
+        /* The source still needs the left yaw until gun_delay expires. */
+        if(drop_left && pending)return;
+        if(drop_left)arms->arm_dl=arms->arm_al=0;
+    }
+#if defined(_DEBUG) && !defined(RECVX_DISTRIBUTION)
+    fprintf(stderr,"Classic weapon release: room=%d/%d generation=%llu weapon=%d main=%d other=%d ticks=%d\n",
+        s->system.stg_no,s->system.rom_no,(unsigned long long)s->room_generation,p->wpnr_no,
+        lost_main?(int)s->aim_primary.slot:-1,lost_other?(int)s->aim_secondary.slot:-1,
+        s->player_expansion->yrct);
+#endif
+    if(lost_main)s->aim_primary=(RecvxActorSourceRef){0};
+    if(lost_other)s->aim_secondary=(RecvxActorSourceRef){0};
 }
 
 static int rising_contact(const RecvxActorSourceState *s,const BH_PWORK *a,int slot)
@@ -9182,8 +9385,13 @@ float recvx_actor_player_trans_z_sample(RecvxPlayerTransZView track, int frame)
     if (frame < 0) stop(RECVX_ACTOR_SOURCE_REQUIRED,"player.damage.transZ.frame");
     float value = 0;
     const int result = recvx_player_trans_z_sample(track, (unsigned)frame, &value, NULL, 0);
-    if (result) stop(result == RECVX_ROOM_BAD_ARGUMENT || result == RECVX_ROOM_BAD_MODEL ?
-        RECVX_ACTOR_SOURCE_INVALID : RECVX_ACTOR_SOURCE_REQUIRED,"player.damage.transZ.sample");
+    if (result) {
+        fprintf(stderr,"Native boundary failure: boundary=player.damage.transZ.sample "
+            "caller=recvx_actor_player_trans_z_sample index=%d count=%zu result=%d\n",
+            frame,track.size/sizeof(float),result);
+        stop(result == RECVX_ROOM_BAD_ARGUMENT || result == RECVX_ROOM_BAD_MODEL ?
+            RECVX_ACTOR_SOURCE_INVALID : RECVX_ACTOR_SOURCE_REQUIRED,"player.damage.transZ.sample");
+    }
     return value;
 }
 
@@ -10895,8 +11103,22 @@ int recvx_actor_source_common(RecvxActorSourceState *s, RecvxActorSourceRef targ
 NJS_POINT3 *recvx_actor_player_head_position(void)
 {
     RecvxActorSourceState *s=recvx_actor_source_active;
-    if(!s || !s->entered || !s->player_basic_head_position_valid || !s->player.exp1)
+    if(!s || !s->entered || !s->room_generation || !s->player.exp1 ||
+       s->head_frame_prefix || s->head_frame_failed)
         stop(RECVX_ACTOR_SOURCE_REQUIRED,"player.basic.head-position-producer");
+    if(!s->player_basic_head_position_valid) {
+        /* The first action can precede the first Head in this room. Use the
+         * same joint from the body just imported by the basic action owner,
+         * without running the eye/RNG tail or accepting a Head frame. */
+        if(!s->player_basic_prefix_failed || !s->player_resource || s->player.mlwP!=&s->player.mdl[0])
+            stop(RECVX_ACTOR_SOURCE_REQUIRED,"player.basic.head-position-producer");
+        float *joint=*recvx_actor_model_joint_matrix(s->player.mlwP,5);
+        if(joint[15]!=1.0f || !isfinite(joint[12]) || !isfinite(joint[13]) || !isfinite(joint[14]))
+            stop(RECVX_ACTOR_SOURCE_INVALID,"player.basic.head-position-joint");
+        /* bhSearchNearEnemyB reads this O_WORK translation synchronously.
+         * Leave the previous/current EXP1 samples to Head itself. */
+        return (NJS_POINT3*)(joint+12);
+    }
     NJS_POINT3 *p=(NJS_POINT3*)(s->player.exp1+12);
     if(!isfinite(p->x) || !isfinite(p->y) || !isfinite(p->z))
         stop(RECVX_ACTOR_SOURCE_INVALID,"player.basic.head-position-value");
@@ -10989,9 +11211,7 @@ int recvx_actor_source_player_basic_pose(RecvxActorSourceState *s,int after_mode
         }
         else if(recvx_actor_source_player_head(s))stop(RECVX_ACTOR_SOURCE_REQUIRED,s->failure?s->failure:"player.head.source");
     }
-    const int result=leave(s);
-    if(!result && !after_model)s->player_basic_head_position_valid=1;
-    return result;
+    return leave(s);
 }
 
 int recvx_actor_source_player_basic_action(RecvxActorSourceState *s)

@@ -101,9 +101,10 @@ struct RoomFog
     bool material_override = false; // GS fog channel reused for an effect's own tint.
     // Local player color pass only. Copied by value with CNK material snapshots.
     float shoulder_fade = 0;
-    bool shoulder_head = false;
     float wrists[2][4] = {};
-    float shoulder_eye[4] = {}; // Frozen world eye and shared close-range coverage.
+    float shoulder_eye[4] = {}; // World eye and shared proximity fade.
+    float shoulder_chest[4] = {}; // Chest origin and reference view depth.
+    float shoulder_neck[4] = {}; // Neck origin and inverse squared spine length.
 };
 struct LineVertex { float x, y, z; uint32_t argb; };
 

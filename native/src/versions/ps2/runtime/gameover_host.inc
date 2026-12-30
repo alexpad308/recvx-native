@@ -141,6 +141,7 @@ static void gvo_pop(void)
     if(!retry_checkpoint.valid) {gvo_failed=1;monitor_failure="bhPopGameData original freemem checkpoint required";return;}
     /* A story retry continues this run. RM5500 starts a new contestant. */
     const int practice = monitor_travel_practice;
+    const int retry_triple = retry_checkpoint.triple;
     /* Durable copy before original ExitGame can retire CPU/source/GPU owners. */
     const uint64_t old_generation=room_resource_generation;
     uint8_t saved[RECVX_PS2_SAVE_PAYLOAD_SIZE];memcpy(saved,retry_checkpoint.bytes,sizeof(saved));
@@ -173,10 +174,14 @@ static void gvo_pop(void)
          * the user's desired look for the next playable battle frame. */
         recvx_monitor_set_player_appearance(RECVX_PLAYER_APPEARANCE_ORIGINAL);
     }
-    else monitor_travel_practice = practice;
+    else {
+        monitor_travel_practice = practice;
+        crossbow_triple = retry_triple;
+    }
     ++run_events.loads;
     monitor_countdown_restore_after_load(saved);
     memcpy(retry_checkpoint.bytes,saved,sizeof(saved));retry_checkpoint.valid=1u;
+    retry_checkpoint.triple=crossbow_triple;
     retry_checkpoint.sound_key=sound_key;retry_checkpoint.sound_valid=sound_valid;
     native_load_sound_key=sound_key;native_load_sound_valid=sound_valid;
     if(sys->retry_ct<99)++sys->retry_ct;

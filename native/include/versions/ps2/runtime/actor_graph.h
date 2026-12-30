@@ -476,9 +476,10 @@ typedef struct RecvxActorSourceState {
     uint8_t handgun_kill_pending[128], handgun_kill_hits[128];
     uint64_t handgun_test_epoch; /* Invalidates optional hit counts on a live toggle. */
     uint8_t aimed_weapon[128]; /* weapon + 1, retired at bhEne_InitDamage */
-    RecvxActorSourceRef classic_target;
+    /* Current weapon pose only. Never consulted when ranking a new raise. */
+    RecvxActorSourceRef aim_primary, aim_secondary;
     int recorded_demo; /* Preserve recorded PDM combat timing. */
-    int classic_aim_memory; /* Only while executing classic player firearms. */
+    int classic_auto_aim; /* Only while executing classic player firearms. */
     int gun_impact_count; /* Original bhCheckGunAtari::igct, room owner. */
     /* playpch.h PP_WORK: native pointers, owned until room retirement.
      * PS2 size=0x6b0; never overlay the five-scalar host publication. */
@@ -1387,8 +1388,10 @@ int recvx_actor_grenade_leg(BH_PWORK *actor);
 int recvx_actor_handgun_damage(BH_PWORK *actor, int damage);
 int recvx_actor_adult_albinoid_handgun_damage(BH_PWORK *actor);
 int recvx_actor_terminal(const RecvxActorSourceState *s, const BH_PWORK *actor);
-int recvx_actor_recalled(BH_PWORK *actor);
-void recvx_actor_remember(BH_PWORK *actor);
+int recvx_actor_aim_dead(const RecvxActorSourceState *s, const BH_PWORK *actor);
+void recvx_actor_weapon_lock(BH_PWORK *primary, BH_PWORK *secondary);
+int recvx_actor_lock_yaw(BH_PWORK *player, BH_PWORK *actor, int anchored_yaw);
+unsigned recvx_actor_turn_distance(int yaw, int facing);
 int recvx_actor_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_clear_aimed_contact(const BH_PWORK *actor);
 void recvx_actor_bullet_critical(BH_PWORK *actor, int damage);

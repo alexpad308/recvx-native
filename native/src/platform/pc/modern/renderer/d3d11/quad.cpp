@@ -563,7 +563,7 @@ struct QuadRenderer::Impl
     // Two independent alpha passes alternate b0. Retain the last complete
     // payload for each one, only within a single OT replay.
     ComPtr<ID3D11Buffer> split_constants[2];
-    float split_payload[2][120]={};
+    float split_payload[2][128]={};
     UINT room_vertex_capacity = 0, room_index_capacity = 0;
     // Per-strip DISCARD must not rename a whole packed frame for a small upload.
     ComPtr<ID3D11Buffer> strip_vertices, strip_indices;
@@ -920,7 +920,7 @@ struct QuadRenderer::Impl
         context->PSSetShaderResources(5,1,&modifier_view);
         return true;
     }
-    bool bind_room_constants(const float (&data)[120],unsigned variant=1)
+    bool bind_room_constants(const float (&data)[128],unsigned variant=1)
     {
         if(shadow_constant_stream) {
             const unsigned record=shadow_constant_records[variant];
@@ -972,15 +972,16 @@ struct QuadRenderer::Impl
             // far distance for the gradual transition beyond saturation.
             c[27]=fog->far_z<0 ? -fog->far_z : 0;
         }
-        // Both streaming shadow pages and immediate/OT draws use this layout.
+        // The lamp housing opts out of lighting but shares the player's fade.
+        if(fog && fog->shoulder_fade>0.0f) {
+            c[75]=fog->shoulder_fade;
+            std::copy_n(fog->wrists[0],4,c+108);
+            std::copy_n(fog->wrists[1],4,c+112);
+            std::copy_n(fog->shoulder_eye,4,c+116);
+            std::copy_n(fog->shoulder_chest,4,c+120);
+            std::copy_n(fog->shoulder_neck,4,c+124);
+        }
         if(fog && !fog->material_override) {
-            if(fog->shoulder_fade>0.0f) {
-                c[75]=fog->shoulder_fade;
-                c[79]=fog->shoulder_head?1.0f:0.0f;
-                std::copy_n(fog->wrists[0],4,c+108);
-                std::copy_n(fog->wrists[1],4,c+112);
-                std::copy_n(fog->shoulder_eye,4,c+116);
-            }
             c[103]=visibility.fog_reduction;
             // Keep the player's back and weapon out of their own beam.
             const bool held=texture>=int(player_texture_slot) && texture<int(inventory_texture_slot);
@@ -1162,7 +1163,7 @@ float4 titlePixel(Vertex v): SV_Target {
 }
 )";
     const char *room_shader = R"(
-cbuffer RoomParams : register(b0) { row_major float4x4 view_projection; float4 color; float4 mode; float4 fog; float4 ambient; float4 light_position[4]; float4 light_color[4]; float4 direction; float4 directional_color; float4 item_direction; float4 item_color; row_major float4x4 previous_projection; float4 temporal; float4 eye_reduction; float4 forward_beam; float4 wrist0; float4 wrist1; float4 shoulder_eye; };
+cbuffer RoomParams : register(b0) { row_major float4x4 view_projection; float4 color; float4 mode; float4 fog; float4 ambient; float4 light_position[4]; float4 light_color[4]; float4 direction; float4 directional_color; float4 item_direction; float4 item_color; row_major float4x4 previous_projection; float4 temporal; float4 eye_reduction; float4 forward_beam; float4 wrist0; float4 wrist1; float4 shoulder_eye; float4 shoulder_chest; float4 shoulder_neck; };
 cbuffer ShadowParams : register(b1) {
     row_major float4x4 shadow_projection[3];
     float4 shadow_options[3]; float4 shadow_region[3]; float4 shadow_direction[3];
@@ -1421,30 +1422,41 @@ bool shoulderOccluded(RoomPixel input) {
     float depth=max(0.001,input.current_clip.w);
     float2 screen=input.current_clip.xy/depth;
     screen.x*=1.32;
-    float central=1.0-smoothstep(0.22,0.85+0.25*item_color.w,length(screen));
-    float nearEye=1.0-smoothstep(3.25,6.0,depth);
-    float closeDepth=1.0-smoothstep(12.0,16.0,depth);
-    float coverage=max(nearEye,central*closeDepth);
+    // Every layer on a ray must use the same screen mask. In particular,
+    // a hair card must not uncover an eye or a face behind a clipped scalp.
+    bool posed=shoulder_neck.w>0.0;
+    float reference=posed ? max(0.0,shoulder_chest.w) : depth;
+    float closeDepth=1.0-smoothstep(12.0,16.0,reference);
+    float nearEye=1.0-smoothstep(3.25,6.0,reference);
+    float central=1.0-smoothstep(0.22,1.1,length(screen));
+    float coverage=max(max(nearEye,central*closeDepth),shoulder_eye.w)*saturate(item_direction.w);
+
+    // A double-sided card, eyelid or mouth can face the eye even on the
+    // far side. Reject that half of the head and torso independently of the
+    // mesh partition, strip order and authored normals. Keep outlying arms.
+    float3 ray=input.world_position-shoulder_eye.xyz;
+    float ray2=max(dot(ray,ray),0.0001);
+    float core=0.0;
+    float farSide=0.0;
+    if(posed) {
+        float3 spine=shoulder_neck.xyz-shoulder_chest.xyz;
+        float along=clamp(dot(input.world_position-shoulder_chest.xyz,spine)*shoulder_neck.w,-1.5,1.8);
+        float3 offset=input.world_position-(shoulder_chest.xyz+along*spine);
+        core=1.0-smoothstep(4.0,9.0,dot(offset,offset));
+        farSide=core*smoothstep(0.0,0.35,dot(offset,ray)*rsqrt(ray2));
+    }
     float3 a=input.world_position-wrist0.xyz;
     float3 b=input.world_position-wrist1.xyz;
     float hands=max(wrist0.w*(1.0-smoothstep(1.0,3.24,dot(a,a))),
                     wrist1.w*(1.0-smoothstep(1.0,3.24,dot(b,b))));
-    // A nearer layer can be clipped or dithered away. Give the whole
-    // near shell the same minimum coverage, including unlit hair cards.
-    float shell=1.0-smoothstep(7.0,10.0,depth);
-    float fadeAmount=saturate(item_direction.w*(1.0+0.4*item_color.w));
-    coverage=max(coverage*fadeAmount,shell*min(shoulder_eye.w,fadeAmount));
-    coverage*=1.0-hands*smoothstep(1.3,2.5,depth);
+    coverage*=1.0-hands*(1.0-core)*smoothstep(1.3,2.5,depth);
 
-    // CNK strips can be double-sided or reversed. Test the authored normal
-    // against this pixel's eye ray, independently of triangle winding.
-    float3 ray=input.world_position-shoulder_eye.xyz;
+    // Keep the original normal test for loose hair, sleeves and missing
+    // pose data. A clipped near surface must never expose the reverse side.
     float facing=dot(input.normal,ray);
-    float scale2=dot(input.normal,input.normal)*dot(ray,ray);
-    bool inside=facing>0.0 && facing*facing>0.0004*scale2;
-    // A cut through the outer layer must not expose the inside, even
-    // during a partial fade or in the protected area around a wrist.
-    if (inside) coverage=max(coverage,closeDepth);
+    bool inside=facing>0.0 && facing*facing>0.0004*dot(input.normal,input.normal)*ray2;
+    float interior=max(closeDepth,1.0-smoothstep(12.0,16.0,depth));
+    coverage=max(coverage,inside ? interior : farSide*interior);
     uint2 p=uint2(input.position.xy);
     uint2 cell=uint2(p.x^p.y,p.y);
     uint rank=((cell.x&1u)<<3u)|((cell.y&1u)<<2u)|(cell.x&2u)|((cell.y&2u)>>1u);
@@ -1655,7 +1667,7 @@ float4 linePixel(Output input): SV_Target { return input.color; }
         line_vertex->GetBufferSize(),&r.line_layout),"Create line layout") ||
        !r.check(r.device->CreateBuffer(&line_buffer,nullptr,&r.line_vertices),"Create line buffer"))return false;
     D3D11_BUFFER_DESC room_cb = {};
-    room_cb.ByteWidth = 120 * sizeof(float);
+    room_cb.ByteWidth = 128 * sizeof(float);
     room_cb.Usage = D3D11_USAGE_DYNAMIC;
     room_cb.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
     room_cb.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
@@ -4431,7 +4443,10 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         // Shadow replay outlives the mirror scope. Carry its exclusion into
         // both the paged constants and the immediate colour path.
         if(fog && r.source_ot.active && (r.source_ot.scope==SourceDrawScope::ModelMirror ||
-           r.source_ot.scope==SourceDrawScope::MirrorFinal))draw.fog.material_override=true;
+           r.source_ot.scope==SourceDrawScope::MirrorFinal)) {
+            draw.fog.material_override=true;
+            draw.fog.shoulder_fade=0.0f;
+        }
         draw.has_lighting=lighting!=nullptr;if(lighting)draw.lighting=*lighting;
         draw.has_scissor=scissor!=nullptr;if(scissor)draw.scissor=*scissor;
         draw.texture_slot=texture_slot;
@@ -4682,7 +4697,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     if(r.shadow_depth_pass) {
         // Depth-only submission never needs room lighting, temporal history,
         // room render targets or a receiver constant update.
-        float constants[120]={};constants[16]=color[0];constants[17]=color[1];constants[18]=color[2];constants[19]=color[3];
+        float constants[128]={};constants[16]=color[0];constants[17]=color[1];constants[18]=color[2];constants[19]=color[3];
         constants[20]=texture_slot>=0?1.0f:0.0f;
         constants[23]=alpha_range==TextureAlphaRange::Byte128?255.0f/128.0f:1.0f;
         if(!r.bind_room_constants(constants,0))return false;
@@ -4716,7 +4731,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     bool motion_valid=false;
     const auto key=std::make_pair(r.motion_id,temporal?
         (r.fixed_motion?r.fixed_motion_ordinal:r.motion_ordinals[r.motion_id]++):0u);
-    float constants[120] = {};
+    float constants[128] = {};
     if (temporal) {
         const auto found = r.motion_frames.find(key);
         motion_valid = found != r.motion_frames.end() && found->second.frame + 1 == r.frame_number &&
@@ -4761,7 +4776,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     const auto packet_scope=r.source_ot.replaying?r.source_ot.replay_scope:r.source_ot.scope;
     if(source_2d || screen || r.source_active || (r.source_ot.active &&
        (packet_scope==SourceDrawScope::ModelMirror || packet_scope==SourceDrawScope::MirrorFinal)))
-        constants[67]=constants[75]=constants[79]=constants[103]=constants[107]=0;
+        constants[67]=constants[75]=constants[103]=constants[107]=0;
     else if(source_3d || additive)constants[67]=constants[107]=0;
     if(screen) {constants[21]=source_heat?(source_heat_depth?-3.0f:-2.0f):-1.0f;std::copy_n(screen->offset,3,constants+24);}
     const bool receives_shadow=!source_2d && !screen && !r.source_active && r.shadow_receiving && r.shadow_role==ShadowRole::Occluder &&
@@ -5260,7 +5275,7 @@ bool QuadRenderer::draw_lines(const LineVertex *vertices,unsigned count,const fl
     if(!r.check(r.context->Map(r.line_vertices.Get(),0,D3D11_MAP_WRITE_DISCARD,0,&mapping),
         "Map spark lines"))return false;
     memcpy(mapping.pData,vertices,count*sizeof(*vertices));r.context->Unmap(r.line_vertices.Get(),0);
-    float constants[120]={};memcpy(constants,view_projection,16*sizeof(float));
+    float constants[128]={};memcpy(constants,view_projection,16*sizeof(float));
     if(r.options.temporal!=TemporalAA::Off && !r.scene_finished && !r.source_active)
         r.current_scene_jitter(constants+88);
     if(!r.write_constants(r.room_constants.Get(),constants,sizeof(constants)))return false;

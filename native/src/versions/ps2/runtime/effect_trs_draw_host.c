@@ -41,6 +41,7 @@ typedef struct TrsDrawContext {
     uint64_t generation;
     double inverse[12];
     unsigned depth;
+    int corner; /* Current source corner, or -1 outside a corner loop. */
     int transparent; /* Select the original caller and its retained queue. */
     int matrix_valid[3],view_valid,inverse_valid;
     int filter,blend[2],list_selected,number_ready,texture_accepted;
@@ -332,12 +333,13 @@ static void trs_texture_num(TrsDrawContext *ctx,int number)
 }
 static void trs_texture_gidx(TrsDrawContext *ctx,uint32_t gidx)
 {
+    ctx->gidx=gidx;ctx->stream=ctx->instance->room_texture_stream;
+    ctx->slot=ctx->instance->texture_gidx_slot;
     if(!ctx->stored_service || gidx!=ctx->instance->texture_global_index ||
         ctx->instance->texture_gidx_slot>UINT16_MAX ||
         !ctx->stored_service(ctx->service_context,gidx,ctx->instance->room_texture_stream,
             ctx->instance->texture_gidx_slot))trs_refuse(ctx,"stored-gidx-owner");
-    ctx->gidx=gidx;ctx->stream=ctx->instance->room_texture_stream;
-    ctx->slot=ctx->instance->texture_gidx_slot;ctx->texture_accepted=1;
+    ctx->texture_accepted=1;
 }
 static void trs_blend(TrsDrawContext *ctx,int which,int value)
 {
@@ -354,8 +356,9 @@ static void trs_packet_store_u32(float *destination,uint32_t value)
  * S scales matrix rows before point evaluation, including translation. Keep
  * this association rather than scaling an already transformed view point.
  * VU reciprocal saturation/rounding outside finite nonzero Z is unproven. */
-static void trs_rot_trans_pers(TrsDrawContext *ctx,const NJS_POINT3 *point,NJS_SCRVECTOR *screen)
+static void trs_transform_corner(TrsDrawContext *ctx,const NJS_POINT3 *point,float scaled[3])
 {
+    ++ctx->corner;
     const float *matrix=trs_current(ctx);
     trs_load_view(ctx);
     const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
@@ -364,7 +367,7 @@ static void trs_rot_trans_pers(TrsDrawContext *ctx,const NJS_POINT3 *point,NJS_S
     trs_finite(ctx,p->offset,2,"source-projection-offset-numeric");
     if(parameters[0]<=0.0f || parameters[1]<=0.0f || parameters[2]<=0.0f)
         trs_refuse(ctx,"source-projection-parameters");
-    float input[3],scaled[3];
+    float input[3];
     memcpy(input,point,sizeof(input));
     trs_finite(ctx,input,3,"primitive-vertex-xyz-numeric");
     for(unsigned row=0;row<3u;++row) {
@@ -374,21 +377,40 @@ static void trs_rot_trans_pers(TrsDrawContext *ctx,const NJS_POINT3 *point,NJS_S
         scaled[row]=((a*input[0]+b*input[1])+c*input[2])+d;
     }
     trs_finite(ctx,scaled,3,"primitive-transform-numeric");
+}
+
+static float trs_sample_fog(TrsDrawContext *ctx,float z)
+{
+    const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
+    float fog;
+    if(!p->sample_fog || p->sample_fog(p,z,&fog)!=0)
+        trs_refuse(ctx,"published-fog-owner");
+    return fog;
+}
+
+static void trs_rot_trans_pers(TrsDrawContext *ctx,const NJS_POINT3 *point,NJS_SCRVECTOR *screen)
+{
+    float scaled[3];
+    trs_transform_corner(ctx,point,scaled);
+    const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
     screen->z=scaled[2];
+    if(screen->z==0.0f) {
+        (void)trs_sample_fog(ctx,screen->z);
+        trs_refuse(ctx,"source-vu-reciprocal-domain");
+    }
     screen->iz=1.0f/screen->z;
     const float distance_q=p->camera_distance*screen->iz;
     screen->x=scaled[0]*distance_q+p->offset[0];
     screen->y=scaled[1]*distance_q+p->offset[1];
     /* Source samples fog even for a finite negative Z before normal return.
      * Do not demand UV, inverse C or later corners here. */
-    if(!p->sample_fog || p->sample_fog(p,screen->z,&screen->fog)!=0)
-        trs_refuse(ctx,"published-fog-owner");
+    screen->fog=trs_sample_fog(ctx,screen->z);
     const float values[5]={screen->x,screen->y,screen->z,screen->iz,screen->fog};
     trs_finite(ctx,values,5,"source-vu-perspective-numeric");
-    if(screen->z==0.0f || screen->iz==0.0f)
+    if(screen->iz==0.0f)
         trs_refuse(ctx,"source-vu-reciprocal-domain");
 }
-static unsigned trs_clip_screen(TrsDrawContext *ctx,const float *screen)
+static void trs_validate_viewport(TrsDrawContext *ctx)
 {
     const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
     /* Only the common ordinary or explicitly identified full descriptor is
@@ -403,6 +425,12 @@ static unsigned trs_clip_screen(TrsDrawContext *ctx,const float *screen)
     trs_finite(ctx,p->presentation.shift,2,"presentation-shift-numeric");
     if(p->presentation.scale[0]<=0.0f || p->presentation.scale[1]<=0.0f)
         trs_refuse(ctx,"presentation-clip-owner");
+}
+static unsigned trs_clip_screen(TrsDrawContext *ctx,const float *screen)
+{
+    trs_validate_viewport(ctx);
+    const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
+    const int full=p->full_draw_serial!=0;
     float xy[2];memcpy(xy,screen,sizeof(xy));
     float sx=xy[0],sy=xy[1];
     /* Preserve original arithmetic on an identity 4:3 view. For native wide,
@@ -422,17 +450,20 @@ static void trs_emit_3d(TrsDrawContext *ctx,uint64_t primitive,float (*packet)[4
 {
     if(primitive!=UINT64_C(0x3E000000000000) || count!=4 || !packet)
         trs_refuse(ctx,"source-packet-owner");
+    ctx->corner=-1;
     trs_load_inverse(ctx);
     const RecvxEffect3DProjectionBorrow *p=&ctx->projection;
     RecvxEffect3DDraw *draw=ctx->output;
     draw->source_primitive=primitive;
     trs_finite(ctx,p->view_projection,16,"camera-projection-numeric");
     for(unsigned corner=0;corner<4u;++corner) {
+        ctx->corner=(int)corner;
         const float *stq=packet[corner*3u],*xyzf=packet[corner*3u+2u];
         trs_finite(ctx,stq,4,"source-packet-stq-numeric");
         trs_finite(ctx,xyzf,4,"source-packet-xyzf-numeric");
-        if(stq[2]<=0.0f || stq[3]!=0.0f || xyzf[2]<=0.0f || xyzf[3]<0.0f || xyzf[3]>255.0f)
+        if(stq[2]<=0.0f || stq[3]!=0.0f || xyzf[2]<=0.0f)
             trs_refuse(ctx,"source-packet-domain");
+        if(xyzf[3]<0.0f || xyzf[3]>255.0f)trs_refuse(ctx,"source-packet-fog-domain");
         draw->source_packet_q[corner]=stq[2];
         memcpy(draw->source_rgba[corner],packet[corner*3u+1u],sizeof(draw->source_rgba[corner]));
         for(unsigned channel=0;channel<4u;++channel)
@@ -476,9 +507,30 @@ static void trs_primitive(TrsDrawContext *ctx,NJS_TEXTURE_VTX *vertices,int coun
        !((ctx->blend[0]==8 && (ctx->blend[1]==3 || ctx->blend[1]==6 || ctx->blend[1]==10)) ||
          (ctx->transparent && ctx->blend[0]==11 && ctx->blend[1]==3)))
         trs_refuse(ctx,"primitive-material-owner");
+    /* A flat billboard can coincide exactly with the eye plane. Every
+     * Ps2AddPrim3D Z clip is then -2048.0625 (< -2047), so neither strip
+     * triangle can kick. Avoid an IEEE reciprocal only in this proven case.
+     * Keep all four transform/fog checks and the original caller cleanup. */
+    const float *m=trs_current(ctx);
+    if((ctx->op.flg&0x100000u) && m[2]==0.0f && m[6]==0.0f && m[14]==0.0f &&
+       vertices[0].z==0.0f && vertices[1].z==0.0f && vertices[2].z==0.0f && vertices[3].z==0.0f) {
+        for(int i=0;i<count;++i) {
+            float scaled[3];
+            trs_transform_corner(ctx,(const NJS_POINT3*)&vertices[i].x,scaled);
+            const float fog=trs_sample_fog(ctx,scaled[2]);
+            if(!isfinite(fog) || fog<0.0f || fog>255.0f)
+                trs_refuse(ctx,"source-packet-fog-domain");
+            trs_validate_viewport(ctx);
+            if(!isfinite(vertices[i].u) || !isfinite(vertices[i].v))
+                trs_refuse(ctx,"source-packet-uv-numeric");
+        }
+        ctx->corner=-1;
+        return;
+    }
     /* The source producer owns normal negative-Z and common-plane drops.
      * It returns to the original caller's pop/blend cleanup without emitting. */
     source_njDrawTextureSub3D(ctx,vertices,count,trans);
+    ctx->corner=-1;
 }
 static void trs_primitive_1p(TrsDrawContext *ctx,const NJS_TEXTURE_VTX *vertices,int count,int trans)
 {
@@ -565,6 +617,8 @@ static int source_3d_draw(RecvxEffectInstancePool *pool,unsigned slot,
     RecvxEffectInstance *instance=&pool->instances[slot];memset(draw,0,sizeof(*draw));
     TrsDrawContext context={0};
     context.transparent=transparent;
+    context.corner=-1;
+    context.gidx=context.stream=context.slot=UINT32_MAX;
     context.instance=instance;context.output=draw;context.texture_service=texture_service;
     context.parent_service=parent_service;context.stored_service=stored_service;context.projection_service=projection_service;context.service_context=service_context;
     context.filter=context.blend[0]=context.blend[1]=-1;
@@ -615,12 +669,14 @@ static int source_3d_draw(RecvxEffectInstancePool *pool,unsigned slot,
     fprintf(stderr,"Effect boundary=effect.%s.draw.source caller=%s "
         "slot=%u generation=%llu id=%u owner=%u flags=0x%x status=0x%x queue=%u "
         "texture=%d animation=%d stream=%u list_slot=%u reason=%s "
+        "variant=%u native_frame=%u corner=%d gidx=%u texture_accepted=%d "
         "projection_generation=%llu fog_enabled=%u fog_valid=%u "
         "partial_writes=retained replay=refused\n",transparent?"trs":"bg",
         transparent?"bhDrawTrsEffect3D":"bhDrawOpqEffect3D",slot,(unsigned long long)generation,
         (unsigned)instance->id,(unsigned)instance->native_owner,instance->flags,instance->status_flags,
         count,instance->texture_id,instance->texture_animation,
-        instance->room_texture_stream,instance->texture_gidx_slot,context.reason,
+        context.stream,context.slot,context.reason,
+        (unsigned)instance->type,(unsigned)instance->animation_index,context.corner,context.gidx,context.texture_accepted,
         (unsigned long long)context.projection.generation,(unsigned)context.projection.fog_enabled,
         (unsigned)context.projection.fog_valid);
     return -2;

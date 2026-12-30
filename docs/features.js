@@ -3,7 +3,7 @@
 const playerGuides = {
   "zh-CN": {
     "heading": "从美版 PS2 到 Windows 原生版",
-    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.53 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
+    "intro": "从固定镜头到越肩瞄准，从打字机到进房快照，以下按实际玩法介绍 v1.0.69 的变化。快捷键沿用默认设置，改键后以游戏内提示为准。部分条目涉及敌人和剧情演出。",
     "sections": [
       {
         "title": "画面与声音",
@@ -85,7 +85,7 @@ const playerGuides = {
           ],
           [
             "战斗模式与佣兵模式",
-            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.53 中选择佣兵模式时只播放提示音，无法进入。"
+            "战斗模式可选第一人称，或用第三人称经典、现代视角清场挑战，三种玩法分别计时。在 v1.0.69 中选择佣兵模式时只播放提示音，无法进入。"
           ],
           [
             "枪械与随机爆头",
@@ -227,7 +227,7 @@ const playerGuides = {
   },
   "zh-TW": {
     "heading": "從美版 PS2 到 Windows 原生版",
-    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.53 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
+    "intro": "從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.69 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。",
     "sections": [
       {
         "title": "畫面與音效",
@@ -309,7 +309,7 @@ const playerGuides = {
           ],
           [
             "戰鬥模式與傭兵模式",
-            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.53 選取傭兵模式後只會播放提示音，無法進入。"
+            "戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.69 選取傭兵模式後只會播放提示音，無法進入。"
           ],
           [
             "槍械與隨機爆頭",
@@ -451,7 +451,7 @@ const playerGuides = {
   },
   "en": {
     "heading": "What changes from the US PS2 release?",
-    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.53. It uses the default controls and mentions some enemies and story scenes.",
+    "intro": "Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.69. It uses the default controls and mentions some enemies and story scenes.",
     "sections": [
       {
         "title": "Picture and sound",
@@ -533,7 +533,7 @@ const playerGuides = {
           ],
           [
             "Battle Game and The Mercenaries",
-            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.53 plays an alert sound and leaves you at the menu."
+            "Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.69 plays an alert sound and leaves you at the menu."
           ],
           [
             "Random critical hits",
@@ -675,7 +675,7 @@ const playerGuides = {
   },
   "ja": {
     "heading": "北米 PS2 版から変わったところ",
-    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.53 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
+    "intro": "固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.69 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。",
     "sections": [
       {
         "title": "映像と音声",
@@ -757,7 +757,7 @@ const playerGuides = {
           ],
           [
             "バトルゲームとマーセナリーズ",
-            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.53 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
+            "バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.69 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。"
           ],
           [
             "銃器と確率によるヘッドショット",
@@ -899,7 +899,7 @@ const playerGuides = {
   },
   "ko": {
     "heading": "북미 PS2판에서 Windows 네이티브 버전으로",
-    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.53의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
+    "intro": "고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.69의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.",
     "sections": [
       {
         "title": "화면과 사운드",
@@ -981,7 +981,7 @@ const playerGuides = {
           ],
           [
             "배틀 모드와 머서너리즈",
-            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.53에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
+            "배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.69에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다."
           ],
           [
             "총기와 확률 헤드샷",
@@ -1123,7 +1123,7 @@ const playerGuides = {
   },
   "ar": {
     "heading": "من نسخة PS2 الأمريكية إلى نسخة Windows الأصلية",
-    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.53، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
+    "intro": "يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.69، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.",
     "sections": [
       {
         "title": "الصورة والصوت",
@@ -1205,7 +1205,7 @@ const playerGuides = {
           ],
           [
             "طور المعركة وطور المرتزقة",
-            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.53 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
+            "في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.69 يُصدر صوت تنبيه فقط ولا يبدأ الطور."
           ],
           [
             "الأسلحة واحتمال إصابة الرأس",
@@ -1347,7 +1347,7 @@ const playerGuides = {
   },
   "cs": {
     "heading": "Od americké verze pro PS2 k nativní verzi pro Windows",
-    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.53. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
+    "intro": "Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.69. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.",
     "sections": [
       {
         "title": "Obraz a zvuk",
@@ -1429,7 +1429,7 @@ const playerGuides = {
           ],
           [
             "Bojový režim a Žoldáci",
-            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.53 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
+            "V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.69 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí."
           ],
           [
             "Náhodné zásahy do hlavy",
@@ -1571,7 +1571,7 @@ const playerGuides = {
   },
   "de": {
     "heading": "Von der US-Fassung für PS2 zur nativen Windows-Version",
-    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.53 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
+    "intro": "Feste Kamera oder Schulterperspektive, Schreibmaschine oder Speicherstand beim Betreten eines Raums? Hier erfährst du, was sich mit v1.0.69 ändert. Alle Tastenangaben beziehen sich auf die Standardbelegung. Hast du sie geändert, gelten die Hinweise im Spiel. Einige Abschnitte verraten Details zu Gegnern und Handlung.",
     "sections": [
       {
         "title": "Bild und Ton",
@@ -1653,7 +1653,7 @@ const playerGuides = {
           ],
           [
             "Kampfmodus und The Mercenaries",
-            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.53 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
+            "Räume im Kampfmodus die Zimmer aus der Ego-, der klassischen oder der Schulterperspektive. Die Zeiten werden getrennt erfasst. In v1.0.69 ertönt bei Auswahl von The Mercenaries lediglich ein Hinweiston, der Modus lässt sich nicht starten."
           ],
           [
             "Zufällige Kopftreffer",
@@ -1795,7 +1795,7 @@ const playerGuides = {
   },
   "es": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.53. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro, de la máquina de escribir a las instantáneas de sala. Así se juega en la versión v1.0.69. Indicamos los controles predeterminados. Si los has cambiado, sigue las indicaciones del juego. Hay detalles sobre enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -1877,7 +1877,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.53 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.69 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -2019,7 +2019,7 @@ const playerGuides = {
   },
   "es-419": {
     "heading": "De la edición estadounidense de PS2 a la versión nativa para Windows",
-    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.53. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
+    "intro": "De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.69. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.",
     "sections": [
       {
         "title": "Imagen y sonido",
@@ -2101,7 +2101,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalla y Los Mercenarios",
-            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.53 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
+            "En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.69 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar."
           ],
           [
             "Armas de fuego y disparos críticos en la cabeza",
@@ -2243,7 +2243,7 @@ const playerGuides = {
   },
   "fr": {
     "heading": "De la version PS2 américaine à la version native pour Windows",
-    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.53. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
+    "intro": "Caméras fixes ou visée à l’épaule, machine à écrire ou sauvegarde à l’entrée d’une pièce… Voici ce que propose la v1.0.69. Les raccourcis indiqués sont ceux par défaut. Après modification, suivez les indications du jeu. Certains passages dévoilent des ennemis et des scènes du scénario.",
     "sections": [
       {
         "title": "Image et son",
@@ -2325,7 +2325,7 @@ const playerGuides = {
           ],
           [
             "Mode Combat et Mercenaires",
-            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.53, sélectionner le mode Mercenaires produit uniquement un signal sonore."
+            "En mode Combat, éliminez les ennemis à la première personne ou en vue classique ou moderne à la troisième personne. Chaque vue a son chronomètre. Dans la v1.0.69, sélectionner le mode Mercenaires produit uniquement un signal sonore."
           ],
           [
             "Tirs critiques aléatoires",
@@ -2467,7 +2467,7 @@ const playerGuides = {
   },
   "it": {
     "heading": "Dall’edizione americana per PS2 alla versione nativa per Windows",
-    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.53. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
+    "intro": "Dalle inquadrature fisse alla mira da sopra la spalla, dalla macchina da scrivere ai salvataggi all’ingresso di una stanza, ecco le opzioni della v1.0.69. I tasti indicati sono quelli predefiniti. Se li hai modificati, segui le indicazioni sullo schermo. Alcune sezioni anticipano nemici e scene della storia.",
     "sections": [
       {
         "title": "Grafica e audio",
@@ -2549,7 +2549,7 @@ const playerGuides = {
           ],
           [
             "Modalità Battaglia e Mercenari",
-            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.53, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
+            "In Battaglia elimina i nemici in prima persona o in terza persona con visuale classica o moderna. I tempi sono separati per le tre visuali. Nella v1.0.69, selezionando Mercenari si sente solo un segnale acustico e la modalità non si avvia."
           ],
           [
             "Colpi alla testa casuali",
@@ -2691,7 +2691,7 @@ const playerGuides = {
   },
   "pl": {
     "heading": "Od amerykańskiej wersji na PS2 do natywnej wersji na Windows",
-    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.53. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
+    "intro": "Stała kamera czy celowanie zza ramienia? Maszyna do pisania czy zapis przy wejściu do pomieszczenia? Poznaj możliwości wersji v1.0.69. Podane skróty są domyślne. Po zmianie sterowania kieruj się podpowiedziami w grze. Niektóre opisy zdradzają szczegóły dotyczące przeciwników i fabuły.",
     "sections": [
       {
         "title": "Obraz i dźwięk",
@@ -2773,7 +2773,7 @@ const playerGuides = {
           ],
           [
             "Tryb walki i Najemnicy",
-            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.53 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
+            "W trybie walki eliminuj przeciwników z perspektywy pierwszej osoby lub w klasycznym albo nowoczesnym widoku trzecioosobowym. Każdy wariant ma osobny pomiar czasu. W wersji 1.0.69 wybranie trybu Najemnicy odtwarza tylko sygnał dźwiękowy."
           ],
           [
             "Losowe trafienia w głowę",
@@ -2915,7 +2915,7 @@ const playerGuides = {
   },
   "pt-BR": {
     "heading": "Da edição americana de PS2 à versão nativa para Windows",
-    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.53. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
+    "intro": "Das câmeras fixas à mira sobre o ombro, da máquina de escrever aos pontos de salvamento na entrada das salas. Conheça as opções da v1.0.69. Os atalhos são os da configuração padrão. Se você os alterou, siga os ícones do jogo. Alguns tópicos revelam detalhes de inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -2997,7 +2997,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.53, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimine os inimigos de cada sala em primeira pessoa ou em terceira pessoa com a câmera clássica ou moderna. Cada variante tem seu próprio cronômetro. Na v1.0.69, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -3139,7 +3139,7 @@ const playerGuides = {
   },
   "pt-PT": {
     "heading": "Da edição americana da PS2 à versão nativa para Windows",
-    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.53. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
+    "intro": "Das câmaras fixas à pontaria sobre o ombro, da máquina de escrever aos registos de entrada nas salas. Descobre o que muda na v1.0.69. Indicamos os atalhos predefinidos. Se os alteraste, segue as indicações do jogo. Alguns tópicos revelam pormenores sobre inimigos e cenas da história.",
     "sections": [
       {
         "title": "Imagem e som",
@@ -3221,7 +3221,7 @@ const playerGuides = {
           ],
           [
             "Modo Batalha e Os Mercenários",
-            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.53, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
+            "Na Batalha, elimina os inimigos de cada sala na primeira pessoa ou na terceira pessoa com câmara clássica ou moderna. Cada variante tem o seu cronómetro. Na v1.0.69, selecionar Os Mercenários apenas emite um aviso sonoro e não permite entrar."
           ],
           [
             "Armas de fogo e tiros críticos na cabeça",
@@ -3363,7 +3363,7 @@ const playerGuides = {
   },
   "ru": {
     "heading": "От американской версии для PS2 к игре для Windows",
-    "intro": "Что изменилось в v1.0.53 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
+    "intro": "Что изменилось в v1.0.69 — от ракурсов камеры и прицеливания из-за плеча до сохранений при входе в комнату. Указаны стандартные клавиши. После переназначения сверяйтесь с подсказками в игре. Ниже упоминаются враги и отдельные сюжетные сцены.",
     "sections": [
       {
         "title": "Изображение и звук",
@@ -3445,7 +3445,7 @@ const playerGuides = {
           ],
           [
             "Боевой режим и «Наёмники»",
-            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.53 при выборе режима «Наёмники» слышен только звуковой сигнал."
+            "В боевом режиме зачищайте комнаты от первого лица или от третьего с классической либо современной камерой. Для каждого варианта время учитывается отдельно. В v1.0.69 при выборе режима «Наёмники» слышен только звуковой сигнал."
           ],
           [
             "Оружие и случайные попадания в голову",
@@ -3587,7 +3587,7 @@ const playerGuides = {
   },
   "tr": {
     "heading": "ABD PS2 sürümünden Windows’a özel sürüme",
-    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.53’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
+    "intro": "Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.69’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.",
     "sections": [
       {
         "title": "Görüntü ve ses",
@@ -3669,7 +3669,7 @@ const playerGuides = {
           ],
           [
             "Savaş modu ve Paralı Askerler",
-            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.53’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
+            "Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.69’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz."
           ],
           [
             "Ateşli silahlar ve rastgele kafadan vuruşlar",
@@ -3811,7 +3811,7 @@ const playerGuides = {
   },
   "uk": {
     "heading": "Від американського видання для PS2 до версії для Windows",
-    "intro": "Як у v1.0.53 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
+    "intro": "Як у v1.0.69 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.",
     "sections": [
       {
         "title": "Зображення та звук",
@@ -3893,7 +3893,7 @@ const playerGuides = {
           ],
           [
             "Бойовий режим і «Найманці»",
-            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.53 під час вибору режиму «Найманці» лунає лише сигнал."
+            "У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.69 під час вибору режиму «Найманці» лунає лише сигнал."
           ],
           [
             "Зброя й випадкові влучання в голову",

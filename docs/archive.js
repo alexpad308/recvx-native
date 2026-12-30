@@ -18,7 +18,7 @@ const archiveUI = {
     "watch": "Watch the introduction",
     "count": "GitHub · installer downloads",
     "split": "Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.",
-    "notes": "Fixed error 78 when viewing the training facility monitor, using the airport bridge’s hydraulic panel or returning to the area with two dogs. Shots now register more reliably as zombies rise, aiming drops dead targets, F2 opens a visual save history and the HD pack restores eight family portraits.",
+    "notes": "Raise a gun in classic view to target the nearest eligible enemy within range, even behind you. Walls still block targeting. Shoulder aiming switches sides less often near corners. Turn off automatic switching in Gameplay to choose the side yourself.",
     "search": "Search help",
     "empty": "No matches",
     "credits": "About & credits",
@@ -51,10 +51,10 @@ const archiveUI = {
       ],
       [
         "Missing translations or widescreen",
-        "Keep the original ZIP names. Import text v1.0.53 for translations, or both ui and textures for widescreen, in the launcher."
+        "Keep the original ZIP names. Import text v1.0.69 for translations, or both ui and textures for widescreen, in the launcher."
       ]
     ],
-    "movement": "The over-the-shoulder camera pulls in near walls and can switch shoulders when aiming in tight spaces. Choose a controller and invert each mouse or stick axis independently."
+    "movement": "Hold Run as you close the inventory or map to keep moving. Modern snapshots restore the crossbow mode you had on room entry. Story retries remember it too. The updated text pack fixes four Japanese item descriptions that switched to English mid-page."
   },
   "zh-CN": {
     "media": "画面展示",
@@ -65,7 +65,7 @@ const archiveUI = {
     "watch": "观看项目介绍",
     "count": "GitHub 安装器下载次数",
     "split": "把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。",
-    "notes": "修正查看训练所监控、操作机场铁桥油压面板及折返双犬区域时可能出现的错误 78，改善丧尸起身时的命中判定和击杀后的目标切换。现代存档增加截图和 F2 历史列表，高清包精修了八幅家主肖像。",
+    "notes": "经典视角每次举枪都会在四周选择射程内、未被墙挡住的最近有效目标。越肩瞄准减少了墙角的反复换肩，可在「增强设置 → 游戏」中关闭自动换肩。",
     "search": "搜索常见问题",
     "empty": "没有匹配的内容",
     "credits": "关于与致谢",
@@ -98,10 +98,10 @@ const archiveUI = {
       ],
       [
         "为什么没有中文字幕或宽屏？",
-        "保留 ZIP 原名，在启动器中补装 text v1.0.53 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
+        "保留 ZIP 原名，在启动器中补装 text v1.0.69 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
       ]
     ],
-    "movement": "越肩镜头在墙角会收拢，窄道举枪时可自动换肩。可指定手柄，分别反转鼠标和摇杆的横纵轴。"
+    "movement": "按住跑步键离开背包或地图即可续跑。现代快照保留进房时的弩枪模式，剧情重试点也会记住该模式。新版文字包修正了四件物品的日文说明翻页时混入英文的问题。"
   },
   "zh-TW": {
     "media": "遊戲畫面",
@@ -112,7 +112,7 @@ const archiveUI = {
     "watch": "觀看專案介紹",
     "count": "GitHub 安裝程式下載次數",
     "split": "將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。",
-    "notes": "修正查看訓練所監視器、操作機場鐵橋油壓面板及折返雙犬區域時可能發生的錯誤 78，改善殭屍起身時的命中判定與擊殺後的目標切換。現代存檔新增截圖與 F2 歷史清單，高清包精修了八幅家主肖像。",
+    "notes": "經典視角每次舉槍都會從四周選擇射程內、未被牆擋住的最近有效目標。越肩瞄準時不再頻繁左右切換，可在遊戲設定中關閉自動換肩。",
     "search": "搜尋常見問題",
     "empty": "找不到相符的內容",
     "credits": "關於與致謝",
@@ -145,10 +145,10 @@ const archiveUI = {
       ],
       [
         "為何沒有中文字幕或寬螢幕？",
-        "請保留 ZIP 原名。用啟動器補裝 text v1.0.53 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
+        "請保留 ZIP 原名。用啟動器補裝 text v1.0.69 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
       ]
     ],
-    "movement": "越肩鏡頭在牆角會拉近，在狹窄通道瞄準時可自動換肩。可指定控制器，並分別反轉滑鼠與搖桿的水平及垂直軸。"
+    "movement": "按住奔跑鍵離開背包或地圖即可繼續跑。現代快照會保留進房時的弩槍模式，劇情重試點也會記住該模式。新版文字包修正四件物品的日文說明翻頁時混入英文的問題。"
   },
   "ja": {
     "media": "ギャラリー",
@@ -159,7 +159,7 @@ const archiveUI = {
     "watch": "紹介動画を見る",
     "count": "GitHub でのインストーラーのダウンロード数",
     "split": "Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。",
-    "notes": "訓練所のモニター、空港の鉄橋の油圧パネル、犬が2匹いるエリアへの再入場で発生することがあったエラー78を修正。起き上がるゾンビへの命中判定と倒した敵からの照準切り替えを改善し、F2で開く画像付きセーブ履歴と、歴代当主の肖像画8点を修復したHDパックを追加しました。",
+    "notes": "クラシック視点では、銃を構えるたびに背後を含めて射程内の最も近い敵を狙います。壁の向こうは対象外です。肩越し視点で壁際の左右の揺れを抑え、設定で肩の自動切り替えをオフにできるようにしました。",
     "search": "よくある質問を検索",
     "empty": "該当する項目はありません",
     "credits": "プロジェクトと謝辞",
@@ -192,10 +192,10 @@ const archiveUI = {
       ],
       [
         "日本語字幕やワイド画面が表示されない",
-        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.53、ワイド画面には ui と textures の両方を追加してください。"
+        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.69、ワイド画面には ui と textures の両方を追加してください。"
       ]
     ],
-    "movement": "肩越しカメラは壁際で近づき、狭い場所で構えると自動で左右を切り替えます。コントローラーを指定でき、マウスとスティックの各軸を個別に反転できます。"
+    "movement": "走るボタンを押したままアイテム画面やマップを閉じると走り続けます。入室時のスナップショットとストーリーのリトライ地点にボウガンの射撃モードを記録します。新しいテキストパックで、4種類のアイテム説明が途中で英語になる問題を修正しました。"
   },
   "ko": {
     "media": "갤러리",
@@ -206,7 +206,7 @@ const archiveUI = {
     "watch": "소개 영상 보기",
     "count": "GitHub 설치 파일 다운로드 수",
     "split": "Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.",
-    "notes": "훈련소 모니터를 보거나 공항 철교의 유압 패널을 조작할 때, 개 두 마리가 있는 구역으로 돌아갈 때 발생하던 오류 78을 수정했습니다. 일어나는 좀비의 피격 판정과 사망한 적에서 다른 표적으로 전환하는 동작을 개선하고 F2로 여는 스크린샷 포함 저장 기록과 역대 가주 초상화 8점을 복원한 HD 팩을 추가했습니다.",
+    "notes": "클래식 시점에서 총을 들면 뒤쪽까지 포함해 사거리 안에서 벽에 가리지 않은 가장 가까운 적을 조준합니다. 벽 근처에서 어깨 전환이 줄었고 설정에서 자동 전환을 끌 수 있습니다.",
     "search": "도움말 검색",
     "empty": "검색 결과가 없습니다",
     "credits": "프로젝트 소개 및 감사의 말",
@@ -239,10 +239,10 @@ const archiveUI = {
       ],
       [
         "자막이나 와이드 화면이 보이지 않아요",
-        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.53를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
+        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.69를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
       ]
     ],
-    "movement": "어깨 너머 카메라는 벽 가까이에서 당겨지고 좁은 곳에서 조준할 때 자동으로 어깨를 바꿉니다. 컨트롤러를 지정하고 마우스와 스틱의 각 축을 개별적으로 반전할 수 있습니다."
+    "movement": "달리기 버튼을 누른 채 소지품이나 지도를 닫으면 계속 달립니다. 입장 시점의 스냅샷과 스토리 재시도 지점에 석궁 발사 모드가 저장됩니다. 새 텍스트 팩은 아이템 네 개의 일본어 설명에 영어가 섞이는 문제를 수정합니다."
   },
   "ar": {
     "media": "المعرض",
@@ -253,7 +253,7 @@ const archiveUI = {
     "watch": "شاهد الفيديو التعريفي",
     "count": "مرات تنزيل برنامج التثبيت من GitHub",
     "split": "احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.",
-    "notes": "أصلحنا الخطأ 78 الذي قد يظهر عند استخدام شاشة مركز التدريب أو لوحة التحكم الهيدروليكية على جسر المطار أو العودة إلى منطقة الكلبين. تحسّن احتساب الإصابات أثناء نهوض الزومبي وانتقال التصويب عن الأعداء القتلى، وأصبح F2 يفتح سجل الحفظ المصوّر، ورُمّمت ثماني لوحات لرؤساء العائلة في حزمة HD.",
+    "notes": "عند رفع السلاح في المنظور الكلاسيكي يستهدف اللاعب أقرب عدو في المدى حتى لو كان خلفه ما لم يحجب الجدار الهدف. قلّ تبديل الكتف قرب الجدران ويمكن إيقاف التبديل التلقائي من الإعدادات.",
     "search": "البحث في المساعدة",
     "empty": "لا توجد نتائج",
     "credits": "عن المشروع وشكر وتقدير",
@@ -286,10 +286,10 @@ const archiveUI = {
       ],
       [
         "الترجمة أو الشاشة العريضة لا تظهر",
-        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.53 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
+        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.69 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
       ]
     ],
-    "movement": "تقترب الكاميرا من الشخصية قرب الجدران وتبدّل الكتف تلقائيًا عند التصويب في الممرات الضيقة. يمكنك اختيار وحدة التحكم وعكس كل محور للفأرة وعصي التحكم على حدة."
+    "movement": "استمر في ضغط زر الركض عند إغلاق الحقيبة أو الخريطة لمواصلة الركض. تحفظ لقطات دخول الغرفة ونقاط إعادة المحاولة في القصة وضع إطلاق القوس. تصحح حزمة النصوص ظهور الإنجليزية في وصف أربعة أغراض باليابانية."
   },
   "de": {
     "media": "Galerie",
@@ -300,7 +300,7 @@ const archiveUI = {
     "watch": "Zum Vorstellungsvideo",
     "count": "Installer-Downloads auf GitHub",
     "split": "Speichere beide Teile und beide Prüfdateien von Gitee im selben Ordner. Starte Verify-SHA256.cmd. Wenn SHA-256 OK angezeigt wird, entpacke .001 mit 7-Zip.",
-    "notes": "Fehler 78 am Monitor im Trainingszentrum, am Hydraulikpult der Flughafenbrücke und bei der Rückkehr zu den beiden Hunden wurde behoben. Treffer bei aufstehenden Zombies und der Zielwechsel nach einem Abschuss funktionieren zuverlässiger, F2 öffnet den Spielstandverlauf mit Vorschaubildern und das HD-Paket restauriert acht Familienporträts.",
+    "notes": "Beim Anlegen im klassischen Modus wird der nächste erreichbare Gegner anvisiert, auch hinter dir. Wände blockieren die Zielerfassung. Die Kamera wechselt in Ecken seltener die Schulter. Die Automatik lässt sich abschalten.",
     "search": "Hilfe durchsuchen",
     "empty": "Keine Treffer",
     "credits": "Projekt und Danksagung",
@@ -333,10 +333,10 @@ const archiveUI = {
       ],
       [
         "Übersetzung oder Breitbild fehlt",
-        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.53 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
+        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.69 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
       ]
     ],
-    "movement": "Die Schulterkamera rückt an Wänden näher heran und kann beim Zielen in engen Gängen die Seite wechseln. Wähle einen Controller und kehre die Achsen von Maus und Sticks einzeln um."
+    "movement": "Halte beim Schließen von Inventar oder Karte die Lauftaste gedrückt, um weiterzurennen. Raum-Schnappschüsse und Story-Kontrollpunkte merken sich den Feuermodus der Armbrust. Das neue Textpaket korrigiert englische Seiten in vier japanischen Objektbeschreibungen."
   },
   "fr": {
     "media": "Galerie",
@@ -347,7 +347,7 @@ const archiveUI = {
     "watch": "Voir la présentation",
     "count": "Téléchargements de l’installeur sur GitHub",
     "split": "Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.",
-    "notes": "L’erreur 78 a été corrigée sur le moniteur du centre d’entraînement, au panneau hydraulique du pont de l’aéroport et au retour dans la zone des deux chiens. Les tirs sur les zombies qui se relèvent et le changement de cible après une élimination sont plus fiables, F2 ouvre l’historique illustré des sauvegardes et le pack HD restaure huit portraits de famille.",
+    "notes": "En vue classique, lever son arme cible l’ennemi à portée le plus proche, même derrière soi. Les murs bloquent la visée. La caméra change moins souvent d’épaule dans les coins et vous pouvez désactiver ce changement automatique.",
     "search": "Rechercher dans l’aide",
     "empty": "Aucun résultat",
     "credits": "À propos et remerciements",
@@ -380,10 +380,10 @@ const archiveUI = {
       ],
       [
         "Traduction ou écran large indisponible",
-        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.53 pour la traduction et les deux packs ui et textures pour le 16:9."
+        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.69 pour la traduction et les deux packs ui et textures pour le 16:9."
       ]
     ],
-    "movement": "La caméra à l’épaule se rapproche près des murs et peut changer de côté quand vous visez dans un passage étroit. Choisissez votre manette et inversez chaque axe de la souris et des sticks séparément."
+    "movement": "Maintenez la touche de course en fermant la carte ou l’inventaire pour continuer à courir. Les instantanés à l’entrée et les points de reprise du scénario conservent le mode de tir de l’arbalète. Le nouveau pack de textes corrige les pages en anglais de quatre descriptions japonaises."
   },
   "es": {
     "media": "Galería",
@@ -394,7 +394,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando aparezca SHA-256 OK, extrae el archivo .001 con 7-Zip.",
-    "notes": "Se ha corregido el error 78 al consultar el monitor del centro de entrenamiento, usar el panel hidráulico del puente del aeropuerto o volver a la zona de los dos perros. Se han mejorado los impactos en zombis que se levantan y el cambio de objetivo tras una baja, se ha añadido el historial de partidas con capturas en F2 y se han restaurado ocho retratos familiares en el paquete HD.",
+    "notes": "Al apuntar en la vista clásica se selecciona al enemigo más cercano a tu alcance, incluso detrás de ti. Las paredes bloquean la selección. La cámara cambia menos de hombro en las esquinas y puedes desactivar el cambio automático.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -427,10 +427,10 @@ const archiveUI = {
       ],
       [
         "Faltan los subtítulos o la pantalla panorámica",
-        "Conserva los nombres de los ZIP. Añade text v1.0.53 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
+        "Conserva los nombres de los ZIP. Añade text v1.0.69 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
       ]
     ],
-    "movement": "La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos estrechos. Elige el mando e invierte por separado cada eje del ratón y de las palancas."
+    "movement": "Mantén pulsado el botón de correr al cerrar el inventario o el mapa para seguir corriendo. Las capturas al entrar y los puntos de reintento de la historia conservan el modo de la ballesta. El paquete de texto corrige páginas en inglés en cuatro descripciones japonesas."
   },
   "es-419": {
     "media": "Galería",
@@ -441,7 +441,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.",
-    "notes": "Corregimos el error 78 al consultar el monitor del centro de entrenamiento, usar el panel hidráulico del puente del aeropuerto o volver a la zona de los dos perros. Mejoramos los impactos en zombis que se levantan y el cambio de objetivo tras una baja, agregamos el historial de partidas con capturas en F2 y restauramos ocho retratos familiares en el paquete HD.",
+    "notes": "Al apuntar en la vista clásica se selecciona al enemigo más cercano a tu alcance, incluso detrás de ti. Las paredes bloquean la selección. La cámara cambia menos de hombro en las esquinas y puedes desactivar el cambio automático.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -474,10 +474,10 @@ const archiveUI = {
       ],
       [
         "No aparecen los subtítulos o la pantalla ancha",
-        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.53 para la traducción, y ui junto con textures para la pantalla ancha."
+        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.69 para la traducción, y ui junto con textures para la pantalla ancha."
       ]
     ],
-    "movement": "La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos angostos. Elige el control e invierte por separado cada eje del mouse y de las palancas."
+    "movement": "Mantén presionado el botón de correr al cerrar el inventario o el mapa para seguir corriendo. Las capturas al entrar y los puntos de reintento de la historia conservan el modo de la ballesta. El paquete de texto corrige páginas en inglés en cuatro descripciones japonesas."
   },
   "it": {
     "media": "Galleria",
@@ -488,7 +488,7 @@ const archiveUI = {
     "watch": "Guarda la presentazione",
     "count": "Download del programma di installazione su GitHub",
     "split": "Salva le due parti e i due file di verifica di Gitee nella stessa cartella. Esegui Verify-SHA256.cmd e, quando compare SHA-256 OK, estrai il file .001 con 7-Zip.",
-    "notes": "Corretto l’errore 78 al monitor del centro di addestramento, al pannello idraulico del ponte dell’aeroporto e al ritorno nell’area dei due cani. Migliorati i colpi sugli zombi che si rialzano e il cambio di bersaglio dopo un’uccisione, aggiunta la cronologia dei salvataggi con anteprime su F2 e restaurati otto ritratti di famiglia nel pacchetto HD.",
+    "notes": "Nella visuale classica, alzando l’arma punti al nemico più vicino entro la gittata, anche alle tue spalle. I muri bloccano la mira. La telecamera cambia spalla meno spesso negli angoli e puoi disattivare il cambio automatico.",
     "search": "Cerca nella guida",
     "empty": "Nessun risultato",
     "credits": "Progetto e ringraziamenti",
@@ -521,10 +521,10 @@ const archiveUI = {
       ],
       [
         "Mancano sottotitoli o formato panoramico",
-        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.53 per la traduzione e sia ui sia textures per il formato panoramico."
+        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.69 per la traduzione e sia ui sia textures per il formato panoramico."
       ]
     ],
-    "movement": "La telecamera sulla spalla si avvicina in prossimità dei muri e può cambiare lato quando miri in spazi stretti. Scegli il controller e inverti separatamente ciascun asse del mouse e delle levette."
+    "movement": "Tieni premuto il tasto di corsa quando chiudi l’inventario o la mappa per continuare a correre. Le istantanee all’ingresso e i punti di ripresa della storia conservano la modalità della balestra. Il pacchetto di testo corregge le pagine in inglese di quattro descrizioni giapponesi."
   },
   "pt-BR": {
     "media": "Galeria",
@@ -535,7 +535,7 @@ const archiveUI = {
     "watch": "Assistir à apresentação",
     "count": "Downloads do instalador no GitHub",
     "split": "Salve as duas partes e os dois arquivos de verificação do Gitee na mesma pasta. Execute Verify-SHA256.cmd e, quando aparecer SHA-256 OK, extraia o arquivo .001 com o 7-Zip.",
-    "notes": "Corrigimos o erro 78 ao consultar o monitor do centro de treinamento, usar o painel hidráulico da ponte do aeroporto ou voltar à área dos dois cães. Melhoramos os acertos em zumbis que se levantam e a troca de alvo após um abate, incluímos o histórico de salvamentos com imagens em F2 e restauramos oito retratos de família no pacote HD.",
+    "notes": "Na visão clássica, levantar a arma seleciona o inimigo mais próximo ao alcance, até atrás de você. Paredes bloqueiam a mira. A câmera troca menos de ombro nos cantos e você pode desativar a troca automática.",
     "search": "Buscar na ajuda",
     "empty": "Nenhum resultado",
     "credits": "Sobre o projeto e agradecimentos",
@@ -568,10 +568,10 @@ const archiveUI = {
       ],
       [
         "Não aparecem legendas ou tela ampla",
-        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.53 para a tradução e os dois pacotes ui e textures para 16:9."
+        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.69 para a tradução e os dois pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "A câmera sobre o ombro se aproxima junto às paredes e pode trocar de lado ao mirar em corredores estreitos. Escolha o controle e inverta cada eixo do mouse e dos analógicos separadamente."
+    "movement": "Segure o botão de correr ao fechar o inventário ou o mapa para continuar correndo. Os registros de entrada e os pontos de retomada da história salvam o modo da besta. O novo pacote de textos corrige páginas em inglês em quatro descrições em japonês."
   },
   "pt-PT": {
     "media": "Galeria",
@@ -582,7 +582,7 @@ const archiveUI = {
     "watch": "Ver apresentação",
     "count": "Transferências do instalador no GitHub",
     "split": "Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.",
-    "notes": "Foi corrigido o erro 78 ao consultar o monitor do centro de treino, usar o painel hidráulico da ponte do aeroporto ou voltar à zona dos dois cães. Melhorámos os acertos em zombies que se levantam e a mudança de alvo após um abate, adicionámos o histórico de gravações com imagens em F2 e restaurámos oito retratos de família no pacote HD.",
+    "notes": "Na vista clássica, levantar a arma seleciona o inimigo mais próximo ao alcance, mesmo atrás de ti. As paredes bloqueiam a mira. A câmara troca menos de ombro nos cantos e podes desativar a troca automática.",
     "search": "Pesquisar na ajuda",
     "empty": "Sem resultados",
     "credits": "Sobre o projeto e agradecimentos",
@@ -615,10 +615,10 @@ const archiveUI = {
       ],
       [
         "Faltam legendas ou ecrã panorâmico",
-        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.53 para a tradução e os pacotes ui e textures para 16:9."
+        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.69 para a tradução e os pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "A câmara sobre o ombro aproxima-se junto às paredes e pode mudar de lado ao apontar em corredores estreitos. Escolhe o comando e inverte cada eixo do rato e dos manípulos separadamente."
+    "movement": "Mantém o botão de corrida premido ao fechar o inventário ou o mapa para continuares a correr. Os registos à entrada e os pontos de retoma da história guardam o modo da besta. O novo pacote de textos corrige páginas em inglês em quatro descrições em japonês."
   },
   "cs": {
     "media": "Galerie",
@@ -629,7 +629,7 @@ const archiveUI = {
     "watch": "Přehrát úvodní video",
     "count": "Počet stažení instalátoru z GitHubu",
     "split": "Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.",
-    "notes": "Opravili jsme chybu 78 u monitoru ve výcvikovém středisku, u hydraulického panelu na letištním mostě a při návratu do oblasti se dvěma psy. Zlepšili jsme zásahy vstávajících zombií a přepínání cílů po zabití, přidali historii uložených pozic s náhledy pod F2 a v HD balíčku obnovili osm rodových portrétů.",
+    "notes": "Při zamíření v klasickém pohledu vyberete nejbližšího nepřítele v dosahu i za zády. Zdi míření dál blokují. Kamera u zdí méně často mění rameno a automatické přepínání lze vypnout.",
     "search": "Hledat v nápovědě",
     "empty": "Žádné výsledky",
     "credits": "O projektu a poděkování",
@@ -662,10 +662,10 @@ const archiveUI = {
       ],
       [
         "Chybí překlad nebo širokoúhlý obraz",
-        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.53 pro překlad a oba balíčky ui a textures pro 16:9."
+        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.69 pro překlad a oba balíčky ui a textures pro 16:9."
       ]
     ],
-    "movement": "Kamera přes rameno se u stěn přiblíží a při míření v úzkých prostorách může změnit stranu. Můžete vybrat ovladač a obrátit každou osu myši i páček zvlášť."
+    "movement": "Při zavření inventáře nebo mapy držte tlačítko běhu a poběžíte dál. Snímky při vstupu i body opakování příběhu si pamatují režim kuše. Nový balíček opravuje anglické stránky ve čtyřech japonských popisech předmětů."
   },
   "pl": {
     "media": "Galeria",
@@ -676,7 +676,7 @@ const archiveUI = {
     "watch": "Obejrzyj prezentację",
     "count": "Pobrania instalatora z GitHub",
     "split": "Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.",
-    "notes": "Naprawiono błąd 78 przy monitorze w ośrodku szkoleniowym, przy panelu hydraulicznym mostu na lotnisku i po powrocie do strefy z dwoma psami. Poprawiono trafienia we wstające zombie i zmianę celu po zabiciu wroga, dodano historię zapisów z podglądem pod F2 i odnowiono osiem portretów rodzinnych w pakiecie HD.",
+    "notes": "W widoku klasycznym po podniesieniu broni celujesz w najbliższego wroga w zasięgu, także za plecami. Ściany blokują celowanie. Kamera rzadziej zmienia ramię w narożnikach. Automatykę można wyłączyć.",
     "search": "Szukaj w pomocy",
     "empty": "Brak wyników",
     "credits": "O projekcie i podziękowania",
@@ -709,10 +709,10 @@ const archiveUI = {
       ],
       [
         "Brak tłumaczenia lub obrazu panoramicznego",
-        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.53 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
+        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.69 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
       ]
     ],
-    "movement": "Kamera znad ramienia zbliża się przy ścianach i może zmienić stronę podczas celowania w ciasnych przejściach. Wybierz kontroler i odwróć każdą oś myszy oraz drążków osobno."
+    "movement": "Przytrzymaj przycisk biegu podczas zamykania ekwipunku lub mapy, aby biec dalej. Migawki przy wejściu i punkty wznowienia fabuły zachowują tryb kuszy. Nowy pakiet tekstów poprawia angielskie strony w czterech japońskich opisach przedmiotów."
   },
   "ru": {
     "media": "Галерея",
@@ -723,7 +723,7 @@ const archiveUI = {
     "watch": "Смотреть обзор",
     "count": "Загрузки установщика с GitHub",
     "split": "Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.",
-    "notes": "Исправлена ошибка 78 при просмотре монитора в учебном центре, работе с гидравликой моста в аэропорту и возвращении в зону с двумя собаками. Улучшены попадания по встающим зомби и смена цели после убийства, по F2 открывается история сохранений со снимками, а в HD-пакете восстановлены восемь семейных портретов.",
+    "notes": "В классическом режиме при поднятии оружия выбирается ближайший противник в пределах дальности, даже за спиной. Стены блокируют прицеливание. В углах камера реже меняет плечо. Автосмену можно отключить.",
     "search": "Поиск в справке",
     "empty": "Ничего не найдено",
     "credits": "О проекте и благодарности",
@@ -756,10 +756,10 @@ const archiveUI = {
       ],
       [
         "Нет перевода или широкоформатного режима",
-        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.53 для перевода, а для 16:9 оба пакета ui и textures."
+        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.69 для перевода, а для 16:9 оба пакета ui и textures."
       ]
     ],
-    "movement": "У стен камера приближается к персонажу, а при прицеливании в узких проходах может сменить плечо. Можно выбрать геймпад и отдельно инвертировать каждую ось мыши и стиков."
+    "movement": "Удерживайте кнопку бега при закрытии карты или инвентаря, чтобы продолжить бег. Снимки при входе и точки повтора сюжета сохраняют режим арбалета. Новый текстовый пакет исправляет английские страницы в четырёх японских описаниях предметов."
   },
   "uk": {
     "media": "Галерея",
@@ -770,7 +770,7 @@ const archiveUI = {
     "watch": "Переглянути огляд",
     "count": "Завантаження інсталятора з GitHub",
     "split": "Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.",
-    "notes": "Виправлено помилку 78 під час перегляду монітора в навчальному центрі, роботи з гідравлічною панеллю мосту в аеропорту й повернення до зони з двома собаками. Поліпшено влучання в зомбі, які підводяться, і зміну цілі після вбивства, за F2 відкривається історія збережень зі знімками, а в HD-пакеті відновлено вісім родинних портретів.",
+    "notes": "У класичному режимі підняття зброї вибирає найближчого ворога в межах дальності, навіть за спиною. Стіни блокують прицілювання. У кутках камера рідше змінює плече. Автозміну можна вимкнути.",
     "search": "Пошук у довідці",
     "empty": "Нічого не знайдено",
     "credits": "Про проєкт і подяки",
@@ -803,10 +803,10 @@ const archiveUI = {
       ],
       [
         "Немає перекладу або широкоформатного режиму",
-        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.53 для перекладу, а для 16:9 обидва пакети ui й textures."
+        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.69 для перекладу, а для 16:9 обидва пакети ui й textures."
       ]
     ],
-    "movement": "Біля стін камера наближається до персонажа, а під час прицілювання у вузьких проходах може змінити плече. Можна вибрати контролер і окремо інвертувати кожну вісь миші та стіків."
+    "movement": "Утримуйте кнопку бігу під час закриття мапи чи інвентарю, щоб бігти далі. Знімки при вході й точки повтору сюжету зберігають режим арбалета. Новий текстовий пакет виправляє англійські сторінки в чотирьох японських описах предметів."
   },
   "tr": {
     "media": "Galeri",
@@ -817,7 +817,7 @@ const archiveUI = {
     "watch": "Tanıtımı izle",
     "count": "GitHub yükleyici indirme sayısı",
     "split": "Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.",
-    "notes": "Eğitim merkezindeki monitörü incelerken, havaalanı köprüsünün hidrolik panelini kullanırken veya iki köpeğin olduğu bölgeye dönerken görülen 78 numaralı hata düzeltildi. Ayağa kalkan zombilere isabet ve düşman öldükten sonra hedef değiştirme iyileştirildi, F2 ile açılan resimli kayıt geçmişi eklendi ve HD paketinde sekiz aile portresi restore edildi.",
+    "notes": "Klasik görünümde silahı kaldırdığında arkandakiler dahil menzil içindeki en yakın düşmanı hedeflersin. Duvarlar hedeflemeyi engeller. Kamera köşelerde daha az omuz değiştirir. Otomatik geçişi kapatabilirsin.",
     "search": "Yardımda ara",
     "empty": "Sonuç bulunamadı",
     "credits": "Proje hakkında ve teşekkürler",
@@ -850,9 +850,9 @@ const archiveUI = {
       ],
       [
         "Çeviri veya geniş ekran görünmüyor",
-        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.53, geniş ekran için hem ui hem de textures paketini ekleyin."
+        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.69, geniş ekran için hem ui hem de textures paketini ekleyin."
       ]
     ],
-    "movement": "Omuz kamerası duvarların yanında yaklaşır ve dar alanlarda nişan alırken taraf değiştirebilir. Kontrol cihazını seçebilir, farenin ve analog çubukların her eksenini ayrı ayrı ters çevirebilirsin."
+    "movement": "Envanteri veya haritayı kapatırken koşma tuşunu basılı tutarak koşmaya devam et. Odaya giriş kayıtları ve hikâyedeki yeniden deneme noktaları arbaletin atış modunu saklar. Yeni metin paketi dört Japonca eşya açıklamasındaki İngilizce sayfaları düzeltir."
   }
 };

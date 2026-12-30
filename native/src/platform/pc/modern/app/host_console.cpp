@@ -126,7 +126,6 @@ std::vector<Setting> settings()
         {"gameplay.stick_look_invert_y",L"Invert stick look and aim in shoulder view, including scopes.",L"反转越肩观察、举枪和开镜时的摇杆方向。",L"肩越しの視点移動と照準、スコープでスティック操作を反転します。",true,L"反轉越肩觀察、舉槍和開鏡時的搖桿方向。"},
         {"gameplay.classic_default_run",L"Default movement in classic view. Run switches speeds.",L"经典视角下的默认移动方式。用跑步键切换走跑。",L"従来視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"經典視角下的預設移動方式。用跑步鍵切換走跑。"},
         {"gameplay.classic_run_toggle",L"Classic run toggle instead of hold",L"经典跑步切换，关闭为长按",L"従来の走行切替、オフで長押し",true},
-        {"gameplay.classic_aim_memory",L"Reacquire the last target behind you when aiming in classic view.",L"经典视角下再次举枪时，可转身瞄准上次锁定的敌人。",L"従来視点で再び構えると、背後にいる前回の標的に振り向きます。",true,L"經典視角下再次舉槍時，可轉身瞄準上次鎖定的敵人。"},
         {"gameplay.classic_3d_default_run",L"Classic 3D movement. Choose walk or run for the left stick and keypad.",L"设置经典视角下左摇杆和小键盘 3D 移动的默认速度。",L"左スティックとテンキーでの3D移動時に歩くか走るかを選びます。",true,L"設定經典視角下左搖桿和數字鍵盤 3D 移動的預設速度。"},
         {"gameplay.classic_3d_run_toggle",L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.",L"经典 3D 移动时，点按跑步键切换走跑，或仅在按住时改变速度。",L"3D移動中に走行ボタンで切り替えるか、押している間だけ変更します。",true,L"經典 3D 移動時，點按跑步鍵切換走跑，或僅在按住時改變速度。"},
         {"gameplay.modern_default_run",L"Default movement in modern view. Run switches speeds.",L"现代视角下的默认移动方式。用跑步键切换走跑。",L"モダン視点の通常移動。走行ボタンで歩きと走りを切り替えます。",true,L"現代視角下的預設移動方式。用跑步鍵切換走跑。"},
@@ -134,6 +133,7 @@ std::vector<Setting> settings()
         {"gameplay.adaptive_triggers",L"Weapon resistance on supported triggers in modern controls",L"现代模式按武器调整自适应扳机阻力",L"モダン操作で武器に応じてトリガーの重さを調整",true},
         {"gameplay.modern_saves",L"Default room snapshots use RCtrl + 0–9 to load, RAlt + 1–7 to save.",L"进房快照默认右 Ctrl 加 0–9 读档，右 Alt 加 1–7 存档。",L"右 Ctrl＋0–9 で読込、右 Alt＋1–7 で保存。",true},
         {"gameplay.shoulder_view",L"Over-the-shoulder camera and free aim. true/false",L"越肩视角、自由移动和摇杆瞄准。true/false",L"肩越し視点と自由照準。true/false",true},
+        {"gameplay.auto_shoulder_swap",L"Switch shoulders if your view is blocked while aiming. Turn off for manual switching only.",L"瞄准时视野受阻会自动换肩。关闭后仅手动换肩，仍会贴墙收近。",L"照準中に視界が遮られると自動で肩を切り替えます。オフでも手動で切り替えられます。",true,L"瞄準時視野受阻會自動換肩。關閉後僅手動換肩，仍會貼牆拉近。"},
         {"hotkeys.hd_textures",L"HD world shortcut (F11 by default, None to disable)",L"切换高清场景与角色。默认 F11，None 禁用",L"高解像度テクスチャの切替。標準 F11、None で無効",true,L"切換高畫質場景與角色。預設 F11，None 停用"},
         {"hotkeys.shoulder_view",L"View shortcut or None",L"切换越肩视角。默认 F10，None 禁用",L"肩越し視点の切替。標準 F10、None で無効",true},
         {"gameplay.auto_skip_doors",L"Door skip: off/manual/auto",L"跳过开门：off 关闭 / manual 手动 / auto 自动",L"ドア演出：off 無効 / manual 手動 / auto 自動",true},
@@ -315,7 +315,6 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     if(key=="gameplay.stick_look_invert_y")return boolean(c.stick_look_invert_y);
     if(key=="gameplay.classic_default_run")return boolean(c.classic_default_run);
     if(key=="gameplay.classic_run_toggle")return boolean(c.classic_run_toggle);
-    if(key=="gameplay.classic_aim_memory")return boolean(c.classic_aim_memory);
     if(key=="gameplay.classic_3d_default_run")return boolean(c.classic_3d_default_run);
     if(key=="gameplay.classic_3d_run_toggle")return boolean(c.classic_3d_run_toggle);
     if(key=="gameplay.modern_default_run")return boolean(c.modern_default_run);
@@ -338,6 +337,7 @@ std::string value(const RecvxKeyboardConfig &c,const std::string &key)
     if(key=="gameplay.auto_skip_cutscenes")return boolean(c.auto_skip_cutscenes);
     if(key=="gameplay.terminal_keyboard")return boolean(c.terminal_keyboard);
     if(key=="gameplay.shoulder_view")return boolean(c.shoulder_view);
+    if(key=="gameplay.auto_shoulder_swap")return boolean(c.auto_shoulder_swap);
     if(key.rfind("hotkeys.",0)==0)for(unsigned i=0;i<unsigned(RecvxHostAction::Count);++i)
         if(key.substr(8)==recvx_host_actions[i])return recvx_keyboard_key_name(c.host_keys[i]);
     if(key=="gameplay.invincible")return boolean(c.invincible);
@@ -435,6 +435,7 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.handgun_random_headshot=from.handgun_random_headshot;
     to.invincible=from.invincible;
     to.shoulder_view=from.shoulder_view;
+    to.auto_shoulder_swap=from.auto_shoulder_swap;
     to.mouse_sensitivity=from.mouse_sensitivity;
     to.mouse_invert_x=from.mouse_invert_x;
     to.mouse_invert_y=from.mouse_invert_y;
@@ -464,7 +465,6 @@ void copy_live(const RecvxKeyboardConfig &from,RecvxKeyboardConfig &to)
     to.custom_controls=from.custom_controls;
     to.classic_default_run=from.classic_default_run;
     to.classic_run_toggle=from.classic_run_toggle;
-    to.classic_aim_memory=from.classic_aim_memory;
     to.classic_3d_default_run=from.classic_3d_default_run;
     to.classic_3d_run_toggle=from.classic_3d_run_toggle;
     to.modern_default_run=from.modern_default_run;

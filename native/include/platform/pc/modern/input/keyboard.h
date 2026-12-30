@@ -83,6 +83,7 @@ struct RecvxKeyboardConfig
     // Host-only toggles. These keys never enter the source Pad packet.
     unsigned host_keys[unsigned(RecvxHostAction::Count)] = {VK_F3, VK_F4, VK_F5, VK_F6, VK_F10, VK_F11};
     bool shoulder_view = false;
+    bool auto_shoulder_swap = true;
     bool adaptive_triggers=true;
     bool pad_vibration=true;
     unsigned mouse_sensitivity=125;
@@ -90,7 +91,6 @@ struct RecvxKeyboardConfig
     bool stick_move_invert_x=false,stick_move_invert_y=false;
     bool stick_look_invert_x=false,stick_look_invert_y=false;
     bool classic_run_toggle=false,modern_run_toggle=true,modern_saves=false;
-    bool classic_aim_memory=true;
     bool classic_default_run=false,modern_default_run=false;
     bool classic_3d_default_run=true,classic_3d_run_toggle=true;
     bool terminal_keyboard=true, auto_skip_cutscenes=false, skip_intro=false;
@@ -144,12 +144,20 @@ struct RecvxKeyboardConfig
     int fps_row = -1, input_row = 0;
 };
 
-// Run restrictions are orthogonal to account, build and evidence checks.
+// Stable local categories used by PB files, splits and snapshot metadata.
+// A category difference alone does not disqualify a continuous run.
 enum RecvxRunReason : unsigned {
     RecvxRunModern=1,RecvxRunView=2,RecvxRunLook=4,RecvxRunBoost=8,
     RecvxRunCrit=16,RecvxRunGod=32,RecvxRunHealth=64,RecvxRunAmmo=128,
     RecvxRunQuick=256,RecvxRunContinue=512,RecvxRunTravel=1024,RecvxRunHealing=2048
 };
+inline constexpr unsigned recvx_run_restrictions(unsigned reasons)
+{
+    // Ignore only known preferences. Mixed views, loads, practice and all
+    // assists stay latched, including any future unclassified reason.
+    constexpr unsigned preferences=RecvxRunModern|RecvxRunView|RecvxRunLook|RecvxRunCrit|RecvxRunQuick;
+    return reasons&~preferences;
+}
 inline unsigned recvx_run_rules(const RecvxKeyboardConfig &c,int /*mode*/,int shoulder=-1)
 {
     unsigned mask=0;

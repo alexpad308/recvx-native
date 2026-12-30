@@ -14,7 +14,7 @@ window.renderSpotlight = (() => {
     "zh-CN": {
       "title": "现代存档与历史",
       "saves": [
-        "剧情模式下，在「增强设置 → 现代存档」开启总开关并保存。新装默认关闭，开启后进房会自动保存。手动保存也记录进房时刻。即使打完一场战斗才按保存，读档时仍会回到入口。快照不耗色带，重要进度可另用打字机保存。",
+        "剧情模式下，在「增强设置 → 现代存档」开启总开关并保存。新装默认关闭，开启后进房会自动保存。手动保存也记录进房时刻。即使打完一场战斗才按保存，读档时仍会回到入口。快照不耗色带，重要进度可另用打字机保存。 弩枪的单发或连发模式以进房时为准。在房内切换后按 F7，读取时仍会恢复进房时的模式。旧快照默认单发，带连发标志的新快照需用 v1.0.69 或更高版本读取。打字机存档格式未变。",
         "角色可操作时按 F2，或暂停后选「游戏管理 → 读取现代存档」。输入房间名、编号或备注搜索，再对照缩略图、游戏时长和本地保存时间。可筛选同一会话或同一版本。想重走某扇门，请先收藏出发房间的记录。",
         "用 − 和 + 换槽，F7 保存、F8 直读。右 Alt 加主键盘 1–7 指定保存，右 Ctrl 加 0–9 直接读取。自动槽依次写入 8、9、0，写满后新档进入 0，较早的记录转入历史。默认共保留 10 份自动档，也可选 3、30、100 或无限。手动档和收藏另计。",
         "清理仅移除筛选范围内已归档且未收藏的自动档。只写备注无法防止清理。分享时请发送「导出」生成的 .rqz，私人备注不会随包发送。导入后到收藏中手动读取。备份请退出游戏，复制整个 saves/states/，包括 history/ 和 exports/。"
@@ -86,7 +86,7 @@ window.renderSpotlight = (() => {
     "en": {
       "title": "Modern saves and history",
       "saves": [
-        "In Story mode, open Options → Modern saves, switch it on and save your settings. It’s off on a fresh install. Once enabled, entering a room triggers an autosave by default. Manual saves also capture the moment you entered. Save after a fight and you’ll still return to the entrance. Snapshots cost no ink ribbons.",
+        "In Story mode, open Options → Modern saves, switch it on and save your settings. It’s off on a fresh install. Once enabled, entering a room triggers an autosave by default. Manual saves also capture the moment you entered. Save after a fight and you’ll still return to the entrance. Snapshots cost no ink ribbons. The crossbow uses the firing mode you had when you entered the room. Switching modes and pressing F7 in that room still saves the entry mode. Older snapshots load in single-shot mode. Snapshots with burst mode enabled require v1.0.69 or later. Typewriter saves are unchanged.",
         "Press F2 while you control your character, or pause and choose Session → Load modern save. Search by room name, number or note. Compare thumbnails, play time and local timestamps, or filter by session or build. To retry a doorway transition, mark the room you left as a favorite.",
         "Cycle slots with − and +. F7 saves and F8 loads directly. Use Right Alt with the top-row keys 1–7 to save, or Right Ctrl with 0–9 to load. Autosaves fill 8, 9, then 0. After that the newest goes to 0 and older entries move into history. Keep 3, 10 (default), 30, 100 or unlimited autosaves. Manual saves and favorites are extra.",
         "Clear archives removes only non-favorite autosaves in the filtered archives. Notes alone won’t protect them. Share the exported .rqz to keep notes private. Imported entries appear in Favorites for manual loading. For a full snapshot backup, quit the game and copy all of saves/states/, including history/ and exports/."
@@ -122,7 +122,7 @@ window.renderSpotlight = (() => {
     "ja": {
       "title": "モダンセーブと履歴",
       "saves": [
-        "ストーリーで「オプション → モダンセーブ」をオンにして設定を保存します。初期設定はオフです。有効にすると入室時に自動保存されます。戦闘後に手動で保存した場合も、ロードすると入室した時点に戻ります。インクリボンは消費しません。",
+        "ストーリーで「オプション → モダンセーブ」をオンにして設定を保存します。初期設定はオフです。有効にすると入室時に自動保存されます。戦闘後に手動で保存した場合も、ロードすると入室した時点に戻ります。インクリボンは消費しません。 ボウガンの射撃モードも入室時の状態に戻ります。部屋の中で切り替えてから F7 を押しても同じです。旧スナップショットでは単発になり、連射フラグ付きの新しい記録には v1.0.69 以降が必要です。タイプライターのセーブ形式は変わりません。",
         "操作中に F2 を押すか、一時停止して「ゲーム管理 → モダンセーブを読む」を選びます。部屋名、番号、メモで検索し、画像、プレイ時間、保存日時を見比べてください。同じセッションやバージョンで絞り込めます。ドアの通過からやり直すには、移動前の部屋をお気に入りに登録します。",
         "− と + でスロットを切り替え、F7 で保存、F8 でロードします。右 Alt と上段の 1～7 で直接保存、右 Ctrl と 0～9 で直接ロードできます。自動保存は 8、9、0 の順に埋まり、以降は最新の記録が 0 に、古い記録が履歴に移ります。保存数は 3、10（初期値）、30、100、無制限から選べます。手動保存とお気に入りは別枠です。",
         "一括削除の対象は、絞り込みに一致する過去の自動保存のうち、お気に入り以外です。メモだけでは削除を防げません。「書き出し」で作る .rqz にメモは含まれません。取り込んだ記録はお気に入りからロードします。バックアップ時はゲームを終了し、history/ と exports/ を含む saves/states/ 全体をコピーします。"

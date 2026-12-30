@@ -299,6 +299,9 @@
         L"O modo automático oculta as legendas apenas em inglês.",
         L"Automatický režim skryje titulky pouze v angličtině.",
         L"يخفي الوضع التلقائي الترجمة عند اختيار الإنجليزية فقط."}},
+    {L"Auto shoulder swap", {
+        L"Changement d’épaule auto", L"Auto-Schulterwechsel", L"Cambio de hombro auto.", L"Автосмена плеча", L"자동 어깨 전환", L"Cambio spalla auto.", L"Troca automática de ombro",
+        L"Automatyczna zmiana ramienia", L"Otomatik omuz değişimi", L"Автозміна плеча", L"Cambio de hombro auto.", L"Troca automática de ombro", L"Automatická změna ramene", L"تبديل الكتف تلقائيًا"}},
     {L"Auto skip", {
         L"Saut auto", L"Automatisch überspringen", L"Omitir siempre", L"Автоматически", L"자동 건너뛰기", L"Salto automatico", L"Pular sempre",
         L"Pomiń zawsze", L"Otomatik atla", L"Автоматично", L"Omitir siempre", L"Saltar sempre", L"Přeskočit vždy", L"تخطٍّ تلقائي"}},
@@ -575,9 +578,6 @@
     {L"Classic 3D run. Tap Run to switch speeds or hold it for a temporary change.", {
         L"En 3D classique, appuyez sur Courir pour changer de vitesse ou maintenez pour un changement temporaire.", L"Bei klassischer 3D-Steuerung zum Wechseln die Renntaste antippen oder nur kurzzeitig gedrückt halten.", L"En 3D clásico, pulsa Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"В классическом 3D нажмите кнопку бега для смены скорости или удерживайте её для временной смены.", L"클래식 3D 이동 중 달리기 버튼을 눌러 속도를 전환하거나 누르는 동안만 변경합니다.", L"In 3D classico, premi Corsa per cambiare velocità o tieni premuto per cambiarla solo per un momento.", L"No 3D clássico, pressione Correr para trocar de velocidade ou segure para mudar só enquanto pressiona.",
         L"W klasycznym 3D naciśnij przycisk biegu, aby zmienić prędkość, lub przytrzymaj go na chwilę.", L"Klasik 3B harekette hızı değiştirmek için koşu tuşuna dokun ya da geçici olarak değiştirmek için basılı tut.", L"У класичному 3D натисніть кнопку бігу для зміни швидкості або утримуйте її для тимчасової зміни.", L"En 3D clásico, oprime Correr para cambiar de velocidad o mantén el botón para un cambio temporal.", L"No 3D clássico, prime Correr para mudar de velocidade ou mantém o botão premido para uma alteração temporária.", L"V klasickém 3D stiskni tlačítko běhu pro změnu rychlosti nebo ho podrž pro dočasnou změnu.", L"في الحركة الكلاسيكية ثلاثية الأبعاد اضغط زر الركض لتبديل السرعة أو استمر بالضغط لتغييرها مؤقتا."}},
-    {L"Classic aim memory", {
-        L"Mémoire de visée classique", L"Klassische Zielerfassung", L"Memoria de apuntado clásico", L"Память цели", L"클래식 조준 기억", L"Memoria mira classica", L"Memória de mira clássica",
-        L"Pamięć celu", L"Klasik nişan hafızası", L"Пам’ять цілі", L"Memoria de apuntado clásico", L"Memória de mira clássica", L"Paměť cíle", L"ذاكرة التصويب الكلاسيكي"}},
     {L"Classic controller", {
         L"Manette classique", L"Gamepad klassisch", L"Mando clásico", L"Классический геймпад", L"클래식 게임패드", L"Gamepad classico", L"Controle clássico",
         L"Klasyczny pad", L"Klasik oyun kolu", L"Класичний геймпад", L"Control clásico", L"Comando clássico", L"Klasický gamepad", L"يد التحكم الكلاسيكية"}},
@@ -1943,9 +1943,6 @@
     {L"Quality", {
         L"Qualité", L"Qualität", L"Calidad", L"Качество", L"품질", L"Qualità", L"Qualidade",
         L"Jakość", L"Kalite", L"Якість", L"Calidad", L"Qualidade", L"Kvalita", L"الجودة"}},
-    {L"Quick switch", {
-        L"Changement rapide", L"Schnellwechsel", L"Cambio rápido", L"Быстрая смена", L"빠른 교체", L"Cambio rapido", L"Troca rápida",
-        L"Szybka zmiana", L"Hızlı değişim", L"Швидка зміна", L"Cambio rápido", L"Troca rápida", L"Rychlá výměna", L"تبديل سريع"}},
     {L"Quick weapons", {
         L"Raccourcis d’armes", L"Waffen-Schnellwahl", L"Accesos a armas", L"Быстрый выбор оружия", L"무기 단축 슬롯", L"Scelta rapida armi", L"Atalhos de armas",
         L"Skróty broni", L"Hızlı silah seçimi", L"Швидкий вибір зброї", L"Accesos a armas", L"Atalhos de armas", L"Rychlá volba zbraní", L"اختصارات الأسلحة"}},
@@ -1955,12 +1952,6 @@
     {L"Random crits", {
         L"Critiques aléatoires", L"Zufallskrits", L"Críticos aleatorios", L"Случайные криты", L"무작위 치명타", L"Critici casuali", L"Críticos aleatórios",
         L"Losowe krytyki", L"Rastgele kritikler", L"Випадкові крити", L"Críticos aleatorios", L"Críticos aleatórios", L"Náhodné kritické zásahy", L"ضربات حرجة عشوائية"}},
-    {L"Random crits off", {
-        L"Sans critiques aléatoires", L"Zufallskrits aus", L"Sin críticos aleatorios", L"Без случайных критов", L"무작위 치명타 끔", L"Senza critici casuali", L"Sem críticos aleatórios",
-        L"Bez losowych krytyków", L"Rastgele kritikler kapalı", L"Без випадкових критів", L"Sin críticos aleatorios", L"Sem críticos aleatórios", L"Bez náhodných kritických zásahů", L"بلا ضربات حرجة عشوائية"}},
-    {L"Reacquire the last target behind you when aiming in classic view.", {
-        L"En vue classique, visez à nouveau pour retrouver la dernière cible derrière vous.", L"Bei klassischer Sicht erneut zielen, um das letzte Ziel hinter dir zu erfassen.", L"En la vista clásica, vuelve a apuntar para fijar el último objetivo a tu espalda.", L"В классическом режиме повторное прицеливание захватывает последнюю цель за спиной.", L"클래식 시점에서 다시 조준하면 뒤에 있는 이전 표적을 조준합니다.", L"Nella visuale classica, mira di nuovo per agganciare l’ultimo bersaglio alle tue spalle.", L"Na visão clássica, mire de novo para travar no último alvo atrás de você.",
-        L"W widoku klasycznym wyceluj ponownie, by namierzyć ostatni cel za plecami.", L"Klasik görünümde arkandaki son hedefe dönmek için tekrar nişan al.", L"У класичному режимі повторне прицілювання захоплює останню ціль за спиною.", L"En la vista clásica, apunta otra vez para fijar el último objetivo a tu espalda.", L"Na vista clássica, volta a apontar para fixares o último alvo atrás de ti.", L"V klasickém pohledu znovu zamiř a zaměř poslední cíl za zády.", L"في العرض الكلاسيكي، صوّب مجددًا للالتفات إلى آخر هدف خلفك."}},
     {L"Ready", {
         L"Prêt", L"Bereit", L"Listo", L"Готово", L"준비", L"Pronto", L"Pronto",
         L"Gotowe", L"Hazır", L"Готово", L"Listo", L"Pronto", L"Připraveno", L"جاهز"}},
@@ -2458,6 +2449,9 @@
     {L"Switch character or model. Close Home to apply, then reopen to save. original restores the story character.", {
         L"Apparence · Fermez avec Home puis rouvrez pour enregistrer. original = Scénario", L"Aussehen · Mit Home schließen, zum Speichern erneut öffnen. original = Handlung", L"Aspecto · Cierra con Home y vuelve a abrir para guardar. original = Historia", L"Облик персонажа · Закройте через Home и откройте для сохранения. original = По сюжету", L"캐릭터 외형 · Home으로 닫고 다시 열어 저장하세요. original = 스토리", L"Aspetto · Chiudi con Home e riapri per salvare. original = Storia", L"Aparência · Feche com Home e reabra para salvar. original = História",
         L"Wygląd postaci · Zamknij przez Home i otwórz ponownie, by zapisać. original = Fabuła", L"Karakter görünümü · Home ile kapatıp kaydetmek için tekrar açın. original = Hikâye", L"Вигляд персонажа · Закрийте через Home і відкрийте для збереження. original = За сюжетом", L"Aspecto · Cierra con Home y vuelve a abrir para guardar. original = Historia", L"Aparência · Feche com Home e reabra para salvar. original = História", L"Vzhled postavy · Zavřete pomocí Home a znovu otevřete pro uložení. original = Podle příběhu", L"مظهر الشخصية · أغلق باستخدام Home ثم افتح مجددًا للحفظ. original = حسب القصة"}},
+    {L"Switch shoulders if your view is blocked while aiming. Turn off for manual switching only.", {
+        L"Change d’épaule si la vue est obstruée en visant. Désactivez pour ne changer que manuellement.", L"Wechselt bei versperrter Sicht beim Zielen die Schulter. Ausgeschaltet nur manuell.", L"Cambia de hombro si se bloquea la vista al apuntar. Desactívalo para cambiar solo manualmente.", L"Меняет плечо, если при прицеливании закрыт обзор. При отключении смена только вручную.", L"조준 중 시야가 가려지면 어깨를 전환합니다. 끄면 수동으로만 전환합니다.", L"Cambia spalla se la visuale è ostruita mentre miri. Disattiva per il solo cambio manuale.", L"Troca de ombro se a visão for bloqueada ao mirar. Desative para trocar só manualmente.",
+        L"Zmienia ramię, gdy coś zasłania widok podczas celowania. Wyłącz, aby zmieniać tylko ręcznie.", L"Nişan alırken görüş engellenirse omuz değiştirir. Yalnızca elle değiştirmek için kapatın.", L"Змінює плече, якщо під час прицілювання перекрито огляд. Вимкніть для ручної зміни.", L"Cambia de hombro si se bloquea la vista al apuntar. Desactívalo para cambiar solo manualmente.", L"Troca de ombro se a visão ficar obstruída ao apontar. Desativa para trocar apenas manualmente.", L"Při zablokování výhledu během míření změní rameno. Po vypnutí lze rameno měnit jen ručně.", L"يبدّل الكتف إذا حُجبت الرؤية أثناء التصويب. عطّله للتبديل اليدوي فقط."}},
     {L"Switch views in story mode. Choose an unused key.", {
         L"Changer les vues en mode histoire. Choisissez une clé inutilisée.", L"Schalten Sie die Ansichten im Story-Modus. Wählen Sie einen unbenutzten Schlüssel.", L"Cambiar las vistas en modo de historia. Elige una clave no usada.", L"Переключите просмотры в режиме истории. Выберите неиспользованный ключ.", L"스토리 시점 전환용으로 사용하지 않는 키를 선택하세요.", L"Cambiare la vista in modalità storia. Scegliere una chiave inutilizzata.", L"Alternar as vistas no modo de história. Escolha uma chave não utilizada.",
         L"Przełącz widoki w trybie opowiadania. Wybierz niewykorzystany klucz.", L"Hikaye modundaki yorumlar. Kullanılmamış bir anahtar seçin.", L"Перегляд зображень в режимі оповідання. Виберіть невикористаний ключ.", L"Cambiar las vistas en modo de historia. Elige una clave no usada.", L"Alternar as vistas no modo de história. Escolha uma chave não utilizada.", L"Pro změnu pohledu v příběhu zvolte volnou klávesu.", L"تبديل المنظور في القصة. اختر مفتاحًا غير مستخدم."}},
