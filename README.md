@@ -6,11 +6,11 @@
 
 RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版》，无需模拟器。你可以保留经典的固定镜头和 4:3 画面，也可以切换到 16:9 宽屏，用鼠标和键盘从越肩视角探索洛克福特岛。
 
-[下载公开版安装器](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [下载可选增强包（Google Drive）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [从源码构建](#从源码构建)
+[Gitee 分卷下载](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · [GitHub 单文件安装器](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [下载可选增强包（Google Drive）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [从源码构建](#从源码构建)
 
 > **首次安装只需要美版 PS2 游戏镜像（SLUS-20184，ISO）。** 请从自己合法持有的游戏光盘制作镜像。安装器和源码仓库均不提供游戏镜像。DC、Wii 镜像和增强包均为可选内容。
 
-## [版本说明 · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)
+## [版本说明 · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53)
 
 - 修正查看训练所监控、操作机场铁桥油压面板及折返双犬区域时可能出现的错误 78，改善丧尸起身时的命中判定和击杀后的目标切换。现代存档增加截图和 F2 历史列表，高清包精修了八幅家主肖像。
 
@@ -20,7 +20,7 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 
 - 在「音乐鉴赏」里收藏曲目，拖动进度条，或按左右键跳转 10 秒。支持列表循环、后台播放，部分曲目有同步歌词。
 
-[八幅家主肖像的修复](https://recvx.com/?lang=zh-CN#portraits) · [现代存档与历史](https://recvx.com/?lang=zh-CN#history) · [Gitee · 7-Zip](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53)
+[八幅家主肖像的修复](https://recvx.com/?lang=zh-CN#portraits) · [现代存档与历史](https://recvx.com/?lang=zh-CN#history)
 
 ## 游戏特色
 
@@ -71,7 +71,10 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 
 建议使用 Windows 10 或 11 x64、支持 Direct3D 11 功能级别 11_0 的显卡，以及 [Microsoft Visual C++ v14 x64 运行库](https://aka.ms/vc14/vc_redist.x64.exe)。请预留 20 GB 可用空间和资源转换所需的临时空间。
 
-从发行页下载 `recvx-native-public-153-setup.exe`、`SHA256SUMS.txt` 和 `Verify-SHA256.cmd`，放在同一目录。双击校验脚本，确认显示 `SHA-256 OK`。
+从同一个发行页下载所需文件，放在同一目录。运行 `Verify-SHA256.cmd`，确认显示 `SHA-256 OK`。
+
+- **[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53)**　下载 `recvx-native-public-153.7z.001` 和 `.7z.002` 两卷，以及 `SHA256SUMS.txt` 和 `Verify-SHA256.cmd`。校验后用 7-Zip 解压第一卷，得到 `recvx-native-public-153-setup.exe`。
+- **[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　下载单文件 EXE 和本页提供的两份校验文件，校验后直接运行安装器。
 
 1. 运行公开版安装器，选择语言和一个可写的独立安装目录。
 2. 在「游戏原盘」页选择美版 PS2 ISO。其他镜像可留空。
@@ -79,7 +82,13 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 4. 「创建桌面快捷方式」默认勾选，快捷方式名称跟随安装语言。确认目标目录后开始安装。
 5. 双击桌面快捷方式或安装目录中的 `NativeLauncher.exe`，在「基本设置」里选择游戏语言、窗口尺寸和内部渲染分辨率，点击「启动游戏」。
 
-已有安装可直接选择原公开版目录升级。升级前请退出游戏和启动器，备份 `saves/`、`config.ini` 和 `launcher.lang`。安装器保留已有配置与存档。已导入的原盘数据可以沿用。文字包请选 `recvx-text-v1.0.53.zip`，其他五包为 v1.0.0。
+已有安装可直接选择原公开版目录升级。升级前请退出游戏和启动器，备份 `saves/`、`config.ini` 和 `launcher.lang`。安装器保留已有配置与存档。已导入的原盘数据可以沿用。文字包请选 `recvx-text-v1.0.53.zip`，高清场景与角色为 v1.2.0，其他五包沿用 v1.0.0。
+
+## 高清画作与实拍对比
+
+[拖动分界线对照 PS2 原版与高清包 v1.2.0](https://recvx.com/?lang=zh-CN#portraits)。金钥匙画室的镜头正对台阶上的紫裙肖像，留意发丝、吊坠和花瓶的纹样。银钥匙会议室的画在长桌上方，人物的侧脸和衣褶原先挤在几块色斑里。大厅的群像和卧室柜顶的小画也可以逐一切换。四组实拍都按同一机位、同一范围裁切。
+
+「八幅完整油画」直接对照两版贴图。每幅画芯由 192 × 256 提升到 768 × 1024，保留画框和墙纸的接缝。部分模糊区域经过推测性补绘。安装高清场景包后可按 `F11` 在游戏中切换。
 
 ## 可选增强包
 

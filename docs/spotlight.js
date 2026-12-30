@@ -1,11 +1,14 @@
 'use strict';
 
-// The room pair is from the first HD pack. The remaining plates are texture crops.
+// Each room pair uses identical crops of two 4K in-game captures.
+// The eight canvases come directly from the two sets of textures.
 window.renderSpotlight = (() => {
   const gallery = [
-    ['room-original.webp', 'room-hd.webp', 1920, 1080, 'v1.0.0', 'RM1040'],
-    ['portraits-before.webp', 'portraits-after.webp', 1920, 1280, 'v1.2.0', '192 × 256 → 768 × 1024'],
-    ['detail-before.webp', 'detail-after.webp', 1024, 1024, 'v1.2.0', 'RM1040 / RM9250']
+    ['gallery-120-sd.webp', 'gallery-120-hd.webp', 2160, 1440, 'RM1040'],
+    ['portraits-before.webp', 'portraits-after.webp', 1920, 1280, '192 × 256 → 768 × 1024'],
+    ['council-120-sd.webp', 'council-120-hd.webp', 960, 640, 'RM1060'],
+    ['palace-120-sd.webp', 'palace-120-hd.webp', 810, 540, 'RM1020'],
+    ['bedroom-120-sd.webp', 'bedroom-120-hd.webp', 1071, 714, 'RM2050']
   ];
   const content = {
     "zh-CN": {
@@ -16,18 +19,32 @@ window.renderSpotlight = (() => {
         "用 − 和 + 换槽，F7 保存、F8 直读。右 Alt 加主键盘 1–7 指定保存，右 Ctrl 加 0–9 直接读取。自动槽依次写入 8、9、0，写满后新档进入 0，较早的记录转入历史。默认共保留 10 份自动档，也可选 3、30、100 或无限。手动档和收藏另计。",
         "清理仅移除筛选范围内已归档且未收藏的自动档。只写备注无法防止清理。分享时请发送「导出」生成的 .rqz，私人备注不会随包发送。导入后到收藏中手动读取。备份请退出游戏，复制整个 saves/states/，包括 history/ 和 exports/。"
       ],
-      "text": [
-        "八幅家主肖像的修复",
-        "画室实拍",
-        "八幅画芯",
-        "手部与裂口",
-        "拖动分界线，或用方向键对比。点击上方图名可查看大图。",
-        "原盘",
-        "查看完整玩家指南",
-        "高清包部分细节素材来自",
-        "先看右侧父亲怀里的两个婴儿。两张画面均来自 RM1040 的实机回放，镜头、时刻相同。左侧为美版 PS2 原盘，右侧为首版高清包 v1.0.0。另两组直接对比原盘与 v1.2.0 的贴图。",
-        "每幅画芯从 192 × 256 提升至 768 × 1024。找找茶具、戒指和烛台，观察精修后轮廓与暗部的变化。画框和与墙纸衔接的边缘沿用原来的布局。右侧来自 v1.2.0 贴图，部分细节为推测性补绘。",
-        "从左上看起，父亲的手托住双婴，右上的白手套环握银烛台，拇指压在前方。左下的老人从信背扣住纸边。右下破损版也用了同一份烛台修稿，原有斜向裂口依旧可见。以上均为贴图局部。"
+      "heading": "八幅家主肖像的修复",
+      "drag": "拖动分界线，或用方向键对比。点击上方图名可查看大图。",
+      "original": "原盘",
+      "linkText": "查看完整玩家指南",
+      "credits": "高清包部分细节素材来自",
+      "plates": [
+        [
+          "金钥匙画室",
+          "从台阶下望向阿莱克西亚的紫裙肖像。让分界线从花瓶移到脸颊，瓶身的花纹、颈间的吊坠和耳畔的发丝会依次显现。四组房间画面均取自游戏实拍，原版和高清版使用相同机位与裁切范围。"
+        ],
+        [
+          "八幅完整油画",
+          "这里直接对照八幅完整画芯。每幅从 192 × 256 提升到 768 × 1024。上排可以看茶杯和瓷盘的花纹，下排可以看蓝宝石戒指和银烛台的轮廓。画框与墙纸仍按原来的位置衔接。部分细节为推测性补绘。"
+        ],
+        [
+          "银钥匙会议室",
+          "长桌上方的挂画和另外五幅画共用一张 128 × 128 的原版贴图。左半幅参考了水平翻转的卡拉瓦乔画作，右半幅沿用游戏里的构图。拖过白衣人的侧脸，再看暗处的人群。"
+        ],
+        [
+          "大厅群像",
+          "先看白裙上的褶皱，再把分界线移到画面左上角。原来融在天空里的树枝，现在能一根根分辨。画框、墙面和大厅里的光照可以作为参照。"
+        ],
+        [
+          "卧室小画",
+          "从烛台旁的小画看起。原版里，帽檐和脸颊几乎连成一片。高清版能辨出人物侧首的神情，以及衣袖在肘部的折痕。"
+        ]
       ]
     },
     "zh-TW": {
@@ -38,18 +55,32 @@ window.renderSpotlight = (() => {
         "用 − 和 + 切換欄位，F7 儲存、F8 直接讀取。右 Alt 加主鍵盤 1–7 指定儲存，右 Ctrl 加 0–9 直接讀取。自動存檔依序寫入 8、9、0，寫滿後新檔進入 0，較早的記錄移入歷史。預設共保留 10 份，也可選 3、30、100 或無限。手動存檔和收藏另計。",
         "清理只會移除符合篩選條件、已歸檔且未收藏的自動存檔。只寫備註無法防止清理。分享時請傳送「匯出」產生的 .rqz，私人備註會留在本機。匯入後到收藏中手動讀取。備份請退出遊戲，複製整個 saves/states/，包括 history/ 和 exports/。"
       ],
-      "text": [
-        "八幅家主肖像的修復",
-        "畫室實機畫面",
-        "八幅畫作",
-        "手部與裂痕",
-        "拖曳分隔線或使用方向鍵比較。選取上方的圖片連結可放大查看。",
-        "原版",
-        "閱讀完整玩家指南",
-        "高畫質包部分細節素材來自",
-        "先看右側父親懷裡的兩個嬰兒。兩張實機截圖均來自 RM1040 同一時刻、相同角度的重播。左側是美版 PS2 原始貼圖，右側是首版高畫質包 v1.0.0。另兩組直接比較原版與 v1.2.0 的貼圖。",
-        "每幅畫作從 192 × 256 提升至 768 × 1024 像素。找找茶具、戒指和燭臺，留意陰影中的輪廓。畫框與壁紙的銜接位置維持原樣。右側取自 v1.2.0 貼圖，部分細節為推測性補繪。",
-        "左上是父親托住雙嬰的手，右上白手套握住銀燭臺，拇指壓在前方。左下的老人從信紙背面扣住紙邊。右下破損版沿用同一份燭臺修稿，原有斜向裂痕依然清晰。四張皆是局部貼圖。"
+      "heading": "八幅家主肖像的修復",
+      "drag": "拖曳分隔線或使用方向鍵比較。選取上方的圖片連結可放大查看。",
+      "original": "原版",
+      "linkText": "閱讀完整玩家指南",
+      "credits": "高畫質包部分細節素材來自",
+      "plates": [
+        [
+          "金鑰匙畫室",
+          "從階梯下望向亞蕾克西亞的紫裙肖像。將分隔線從花瓶移向臉頰，看看瓶身花紋、墜飾和耳邊的髮絲。四組場景皆為遊戲實機截圖，兩側取景與裁切範圍相同。"
+        ],
+        [
+          "八幅完整油畫",
+          "每幅畫作從 192 × 256 提升至 768 × 1024 像素。找找茶具、戒指和燭臺，留意陰影中的輪廓。畫框與壁紙的銜接位置維持原樣。右側取自 v1.2.0 貼圖，部分細節為推測性補繪。"
+        ],
+        [
+          "銀鑰匙會議室",
+          "長桌上方的畫和另外五幅畫共用一張 128 × 128 的原版貼圖。左半幅參考了水平翻轉的卡拉瓦喬畫作，右半幅沿用遊戲中的構圖。試著比對白衣人物的側臉和暗處的人群。"
+        ],
+        [
+          "大廳群像",
+          "先看白裙的皺褶，再看左上方映在天空前的細枝。畫框、牆面和大廳的光線可以作為參照。"
+        ],
+        [
+          "臥室小畫",
+          "燭臺旁的小畫中，原本連成一片的帽簷和臉頰有了清楚的輪廓。再看看衣袖在手肘處的皺褶。"
+        ]
       ]
     },
     "en": {
@@ -60,18 +91,32 @@ window.renderSpotlight = (() => {
         "Cycle slots with − and +. F7 saves and F8 loads directly. Use Right Alt with the top-row keys 1–7 to save, or Right Ctrl with 0–9 to load. Autosaves fill 8, 9, then 0. After that the newest goes to 0 and older entries move into history. Keep 3, 10 (default), 30, 100 or unlimited autosaves. Manual saves and favorites are extra.",
         "Clear archives removes only non-favorite autosaves in the filtered archives. Notes alone won’t protect them. Share the exported .rqz to keep notes private. Imported entries appear in Favorites for manual loading. For a full snapshot backup, quit the game and copy all of saves/states/, including history/ and exports/."
       ],
-      "text": [
-        "Restoring the eight family portraits",
-        "In the gallery",
-        "Eight portraits",
-        "Hands and torn canvas",
-        "Drag the divider or use the arrow keys. Open either image link above for a closer look.",
-        "Original",
-        "Read the player guide",
-        "Selected HD pack details by",
-        "Look at the father holding two infants on the right. Both gameplay captures show the same moment and camera angle in RM1040. The US PS2 textures are on the left, the first HD pack (v1.0.0) on the right. The other two views compare the original textures with v1.2.0 directly.",
-        "Each painting went from 192 × 256 to 768 × 1024 pixels. Follow the edges of the tea set, ring and candlestick into the shadows. The frame and wallpaper still line up. Some details in the v1.2.0 textures are artists’ interpretations.",
-        "Top left, the father cradles the twins. Top right, a white glove grips the silver candlestick, thumb in front. Below, fingers curl around the letter from behind. The damaged copy at bottom right uses the same restored candlestick and keeps the diagonal tear. All four are texture crops."
+      "heading": "Restoring the eight family portraits",
+      "drag": "Drag the divider or use the arrow keys. Open either image link above for a closer look.",
+      "original": "Original",
+      "linkText": "Read the player guide",
+      "credits": "Selected HD pack details by",
+      "plates": [
+        [
+          "Gold Key gallery",
+          "From the foot of the steps, look up at Alexia in purple. Slide from the vase to her face to see the floral pattern, pendant and strands of hair by her ear. All four room comparisons use matching crops of in-game captures from the same camera position."
+        ],
+        [
+          "Eight portraits",
+          "These eight complete canvases come directly from the textures. Each went from 192 × 256 to 768 × 1024 pixels. Look for the teacup and china plate above, then the sapphire ring and silver candlestick below. The frames still align with the wallpaper. Some details are artistic interpretations."
+        ],
+        [
+          "Silver Key meeting room",
+          "The painting above the table shares one 128 × 128 PS2 texture with five others. The left side draws on a mirrored Caravaggio. The right keeps the game’s own composition. Compare the face of the figure in white with the crowd in shadow."
+        ],
+        [
+          "Palace hall",
+          "Follow the folds of the white dress, then move up to the fine branches against the sky. The frame and the light falling across the wall give you fixed points of reference."
+        ],
+        [
+          "Bedroom",
+          "In the small picture by the candle, the brim of the hat used to blend into the sitter’s face. Slide across the portrait to see the tilt of the head and the creases in the sleeve."
+        ]
       ]
     },
     "ja": {
@@ -82,18 +127,32 @@ window.renderSpotlight = (() => {
         "− と + でスロットを切り替え、F7 で保存、F8 でロードします。右 Alt と上段の 1～7 で直接保存、右 Ctrl と 0～9 で直接ロードできます。自動保存は 8、9、0 の順に埋まり、以降は最新の記録が 0 に、古い記録が履歴に移ります。保存数は 3、10（初期値）、30、100、無制限から選べます。手動保存とお気に入りは別枠です。",
         "一括削除の対象は、絞り込みに一致する過去の自動保存のうち、お気に入り以外です。メモだけでは削除を防げません。「書き出し」で作る .rqz にメモは含まれません。取り込んだ記録はお気に入りからロードします。バックアップ時はゲームを終了し、history/ と exports/ を含む saves/states/ 全体をコピーします。"
       ],
-      "text": [
-        "歴代当主の肖像画8点を修復",
-        "肖像画室の実機映像",
-        "8点の肖像画",
-        "手元と破れ目",
-        "境界線をドラッグするか、矢印キーで比較できます。上のリンクから画像を拡大できます。",
-        "原作",
-        "プレイヤーガイドを読む",
-        "HDパックの一部に素材を提供",
-        "右にいる父親が抱く二人の赤ん坊に注目してください。どちらも RM1040 のリプレイを同じ時点、同じカメラで撮影しました。左は北米版 PS2 のオリジナル、右は初版の HD パック v1.0.0 です。ほかの2組では原作と v1.2.0 のテクスチャを直接比較できます。",
-        "絵の部分を1点ずつ 192 × 256 から 768 × 1024 ピクセルに拡大しました。茶器、指輪、燭台の輪郭が影の中でどう見えるか比べてみてください。額縁と壁紙の位置はそのままです。右の v1.2.0 のテクスチャには推測で描き足した部分があります。",
-        "左上は二人の赤ん坊を支える父親の手。右上の白い手袋は銀の燭台を握り、親指が手前に見えます。左下の老人は手紙の裏から紙の端をつまんでいます。右下の破損した絵にも同じ修正版を使い、斜めの裂け目を残しました。いずれもテクスチャの一部です。"
+      "heading": "歴代当主の肖像画8点を修復",
+      "drag": "境界線をドラッグするか、矢印キーで比較できます。上のリンクから画像を拡大できます。",
+      "original": "原作",
+      "linkText": "プレイヤーガイドを読む",
+      "credits": "HDパックの一部に素材を提供",
+      "plates": [
+        [
+          "金の鍵の肖像画室",
+          "階段の下から紫のドレスのアレクシアを見上げる場面です。花瓶の模様から首飾り、耳元の髪へと境界線を動かしてみてください。4つの部屋では同じアングルのゲーム画面を同じ範囲で切り抜きました。"
+        ],
+        [
+          "8点の肖像画",
+          "絵の部分を1点ずつ 192 × 256 から 768 × 1024 ピクセルに拡大しました。茶器、指輪、燭台の輪郭が影の中でどう見えるか比べてみてください。額縁と壁紙の位置はそのままです。右の v1.2.0 のテクスチャには推測で描き足した部分があります。"
+        ],
+        [
+          "銀の鍵の会議室",
+          "長机の上の絵は、原版ではほかの5点と同じ128 × 128のテクスチャに収められています。白い服の人物の横顔と、陰になっている人々を見比べてください。"
+        ],
+        [
+          "ホールの群像画",
+          "白いドレスのひだから、左上の空に浮かぶ細い枝へと目を移してみてください。"
+        ],
+        [
+          "寝室の小さな絵",
+          "燭台のそばの小さな絵に注目。帽子のつばと頬の境目や、袖のしわが見えてきます。"
+        ]
       ]
     },
     "ko": {
@@ -104,18 +163,32 @@ window.renderSpotlight = (() => {
         "−와 +로 슬롯을 바꾸고 F7로 저장하거나 F8로 불러오세요. 오른쪽 Alt와 상단 숫자 키 1~7로 바로 저장하고 오른쪽 Ctrl과 0~9로 불러옵니다. 자동 저장은 8, 9, 0번을 차례로 채운 뒤 최신 기록을 0번에 두고 이전 기록은 보관합니다. 보관 개수는 3개, 10개(기본값), 30개, 100개 또는 무제한입니다. 수동 저장과 즐겨찾기는 별도입니다.",
         "정리할 때는 검색 조건에 맞는 이전 자동 저장 중 즐겨찾기가 아닌 기록만 삭제합니다. 메모만 쓰면 보호되지 않습니다. 내보낸 .rqz 파일에는 메모가 없습니다. 가져온 기록은 즐겨찾기에서 직접 불러오세요. 백업하려면 게임을 종료하고 history/와 exports/를 포함한 saves/states/ 폴더 전체를 복사하세요."
       ],
-      "text": [
-        "역대 가주 초상화 여덟 점 복원",
-        "초상화실 게임 화면",
-        "초상화 여덟 점",
-        "손과 찢어진 캔버스",
-        "경계선을 끌거나 방향키로 비교하세요. 위쪽 링크를 누르면 큰 그림을 볼 수 있습니다.",
-        "원본",
-        "플레이어 가이드 보기",
-        "HD 팩 일부 세부 소재 제공",
-        "오른쪽에서 아버지가 안고 있는 두 아기를 살펴보세요. 두 게임 화면 모두 RM1040 리플레이의 같은 시점, 같은 각도에서 촬영했습니다. 왼쪽은 북미 PS2 원본, 오른쪽은 첫 HD 팩 v1.0.0입니다. 나머지 두 항목에서는 원본과 v1.2.0 텍스처를 직접 비교합니다.",
-        "각 그림의 해상도를 192 × 256에서 768 × 1024픽셀로 높였습니다. 그늘 속 찻잔과 반지, 촛대의 윤곽을 비교해 보세요. 액자와 벽지가 맞닿는 위치는 그대로입니다. 오른쪽 v1.2.0 텍스처에는 추정해 그린 세부 묘사가 있습니다.",
-        "왼쪽 위는 두 아이를 받치는 아버지의 손입니다. 오른쪽 위는 흰 장갑을 낀 손으로 은촛대를 잡고 엄지는 앞에 두었습니다. 왼쪽 아래 노인은 편지 뒤에서 종이 끝을 잡고 있습니다. 오른쪽 아래도 같은 촛대 복원본을 썼고 사선으로 찢어진 자국은 남겼습니다. 네 장 모두 텍스처를 확대한 그림입니다."
+      "heading": "역대 가주 초상화 여덟 점 복원",
+      "drag": "경계선을 끌거나 방향키로 비교하세요. 위쪽 링크를 누르면 큰 그림을 볼 수 있습니다.",
+      "original": "원본",
+      "linkText": "플레이어 가이드 보기",
+      "credits": "HD 팩 일부 세부 소재 제공",
+      "plates": [
+        [
+          "금 열쇠 초상화실",
+          "계단 아래에서 보라색 드레스를 입은 알렉시아를 올려다본 장면입니다. 꽃병 무늬와 목걸이, 귀 옆의 머리카락을 비교해 보세요. 네 방 모두 같은 구도에서 촬영한 게임 화면을 같은 범위로 잘랐습니다."
+        ],
+        [
+          "초상화 여덟 점",
+          "각 그림의 해상도를 192 × 256에서 768 × 1024픽셀로 높였습니다. 그늘 속 찻잔과 반지, 촛대의 윤곽을 비교해 보세요. 액자와 벽지가 맞닿는 위치는 그대로입니다. 오른쪽 v1.2.0 텍스처에는 추정해 그린 세부 묘사가 있습니다."
+        ],
+        [
+          "은 열쇠 회의실",
+          "긴 탁자 위 그림은 원작에서 다른 다섯 점과 128 × 128 텍스처 한 장을 공유합니다. 흰옷을 입은 인물의 옆얼굴과 그늘 속 사람들을 비교해 보세요."
+        ],
+        [
+          "홀의 군상화",
+          "흰 드레스의 주름과 하늘을 배경으로 뻗은 왼쪽 위의 잔가지를 살펴보세요."
+        ],
+        [
+          "침실의 작은 그림",
+          "촛대 옆 작은 그림에서 모자챙과 뺨의 경계, 소매의 주름을 비교해 보세요."
+        ]
       ]
     },
     "ar": {
@@ -126,18 +199,32 @@ window.renderSpotlight = (() => {
         "تنقّل بين الخانات بمفتاحَي − و+، واحفظ بمفتاح F7 وحمّل بمفتاح F8. استخدم Alt الأيمن مع الأرقام العلوية 1 إلى 7 للحفظ، وCtrl الأيمن مع 0 إلى 9 للتحميل. تمتلئ الخانات 8 ثم 9 ثم 0. بعدها توضع أحدث نسخة في 0 وتُنقل الأقدم إلى السجل. الحد الافتراضي 10 نسخ تلقائية، ويمكن اختيار 3 أو 30 أو 100 أو بلا حد. لا تُحتسب النسخ اليدوية والمفضلة.",
         "يمسح التنظيف فقط النسخ التلقائية المؤرشفة المطابقة للتصفية خارج المفضلة. الملاحظة وحدها لا تحمي النسخة. شارك ملف ‎.rqz‎ الذي صدّرته لتبقى ملاحظاتك خاصة. حمّل النسخة المستوردة يدويًا من المفضلة. للنسخ الاحتياطي، اخرج من اللعبة وانسخ مجلد ‎saves/states/‎ كاملًا بما فيه ‎history/‎ و‎exports/‎."
       ],
-      "text": [
-        "ترميم ثماني لوحات لرؤساء العائلة",
-        "لقطات من القاعة",
-        "اللوحات الثماني",
-        "الأيدي والتمزّق",
-        "اسحب الفاصل أو استخدم مفاتيح الأسهم للمقارنة. افتح الروابط أعلاه لتكبير الصور.",
-        "الأصل",
-        "قراءة دليل اللاعب",
-        "مصادر بعض تفاصيل حزمة الدقة العالية",
-        "انظر إلى الأب الذي يحمل رضيعين على اليمين. التُقطت الصورتان من إعادة اللعب في الغرفة RM1040 في اللحظة نفسها وبزاوية الكاميرا نفسها. على اليسار النسخة الأمريكية الأصلية لجهاز PS2 وعلى اليمين حزمة الدقة العالية الأولى v1.0.0. تقارن المجموعتان الأخريان الخامات الأصلية بخامات v1.2.0 مباشرة.",
-        "ارتفعت دقة كل لوحة من ‎192 × 256‎ إلى ‎768 × 1024‎ بكسل. تتبّع حواف طقم الشاي والخاتم والشمعدان في الظل. بقي الإطار بمحاذاة ورق الجدران. أُعيد رسم بعض التفاصيل في خامات v1.2.0 على اليمين وفق تقدير الفنان.",
-        "في أعلى اليسار يسند الأب الطفلين. وفي أعلى اليمين يقبض قفاز أبيض على الشمعدان الفضي والإبهام في المقدمة. في أسفل اليسار يمسك العجوز بحافة الرسالة من خلفها. استخدمت اللوحة التالفة أسفل اليمين الترميم نفسه للشمعدان مع إبقاء التمزّق المائل. الصور الأربع مقاطع من الخامات."
+      "heading": "ترميم ثماني لوحات لرؤساء العائلة",
+      "drag": "اسحب الفاصل أو استخدم مفاتيح الأسهم للمقارنة. افتح الروابط أعلاه لتكبير الصور.",
+      "original": "الأصل",
+      "linkText": "قراءة دليل اللاعب",
+      "credits": "مصادر بعض تفاصيل حزمة الدقة العالية",
+      "plates": [
+        [
+          "مرسم المفتاح الذهبي",
+          "لقطتان من داخل اللعبة بالزاوية والاقتصاص نفسيهما. تأمّل خصل الشعر والقلادة وزخارف المزهرية."
+        ],
+        [
+          "اللوحات الثماني",
+          "ارتفعت دقة كل لوحة من ‎192 × 256‎ إلى ‎768 × 1024‎ بكسل. تتبّع حواف طقم الشاي والخاتم والشمعدان في الظل. بقي الإطار بمحاذاة ورق الجدران. أُعيد رسم بعض التفاصيل في خامات v1.2.0 على اليمين وفق تقدير الفنان."
+        ],
+        [
+          "قاعة اجتماعات المفتاح الفضي",
+          "قارن ملامح الوجوه وثنيات الملابس في اللوحة فوق الطاولة الطويلة."
+        ],
+        [
+          "اللوحة الجماعية في البهو",
+          "لاحظ ثنيات الفستان الأبيض والأغصان الرفيعة على خلفية السماء."
+        ],
+        [
+          "لوحة غرفة النوم الصغيرة",
+          "تأمّل الوجه والكمّين في اللوحة الصغيرة بجوار الشمعدان."
+        ]
       ]
     },
     "cs": {
@@ -148,18 +235,32 @@ window.renderSpotlight = (() => {
         "Pozici vyber pomocí − a +, ulož klávesou F7 a načti klávesou F8. Pravý Alt s čísly 1–7 v horní řadě ukládá přímo, pravý Ctrl s 0–9 načítá. Automatické pozice se plní v pořadí 8, 9, 0. Pak je nejnovější vždy v 0 a starší přecházejí do historie. Limit je 3, 10 (výchozí), 30, 100 nebo bez omezení. Ruční a oblíbené pozice se nepočítají.",
         "Vyčištění archivu smaže jen vyfiltrované automatické pozice v archivu mimo oblíbené. Samotná poznámka je neochrání. Sdílej exportovaný soubor .rqz bez soukromých poznámek. Importovanou pozici načti z oblíbených. Pro zálohu ukonči hru a zkopíruj celou složku saves/states/ včetně history/ a exports/."
       ],
-      "text": [
-        "Obnova osmi rodinných portrétů",
-        "Záběr z galerie",
-        "Osm portrétů",
-        "Ruce a trhlina",
-        "Přetáhněte předěl nebo použijte šipky. Odkazy nad obrázkem otevřou větší verzi.",
-        "Původní",
-        "Přejít na příručku hráče",
-        "Část detailů v balíčku HD pochází od",
-        "Vpravo si všimněte otce se dvěma dětmi v náručí. Oba záběry ze hry ukazují stejný okamžik v místnosti RM1040 ze stejného úhlu. Vlevo je americký originál pro PS2, vpravo první HD balíček v1.0.0. Další dvě dvojice porovnávají přímo původní textury s verzí v1.2.0.",
-        "Rozlišení každého obrazu vzrostlo ze 192 × 256 na 768 × 1024 pixelů. Sledujte obrysy čajové soupravy, prstenu a svícnu ve stínu. Rám a tapeta na sebe stále navazují. Některé detaily na texturách v1.2.0 vpravo jsou domyšlené.",
-        "Vlevo nahoře otec drží obě děti. Vpravo nahoře svírá bílá rukavice stříbrný svícen s palcem vpředu. Vlevo dole stařec zezadu přidržuje okraj dopisu. Na poškozeném obraze vpravo dole je stejný obnovený svícen i původní šikmá trhlina. Jde o výřezy textur."
+      "heading": "Obnova osmi rodinných portrétů",
+      "drag": "Přetáhněte předěl nebo použijte šipky. Odkazy nad obrázkem otevřou větší verzi.",
+      "original": "Původní",
+      "linkText": "Přejít na příručku hráče",
+      "credits": "Část detailů v balíčku HD pochází od",
+      "plates": [
+        [
+          "Ateliér se zlatým klíčem",
+          "Záběry ze hry mají stejný úhel i výřez. Prohlédněte si prameny vlasů, náhrdelník a vzor na váze."
+        ],
+        [
+          "Osm portrétů",
+          "Rozlišení každého obrazu vzrostlo ze 192 × 256 na 768 × 1024 pixelů. Sledujte obrysy čajové soupravy, prstenu a svícnu ve stínu. Rám a tapeta na sebe stále navazují. Některé detaily na texturách v1.2.0 vpravo jsou domyšlené."
+        ],
+        [
+          "Zasedací síň se stříbrným klíčem",
+          "Porovnejte tváře a záhyby oděvů na obraze nad dlouhým stolem."
+        ],
+        [
+          "Skupinový portrét v hale",
+          "Všimněte si záhybů bílých šatů a tenkých větví na pozadí oblohy."
+        ],
+        [
+          "Obrázek v ložnici",
+          "Prohlédněte si tvář a rukávy na obrázku vedle svícnu."
+        ]
       ]
     },
     "de": {
@@ -170,18 +271,32 @@ window.renderSpotlight = (() => {
         "Wechsle mit − und + den Platz. F7 speichert, F8 lädt. Mit der rechten Alt-Taste und der oberen Zahlenreihe 1–7 speicherst du direkt, mit der rechten Strg-Taste und 0–9 lädst du. Automatische Spielstände belegen zuerst 8, 9 und 0. Danach liegt der neueste auf 0, ältere wandern ins Archiv. Zur Wahl stehen 3, 10 (Standard), 30, 100 oder unbegrenzt viele. Favoriten und manuelle Spielstände zählen extra.",
         "Beim Aufräumen werden nur gefilterte automatische Spielstände im Archiv gelöscht, die keine Favoriten sind. Eine Notiz allein schützt sie nicht. Gib die exportierte .rqz-Datei weiter, damit deine Notizen privat bleiben. Importe lädst du aus den Favoriten. Beende das Spiel für ein Backup und kopiere den gesamten Ordner saves/states/ samt history/ und exports/."
       ],
-      "text": [
-        "Acht Familienporträts restauriert",
-        "Im Porträtsaal",
-        "Acht Porträts",
-        "Hände und Riss",
-        "Ziehe die Trennlinie oder nutze die Pfeiltasten. Die Links oben öffnen die Bilder in voller Größe.",
-        "Original",
-        "Zum Spielhandbuch",
-        "Einzelne Details im HD-Paket stammen von",
-        "Rechts hält der Vater zwei Babys im Arm. Beide Spielaufnahmen zeigen denselben Moment in Raum RM1040 aus demselben Blickwinkel. Links siehst du das US-Original für PS2, rechts das erste HD-Paket v1.0.0. Die beiden weiteren Ansichten vergleichen die Originaltexturen direkt mit v1.2.0.",
-        "Die Bildfläche jedes Gemäldes wuchs von 192 × 256 auf 768 × 1024 Pixel. Folge den Umrissen von Teeservice, Ring und Leuchter bis in den Schatten. Rahmen und Tapete schließen weiterhin bündig aneinander an. Einige Details der Texturen aus v1.2.0 rechts sind frei ergänzt.",
-        "Oben links stützt der Vater die beiden Babys. Oben rechts umfasst die weiß behandschuhte Hand den silbernen Leuchter, den Daumen nach vorn. Unten links greift der Alte von hinten um den Briefrand. Die beschädigte Fassung rechts unten übernimmt den restaurierten Leuchter samt ursprünglichem Schrägriss. Alle vier Bilder sind Texturausschnitte."
+      "heading": "Acht Familienporträts restauriert",
+      "drag": "Ziehe die Trennlinie oder nutze die Pfeiltasten. Die Links oben öffnen die Bilder in voller Größe.",
+      "original": "Original",
+      "linkText": "Zum Spielhandbuch",
+      "credits": "Einzelne Details im HD-Paket stammen von",
+      "plates": [
+        [
+          "Atelier · Goldschlüssel",
+          "Beide Spielaufnahmen zeigen denselben Ausschnitt aus derselben Perspektive. Achte auf die Haarsträhnen, die Halskette und das Muster der Vase."
+        ],
+        [
+          "Acht Porträts",
+          "Die Bildfläche jedes Gemäldes wuchs von 192 × 256 auf 768 × 1024 Pixel. Folge den Umrissen von Teeservice, Ring und Leuchter bis in den Schatten. Rahmen und Tapete schließen weiterhin bündig aneinander an. Einige Details der Texturen aus v1.2.0 rechts sind frei ergänzt."
+        ],
+        [
+          "Sitzungssaal · Silberschlüssel",
+          "Vergleiche die Gesichter und die Stofffalten im Gemälde über dem langen Tisch."
+        ],
+        [
+          "Gruppenbild in der Halle",
+          "Achte auf die Falten des weißen Kleids und die feinen Zweige vor dem Himmel."
+        ],
+        [
+          "Kleines Bild im Schlafzimmer",
+          "Sieh dir das Gesicht und die Ärmel auf dem kleinen Bild neben dem Kerzenleuchter an."
+        ]
       ]
     },
     "es": {
@@ -192,18 +307,32 @@ window.renderSpotlight = (() => {
         "Cambia de ranura con − y +. F7 guarda y F8 carga. Usa Alt derecho con los números superiores 1–7 para guardar directamente y Ctrl derecho con 0–9 para cargar. Los autoguardados llenan las ranuras 8, 9 y 0 por orden. Después, el más reciente va a la 0 y los anteriores pasan al historial. Puedes conservar 3, 10 (por defecto), 30, 100 o todos. Las partidas manuales y favoritas van aparte.",
         "La limpieza solo elimina los autoguardados archivados que coincidan con el filtro y no sean favoritos. Una nota por sí sola no los protege. Comparte el archivo .rqz exportado, que omite las notas privadas. Carga las partidas importadas desde Favoritas. Para hacer una copia, cierra el juego y copia toda la carpeta saves/states/, incluidas history/ y exports/."
       ],
-      "text": [
-        "Restauración de ocho retratos familiares",
-        "Captura de la galería",
-        "Ocho retratos",
-        "Manos y desgarro",
-        "Arrastra la línea o usa las flechas. Abre los enlaces de arriba para ver las imágenes ampliadas.",
-        "Original",
-        "Leer la guía de juego",
-        "Algunos detalles del paquete HD proceden de",
-        "Fíjate en los dos bebés que sostiene el padre a la derecha. Las capturas muestran el mismo instante de la partida en RM1040 desde el mismo ángulo. A la izquierda está el original estadounidense de PS2 y a la derecha el primer paquete HD, v1.0.0. Las otras dos vistas comparan directamente las texturas originales con las de v1.2.0.",
-        "Cada lienzo pasa de 192 × 256 a 768 × 1024 píxeles. Sigue el contorno del juego de té, el anillo y el candelabro hasta la zona de sombra. El marco sigue encajando con el papel de la pared. Algunos detalles de las texturas v1.2.0 de la derecha son interpretaciones artísticas.",
-        "Arriba a la izquierda, el padre sostiene a los dos bebés. A la derecha, el guante blanco rodea el candelabro de plata con el pulgar por delante. Abajo, el anciano sujeta el borde de la carta desde atrás. La versión dañada de la derecha conserva el corte diagonal sobre el candelabro restaurado. Son cuatro recortes de texturas."
+      "heading": "Restauración de ocho retratos familiares",
+      "drag": "Arrastra la línea o usa las flechas. Abre los enlaces de arriba para ver las imágenes ampliadas.",
+      "original": "Original",
+      "linkText": "Leer la guía de juego",
+      "credits": "Algunos detalles del paquete HD proceden de",
+      "plates": [
+        [
+          "Estudio · Llave de oro",
+          "Las dos capturas del juego tienen el mismo ángulo y recorte. Fíjate en los mechones de pelo, el collar y los motivos del jarrón."
+        ],
+        [
+          "Ocho retratos",
+          "Cada lienzo pasa de 192 × 256 a 768 × 1024 píxeles. Sigue el contorno del juego de té, el anillo y el candelabro hasta la zona de sombra. El marco sigue encajando con el papel de la pared. Algunos detalles de las texturas v1.2.0 de la derecha son interpretaciones artísticas."
+        ],
+        [
+          "Sala de reuniones · Llave de plata",
+          "Compara los rostros y los pliegues de la ropa en el cuadro sobre la mesa larga."
+        ],
+        [
+          "Retrato de grupo del vestíbulo",
+          "Fíjate en los pliegues del vestido blanco y las ramitas que se recortan contra el cielo."
+        ],
+        [
+          "Cuadro del dormitorio",
+          "Observa el rostro y las mangas en el pequeño cuadro junto al candelabro."
+        ]
       ]
     },
     "es-419": {
@@ -214,18 +343,32 @@ window.renderSpotlight = (() => {
         "Cambia de espacio con − y +. F7 guarda y F8 carga. Usa Alt derecho con los números de la fila superior 1–7 para guardar y Ctrl derecho con 0–9 para cargar directamente. Los autoguardados llenan los espacios 8, 9 y 0 en orden. Después, el más reciente va al 0 y los anteriores pasan al historial. Puedes conservar 3, 10 (predeterminado), 30, 100 o todos. Las partidas manuales y favoritas se cuentan aparte.",
         "La limpieza solo borra los autoguardados archivados que coinciden con el filtro y no están en favoritos. Una nota por sí sola no los protege. Comparte el archivo .rqz exportado para mantener tus notas privadas. Carga las partidas importadas desde Favoritas. Para crear un respaldo, cierra el juego y copia la carpeta saves/states/ completa, incluidas history/ y exports/."
       ],
-      "text": [
-        "Restauración de ocho retratos familiares",
-        "Captura de la galería",
-        "Ocho retratos",
-        "Manos y desgarro",
-        "Mueve la línea con el mouse o las flechas. Abre los enlaces de arriba para ver las imágenes ampliadas.",
-        "Original",
-        "Leer la guía de juego",
-        "Algunos detalles del paquete HD proceden de",
-        "Observa a los dos bebés que sostiene el padre a la derecha. Las capturas muestran el mismo instante de la partida en RM1040 desde el mismo ángulo. A la izquierda está el original estadounidense de PS2 y a la derecha el primer paquete HD, v1.0.0. Las otras dos vistas comparan directamente las texturas originales con las de v1.2.0.",
-        "Cada lienzo pasa de 192 × 256 a 768 × 1024 pixeles. Sigue el contorno del juego de té, el anillo y el candelabro hasta la zona de sombra. El marco sigue encajando con el papel de la pared. Algunos detalles de las texturas v1.2.0 de la derecha son interpretaciones artísticas.",
-        "Arriba a la izquierda, el padre sostiene a los dos bebés. A la derecha, el guante blanco rodea el candelabro de plata con el pulgar por delante. Abajo, el anciano sujeta el borde de la carta desde atrás. La versión dañada de la derecha conserva el corte diagonal sobre el candelabro restaurado. Son cuatro recortes de texturas."
+      "heading": "Restauración de ocho retratos familiares",
+      "drag": "Mueve la línea con el mouse o las flechas. Abre los enlaces de arriba para ver las imágenes ampliadas.",
+      "original": "Original",
+      "linkText": "Leer la guía de juego",
+      "credits": "Algunos detalles del paquete HD proceden de",
+      "plates": [
+        [
+          "Estudio · Llave de oro",
+          "Las dos capturas del juego tienen el mismo ángulo y recorte. Observa los mechones de cabello, el collar y el diseño del florero."
+        ],
+        [
+          "Ocho retratos",
+          "Cada lienzo pasa de 192 × 256 a 768 × 1024 pixeles. Sigue el contorno del juego de té, el anillo y el candelabro hasta la zona de sombra. El marco sigue encajando con el papel de la pared. Algunos detalles de las texturas v1.2.0 de la derecha son interpretaciones artísticas."
+        ],
+        [
+          "Sala de reuniones · Llave de plata",
+          "Compara los rostros y los pliegues de la ropa en el cuadro sobre la mesa larga."
+        ],
+        [
+          "Retrato grupal del vestíbulo",
+          "Fíjate en los pliegues del vestido blanco y las ramas finas que se distinguen contra el cielo."
+        ],
+        [
+          "Cuadro de la habitación",
+          "Observa el rostro y las mangas en el pequeño cuadro junto al candelabro."
+        ]
       ]
     },
     "fr": {
@@ -236,18 +379,32 @@ window.renderSpotlight = (() => {
         "Changez d’emplacement avec − et +. F7 sauvegarde, F8 charge. Utilisez Alt droit avec les chiffres 1 à 7 du haut du clavier pour sauvegarder directement, Ctrl droit avec 0 à 9 pour charger. Les sauvegardes automatiques remplissent les emplacements 8, 9 puis 0. Ensuite, la plus récente va en 0 et les anciennes rejoignent l’historique. Conservez-en 3, 10 par défaut, 30, 100 ou autant que vous voulez. Les sauvegardes manuelles et les favoris sont à part.",
         "Le nettoyage ne supprime que les sauvegardes automatiques archivées qui correspondent aux filtres et ne sont pas dans les favoris. Une note seule ne les protège pas. Partagez le fichier .rqz exporté pour garder vos notes privées. Chargez les imports depuis les favoris. Pour tout sauvegarder, quittez le jeu et copiez le dossier saves/states/ avec history/ et exports/."
       ],
-      "text": [
-        "Restauration de huit portraits de famille",
-        "La galerie en jeu",
-        "Huit portraits",
-        "Mains et déchirure",
-        "Faites glisser le curseur ou utilisez les flèches. Les liens ci-dessus ouvrent les images en grand.",
-        "Original",
-        "Lire le guide de jeu",
-        "Certains détails du pack HD proviennent de",
-        "À droite, observez les deux bébés dans les bras du père. Les deux captures en jeu montrent le même instant dans la salle RM1040, sous le même angle. À gauche, la version américaine sur PS2. À droite, le premier pack HD v1.0.0. Les deux autres vues comparent directement les textures d’origine à celles de la v1.2.0.",
-        "Chaque toile passe de 192 × 256 à 768 × 1024 pixels. Suivez les contours du service à thé, de la bague et du chandelier jusque dans l’ombre. Le cadre reste aligné sur le papier peint. Certains détails des textures v1.2.0 à droite relèvent de l’interprétation.",
-        "En haut à gauche, le père soutient les deux bébés. À droite, le gant blanc entoure le chandelier d’argent, pouce en avant. En bas à gauche, le vieil homme pince le bord de la lettre par derrière. La toile abîmée à droite reprend le chandelier restauré et conserve sa déchirure en diagonale. Les quatre images sont des extraits de textures."
+      "heading": "Restauration de huit portraits de famille",
+      "drag": "Faites glisser le curseur ou utilisez les flèches. Les liens ci-dessus ouvrent les images en grand.",
+      "original": "Original",
+      "linkText": "Lire le guide de jeu",
+      "credits": "Certains détails du pack HD proviennent de",
+      "plates": [
+        [
+          "Atelier · Clé d’or",
+          "Les deux captures du jeu ont le même angle de vue et le même cadrage. Observez les mèches de cheveux, le collier et les motifs du vase."
+        ],
+        [
+          "Huit portraits",
+          "Chaque toile passe de 192 × 256 à 768 × 1024 pixels. Suivez les contours du service à thé, de la bague et du chandelier jusque dans l’ombre. Le cadre reste aligné sur le papier peint. Certains détails des textures v1.2.0 à droite relèvent de l’interprétation."
+        ],
+        [
+          "Salle de réunion · Clé d’argent",
+          "Comparez les visages et les plis des vêtements dans le tableau au-dessus de la longue table."
+        ],
+        [
+          "Portrait de groupe du hall",
+          "Repérez les plis de la robe blanche et les fines branches qui se détachent sur le ciel."
+        ],
+        [
+          "Petit tableau de la chambre",
+          "Observez le visage et les manches dans le petit tableau à côté du chandelier."
+        ]
       ]
     },
     "it": {
@@ -258,18 +415,32 @@ window.renderSpotlight = (() => {
         "Cambia slot con − e +. F7 salva e F8 carica. Usa Alt destro con i numeri 1–7 della fila superiore per salvare direttamente, Ctrl destro con 0–9 per caricare. I salvataggi automatici riempiono gli slot 8, 9 e 0 in ordine. Poi il più recente va nello 0 e i precedenti passano alla cronologia. Puoi tenerne 3, 10 (predefinito), 30, 100 o quanti ne vuoi. I preferiti e i salvataggi manuali sono esclusi dal conteggio.",
         "La pulizia rimuove solo i salvataggi automatici archiviati che corrispondono ai filtri e non sono tra i preferiti. Una nota da sola non li protegge. Condividi il file .rqz esportato per tenere private le note. Carica i salvataggi importati dai preferiti. Per il backup, chiudi il gioco e copia tutta la cartella saves/states/, incluse history/ ed exports/."
       ],
-      "text": [
-        "Il restauro degli otto ritratti di famiglia",
-        "Galleria in gioco",
-        "Otto ritratti",
-        "Mani e strappo",
-        "Trascina la linea o usa le frecce. I link in alto aprono le immagini a piena risoluzione.",
-        "Originale",
-        "Leggi la guida di gioco",
-        "Alcuni dettagli del pacchetto HD provengono da",
-        "Guarda i due neonati in braccio al padre sulla destra. Entrambe le schermate mostrano lo stesso istante di gioco in RM1040 dalla stessa angolazione. A sinistra trovi la versione originale americana per PS2, a destra il primo pacchetto HD v1.0.0. Le altre due viste confrontano direttamente le texture originali con quelle della v1.2.0.",
-        "Ogni tela passa da 192 × 256 a 768 × 1024 pixel. Segui nell’ombra i contorni del servizio da tè, dell’anello e del candeliere. Cornice e carta da parati restano allineate. Alcuni particolari delle texture v1.2.0 a destra sono interpretazioni artistiche.",
-        "In alto a sinistra il padre sorregge entrambi i neonati. A destra il guanto bianco stringe il candeliere d’argento con il pollice davanti. In basso a sinistra il vecchio afferra da dietro il bordo della lettera. La tela danneggiata a destra riprende il candeliere restaurato e conserva lo strappo diagonale. Sono quattro ritagli delle texture."
+      "heading": "Il restauro degli otto ritratti di famiglia",
+      "drag": "Trascina la linea o usa le frecce. I link in alto aprono le immagini a piena risoluzione.",
+      "original": "Originale",
+      "linkText": "Leggi la guida di gioco",
+      "credits": "Alcuni dettagli del pacchetto HD provengono da",
+      "plates": [
+        [
+          "Atelier · Chiave d’oro",
+          "Le due immagini di gioco hanno la stessa angolazione e lo stesso ritaglio. Osserva le ciocche di capelli, la collana e i motivi sul vaso."
+        ],
+        [
+          "Otto ritratti",
+          "Ogni tela passa da 192 × 256 a 768 × 1024 pixel. Segui nell’ombra i contorni del servizio da tè, dell’anello e del candeliere. Cornice e carta da parati restano allineate. Alcuni particolari delle texture v1.2.0 a destra sono interpretazioni artistiche."
+        ],
+        [
+          "Sala riunioni · Chiave d’argento",
+          "Confronta i volti e le pieghe degli abiti nel dipinto sopra il lungo tavolo."
+        ],
+        [
+          "Ritratto di gruppo nell’atrio",
+          "Nota le pieghe dell’abito bianco e i rami sottili che si stagliano contro il cielo."
+        ],
+        [
+          "Quadretto in camera da letto",
+          "Osserva il viso e le maniche nel quadretto accanto al candelabro."
+        ]
       ]
     },
     "pl": {
@@ -280,18 +451,32 @@ window.renderSpotlight = (() => {
         "Zmieniaj miejsce klawiszami − i +. F7 zapisuje, F8 wczytuje. Prawy Alt z cyframi 1–7 w górnym rzędzie zapisuje bezpośrednio, prawy Ctrl z 0–9 wczytuje. Autozapisy zajmują kolejno miejsca 8, 9 i 0. Potem najnowszy trafia do 0, a starsze do historii. Możesz zachować 3, 10 (domyślnie), 30, 100 lub dowolną liczbę autozapisów. Ręczne zapisy i ulubione liczą się osobno.",
         "Czyszczenie usuwa tylko archiwalne autozapisy pasujące do filtrów i nienależące do ulubionych. Sama notatka ich nie chroni. Udostępnij wyeksportowany plik .rqz bez prywatnych notatek. Zaimportowany zapis wczytasz z ulubionych. Aby utworzyć kopię, zamknij grę i skopiuj cały folder saves/states/ wraz z history/ i exports/."
       ],
-      "text": [
-        "Renowacja ośmiu portretów rodzinnych",
-        "Galeria w grze",
-        "Osiem portretów",
-        "Dłonie i rozdarcie",
-        "Przeciągnij suwak lub użyj strzałek. Odnośniki powyżej otwierają obrazy w pełnym rozmiarze.",
-        "Oryginał",
-        "Przeczytaj poradnik gracza",
-        "Autorzy niektórych detali z pakietu HD",
-        "Spójrz na ojca trzymającego dwoje niemowląt po prawej. Oba zrzuty z gry przedstawiają ten sam moment w sali RM1040 z tego samego ujęcia. Z lewej jest amerykański oryginał z PS2, z prawej pierwszy pakiet HD v1.0.0. Pozostałe widoki porównują bezpośrednio oryginalne tekstury z wersją v1.2.0.",
-        "Rozdzielczość każdego płótna wzrosła ze 192 × 256 do 768 × 1024 pikseli. Przyjrzyj się krawędziom serwisu do herbaty, pierścienia i świecznika w cieniu. Rama i tapeta nadal do siebie pasują. Część szczegółów tekstur v1.2.0 po prawej to interpretacja artystyczna.",
-        "U góry z lewej ojciec podtrzymuje oboje dzieci. Po prawej dłoń w białej rękawiczce obejmuje srebrny świecznik, kciuk jest z przodu. Na dole z lewej starzec chwyta brzeg listu od tyłu. Na uszkodzonej wersji po prawej widać ten sam odnowiony świecznik i zachowane ukośne rozdarcie. Wszystkie kadry to wycinki tekstur."
+      "heading": "Renowacja ośmiu portretów rodzinnych",
+      "drag": "Przeciągnij suwak lub użyj strzałek. Odnośniki powyżej otwierają obrazy w pełnym rozmiarze.",
+      "original": "Oryginał",
+      "linkText": "Przeczytaj poradnik gracza",
+      "credits": "Autorzy niektórych detali z pakietu HD",
+      "plates": [
+        [
+          "Pracownia · Złoty klucz",
+          "Oba ujęcia z gry mają ten sam kąt kamery i identyczny kadr. Przyjrzyj się pasmom włosów, naszyjnikowi i wzorom na wazonie."
+        ],
+        [
+          "Osiem portretów",
+          "Rozdzielczość każdego płótna wzrosła ze 192 × 256 do 768 × 1024 pikseli. Przyjrzyj się krawędziom serwisu do herbaty, pierścienia i świecznika w cieniu. Rama i tapeta nadal do siebie pasują. Część szczegółów tekstur v1.2.0 po prawej to interpretacja artystyczna."
+        ],
+        [
+          "Sala obrad · Srebrny klucz",
+          "Porównaj twarze i fałdy ubrań na obrazie nad długim stołem."
+        ],
+        [
+          "Portret grupowy w holu",
+          "Zwróć uwagę na fałdy białej sukni i cienkie gałązki na tle nieba."
+        ],
+        [
+          "Obrazek w sypialni",
+          "Przyjrzyj się twarzy i rękawom na obrazku obok świecznika."
+        ]
       ]
     },
     "pt-BR": {
@@ -302,18 +487,32 @@ window.renderSpotlight = (() => {
         "Alterne entre os espaços com − e +. F7 salva e F8 carrega. Use Alt direito com os números 1–7 da fileira superior para salvar diretamente e Ctrl direito com 0–9 para carregar. Os salvamentos automáticos ocupam os espaços 8, 9 e 0 nessa ordem. Depois, o mais recente vai para o 0 e os anteriores vão para o histórico. Guarde 3, 10 (padrão), 30, 100 ou quantos quiser. Favoritos e salvamentos manuais ficam fora da conta.",
         "A limpeza remove apenas os salvamentos automáticos arquivados que correspondem aos filtros e não estão nos favoritos. Uma nota sozinha não os protege. Compartilhe o arquivo .rqz exportado para manter suas notas privadas. Carregue os arquivos importados pelos favoritos. Para fazer backup, feche o jogo e copie toda a pasta saves/states/, incluindo history/ e exports/."
       ],
-      "text": [
-        "Restauração dos oito retratos de família",
-        "Galeria no jogo",
-        "Oito retratos",
-        "Mãos e rasgo na tela",
-        "Arraste a linha ou use as setas. Os links acima abrem as imagens em tamanho real.",
-        "Original",
-        "Ler o guia do jogador",
-        "Alguns detalhes do pacote HD vêm de",
-        "Observe o pai segurando dois bebês à direita. As capturas mostram o mesmo instante do jogo na sala RM1040, com a câmera no mesmo ângulo. À esquerda está a versão original americana de PS2 e à direita o primeiro pacote HD, v1.0.0. As outras duas opções comparam diretamente as texturas originais com as da v1.2.0.",
-        "Cada pintura passou de 192 × 256 para 768 × 1024 pixels. Acompanhe os contornos do jogo de chá, do anel e do castiçal na sombra. A moldura continua alinhada ao papel de parede. Alguns detalhes das texturas v1.2.0 à direita são interpretações artísticas.",
-        "No alto à esquerda, o pai ampara os dois bebês. À direita, a mão de luva branca segura o castiçal de prata com o polegar na frente. Embaixo à esquerda, o idoso pega por trás a borda da carta. A versão danificada à direita usa o mesmo castiçal restaurado e mantém o rasgo diagonal. São quatro recortes de texturas."
+      "heading": "Restauração dos oito retratos de família",
+      "drag": "Arraste a linha ou use as setas. Os links acima abrem as imagens em tamanho real.",
+      "original": "Original",
+      "linkText": "Ler o guia do jogador",
+      "credits": "Alguns detalhes do pacote HD vêm de",
+      "plates": [
+        [
+          "Ateliê · Chave de ouro",
+          "As duas capturas do jogo têm o mesmo ângulo e o mesmo recorte. Repare nos fios de cabelo, no colar e nos desenhos do vaso."
+        ],
+        [
+          "Oito retratos",
+          "Cada pintura passou de 192 × 256 para 768 × 1024 pixels. Acompanhe os contornos do jogo de chá, do anel e do castiçal na sombra. A moldura continua alinhada ao papel de parede. Alguns detalhes das texturas v1.2.0 à direita são interpretações artísticas."
+        ],
+        [
+          "Sala de reuniões · Chave de prata",
+          "Compare os rostos e as dobras das roupas no quadro acima da mesa comprida."
+        ],
+        [
+          "Retrato de grupo no saguão",
+          "Repare nas dobras do vestido branco e nos galhos finos contra o céu."
+        ],
+        [
+          "Quadro do quarto",
+          "Observe o rosto e as mangas no pequeno quadro ao lado do castiçal."
+        ]
       ]
     },
     "pt-PT": {
@@ -324,18 +523,32 @@ window.renderSpotlight = (() => {
         "Muda de espaço com − e +. F7 grava e F8 carrega. Usa Alt direito com os números 1–7 da fila superior para gravar diretamente e Ctrl direito com 0–9 para carregar. As gravações automáticas ocupam os espaços 8, 9 e 0 por esta ordem. Depois, a mais recente fica no 0 e as anteriores passam para o histórico. Podes guardar 3, 10 (predefinição), 30, 100 ou todas. As gravações manuais e favoritas ficam de fora da contagem.",
         "A limpeza só elimina as gravações automáticas arquivadas que correspondem aos filtros e não estão nas favoritas. Uma nota por si só não as protege. Partilha o ficheiro .rqz exportado para manteres as notas privadas. Carrega as gravações importadas a partir das favoritas. Para fazeres uma cópia de segurança, fecha o jogo e copia toda a pasta saves/states/, incluindo history/ e exports/."
       ],
-      "text": [
-        "Restauro dos oito retratos de família",
-        "Galeria no jogo",
-        "Oito retratos",
-        "Mãos e rasgo na tela",
-        "Arrasta a linha ou usa as setas. As ligações acima abrem as imagens em tamanho real.",
-        "Original",
-        "Ler o guia do jogador",
-        "Alguns detalhes do pacote HD vêm de",
-        "Observa o pai a segurar dois bebés à direita. As capturas mostram o mesmo instante do jogo na sala RM1040, com a câmara no mesmo ângulo. À esquerda está a versão original americana de PS2 e à direita o primeiro pacote HD, v1.0.0. As outras duas opções comparam diretamente as texturas originais com as da v1.2.0.",
-        "Cada pintura passou de 192 × 256 para 768 × 1024 píxeis. Segue os contornos do jogo de chá, do anel e do castiçal na sombra. A moldura continua alinhada com o papel de parede. Alguns detalhes das texturas v1.2.0 à direita são interpretações artísticas.",
-        "Em cima à esquerda, o pai ampara os dois bebés. À direita, a mão de luva branca segura o castiçal de prata com o polegar na frente. Em baixo à esquerda, o idoso segura a margem da carta por trás. A versão danificada à direita usa o mesmo castiçal restaurado e mantém o rasgo diagonal. São quatro recortes de texturas."
+      "heading": "Restauro dos oito retratos de família",
+      "drag": "Arrasta a linha ou usa as setas. As ligações acima abrem as imagens em tamanho real.",
+      "original": "Original",
+      "linkText": "Ler o guia do jogador",
+      "credits": "Alguns detalhes do pacote HD vêm de",
+      "plates": [
+        [
+          "Ateliê · Chave de ouro",
+          "As duas capturas do jogo têm o mesmo ângulo e o mesmo enquadramento. Repara nos fios de cabelo, no colar e nos motivos da jarra."
+        ],
+        [
+          "Oito retratos",
+          "Cada pintura passou de 192 × 256 para 768 × 1024 píxeis. Segue os contornos do jogo de chá, do anel e do castiçal na sombra. A moldura continua alinhada com o papel de parede. Alguns detalhes das texturas v1.2.0 à direita são interpretações artísticas."
+        ],
+        [
+          "Sala de reuniões · Chave de prata",
+          "Compara os rostos e as pregas da roupa no quadro sobre a mesa comprida."
+        ],
+        [
+          "Retrato de grupo no átrio",
+          "Repara nas pregas do vestido branco e nos ramos finos que se destacam contra o céu."
+        ],
+        [
+          "Quadro do quarto",
+          "Observa o rosto e as mangas no pequeno quadro ao lado do castiçal."
+        ]
       ]
     },
     "ru": {
@@ -346,18 +559,32 @@ window.renderSpotlight = (() => {
         "Меняйте слот клавишами − и +. F7 сохраняет, F8 загружает. Правый Alt с цифрами 1–7 верхнего ряда сохраняет в указанный слот, правый Ctrl с 0–9 загружает его. Сначала заполняются слоты 8, 9 и 0. Затем новая запись попадает в 0, а более старые уходят в историю. Можно хранить 3, 10 (по умолчанию), 30, 100 автосохранений или снять ограничение. Ручные записи и избранное учитываются отдельно.",
         "Очистка удаляет из архива только подходящие под фильтры автосохранения вне избранного. Заметка сама по себе не защищает от удаления. Делитесь экспортированным файлом .rqz без личных заметок. Импортированные записи загружайте из избранного. Для резервной копии закройте игру и скопируйте всю папку saves/states/ вместе с history/ и exports/."
       ],
-      "text": [
-        "Реставрация восьми семейных портретов",
-        "Галерея в игре",
-        "Восемь портретов",
-        "Руки и разрыв холста",
-        "Перетащите разделитель или нажимайте стрелки. Ссылки сверху открывают изображения в полном размере.",
-        "Оригинал",
-        "Открыть руководство игрока",
-        "Отдельные детали HD-пакета заимствованы у",
-        "Посмотрите на отца с двумя младенцами справа. Оба игровых кадра сняты в один и тот же момент с одной точки в зале RM1040. Слева — оригинал американской версии для PS2, справа — первый HD-пакет v1.0.0. Две другие пары позволяют напрямую сравнить исходные текстуры с версией v1.2.0.",
-        "Разрешение каждого полотна выросло со 192 × 256 до 768 × 1024 пикселей. Проследите, как уходят в тень контуры чайного сервиза, кольца и подсвечника. Стык рамы и обоев остался на месте. Некоторые детали текстур v1.2.0 справа дорисованы по предположению художника.",
-        "Слева вверху отец поддерживает двух младенцев. Справа рука в белой перчатке обхватывает серебряный подсвечник, большой палец виден спереди. Внизу слева старик держит письмо за край с обратной стороны. На повреждённой копии справа видны тот же подсвечник и исходный косой разрыв. Все четыре изображения — фрагменты текстур."
+      "heading": "Реставрация восьми семейных портретов",
+      "drag": "Перетащите разделитель или нажимайте стрелки. Ссылки сверху открывают изображения в полном размере.",
+      "original": "Оригинал",
+      "linkText": "Открыть руководство игрока",
+      "credits": "Отдельные детали HD-пакета заимствованы у",
+      "plates": [
+        [
+          "Мастерская · Золотой ключ",
+          "Оба игровых снимка сделаны с одной точки и одинаково обрезаны. Рассмотрите пряди волос, ожерелье и узор на вазе."
+        ],
+        [
+          "Восемь портретов",
+          "Разрешение каждого полотна выросло со 192 × 256 до 768 × 1024 пикселей. Проследите, как уходят в тень контуры чайного сервиза, кольца и подсвечника. Стык рамы и обоев остался на месте. Некоторые детали текстур v1.2.0 справа дорисованы по предположению художника."
+        ],
+        [
+          "Зал заседаний · Серебряный ключ",
+          "Сравните лица и складки одежды на картине над длинным столом."
+        ],
+        [
+          "Групповой портрет в холле",
+          "Обратите внимание на складки белого платья и тонкие ветви на фоне неба."
+        ],
+        [
+          "Картина в спальне",
+          "Рассмотрите лицо и рукава на небольшой картине рядом с подсвечником."
+        ]
       ]
     },
     "tr": {
@@ -368,18 +595,32 @@ window.renderSpotlight = (() => {
         "− ve + ile yuva değiştir. F7 kaydeder, F8 yükler. Doğrudan kaydetmek için sağ Alt ile üst sıradaki 1–7 tuşlarını, yüklemek için sağ Ctrl ile 0–9 tuşlarını kullan. Otomatik kayıtlar sırayla 8, 9 ve 0’ı doldurur. Sonra en yeni kayıt 0’a, eskiler geçmişe gider. 3, 10 (varsayılan), 30, 100 veya sınırsız otomatik kayıt tutabilirsin. Elle kaydettiklerin ve favorilerin ayrı sayılır.",
         "Temizlik yalnızca filtreye uyan, favorilere eklenmemiş eski otomatik kayıtları arşivden siler. Tek başına not eklemek kaydı korumaz. Notlarını gizli tutmak için dışa aktardığın .rqz dosyasını paylaş. İçe aktardığın kayıtları favorilerden yükle. Yedeklemek için oyundan çık ve history/ ile exports/ dâhil tüm saves/states/ klasörünü kopyala."
       ],
-      "text": [
-        "Sekiz aile portresinin onarımı",
-        "Oyunda galeri",
-        "Sekiz portre",
-        "Eller ve yırtık tuval",
-        "Ayırıcıyı sürükleyin veya ok tuşlarını kullanın. Üstteki bağlantılar görselleri tam boyutta açar.",
-        "Özgün",
-        "Oyuncu rehberini aç",
-        "HD paketindeki bazı ayrıntıların kaynakları",
-        "Sağda iki bebeği kucağında tutan babaya bakın. Her iki oyun görüntüsü de RM1040 salonunda aynı anda ve aynı kamera açısından alındı. Solda PS2’nin ABD sürümü, sağda ilk HD paketi v1.0.0 var. Diğer iki görünümde özgün dokular ile v1.2.0 dokuları doğrudan karşılaştırılıyor.",
-        "Her tuvalin çözünürlüğü 192 × 256 pikselden 768 × 1024 piksele çıktı. Çay takımının, yüzüğün ve şamdanın gölgede kalan hatlarını inceleyin. Çerçeveyle duvar kâğıdının birleştiği yer aynı kaldı. Sağdaki v1.2.0 dokularında bazı ayrıntılar yorum katılarak çizildi.",
-        "Sol üstte baba iki bebeği tutuyor. Sağ üstte beyaz eldivenli el, başparmak önde kalacak şekilde gümüş şamdanı kavrıyor. Sol altta yaşlı adam mektubun kenarını arkadan tutuyor. Sağ alttaki hasarlı tabloda aynı onarılmış şamdan kullanıldı ve çapraz yırtık korundu. Dört görsel de doku kesitidir."
+      "heading": "Sekiz aile portresinin onarımı",
+      "drag": "Ayırıcıyı sürükleyin veya ok tuşlarını kullanın. Üstteki bağlantılar görselleri tam boyutta açar.",
+      "original": "Özgün",
+      "linkText": "Oyuncu rehberini aç",
+      "credits": "HD paketindeki bazı ayrıntıların kaynakları",
+      "plates": [
+        [
+          "Atölye · Altın anahtar",
+          "İki oyun görüntüsü de aynı açıdan alındı ve aynı şekilde kırpıldı. Saç tellerine, kolyeye ve vazonun desenlerine bakın."
+        ],
+        [
+          "Sekiz portre",
+          "Her tuvalin çözünürlüğü 192 × 256 pikselden 768 × 1024 piksele çıktı. Çay takımının, yüzüğün ve şamdanın gölgede kalan hatlarını inceleyin. Çerçeveyle duvar kâğıdının birleştiği yer aynı kaldı. Sağdaki v1.2.0 dokularında bazı ayrıntılar yorum katılarak çizildi."
+        ],
+        [
+          "Toplantı odası · Gümüş anahtar",
+          "Uzun masanın üzerindeki tabloda yüzleri ve giysilerin kıvrımlarını karşılaştırın."
+        ],
+        [
+          "Holdeki grup portresi",
+          "Beyaz elbisenin kıvrımlarına ve gökyüzünün önünde beliren ince dallara dikkat edin."
+        ],
+        [
+          "Yatak odasındaki küçük tablo",
+          "Şamdanın yanındaki küçük tabloda yüze ve giysinin kollarına bakın."
+        ]
       ]
     },
     "uk": {
@@ -390,18 +631,32 @@ window.renderSpotlight = (() => {
         "Змінюйте слот клавішами − і +. F7 зберігає, F8 завантажує. Правий Alt із цифрами 1–7 верхнього ряду зберігає у вибраний слот, правий Ctrl із 0–9 завантажує з нього. Спершу заповнюються слоти 8, 9 і 0. Потім найновіший запис потрапляє до 0, а старіші переходять до історії. Можна зберігати 3, 10 (типово), 30, 100 автозбережень або зняти обмеження. Ручні записи й обране рахуються окремо.",
         "Очищення вилучає з архіву лише ті автозбереження, що відповідають фільтрам і не належать до обраного. Сама нотатка не захищає запис. Діліться експортованим файлом .rqz без приватних нотаток. Імпортовані записи завантажуйте з обраного. Для резервної копії закрийте гру та скопіюйте всю папку saves/states/ разом із history/ та exports/."
       ],
-      "text": [
-        "Відновлення восьми родинних портретів",
-        "Галерея у грі",
-        "Вісім портретів",
-        "Руки та розрив полотна",
-        "Перетягуйте роздільник або натискайте стрілки. Посилання вгорі відкривають повнорозмірні зображення.",
-        "Оригінал",
-        "Відкрити посібник гравця",
-        "Джерела окремих деталей HD-пакета",
-        "Праворуч погляньте на батька з двома немовлятами. Обидва кадри з гри показують ту саму мить у залі RM1040 з однакового ракурсу. Ліворуч оригінал американського видання для PS2, праворуч перший HD-пакет v1.0.0. Інші дві пари дають змогу безпосередньо порівняти вихідні текстури з версією v1.2.0.",
-        "Роздільність кожного полотна зросла зі 192 × 256 до 768 × 1024 пікселів. Простежте, як у тіні змінюються обриси чайного сервізу, каблучки та свічника. Рама й шпалери стикуються як раніше. Деякі деталі текстур v1.2.0 праворуч домальовано на розсуд художника.",
-        "Угорі ліворуч батько підтримує двох немовлят. Праворуч рука в білій рукавичці охоплює срібний свічник, великий палець видно спереду. Унизу ліворуч старий тримає листа за край зі звороту. У пошкодженій версії праворуч використано той самий відновлений свічник і збережено косий розрив. Усі чотири зображення є фрагментами текстур."
+      "heading": "Відновлення восьми родинних портретів",
+      "drag": "Перетягуйте роздільник або натискайте стрілки. Посилання вгорі відкривають повнорозмірні зображення.",
+      "original": "Оригінал",
+      "linkText": "Відкрити посібник гравця",
+      "credits": "Джерела окремих деталей HD-пакета",
+      "plates": [
+        [
+          "Майстерня · Золотий ключ",
+          "Обидва знімки з гри зроблено з одного ракурсу й однаково обрізано. Роздивіться пасма волосся, намисто й візерунок на вазі."
+        ],
+        [
+          "Вісім портретів",
+          "Роздільність кожного полотна зросла зі 192 × 256 до 768 × 1024 пікселів. Простежте, як у тіні змінюються обриси чайного сервізу, каблучки та свічника. Рама й шпалери стикуються як раніше. Деякі деталі текстур v1.2.0 праворуч домальовано на розсуд художника."
+        ],
+        [
+          "Зала засідань · Срібний ключ",
+          "Порівняйте обличчя та складки одягу на картині над довгим столом."
+        ],
+        [
+          "Груповий портрет у холі",
+          "Зверніть увагу на складки білої сукні й тонкі гілки на тлі неба."
+        ],
+        [
+          "Картина в спальні",
+          "Роздивіться обличчя та рукави на невеликій картині поруч зі свічником."
+        ]
       ]
     }
   };
@@ -424,19 +679,17 @@ window.renderSpotlight = (() => {
     return host;
   };
   let selected = 0;
-  const positions = [50, 50, 50];
+  const positions = gallery.map(() => 50);
   return function renderSpotlight(language) {
     const locale = Object.prototype.hasOwnProperty.call(content, language) ? language : 'en';
-    const {text, title, saves} = content[locale];
-    const [heading, scene, canvas, hands, drag, original, linkText, credits] = text;
-    const host = section('portraits', '02A / HD · RM1040', heading);
+    const {title, saves, heading, drag, original, linkText, credits, plates} = content[locale];
+    const host = section('portraits', '02A / PS2 × HD · v1.2.0', heading);
     const controls = make('div', '', 'switch');
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', heading);
     const plate = make('figure', '', 'rx-plate');
     plate.id = 'rx-portrait-plate';
-    const names = [scene, canvas, hands];
-    const buttons = names.map((label, i) => {
+    const buttons = plates.map(([label], i) => {
       const button = make('button', label);
       button.type = 'button';
       button.setAttribute('aria-controls', plate.id);
@@ -449,8 +702,9 @@ window.renderSpotlight = (() => {
     function show(index) {
       selected = index;
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      const [before, after, width, height, version, source] = gallery[index];
-      const hd = 'HD · ' + version;
+      const [before, after, width, height, source] = gallery[index];
+      const [name, description] = plates[index];
+      const hd = 'HD · v1.2.0';
       const sd = original + ' · PS2';
       const area = ltr(make('div', '', 'compare'));
       area.style.aspectRatio = width + '/' + height;
@@ -458,7 +712,7 @@ window.renderSpotlight = (() => {
         const image = make('img', '', style);
         image.width = width;
         image.height = height;
-        image.alt = names[index] + ' · ' + tag;
+        image.alt = name + ' · ' + tag;
         image.loading = 'lazy';
         image.decoding = 'async';
         image.src = url;
@@ -468,7 +722,7 @@ window.renderSpotlight = (() => {
       slider.type = 'range';
       slider.min = '0';
       slider.max = '100';
-      slider.setAttribute('aria-label', names[index] + ' · ' + drag);
+      slider.setAttribute('aria-label', name + ' · ' + drag);
       slider.setAttribute('aria-describedby', 'rx-portrait-copy');
       const set = value => {
         positions[index] = value;
@@ -478,10 +732,15 @@ window.renderSpotlight = (() => {
       };
       slider.oninput = () => set(slider.valueAsNumber);
       set(positions[index]);
-      area.append(photo(after, hd), photo(before, sd, 'before'), make('span', '', 'seam'), slider);
+      slider.setAttribute('aria-orientation', 'horizontal');
+      const hdImage = photo(after, hd);
+      const sdImage = photo(before, sd, 'before');
+      const seam = make('span', '', 'seam');
+      seam.setAttribute('aria-hidden', 'true');
+      area.append(hdImage, sdImage, seam, slider);
       const links = ltr(make('div', '', 'rx-sources'));
-      for (const [url, name] of [[before, sd], [after, hd]]) {
-        const a = make('a', name + ' ↗');
+      for (const [url, label] of [[before, sd], [after, hd]]) {
+        const a = make('a', label + ' ↗');
         a.href = url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
@@ -490,10 +749,10 @@ window.renderSpotlight = (() => {
       const frame = make('div', '', 'rx-frame');
       frame.append(links, area);
       const caption = make('figcaption');
-      const blurb = make('p', text[8 + index]);
+      const blurb = make('p', description);
       blurb.id = 'rx-portrait-copy';
       blurb.setAttribute('aria-live', 'polite');
-      caption.append(ltr(make('small', '0' + (index + 1) + ' / 03')), make('h3', names[index]),
+      caption.append(ltr(make('small', [index + 1, gallery.length].map(n => String(n).padStart(2, '0')).join(' / '))), make('h3', name),
         ltr(make('small', source)), blurb, make('p', '↔  ' + drag, 'rx-hint'));
       plate.replaceChildren(frame, caption);
     }

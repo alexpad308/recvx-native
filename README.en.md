@@ -76,7 +76,13 @@ Recommended: Windows 10 or 11 x64, a GPU supporting Direct3D 11 feature level 11
 3. Select any optional ZIPs on the two enhancement pages. Keep their original names and leave them compressed. The localized desktop shortcut is selected by default.
 4. Confirm the destination and install. Open the shortcut or run `NativeLauncher.exe`. Choose the game language, window size and rendering resolution, then start the game.
 
-To update an installation, close the game and launcher, back up `saves/`, `config.ini` and `launcher.lang`, then select the existing public installation folder. Keep the imported disc data. Use `recvx-text-v1.0.53.zip` for text and v1.0.0 for the other five packs.
+To update an installation, close the game and launcher, back up `saves/`, `config.ini` and `launcher.lang`, then select the existing public installation folder. Keep the imported disc data. Use `recvx-text-v1.0.53.zip` for translations and v1.2.0 for HD textures. The other five packs remain at v1.0.0.
+
+## Compare the restored artwork
+
+[Drag the divider to compare the original PS2 art with HD textures v1.2.0](https://recvx.com/?lang=en#portraits). Start at the top of the steps in the Gold Key gallery. Look for the pendant and the pattern on the vase beside the woman in purple. In the Silver Key meeting room, look above the long table to see the faces emerge from the shadows. The palace group portrait and the small picture in the bedroom use the same side-by-side control. Each pair uses matching crops of two in-game captures from the same camera position.
+
+**Eight portraits** shows the complete paintings taken directly from the textures. Each canvas went from 192 × 256 to 768 × 1024 pixels, keeping the frame aligned with the wallpaper. Some details are artistic interpretations. With the pack installed, press `F11` to compare the textures in game.
 
 ## Optional packs and discs
 
