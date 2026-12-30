@@ -4,6 +4,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <sstream>
 #include <set>
 #include <locale>
@@ -126,6 +127,7 @@ RecvxStateBinding *state_named_binding(RecvxStateConfig &state, const std::strin
         return &state.load[unsigned(name[5]-'0')];
     if (name.size() == 6 && name.compare(0,5,"save_") == 0 && name[5] >= '0' && name[5] <= '9')
         return &state.save[unsigned(name[5]-'0')];
+    if (name == "history_key") return &state.history_key;
     if (name == "previous") return &state.previous;
     if (name == "next") return &state.next;
     if (name == "save_current") return &state.save_current;
@@ -306,7 +308,8 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
     bool audio_seen=false;
     bool sections[20] = {}, shoulder_seen[18] = {}, seen[18] = {}, display_seen[8] = {}, language_seen = false,
          subtitles_seen = false;
-    bool host_seen[host_count] = {}, option_seen[26] = {}, shadow_lighting_seen = false;
+    bool host_seen[host_count] = {}, option_seen[32] = {}, shadow_lighting_seen = false, aim_ray_seen = false;
+    bool classic_aim_seen=false;
     bool graphics_seen[10] = {}, character_shadows_seen = false, reduced_fog_seen = false;
     bool lighting_seen=false, quality_lights_seen=false;
     std::set<std::string> post_seen, texture_seen, font_seen, controller_seen, overlay_seen, state_seen;
@@ -400,6 +403,9 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 if (value != "true" && value != "false") return false;
                 (name == "autosave" ? parsed.states.autosave :
                  name == "protect_auto" ? parsed.states.protect_auto : parsed.states.autosave_overlay) = value == "true";
+            } else if (name == "history_limit") {
+                if(!recvx_timer_value(recvx_history_limits,value))return false;
+                parsed.states.history_limit=value;
             } else if (name == "directory") {
                 auto raw = raw_line.substr(raw_line.find('=')+1);
                 const auto first = raw.find_first_not_of(" \t\r\n");
@@ -467,6 +473,10 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 else if(value=="nearest") parsed.graphics.texture_filter=recvx::TextureFilter::Nearest;
                 else if(value=="linear") parsed.graphics.texture_filter=recvx::TextureFilter::Linear;
                 else return false;
+            } else if(name=="hd" || name=="hd_ui") {
+                if(value!="true" && value!="false")return false;
+                if(name=="hd")parsed.graphics.hd_textures=value=="true";
+                else parsed.hd_ui=value=="true";
             } else if(name=="anisotropy") {
                 if(value!="1" && value!="2" && value!="4" && value!="8" && value!="16") return false;
                 parsed.graphics.anisotropy=static_cast<unsigned>(std::stoul(value));
@@ -581,6 +591,21 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
             parsed.speedrun_link=value=="true";
             continue;
         }
+        if(section==5 && name=="enemy_damage_numbers") {
+            if(!gameplay_seen.insert(name).second || (value!="true" && value!="false"))return false;
+            parsed.enemy_damage_numbers=value=="true";
+            continue;
+        }
+        if(section==5 && name=="enemy_health") {
+            if(!gameplay_seen.insert(name).second || !recvx_timer_value(recvx_enemy_health_values,value))return false;
+            parsed.enemy_health=value;
+            continue;
+        }
+        if(section==5 && name=="enemy_health_style") {
+            if(!gameplay_seen.insert(name).second || !recvx_timer_value(recvx_enemy_health_style_values,value))return false;
+            parsed.enemy_health_style=value;
+            continue;
+        }
         if(section==5 && name=="speedrun_layout") {
             if(!gameplay_seen.insert(name).second || !recvx_timer_value(recvx_speedrun_layout_values,value))return false;
             parsed.speedrun_layout=value;
@@ -621,10 +646,19 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
             player_appearance_seen = true;
             continue;
         }
-        if (section == 6 && name == "shadow_lighting") {
-            if (shadow_lighting_seen || (value != "true" && value != "false")) return false;
-            shadow_lighting_seen = true;
-            parsed.shadow_lighting_debug = value == "true";
+        if (section == 5 && name == "classic_aim_memory") {
+            if (classic_aim_seen || (value != "true" && value != "false")) return false;
+            classic_aim_seen=true;
+            parsed.classic_aim_memory=value=="true";
+            continue;
+        }
+        if (section == 6 && (name == "shadow_lighting" || name == "aim_ray")) {
+            const bool ray = name == "aim_ray";
+            bool &debug_seen = ray ? aim_ray_seen : shadow_lighting_seen;
+            if (debug_seen || (value != "true" && value != "false")) return false;
+            debug_seen = true;
+            if (ray) parsed.aim_debug = value == "true";
+            else parsed.shadow_lighting_debug = value == "true";
             continue;
         }
         if (section >= 4 && section != 15) {
@@ -653,7 +687,13 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 section == 5 && name == "modern_default_run" ? 22u :
                 section == 5 && name == "infinite_healing" ? 23u :
                 section == 5 && name == "classic_3d_default_run" ? 24u :
-                section == 5 && name == "classic_3d_run_toggle" ? 25u : 26u;
+                section == 5 && name == "classic_3d_run_toggle" ? 25u :
+                section == 5 && name == "mouse_invert_x" ? 26u :
+                section == 5 && name == "mouse_invert_y" ? 27u :
+                section == 5 && name == "stick_move_invert_x" ? 28u :
+                section == 5 && name == "stick_move_invert_y" ? 29u :
+                section == 5 && name == "stick_look_invert_x" ? 30u :
+                section == 5 && name == "stick_look_invert_y" ? 31u : 32u;
             if(option==6) {
                 if(option_seen[option])return false;
                 if(value=="off" || value=="false")parsed.lock_hp=RECVX_HP_OFF;
@@ -682,7 +722,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 option_seen[option] = true;
                 continue;
             }
-            if (option == 26 || option_seen[option] || (value != "true" && value != "false")) return false;
+            if (option >= std::size(option_seen) || option_seen[option] || (value != "true" && value != "false")) return false;
             bool *options[] = {&parsed.head_gore, nullptr,
                 &parsed.fps_overlay, &parsed.handgun_random_headshot, &parsed.hunter_decapitation,
                 &parsed.invincible, nullptr, &parsed.infinite_ammo, &parsed.shoulder_view,
@@ -690,7 +730,10 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
                 &parsed.terminal_keyboard,&parsed.auto_skip_cutscenes,&parsed.skip_intro,
                 &parsed.quick_weapons,&parsed.speedrun_timer,&parsed.dc_steve,&parsed.dc_wesker,
                 &parsed.classic_default_run,&parsed.modern_default_run,&parsed.infinite_healing,
-                &parsed.classic_3d_default_run,&parsed.classic_3d_run_toggle};
+                &parsed.classic_3d_default_run,&parsed.classic_3d_run_toggle,
+                &parsed.mouse_invert_x,&parsed.mouse_invert_y,
+                &parsed.stick_move_invert_x,&parsed.stick_move_invert_y,
+                &parsed.stick_look_invert_x,&parsed.stick_look_invert_y};
             static_assert(sizeof(options)/sizeof(*options)==sizeof(option_seen)/sizeof(*option_seen));
             *options[option] = value == "true";
             option_seen[option] = true;
@@ -846,17 +889,38 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
         parsed.states.load[slot].modifiers=RecvxStateRCtrl;
         parsed.states.save[slot].modifiers=RecvxStateRAlt;
     }
-    // Old INIs may already own F10. Only explicit duplicate bindings are errors.
-    constexpr unsigned shoulder = unsigned(RecvxHostAction::ShoulderView);
-    if (!host_seen[shoulder]) {
-        for (unsigned j=0;j<shoulder;++j)
-            if (parsed.host_keys[j]==VK_F10) parsed.host_keys[shoulder]=0;
-        for (const auto &row:parsed.keys)
-            for (unsigned key:row) if (key==VK_F10) parsed.host_keys[shoulder]=0;
-        for (unsigned key:parsed.soft_reset) if (key==VK_F10) parsed.host_keys[shoulder]=0;
-        RecvxStateCommand command;
-        for (unsigned m=0;m<RecvxStateModifierCount;++m)
-            if (recvx_keyboard_state_action(parsed,VK_F10,m,command)) parsed.host_keys[shoulder]=0;
+    // Existing INIs can own a newly introduced default through either input profile.
+    // Explicit host assignments still go through the normal conflict checks below.
+    const auto default_taken=[&](unsigned key,unsigned excluded_index) {
+        const auto uses=[key](const auto &row) {
+            for(unsigned code:row)if(code==key)return true;
+            return false;
+        };
+        if(uses(parsed.soft_reset) || uses(parsed.shoulder_reload) ||
+           uses(parsed.shoulder_flashlight) || recvx_keyboard_state_key(parsed,key))return true;
+        for(unsigned j=0;j<host_count;++j)if(j!=excluded_index && parsed.host_keys[j]==key)return true;
+        for(const auto &row:parsed.keys)if(uses(row))return true;
+        for(const auto &row:parsed.shoulder_keys)if(uses(row))return true;
+        const auto check_row=[&](const std::string &row) {
+            std::istringstream parts(row);
+            std::string token;
+            while(std::getline(parts,token,','))if(key_code(clean(token))==key)return true;
+            return false;
+        };
+        for(unsigned p=0;p<2;++p) {
+            for(const auto &row:overrides[p])if(!row.empty() && check_row(row))return true;
+            if(check_row(retired_reset[p]))return true;
+        }
+        return false;
+    };
+    if(!state_seen.count("history_key")) {
+        const auto binding=parsed.states.history_key;
+        parsed.states.history_key={};
+        if(!default_taken(binding.key,host_count))parsed.states.history_key=binding;
+    }
+    for(auto action:{RecvxHostAction::ShoulderView,RecvxHostAction::HdTextures}) {
+        const unsigned index=unsigned(action),key=parsed.host_keys[index];
+        if(!host_seen[index] && key && default_taken(key,index))parsed.host_keys[index]=0;
     }
     bool assigned[256] = {};
     assigned[VK_HOME]=true; // Reserved host console key, never a source Pad action.
@@ -913,7 +977,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
         for (const auto &binding : parsed.states.load) admit(binding);
         for (const auto &binding : parsed.states.save) admit(binding);
         admit(parsed.states.previous); admit(parsed.states.next);
-        admit(parsed.states.save_current); admit(parsed.states.load_current);
+        admit(parsed.states.history_key); admit(parsed.states.save_current); admit(parsed.states.load_current);
         for (unsigned count : matches) if (count > 1 || (count && assigned[key])) {
             error = "State hotkeys overlap another host/game binding";
             return false;
@@ -1098,6 +1162,7 @@ bool recvx_keyboard_load_text(const std::string &text,const wchar_t *path,
         parsed.wide_aspect=recvx_render_wide(parsed.graphics.internal_width?parsed.graphics.internal_width:640u,
                                             parsed.graphics.internal_height?parsed.graphics.internal_height:480u);
     else if(display_seen[5])recvx_select_aspect(parsed,parsed.wide_aspect);
+    if(!gameplay_seen.count("enemy_damage_numbers"))parsed.enemy_damage_numbers=parsed.enemy_health!="off";
     config = parsed;
     error.clear();
     return true;
@@ -1177,6 +1242,7 @@ bool recvx_host_input_sample_keys(const RecvxKeyboardConfig &config, bool focuse
 
 std::string recvx_state_setting_value(const RecvxStateConfig &state, const std::string &name)
 {
+    if (name == "history_limit") return state.history_limit;
     if (name == "autosave") return state.autosave ? "true" : "false";
     if (name == "protect_auto") return state.protect_auto ? "true" : "false";
     if (name == "overlay") return state.autosave_overlay ? "true" : "false";
@@ -1199,10 +1265,10 @@ bool recvx_keyboard_state_action(const RecvxKeyboardConfig &config, unsigned key
         }
     }
     const RecvxStateBinding *bindings[] = {&config.states.previous,&config.states.next,
-        &config.states.save_current,&config.states.load_current};
+        &config.states.save_current,&config.states.load_current,&config.states.history_key};
     const RecvxStateCommand::Kind kinds[] = {RecvxStateCommand::Kind::Previous,RecvxStateCommand::Kind::Next,
-        RecvxStateCommand::Kind::Save,RecvxStateCommand::Kind::Load};
-    for (unsigned i=0; i<4; ++i) if (state_matches(*bindings[i],key,modifiers)) {
+        RecvxStateCommand::Kind::Save,RecvxStateCommand::Kind::Load,RecvxStateCommand::Kind::History};
+    for (unsigned i=0; i<std::size(bindings); ++i) if (state_matches(*bindings[i],key,modifiers)) {
         command = {kinds[i], -1, false}; return true;
     }
     return false;

@@ -1,6 +1,13 @@
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #define DIRECTINPUT_VERSION 0x0800
 #include "platform/pc/modern/input/input.h"
 #include "platform/pc/modern/input/vibration.h"
+#include "host/disc/hash.h"
+#include <wrl/client.h>
+#include <wrl/wrappers/corewrappers.h>
+#include <windows.gaming.input.h>
 #include <dinput.h>
 extern "C" {
 #include <hidsdi.h>
@@ -17,6 +24,8 @@ extern "C" {
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <iterator>
+#include <utility>
 #include <thread>
 #include <mutex>
 #include <condition_variable>
@@ -29,14 +38,18 @@ const char *axis_names[]={"x","y","z","rx","ry","rz","slider0","slider1"};
 RecvxInputDevice active=RecvxInputDevice::Keyboard;
 unsigned revision=0, keyboard_previous=0;
 unsigned vibration_port=4, actuator_revision=0;
-uintptr_t sony_actuator=0;
+uintptr_t worker_actuator=0;
+bool adaptive_actuator=false;
 struct PadDisplay {
     RecvxInputDevice family=RecvxInputDevice::XInput;
     unsigned backend=0,index=0;
     bool connected=false;
+    std::string selection;
     ULONGLONG missing_since=0;
     void update(const RecvxControllerConfig &config,bool focused,bool present,RecvxInputDevice device) {
-        if(!config.enabled || backend!=config.backend || index!=config.device_index)connected=false;
+        if(!config.enabled || backend!=config.backend || index!=config.device_index || selection!=config.device)
+            connected=false;
+        selection=config.device;
         backend=config.backend;index=config.device_index;
         if(!focused || !config.enabled) {missing_since=0;return;}
         // Start the grace period at the first missing observation, not at
@@ -118,6 +131,10 @@ bool binding_valid(const std::string &value) {
         axis_index(value.substr(0,value.size()-1))>=0;
 }
 #include "dualsense_output.inc"
+#include "controller_devices.inc"
+bool automatic_slots(const RecvxControllerConfig &config) {
+    return config.device=="default" && config.backend==0 && config.device_index==0;
+}
 struct Controller {
     DualSenseOutput rumble;
     IDirectInput8W *api=nullptr;
@@ -128,6 +145,8 @@ struct Controller {
     bool has_pov=false;
     RecvxInputDevice family=RecvxInputDevice::DirectInput;
     unsigned wanted=0, ordinal=0;
+    std::string selection;
+    GUID instance_id{};
     bool sony_only=false;
     std::wstring display_name;
     uintptr_t generation=0;
@@ -147,8 +166,9 @@ struct Controller {
         const unsigned vendor=LOWORD(instance->guidProduct.Data1);
         const unsigned product=HIWORD(instance->guidProduct.Data1);
         if(self.sony_only && vendor!=0x054cu)return DIENUM_CONTINUE;
-        // Auto's generic fallback excludes XInput devices when XInput is present.
-        if(self.ordinal++!=self.wanted)return DIENUM_CONTINUE;
+        if(!self.selection.empty()) {
+            if(direct_key(instance->guidInstance)!=self.selection)return DIENUM_CONTINUE;
+        } else if(self.ordinal++!=self.wanted)return DIENUM_CONTINUE;
         IDirectInputDevice8W *candidate=nullptr;
         if(FAILED(self.api->CreateDevice(instance->guidInstance,&candidate,nullptr)))return DIENUM_CONTINUE;
         if(FAILED(candidate->SetDataFormat(&c_dfDIJoystick2)) ||
@@ -183,6 +203,7 @@ struct Controller {
         candidate->Acquire();
         if(self.family==RecvxInputDevice::DualSense)self.rumble.open(candidate);
         self.display_name=instance->tszProductName;
+        self.instance_id=instance->guidInstance;
         ++self.generation;
 #ifndef RECVX_DISTRIBUTION
         char name[1024]={};
@@ -194,18 +215,30 @@ struct Controller {
     }
     bool read(const RecvxControllerConfig &config,bool xinput,DIJOYSTATE2 &state) {
         const auto now=GetTickCount64();
+        // A generic fallback opened before hot-plug must yield to XInput.
+        if(device && !sony && xinput && automatic_slots(config)) {
+            close();next_scan=0;
+        }
         if(!device && now>=next_scan) {
-            next_scan=now+2000;
+            const bool pinned=config.device!="default";
+            next_scan=now+(pinned?750:2000);
             if(!api && FAILED(DirectInput8Create(GetModuleHandleW(nullptr),DIRECTINPUT_VERSION,
                 IID_IDirectInput8W,reinterpret_cast<void **>(&api),nullptr)))return false;
-            wanted=config.device_index;ordinal=0;sony_only=config.backend==0;
+            selection=pinned?config.device:std::string{};
+            wanted=config.device_index;ordinal=0;sony_only=!pinned && config.backend==0;
             api->EnumDevices(DI8DEVCLASS_GAMECTRL,enumerate,this,DIEDFL_ATTACHEDONLY);
-            if(!device && config.backend==0 && !xinput) {
+            if(!device && !pinned && config.backend==0 && !xinput) {
                 ordinal=0;sony_only=false;
                 api->EnumDevices(DI8DEVCLASS_GAMECTRL,enumerate,this,DIEDFL_ATTACHEDONLY);
             }
         }
         if(!device)return false;
+        if(now>=next_scan) {
+            next_scan=now+1000;
+            if(api->GetDeviceStatus(instance_id)==DI_NOTATTACHED) {
+                close();next_scan=0;return false;
+            }
+        }
         HRESULT result=device->Poll();
         if(FAILED(result)) {device->Acquire();result=device->Poll();}
         if(FAILED(result) || FAILED(device->GetDeviceState(sizeof(state),&state))) {
@@ -220,6 +253,8 @@ struct Controller {
 struct ControllerActivity {
     std::wstring display_name;
     bool previous_valid=false,zoom_left=false,zoom_right=false;
+    bool seen=false,online=false;
+    bool held[128]{},held_pov=false;
     uintptr_t generation=0,previous_source=0;
     RecvxInputDevice device=RecvxInputDevice::XInput;
     uint8_t previous[32]={};
@@ -231,8 +266,9 @@ struct ControllerActivity {
 struct ControllerPoller {
     struct Sample {
         DIJOYSTATE2 direct_state{};
+        XINPUT_GAMEPAD gamepad{};
         unsigned axis_mask=0,trigger_buttons=0;
-        bool direct=false, actuator=false;
+        bool direct=false, windows=false, sony=false, actuator=false;
         RecvxInputDevice family=RecvxInputDevice::DirectInput;
         uintptr_t source=0;
         std::wstring name;
@@ -243,6 +279,7 @@ struct ControllerPoller {
     std::thread worker;
     bool stop=false, enabled=false, xinput_available=false;
     unsigned backend=0,index=0;
+    std::string selection;
     uint64_t epoch=0;
     Sample published;
     uintptr_t output_source=0,trigger_source=0;
@@ -268,6 +305,7 @@ struct ControllerPoller {
         wake.notify_one();if(worker.joinable())worker.join();
     }
     void run() {
+        WindowsPad windows;
         Controller owned;
         uint64_t owner_epoch=UINT64_MAX;
         std::unique_lock<std::mutex> lock(mutex);
@@ -283,35 +321,47 @@ struct ControllerPoller {
             const auto effect=GetTickCount64()-refreshed<500 ? triggers : TriggerPair{};
             const bool xinput=xinput_available;
             RecvxControllerConfig config;
-            config.backend=backend;config.device_index=index;
+            config.backend=backend;config.device_index=index;config.device=selection;
             lock.unlock();
             if(owner_epoch!=request_epoch) {
-                owned.close();owned.next_scan=0;owner_epoch=request_epoch;
+                windows.close();owned.close();owned.next_scan=0;owner_epoch=request_epoch;
             }
             Sample next;
             if(poll) {
                 const auto begin=std::chrono::steady_clock::now();
-                if(config.backend!=1)
+                if(config.device.front()=='w') {
+                    next.windows=windows.read(config.device,next.gamepad,owned.generation);
+                    windows.motor(next.windows && motor_source==owned.generation?motor:uint8_t(0));
+                    next.actuator=next.windows && windows.motor_ok;
+                    next.name=windows.name;
+                } else {
                     next.direct=owned.read(config,xinput,next.direct_state);
-                owned.rumble.apply(next.direct && motor_source==owned.generation?motor:uint8_t(0),
-                    next.direct && target==owned.generation?effect:TriggerPair{});
-                next.actuator=next.direct && owned.rumble.available();
+                    owned.rumble.apply(next.direct && motor_source==owned.generation?motor:uint8_t(0),
+                        next.direct && target==owned.generation?effect:TriggerPair{});
+                    next.actuator=next.direct && owned.rumble.available();
+                    next.axis_mask=owned.axis_mask;
+                    next.sony=owned.sony;
+                    next.trigger_buttons=owned.trigger_buttons;
+                    if(!owned.has_pov)next.direct_state.rgdwPOV[0]=0xffffffffu;
+                    next.family=owned.family;
+                    next.name=owned.display_name;
+                }
                 const double elapsed=std::chrono::duration<double,std::milli>(
                     std::chrono::steady_clock::now()-begin).count();
                 if(elapsed>=50)
                     fprintf(stderr,"Native controller slow poll: wall_ms=%.3f epoch=%llu tid=%lu "
                         "connected=%u owner=background Game-wait=false\n",elapsed,
-                        static_cast<unsigned long long>(request_epoch),GetCurrentThreadId(),next.direct?1u:0u);
-                next.axis_mask=owned.axis_mask;
-                next.trigger_buttons=owned.trigger_buttons;
-                if(!owned.has_pov)next.direct_state.rgdwPOV[0]=0xffffffffu;
-                next.family=owned.family;next.source=owned.generation;
-                next.name=owned.display_name;next.time=GetTickCount64();
+                        static_cast<unsigned long long>(request_epoch),GetCurrentThreadId(),next.direct || next.windows?1u:0u);
+                next.source=owned.generation;next.time=GetTickCount64();
             }
             lock.lock();
             // A scan finishing after focus/config/disable changes cannot
             // publish held buttons or a device from the previous request.
-            if(epoch==request_epoch)published=std::move(next);
+            if(epoch==request_epoch) {
+                if(next.direct && !next.sony && automatic_slots(config) && xinput_available)
+                    next=Sample{};
+                published=std::move(next);
+            }
             wake.wait_for(lock,std::chrono::milliseconds(4),
                 [&]{return stop || epoch!=request_epoch;});
         }
@@ -319,13 +369,15 @@ struct ControllerPoller {
     }
     bool read(const RecvxControllerConfig &config,bool focused,bool xinput,Sample &out) {
         std::lock_guard<std::mutex> lock(mutex);
-        const bool wanted=focused && config.enabled && config.backend!=1;
+        const bool wanted=focused && config.enabled && (config.device!="default" || config.backend!=1);
+        if(xinput && automatic_slots(config) && published.direct && !published.sony)published=Sample{};
         xinput_available=xinput;
-        if(enabled!=wanted || backend!=config.backend || index!=config.device_index) {
+        if(enabled!=wanted || backend!=config.backend || index!=config.device_index || selection!=config.device) {
+            selection=config.device;
             enabled=wanted;backend=config.backend;index=config.device_index;
             ++epoch;power=0;output_source=0;trigger_source=0;triggers={};published=Sample{};wake.notify_one();
         }
-        if(wanted && config.backend!=1 && !worker.joinable()) {
+        if(wanted && !worker.joinable()) {
             try {worker=std::thread([this]{run();});}
             catch(const std::system_error &) {return false;}
         }
@@ -337,6 +389,69 @@ struct ControllerPoller {
     }
 };
 ControllerPoller controller_poller;
+
+// Remember only the selected port, never its buttons. Keep a working pad
+// through hot-plug of another device. Only auto/0 may try a different slot.
+struct XInputRoute {
+    unsigned port=0,queried=0;
+    ULONGLONG retry=0;
+    DWORD read(const RecvxControllerConfig &config,bool focused,XINPUT_STATE &state) {
+        if(!focused && config.enabled && automatic_slots(config)) {
+            retry=0;return ERROR_DEVICE_NOT_CONNECTED;
+        }
+        if(!focused || !config.enabled || !automatic_slots(config)) {
+            port=0;retry=0;
+            if(!focused || !config.enabled || config.device!="default" || config.backend==2 || config.device_index>=4)
+                return ERROR_DEVICE_NOT_CONNECTED;
+            queried=config.device_index;
+            return XInputGetState(queried,&state);
+        }
+        const unsigned first=port;
+        queried=first;
+        DWORD result=XInputGetState(first,&state);
+        if(result!=ERROR_DEVICE_NOT_CONNECTED) {
+            retry=0;
+            return result;
+        }
+        const auto now=GetTickCount64();
+        if(now<retry)return result;
+        port=0;
+        for(unsigned i=0;i<4;++i) {
+            if(i==first)continue;
+            queried=i;
+            XINPUT_STATE candidate{};
+            result=XInputGetState(i,&candidate);
+            if(result==ERROR_SUCCESS) {
+                port=i;state=candidate;retry=0;
+                return result;
+            }
+            if(result!=ERROR_DEVICE_NOT_CONNECTED)return result;
+        }
+        retry=now+1000;
+        return ERROR_DEVICE_NOT_CONNECTED;
+    }
+} xinput_route;
+
+// Local transition diagnostics only. No hardware identifiers or button codes.
+struct ControllerTrace {
+    unsigned backend=0,index=0;
+    int slot=-1;
+    DWORD error=0;
+    const char *route=nullptr;
+    std::string selection;
+    uintptr_t generation=0;
+    bool button=false,accepted=false;
+    void select(const RecvxControllerConfig &config,const char *name,int selected,DWORD result=0,uintptr_t source=0) {
+        if(route && !std::strcmp(route,name) && slot==selected && backend==config.backend &&
+           index==config.device_index && error==result && selection==config.device && generation==source)return;
+        selection=config.device;generation=source;
+        route=name;slot=selected;backend=config.backend;index=config.device_index;error=result;
+        button=false;accepted=false;
+        fprintf(stderr,"Native controller route: backend=%u index=%u pinned=%u selected=%s slot=%d generation=%llu error=%lu\n",
+            backend,index,unsigned(selection!="default"),route,slot,static_cast<unsigned long long>(generation),error);
+    }
+} controller_trace;
+
 LONG raw_axis(const DIJOYSTATE2 &state,unsigned i) {
     const LONG values[]={state.lX,state.lY,state.lZ,state.lRx,state.lRy,state.lRz,state.rglSlider[0],state.rglSlider[1]};
     return values[i];
@@ -394,13 +509,20 @@ void observe(const uint8_t (&packet)[32],RecvxInputDevice device,bool connected,
     // Establish axis rest on connection/focus return instead of treating an
     // offset first sample as motion. Button edges still initialize immediately.
     // Only the filtered packet and accepted edges reach this point.
-    if((buttons & ~(same?before:0u)) || moved)
-        activity(device,device==RecvxInputDevice::XInput?std::wstring():controller.display_name,source);
+    if((buttons & ~(same?before:0u)) || moved) {
+        if(!controller_trace.accepted) {
+            controller_trace.accepted=true;
+            fputs("Native controller input: first mapped action\n",stderr);
+        }
+        activity(device,controller.display_name,source);
+    }
     if(connected)std::memcpy(controller.previous,packet,32);
     else {std::memset(controller.previous,0,32);controller.previous[2]=controller.previous[3]=255;}
     controller.previous_device=device;controller.previous_source=source;controller.previous_valid=connected;
 }
 } // namespace
+
+std::vector<RecvxPadChoice> recvx_controller_devices() {return pad_catalog.snapshot();}
 
 RecvxControllerConfig recvx_controller_defaults() {
     RecvxControllerConfig config;
@@ -420,6 +542,11 @@ bool recvx_controller_setting(RecvxControllerConfig &config,const std::string &n
         config.backend=value=="auto"?0u:value=="xinput"?1u:2u;return true;
     }
     if(name=="device_index")return number(value,15,config.device_index);
+    if(name=="device") {
+        if(value!="default" && (value.size()!=34 || (value[0]!='w' && value[0]!='d') || value[1]!='-' ||
+           value.find_first_not_of("0123456789abcdef",2)!=std::string::npos))return false;
+        config.device=value;return true;
+    }
     if(name=="deadzone")return number(value,50,config.deadzone);
     if(name=="trigger_threshold")return number(value,99,config.trigger_threshold) && config.trigger_threshold>0;
     const char *axes[]={"left_x","left_y","right_x","right_y"};
@@ -489,37 +616,58 @@ bool recvx_controller_read(const RecvxControllerConfig &config,bool focused,uint
     if(physical)*physical={};
     if(map_pressure)*map_pressure=0;
     connected=0;std::memset(packet,0,32);
-    const auto select_actuator=[](unsigned port,uintptr_t sony) {
-        if(vibration_port!=port || sony_actuator!=sony) {
-            if(sony_actuator)controller_poller.output(0,0);
+    const auto select_actuator=[](unsigned port,uintptr_t worker,bool adaptive=false) {
+        if(vibration_port!=port || worker_actuator!=worker) {
+            if(worker_actuator)controller_poller.output(0,0);
             ++actuator_revision;
-            vibration_port=port;sony_actuator=sony;
+            vibration_port=port;worker_actuator=worker;adaptive_actuator=adaptive;
+            recvx_pc_vibration_sync();
         }
     };
-    // XInput is a direct state query, with no discovery scan. Keep it current
-    // even while a missing DirectInput device's USB enumeration is blocked.
-    uint8_t xp[32]={};int xc=0;XINPUT_STATE xi{};
-    if(focused && config.enabled && config.backend!=2) {
-        const DWORD result=config.device_index<4 ? XInputGetState(config.device_index,&xi):ERROR_DEVICE_NOT_CONNECTED;
-        if(result==ERROR_SUCCESS) {recvx_xinput_packet(xi.Gamepad,xp);xc=1;}
-        else if(result!=ERROR_DEVICE_NOT_CONNECTED) {select_actuator(4,0);recvx_pc_vibration_sync();return false;}
-    }
-    ControllerPoller::Sample sample;
-    if(!controller_poller.read(config,focused,xc!=0,sample)) {
+    XINPUT_STATE xi{};
+    const DWORD result=xinput_route.read(config,focused,xi);
+    const bool xc=result==ERROR_SUCCESS;
+    const unsigned xinput_port=xinput_route.queried;
+    if(!xc && result!=ERROR_DEVICE_NOT_CONNECTED) {
+        controller.online=false;
+        controller_trace.select(config,"xinput-error",int(xinput_port),result);
         select_actuator(4,0);recvx_pc_vibration_sync();return false;
     }
-    select_actuator(!sample.direct && xc?config.device_index:4u,sample.actuator?sample.source:0);
-    pad_display.update(config,focused,sample.direct || xc,sample.direct?sample.family:RecvxInputDevice::XInput);
-    if(!focused || !config.enabled) {
-        controller.zoom_left=controller.zoom_right=false;return true;
+    ControllerPoller::Sample sample;
+    if(!controller_poller.read(config,focused,xc,sample)) {
+        controller.online=false;
+        controller_trace.select(config,"worker-error",-1);
+        select_actuator(4,0);recvx_pc_vibration_sync();return false;
     }
     const bool direct=sample.direct;
+    const bool present=direct || sample.windows || xc;
+    const auto device=direct?sample.family:RecvxInputDevice::XInput;
+    // Keep worker generations distinct from the four XInput slots.
+    const uintptr_t source=direct || sample.windows?sample.source+4u:uintptr_t(xinput_port);
+    const bool changed=!controller.online || device!=controller.device || source!=controller.generation;
+    const bool handoff=present && changed && controller.seen;
+    controller.online=present;
+    if(present)controller.seen=true;
+    if(!present || changed)controller.zoom_left=controller.zoom_right=false;
+    if(handoff)controller.previous_valid=false;
+    select_actuator(!direct && xc?xinput_port:4u,sample.actuator?sample.source:0,sample.actuator && direct);
+    pad_display.update(config,focused,present,device);
+    if(!focused || !config.enabled) {
+        controller_trace.select(config,config.enabled?"unfocused":"disabled",-1);
+        return true;
+    }
+    controller_trace.select(config,direct?(sample.sony?"sony":"directinput"):sample.windows?"windows":
+                            xc?"xinput":config.device!="default"?"waiting":"none",
+                            direct?(config.device=="default"?int(config.device_index):-1):xc?int(xinput_port):-1,
+                            0,direct || sample.windows?sample.source:0);
     DIJOYSTATE2 state=direct?sample.direct_state:DIJOYSTATE2{};
-    controller.display_name=direct?sample.name:std::wstring{};
-    controller.generation=direct?sample.source:uintptr_t(config.device_index);
-    RecvxInputDevice device=RecvxInputDevice::XInput;
-    if(direct || xc) {
+    controller.display_name=direct || sample.windows?sample.name:std::wstring{};
+    controller.generation=source;
+    if(present) {
         if(!direct) {
+            if(sample.windows)xi.Gamepad=sample.gamepad;
+            uint8_t xp[32]={};
+            recvx_xinput_packet(xi.Gamepad,xp);
             // Normalize XInput into the same documented binding vocabulary.
             // Virtual buttons use PlayStation physical positions, not a driver index.
             const unsigned buttons=(unsigned(uint8_t(~xp[2]))<<8)|uint8_t(~xp[3]);
@@ -538,7 +686,7 @@ bool recvx_controller_read(const RecvxControllerConfig &config,bool focused,uint
         unsigned buttons=0;
         const bool sony=direct && (sample.family==RecvxInputDevice::DualSense ||
             sample.family==RecvxInputDevice::DualShock4);
-        const unsigned axes=direct?sample.axis_mask:0x3fu;
+        unsigned axes=direct?sample.axis_mask:0x3fu;
         const auto physical_pressure=[&](LONG axis,unsigned axis_index_in_state,unsigned index) {
             const bool down=(state.rgbButtons[index]&0x80u)!=0;
             // 通用手柄的 Rx/Ry 可能是摇杆。只有缺轴时才把 Sony 数字键当作全压。
@@ -559,13 +707,36 @@ bool recvx_controller_read(const RecvxControllerConfig &config,bool focused,uint
 #endif
             return down?pressure:0;
         };
-        const int lt=physical_pressure(state.lRx,3,6),rt=physical_pressure(state.lRy,4,7);
+        int lt=physical_pressure(state.lRx,3,6),rt=physical_pressure(state.lRy,4,7);
         if(!direct || sony) {
             // Digital trigger aliases must use the same threshold as analog bindings.
             state.rgbButtons[6]=lt?0x80:0;
             state.rgbButtons[7]=rt?0x80:0;
         }
+        const bool pov=state.rgdwPOV[0]<36000u;
+        if(!controller_trace.button && (pov || std::any_of(std::begin(state.rgbButtons),
+                std::end(state.rgbButtons),[](BYTE v){return (v&0x80u)!=0;}))) {
+            controller_trace.button=true;
+            fputs("Native controller input: first physical button\n",stderr);
+        }
+        // A reconnect or immediate handoff must not turn held buttons into
+        // fresh menu, fire or skip edges. Release each button independently.
+        for(unsigned j=0;j<128;++j) {
+            controller.held[j]=(handoff || controller.held[j]) && (state.rgbButtons[j]&0x80u);
+            if(controller.held[j])state.rgbButtons[j]=0;
+        }
+        controller.held_pov=(handoff || controller.held_pov) && pov;
+        if(controller.held_pov)state.rgdwPOV[0]=0xffffffffu;
+        if(controller.held[6])lt=0;
+        if(controller.held[7])rt=0;
+        // Also suppress inverse bindings and stick travel on a held trigger.
+        // Generic DirectInput devices may use Rx/Ry for a separate stick.
+        if(!direct || sony) {
+            if(controller.held[6])axes&=~(1u<<3);
+            if(controller.held[7])axes&=~(1u<<4);
+        }
         if(physical) {
+            physical->handoff=handoff;
             for(unsigned j=1;j<=128;++j)
                 physical->pressure[j]=(state.rgbButtons[j-1]&0x80u)?255:0;
             physical->pressure[7]=uint8_t(lt);
@@ -612,11 +783,9 @@ bool recvx_controller_read(const RecvxControllerConfig &config,bool focused,uint
             if(map_pressure)*map_pressure=rt-lt;
         }
         packet[2]=uint8_t(~(buttons>>8));packet[3]=uint8_t(~buttons);
-        if(direct)device=sample.family;
     }
 
     controller.device=device;
-    if(!connected)controller.zoom_left=controller.zoom_right=false;
     return true;
 }
 void recvx_controller_observe(const uint8_t (&packet)[32],int connected,int map_pressure) {
@@ -637,6 +806,8 @@ bool recvx_input_pad_connected() {return pad_display.connected;}
 RecvxInputDevice recvx_input_pad_family(const RecvxControllerConfig &config) {
     // The last active device can outlive an unplug or a keyboard click.
     if(pad_display.connected)return pad_display.family;
+    if(config.device!="default")
+        return config.device.front()=='d'?RecvxInputDevice::DirectInput:RecvxInputDevice::XInput;
     return config.backend==2 ? RecvxInputDevice::DirectInput : RecvxInputDevice::XInput;
 }
 void recvx_input_menu_keyboard() {
@@ -652,12 +823,12 @@ unsigned recvx_input_vibration_port() {
     return vibration_port;
 }
 unsigned recvx_input_actuator_revision() {return actuator_revision;}
-bool recvx_input_sony_ready() {return sony_actuator!=0;}
+bool recvx_input_worker_motor_ready() {return worker_actuator!=0;}
 void recvx_input_release_triggers() {
-    if(sony_actuator)controller_poller.resistance(0,{});
+    if(adaptive_actuator)controller_poller.resistance(0,{});
 }
 void recvx_input_trigger_weapon(unsigned aim_triggers,unsigned fire_triggers,unsigned weapon,bool enhanced) {
-    if(!sony_actuator)return;
+    if(!adaptive_actuator)return;
     TriggerPair pair{};
     if(weapon<sizeof(weapon_curves)/sizeof(weapon_curves[0])) {
         const auto &curve=weapon==3u && enhanced ? enhanced_glock : weapon_curves[weapon];
@@ -666,10 +837,10 @@ void recvx_input_trigger_weapon(unsigned aim_triggers,unsigned fire_triggers,uns
         if(fire_triggers&1u)pair.left=curve.fire;
         if(fire_triggers&2u)pair.right=curve.fire;
     }
-    controller_poller.resistance(sony_actuator,pair);
+    controller_poller.resistance(worker_actuator,pair);
 }
-bool recvx_input_sony_output(uint16_t level) {
-    return sony_actuator && controller_poller.output(sony_actuator,static_cast<uint8_t>(level>>8));
+bool recvx_input_worker_motor_output(uint16_t level) {
+    return worker_actuator && controller_poller.output(worker_actuator,static_cast<uint8_t>(level>>8));
 }
 
 void recvx_input_keyboard_source(HANDLE device) {

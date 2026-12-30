@@ -48,7 +48,7 @@ int recvx_pc_vibration_ready(void)
 {
     recvx_pc_vibration_sync();
     const unsigned port=recvx_input_vibration_port();
-    if (recvx_input_sony_ready()) return 1;
+    if (recvx_input_worker_motor_ready()) return 1;
     if (port >= 4) return 0;
     XINPUT_CAPABILITIES capabilities{};
     return device_result(XInputGetCapabilities(port, 0, &capabilities));
@@ -56,7 +56,7 @@ int recvx_pc_vibration_ready(void)
 
 int recvx_pc_vibration_output(uint16_t large_motor)
 {
-    if (recvx_input_sony_ready())return recvx_input_sony_output(large_motor)?1:0;
+    if (recvx_input_worker_motor_ready())return recvx_input_worker_motor_output(large_motor)?1:0;
     if (!large_motor) return stop_motor();
     recvx_pc_vibration_sync();
     const unsigned port=recvx_input_vibration_port();
