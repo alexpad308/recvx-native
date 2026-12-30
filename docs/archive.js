@@ -18,7 +18,7 @@ const archiveUI = {
     "watch": "Watch the introduction",
     "count": "GitHub · installer downloads",
     "split": "Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.",
-    "notes": "Fixed errors that could occur when the gas or self-destruct timer expired, a display issue with the English security monitor prompt and stray text on empty inventory pages. You can now assign separate shortcuts to copies of the same weapon. Keep your v1.0.18 text pack.",
+    "notes": "Fixed error 78 when viewing the training facility monitor, using the airport bridge’s hydraulic panel or returning to the area with two dogs. Shots now register more reliably as zombies rise, aiming drops dead targets, F2 opens a visual save history and the HD pack restores eight family portraits.",
     "search": "Search help",
     "empty": "No matches",
     "credits": "About & credits",
@@ -51,11 +51,10 @@ const archiveUI = {
       ],
       [
         "Missing translations or widescreen",
-        "Keep the original ZIP names. Import text v1.0.18 for translations, or both ui and textures for widescreen, in the launcher."
+        "Keep the original ZIP names. Import text v1.0.53 for translations, or both ui and textures for widescreen, in the launcher."
       ]
     ],
-    "legacy": "Previous version",
-    "movement": "In Classic mode, the left stick and numpad 8, 5, 4 and 6 move you relative to the screen. The D-pad and WASD keep the original tank controls."
+    "movement": "The over-the-shoulder camera pulls in near walls and can switch shoulders when aiming in tight spaces. Choose a controller and invert each mouse or stick axis independently."
   },
   "zh-CN": {
     "media": "画面展示",
@@ -66,7 +65,7 @@ const archiveUI = {
     "watch": "观看项目介绍",
     "count": "GitHub 安装器下载次数",
     "split": "把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。",
-    "notes": "修复毒气和自爆倒计时结束时可能出现的报错、英文监视器选项的显示问题和空白道具页上的多余文字。快捷装备可以分别登记同款武器。已有的 v1.0.18 文字包可继续使用。",
+    "notes": "修正查看训练所监控、操作机场铁桥油压面板及折返双犬区域时可能出现的错误 78，改善丧尸起身时的命中判定和击杀后的目标切换。现代存档增加截图和 F2 历史列表，高清包精修了八幅家主肖像。",
     "search": "搜索常见问题",
     "empty": "没有匹配的内容",
     "credits": "关于与致谢",
@@ -99,11 +98,10 @@ const archiveUI = {
       ],
       [
         "为什么没有中文字幕或宽屏？",
-        "保留 ZIP 原名，在启动器中补装 text v1.0.18 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
+        "保留 ZIP 原名，在启动器中补装 text v1.0.53 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
       ]
     ],
-    "legacy": "旧版",
-    "movement": "经典模式下，左摇杆和数字小键盘 8、5、4、6 可按画面方向移动，十字键和 WASD 仍按角色朝向操作。"
+    "movement": "越肩镜头在墙角会收拢，窄道举枪时可自动换肩。可指定手柄，分别反转鼠标和摇杆的横纵轴。"
   },
   "zh-TW": {
     "media": "遊戲畫面",
@@ -114,7 +112,7 @@ const archiveUI = {
     "watch": "觀看專案介紹",
     "count": "GitHub 安裝程式下載次數",
     "split": "將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。",
-    "notes": "修正毒氣與自爆倒數結束時可能發生的錯誤、英文版監視器選項顯示異常，以及空白道具頁上多出的文字。快捷裝備可分別登錄同款武器。原有的 v1.0.18 文字包可繼續使用。",
+    "notes": "修正查看訓練所監視器、操作機場鐵橋油壓面板及折返雙犬區域時可能發生的錯誤 78，改善殭屍起身時的命中判定與擊殺後的目標切換。現代存檔新增截圖與 F2 歷史清單，高清包精修了八幅家主肖像。",
     "search": "搜尋常見問題",
     "empty": "找不到相符的內容",
     "credits": "關於與致謝",
@@ -147,11 +145,10 @@ const archiveUI = {
       ],
       [
         "為何沒有中文字幕或寬螢幕？",
-        "請保留 ZIP 原名。用啟動器補裝 text v1.0.18 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
+        "請保留 ZIP 原名。用啟動器補裝 text v1.0.53 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
       ]
     ],
-    "legacy": "舊版",
-    "movement": "經典模式下，可用左搖桿或數字鍵盤的 8、5、4、6 依畫面方向移動。方向鍵和 WASD 仍以角色面向為準。"
+    "movement": "越肩鏡頭在牆角會拉近，在狹窄通道瞄準時可自動換肩。可指定控制器，並分別反轉滑鼠與搖桿的水平及垂直軸。"
   },
   "ja": {
     "media": "ギャラリー",
@@ -162,7 +159,7 @@ const archiveUI = {
     "watch": "紹介動画を見る",
     "count": "GitHub でのインストーラーのダウンロード数",
     "split": "Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。",
-    "notes": "毒ガスや自爆のカウントダウン終了時に発生することがあるエラー、英語版の監視モニターの選択肢の表示、空のアイテム欄に文字が残る不具合を修正しました。同じ種類の武器も個別にショートカットに登録できます。テキストパックは v1.0.18 を引き続き使えます。",
+    "notes": "訓練所のモニター、空港の鉄橋の油圧パネル、犬が2匹いるエリアへの再入場で発生することがあったエラー78を修正。起き上がるゾンビへの命中判定と倒した敵からの照準切り替えを改善し、F2で開く画像付きセーブ履歴と、歴代当主の肖像画8点を修復したHDパックを追加しました。",
     "search": "よくある質問を検索",
     "empty": "該当する項目はありません",
     "credits": "プロジェクトと謝辞",
@@ -195,11 +192,10 @@ const archiveUI = {
       ],
       [
         "日本語字幕やワイド画面が表示されない",
-        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.18、ワイド画面には ui と textures の両方を追加してください。"
+        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.53、ワイド画面には ui と textures の両方を追加してください。"
       ]
     ],
-    "legacy": "旧バージョン",
-    "movement": "クラシック操作では、左スティックとテンキーの 8・5・4・6 で画面の上下左右に移動できます。方向キーと WASD は従来のラジコン操作です。"
+    "movement": "肩越しカメラは壁際で近づき、狭い場所で構えると自動で左右を切り替えます。コントローラーを指定でき、マウスとスティックの各軸を個別に反転できます。"
   },
   "ko": {
     "media": "갤러리",
@@ -210,7 +206,7 @@ const archiveUI = {
     "watch": "소개 영상 보기",
     "count": "GitHub 설치 파일 다운로드 수",
     "split": "Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.",
-    "notes": "독가스 또는 자폭 카운트다운이 끝날 때 발생할 수 있는 오류와 영어판 감시 모니터 선택지 표시 문제, 빈 소지품 화면에 글자가 남는 현상을 수정했습니다. 같은 종류의 무기도 각각 단축키에 등록할 수 있습니다. v1.0.18 텍스트 팩은 그대로 사용하세요.",
+    "notes": "훈련소 모니터를 보거나 공항 철교의 유압 패널을 조작할 때, 개 두 마리가 있는 구역으로 돌아갈 때 발생하던 오류 78을 수정했습니다. 일어나는 좀비의 피격 판정과 사망한 적에서 다른 표적으로 전환하는 동작을 개선하고 F2로 여는 스크린샷 포함 저장 기록과 역대 가주 초상화 8점을 복원한 HD 팩을 추가했습니다.",
     "search": "도움말 검색",
     "empty": "검색 결과가 없습니다",
     "credits": "프로젝트 소개 및 감사의 말",
@@ -243,11 +239,10 @@ const archiveUI = {
       ],
       [
         "자막이나 와이드 화면이 보이지 않아요",
-        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.18를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
+        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.53를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
       ]
     ],
-    "legacy": "이전 버전",
-    "movement": "클래식 모드에서 왼쪽 스틱과 숫자 키패드의 8, 5, 4, 6으로 화면 기준 이동이 가능합니다. 방향키와 WASD는 기존처럼 캐릭터가 바라보는 방향을 기준으로 합니다."
+    "movement": "어깨 너머 카메라는 벽 가까이에서 당겨지고 좁은 곳에서 조준할 때 자동으로 어깨를 바꿉니다. 컨트롤러를 지정하고 마우스와 스틱의 각 축을 개별적으로 반전할 수 있습니다."
   },
   "ar": {
     "media": "المعرض",
@@ -258,7 +253,7 @@ const archiveUI = {
     "watch": "شاهد الفيديو التعريفي",
     "count": "مرات تنزيل برنامج التثبيت من GitHub",
     "split": "احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.",
-    "notes": "عالجنا أخطاء قد تحدث عند انتهاء العد التنازلي للغاز أو التدمير الذاتي، وصححنا عرض خيارات شاشة المراقبة بالإنجليزية وأزلنا النص الزائد من صفحات الجرد الفارغة. يمكنك تخصيص اختصار مستقل لكل نسخة من السلاح نفسه. تظل حزمة النصوص v1.0.18 متوافقة.",
+    "notes": "أصلحنا الخطأ 78 الذي قد يظهر عند استخدام شاشة مركز التدريب أو لوحة التحكم الهيدروليكية على جسر المطار أو العودة إلى منطقة الكلبين. تحسّن احتساب الإصابات أثناء نهوض الزومبي وانتقال التصويب عن الأعداء القتلى، وأصبح F2 يفتح سجل الحفظ المصوّر، ورُمّمت ثماني لوحات لرؤساء العائلة في حزمة HD.",
     "search": "البحث في المساعدة",
     "empty": "لا توجد نتائج",
     "credits": "عن المشروع وشكر وتقدير",
@@ -291,11 +286,10 @@ const archiveUI = {
       ],
       [
         "الترجمة أو الشاشة العريضة لا تظهر",
-        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.18 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
+        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.53 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
       ]
     ],
-    "legacy": "إصدار سابق",
-    "movement": "في النمط الكلاسيكي تتحرك الشخصية وفق اتجاهات الشاشة بالعصا اليسرى أو مفاتيح 8 و5 و4 و6 على لوحة الأرقام. وتظل أزرار الاتجاهات ومفاتيح WASD مرتبطة باتجاه الشخصية."
+    "movement": "تقترب الكاميرا من الشخصية قرب الجدران وتبدّل الكتف تلقائيًا عند التصويب في الممرات الضيقة. يمكنك اختيار وحدة التحكم وعكس كل محور للفأرة وعصي التحكم على حدة."
   },
   "de": {
     "media": "Galerie",
@@ -306,7 +300,7 @@ const archiveUI = {
     "watch": "Zum Vorstellungsvideo",
     "count": "Installer-Downloads auf GitHub",
     "split": "Speichere beide Teile und beide Prüfdateien von Gitee im selben Ordner. Starte Verify-SHA256.cmd. Wenn SHA-256 OK angezeigt wird, entpacke .001 mit 7-Zip.",
-    "notes": "Fehler beim Ablauf des Gas- oder Selbstzerstörungs-Countdowns, die englische Abfrage am Überwachungsmonitor und überflüssiger Text auf leeren Inventarseiten wurden korrigiert. Gleiche Waffen lassen sich nun getrennt der Schnellauswahl zuweisen. Das Textpaket v1.0.18 bleibt kompatibel.",
+    "notes": "Fehler 78 am Monitor im Trainingszentrum, am Hydraulikpult der Flughafenbrücke und bei der Rückkehr zu den beiden Hunden wurde behoben. Treffer bei aufstehenden Zombies und der Zielwechsel nach einem Abschuss funktionieren zuverlässiger, F2 öffnet den Spielstandverlauf mit Vorschaubildern und das HD-Paket restauriert acht Familienporträts.",
     "search": "Hilfe durchsuchen",
     "empty": "Keine Treffer",
     "credits": "Projekt und Danksagung",
@@ -339,11 +333,10 @@ const archiveUI = {
       ],
       [
         "Übersetzung oder Breitbild fehlt",
-        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.18 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
+        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.53 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
       ]
     ],
-    "legacy": "Ältere Version",
-    "movement": "Im klassischen Modus bewegst du dich mit dem linken Stick oder den Tasten 8, 5, 4 und 6 des Ziffernblocks in Bildschirmrichtung. Steuerkreuz und WASD richten sich weiter nach der Blickrichtung der Figur."
+    "movement": "Die Schulterkamera rückt an Wänden näher heran und kann beim Zielen in engen Gängen die Seite wechseln. Wähle einen Controller und kehre die Achsen von Maus und Sticks einzeln um."
   },
   "fr": {
     "media": "Galerie",
@@ -354,7 +347,7 @@ const archiveUI = {
     "watch": "Voir la présentation",
     "count": "Téléchargements de l’installeur sur GitHub",
     "split": "Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.",
-    "notes": "Correction des erreurs possibles à la fin du compte à rebours du gaz ou de l’autodestruction, de l’affichage des choix en anglais sur le moniteur de surveillance et du texte parasite dans l’inventaire vide. Chaque exemplaire d’une arme peut avoir son propre raccourci. Le pack de textes v1.0.18 reste compatible.",
+    "notes": "L’erreur 78 a été corrigée sur le moniteur du centre d’entraînement, au panneau hydraulique du pont de l’aéroport et au retour dans la zone des deux chiens. Les tirs sur les zombies qui se relèvent et le changement de cible après une élimination sont plus fiables, F2 ouvre l’historique illustré des sauvegardes et le pack HD restaure huit portraits de famille.",
     "search": "Rechercher dans l’aide",
     "empty": "Aucun résultat",
     "credits": "À propos et remerciements",
@@ -387,11 +380,10 @@ const archiveUI = {
       ],
       [
         "Traduction ou écran large indisponible",
-        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.18 pour la traduction et les deux packs ui et textures pour le 16:9."
+        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.53 pour la traduction et les deux packs ui et textures pour le 16:9."
       ]
     ],
-    "legacy": "Ancienne version",
-    "movement": "En mode classique, le stick gauche et les touches 8, 5, 4 et 6 du pavé numérique suivent les directions à l’écran. La croix directionnelle et WASD conservent les commandes d’origine."
+    "movement": "La caméra à l’épaule se rapproche près des murs et peut changer de côté quand vous visez dans un passage étroit. Choisissez votre manette et inversez chaque axe de la souris et des sticks séparément."
   },
   "es": {
     "media": "Galería",
@@ -402,7 +394,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando aparezca SHA-256 OK, extrae el archivo .001 con 7-Zip.",
-    "notes": "Se han corregido posibles errores al terminar la cuenta atrás del gas o de la autodestrucción, el texto en inglés del monitor de seguridad y los textos sobrantes en páginas vacías del inventario. Puedes asignar un acceso rápido distinto a cada copia de un arma. El paquete de textos v1.0.18 sigue siendo compatible.",
+    "notes": "Se ha corregido el error 78 al consultar el monitor del centro de entrenamiento, usar el panel hidráulico del puente del aeropuerto o volver a la zona de los dos perros. Se han mejorado los impactos en zombis que se levantan y el cambio de objetivo tras una baja, se ha añadido el historial de partidas con capturas en F2 y se han restaurado ocho retratos familiares en el paquete HD.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -435,11 +427,10 @@ const archiveUI = {
       ],
       [
         "Faltan los subtítulos o la pantalla panorámica",
-        "Conserva los nombres de los ZIP. Añade text v1.0.18 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
+        "Conserva los nombres de los ZIP. Añade text v1.0.53 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
       ]
     ],
-    "legacy": "Versión anterior",
-    "movement": "En el modo clásico, el stick izquierdo y las teclas 8, 5, 4 y 6 del teclado numérico mueven al personaje según la pantalla. La cruceta y WASD mantienen los controles originales."
+    "movement": "La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos estrechos. Elige el mando e invierte por separado cada eje del ratón y de las palancas."
   },
   "es-419": {
     "media": "Galería",
@@ -450,7 +441,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.",
-    "notes": "Se corrigieron errores que podían ocurrir al terminar la cuenta regresiva del gas o de la autodestrucción, un problema con las opciones en inglés del monitor de seguridad y texto sobrante en páginas vacías del inventario. Puedes asignar accesos directos distintos a armas del mismo tipo. El paquete de texto v1.0.18 sigue siendo compatible.",
+    "notes": "Corregimos el error 78 al consultar el monitor del centro de entrenamiento, usar el panel hidráulico del puente del aeropuerto o volver a la zona de los dos perros. Mejoramos los impactos en zombis que se levantan y el cambio de objetivo tras una baja, agregamos el historial de partidas con capturas en F2 y restauramos ocho retratos familiares en el paquete HD.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -483,11 +474,10 @@ const archiveUI = {
       ],
       [
         "No aparecen los subtítulos o la pantalla ancha",
-        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.18 para la traducción, y ui junto con textures para la pantalla ancha."
+        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.53 para la traducción, y ui junto con textures para la pantalla ancha."
       ]
     ],
-    "legacy": "Versión anterior",
-    "movement": "En el modo clásico, mueve al personaje según la pantalla con la palanca izquierda o las teclas 8, 5, 4 y 6 del teclado numérico. La cruceta y WASD conservan los controles originales."
+    "movement": "La cámara sobre el hombro se acerca junto a las paredes y puede cambiar de lado al apuntar en pasillos angostos. Elige el control e invierte por separado cada eje del mouse y de las palancas."
   },
   "it": {
     "media": "Galleria",
@@ -498,7 +488,7 @@ const archiveUI = {
     "watch": "Guarda la presentazione",
     "count": "Download del programma di installazione su GitHub",
     "split": "Salva le due parti e i due file di verifica di Gitee nella stessa cartella. Esegui Verify-SHA256.cmd e, quando compare SHA-256 OK, estrai il file .001 con 7-Zip.",
-    "notes": "Corretti i possibili errori allo scadere del conto alla rovescia del gas o dell’autodistruzione, le opzioni in inglese sul monitor di sorveglianza e il testo in eccesso nelle pagine vuote dell’inventario. Puoi assegnare una scorciatoia diversa a ogni esemplare della stessa arma. Il pacchetto di testi v1.0.18 resta compatibile.",
+    "notes": "Corretto l’errore 78 al monitor del centro di addestramento, al pannello idraulico del ponte dell’aeroporto e al ritorno nell’area dei due cani. Migliorati i colpi sugli zombi che si rialzano e il cambio di bersaglio dopo un’uccisione, aggiunta la cronologia dei salvataggi con anteprime su F2 e restaurati otto ritratti di famiglia nel pacchetto HD.",
     "search": "Cerca nella guida",
     "empty": "Nessun risultato",
     "credits": "Progetto e ringraziamenti",
@@ -531,11 +521,10 @@ const archiveUI = {
       ],
       [
         "Mancano sottotitoli o formato panoramico",
-        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.18 per la traduzione e sia ui sia textures per il formato panoramico."
+        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.53 per la traduzione e sia ui sia textures per il formato panoramico."
       ]
     ],
-    "legacy": "Versione precedente",
-    "movement": "In modalità classica la levetta sinistra e i tasti 8, 5, 4 e 6 del tastierino numerico seguono le direzioni sullo schermo. La croce direzionale e WASD mantengono i comandi originali."
+    "movement": "La telecamera sulla spalla si avvicina in prossimità dei muri e può cambiare lato quando miri in spazi stretti. Scegli il controller e inverti separatamente ciascun asse del mouse e delle levette."
   },
   "pt-BR": {
     "media": "Galeria",
@@ -546,7 +535,7 @@ const archiveUI = {
     "watch": "Assistir à apresentação",
     "count": "Downloads do instalador no GitHub",
     "split": "Salve as duas partes e os dois arquivos de verificação do Gitee na mesma pasta. Execute Verify-SHA256.cmd e, quando aparecer SHA-256 OK, extraia o arquivo .001 com o 7-Zip.",
-    "notes": "Corrigimos falhas que podiam ocorrer no fim da contagem regressiva do gás ou da autodestruição, a exibição das opções em inglês no monitor de segurança e textos indevidos em páginas vazias do inventário. Cada arma do mesmo modelo pode ter um atalho próprio. O pacote de textos v1.0.18 continua compatível.",
+    "notes": "Corrigimos o erro 78 ao consultar o monitor do centro de treinamento, usar o painel hidráulico da ponte do aeroporto ou voltar à área dos dois cães. Melhoramos os acertos em zumbis que se levantam e a troca de alvo após um abate, incluímos o histórico de salvamentos com imagens em F2 e restauramos oito retratos de família no pacote HD.",
     "search": "Buscar na ajuda",
     "empty": "Nenhum resultado",
     "credits": "Sobre o projeto e agradecimentos",
@@ -579,11 +568,10 @@ const archiveUI = {
       ],
       [
         "Não aparecem legendas ou tela ampla",
-        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.18 para a tradução e os dois pacotes ui e textures para 16:9."
+        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.53 para a tradução e os dois pacotes ui e textures para 16:9."
       ]
     ],
-    "legacy": "Versão anterior",
-    "movement": "No modo clássico, use o analógico esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para seguir as direções da tela. O direcional e WASD mantêm os controles originais."
+    "movement": "A câmera sobre o ombro se aproxima junto às paredes e pode trocar de lado ao mirar em corredores estreitos. Escolha o controle e inverta cada eixo do mouse e dos analógicos separadamente."
   },
   "pt-PT": {
     "media": "Galeria",
@@ -594,7 +582,7 @@ const archiveUI = {
     "watch": "Ver apresentação",
     "count": "Transferências do instalador no GitHub",
     "split": "Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.",
-    "notes": "Corrigimos erros que podiam ocorrer no fim da contagem decrescente do gás ou da autodestruição, a apresentação das opções em inglês no monitor de vigilância e texto a mais em páginas vazias do inventário. Podes atribuir atalhos diferentes a armas do mesmo modelo. O pacote de texto v1.0.18 continua compatível.",
+    "notes": "Foi corrigido o erro 78 ao consultar o monitor do centro de treino, usar o painel hidráulico da ponte do aeroporto ou voltar à zona dos dois cães. Melhorámos os acertos em zombies que se levantam e a mudança de alvo após um abate, adicionámos o histórico de gravações com imagens em F2 e restaurámos oito retratos de família no pacote HD.",
     "search": "Pesquisar na ajuda",
     "empty": "Sem resultados",
     "credits": "Sobre o projeto e agradecimentos",
@@ -627,11 +615,10 @@ const archiveUI = {
       ],
       [
         "Faltam legendas ou ecrã panorâmico",
-        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.18 para a tradução e os pacotes ui e textures para 16:9."
+        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.53 para a tradução e os pacotes ui e textures para 16:9."
       ]
     ],
-    "legacy": "Versão anterior",
-    "movement": "No modo clássico, usa o manípulo esquerdo ou as teclas 8, 5, 4 e 6 do teclado numérico para te moveres segundo as direções do ecrã. Os botões direcionais e WASD mantêm os controlos originais."
+    "movement": "A câmara sobre o ombro aproxima-se junto às paredes e pode mudar de lado ao apontar em corredores estreitos. Escolhe o comando e inverte cada eixo do rato e dos manípulos separadamente."
   },
   "cs": {
     "media": "Galerie",
@@ -642,7 +629,7 @@ const archiveUI = {
     "watch": "Přehrát úvodní video",
     "count": "Počet stažení instalátoru z GitHubu",
     "split": "Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.",
-    "notes": "Opravili jsme chyby při vypršení odpočtu plynu nebo autodestrukce, zobrazení anglické nabídky bezpečnostního monitoru a přebytečný text na prázdných stránkách inventáře. Každé zbrani stejného typu lze přiřadit vlastní zkratku. Textový balíček v1.0.18 zůstává kompatibilní.",
+    "notes": "Opravili jsme chybu 78 u monitoru ve výcvikovém středisku, u hydraulického panelu na letištním mostě a při návratu do oblasti se dvěma psy. Zlepšili jsme zásahy vstávajících zombií a přepínání cílů po zabití, přidali historii uložených pozic s náhledy pod F2 a v HD balíčku obnovili osm rodových portrétů.",
     "search": "Hledat v nápovědě",
     "empty": "Žádné výsledky",
     "credits": "O projektu a poděkování",
@@ -675,11 +662,10 @@ const archiveUI = {
       ],
       [
         "Chybí překlad nebo širokoúhlý obraz",
-        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.18 pro překlad a oba balíčky ui a textures pro 16:9."
+        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.53 pro překlad a oba balíčky ui a textures pro 16:9."
       ]
     ],
-    "legacy": "Starší verze",
-    "movement": "V klasickém režimu se levou páčkou a klávesami 8, 5, 4 a 6 na numerické klávesnici pohybujete podle obrazu. Směrový kříž a WASD zachovávají původní ovládání podle natočení postavy."
+    "movement": "Kamera přes rameno se u stěn přiblíží a při míření v úzkých prostorách může změnit stranu. Můžete vybrat ovladač a obrátit každou osu myši i páček zvlášť."
   },
   "pl": {
     "media": "Galeria",
@@ -690,7 +676,7 @@ const archiveUI = {
     "watch": "Obejrzyj prezentację",
     "count": "Pobrania instalatora z GitHub",
     "split": "Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.",
-    "notes": "Usunięto błędy występujące po zakończeniu odliczania gazu lub samozniszczenia, poprawiono angielski tekst na monitorze ochrony i usunięto zbędne napisy z pustych stron ekwipunku. Każdemu egzemplarzowi tej samej broni można przypisać osobny skrót. Pakiet tekstowy v1.0.18 nadal działa.",
+    "notes": "Naprawiono błąd 78 przy monitorze w ośrodku szkoleniowym, przy panelu hydraulicznym mostu na lotnisku i po powrocie do strefy z dwoma psami. Poprawiono trafienia we wstające zombie i zmianę celu po zabiciu wroga, dodano historię zapisów z podglądem pod F2 i odnowiono osiem portretów rodzinnych w pakiecie HD.",
     "search": "Szukaj w pomocy",
     "empty": "Brak wyników",
     "credits": "O projekcie i podziękowania",
@@ -723,11 +709,10 @@ const archiveUI = {
       ],
       [
         "Brak tłumaczenia lub obrazu panoramicznego",
-        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.18 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
+        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.53 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
       ]
     ],
-    "legacy": "Starsza wersja",
-    "movement": "W trybie klasycznym lewy drążek i klawisze 8, 5, 4 i 6 na klawiaturze numerycznej pozwalają poruszać się względem ekranu. Krzyżak i WASD zachowują oryginalne sterowanie."
+    "movement": "Kamera znad ramienia zbliża się przy ścianach i może zmienić stronę podczas celowania w ciasnych przejściach. Wybierz kontroler i odwróć każdą oś myszy oraz drążków osobno."
   },
   "ru": {
     "media": "Галерея",
@@ -738,7 +723,7 @@ const archiveUI = {
     "watch": "Смотреть обзор",
     "count": "Загрузки установщика с GitHub",
     "split": "Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.",
-    "notes": "Исправлены возможные ошибки при завершении отсчёта до выпуска газа или самоуничтожения, отображение английского текста на мониторе охраны и лишние надписи на пустых страницах инвентаря. Каждому экземпляру одного оружия можно назначить отдельную клавишу. Пакет текстов v1.0.18 по-прежнему подходит.",
+    "notes": "Исправлена ошибка 78 при просмотре монитора в учебном центре, работе с гидравликой моста в аэропорту и возвращении в зону с двумя собаками. Улучшены попадания по встающим зомби и смена цели после убийства, по F2 открывается история сохранений со снимками, а в HD-пакете восстановлены восемь семейных портретов.",
     "search": "Поиск в справке",
     "empty": "Ничего не найдено",
     "credits": "О проекте и благодарности",
@@ -771,11 +756,10 @@ const archiveUI = {
       ],
       [
         "Нет перевода или широкоформатного режима",
-        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.18 для перевода, а для 16:9 оба пакета ui и textures."
+        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.53 для перевода, а для 16:9 оба пакета ui и textures."
       ]
     ],
-    "legacy": "Предыдущая версия",
-    "movement": "В классическом режиме левый стик и клавиши 8, 5, 4 и 6 на цифровом блоке задают направление относительно экрана. Крестовина и WASD сохраняют исходное управление относительно персонажа."
+    "movement": "У стен камера приближается к персонажу, а при прицеливании в узких проходах может сменить плечо. Можно выбрать геймпад и отдельно инвертировать каждую ось мыши и стиков."
   },
   "uk": {
     "media": "Галерея",
@@ -786,7 +770,7 @@ const archiveUI = {
     "watch": "Переглянути огляд",
     "count": "Завантаження інсталятора з GitHub",
     "split": "Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.",
-    "notes": "Виправлено можливі помилки після завершення відліку до випуску газу або самознищення, відображення англомовних опцій на моніторі охорони та зайві написи на порожніх сторінках інвентарю. Кожному екземпляру однакової зброї можна призначити окрему клавішу. Текстовий пакет v1.0.18 залишається сумісним.",
+    "notes": "Виправлено помилку 78 під час перегляду монітора в навчальному центрі, роботи з гідравлічною панеллю мосту в аеропорту й повернення до зони з двома собаками. Поліпшено влучання в зомбі, які підводяться, і зміну цілі після вбивства, за F2 відкривається історія збережень зі знімками, а в HD-пакеті відновлено вісім родинних портретів.",
     "search": "Пошук у довідці",
     "empty": "Нічого не знайдено",
     "credits": "Про проєкт і подяки",
@@ -819,11 +803,10 @@ const archiveUI = {
       ],
       [
         "Немає перекладу або широкоформатного режиму",
-        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.18 для перекладу, а для 16:9 обидва пакети ui й textures."
+        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.53 для перекладу, а для 16:9 обидва пакети ui й textures."
       ]
     ],
-    "legacy": "Попередня версія",
-    "movement": "У класичному режимі лівий стік і клавіші 8, 5, 4 та 6 цифрового блока задають напрямок руху відносно екрана. Хрестовина й WASD зберігають керування відносно персонажа."
+    "movement": "Біля стін камера наближається до персонажа, а під час прицілювання у вузьких проходах може змінити плече. Можна вибрати контролер і окремо інвертувати кожну вісь миші та стіків."
   },
   "tr": {
     "media": "Galeri",
@@ -834,7 +817,7 @@ const archiveUI = {
     "watch": "Tanıtımı izle",
     "count": "GitHub yükleyici indirme sayısı",
     "split": "Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.",
-    "notes": "Gaz veya kendini imha geri sayımı sona erdiğinde oluşabilen hatalar, güvenlik monitöründeki İngilizce seçeneklerin görünümü ve boş envanter sayfalarındaki fazladan yazılar düzeltildi. Aynı türdeki silahlara ayrı kısayollar atayabilirsiniz. v1.0.18 metin paketini kullanmaya devam edebilirsiniz.",
+    "notes": "Eğitim merkezindeki monitörü incelerken, havaalanı köprüsünün hidrolik panelini kullanırken veya iki köpeğin olduğu bölgeye dönerken görülen 78 numaralı hata düzeltildi. Ayağa kalkan zombilere isabet ve düşman öldükten sonra hedef değiştirme iyileştirildi, F2 ile açılan resimli kayıt geçmişi eklendi ve HD paketinde sekiz aile portresi restore edildi.",
     "search": "Yardımda ara",
     "empty": "Sonuç bulunamadı",
     "credits": "Proje hakkında ve teşekkürler",
@@ -867,10 +850,9 @@ const archiveUI = {
       ],
       [
         "Çeviri veya geniş ekran görünmüyor",
-        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.18, geniş ekran için hem ui hem de textures paketini ekleyin."
+        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.53, geniş ekran için hem ui hem de textures paketini ekleyin."
       ]
     ],
-    "legacy": "Önceki sürüm",
-    "movement": "Klasik modda sol çubukla veya sayısal tuş takımındaki 8, 5, 4 ve 6 tuşlarıyla ekrana göre hareket edebilirsiniz. Yön tuşları ve WASD karakterin baktığı yönü temel alır."
+    "movement": "Omuz kamerası duvarların yanında yaklaşır ve dar alanlarda nişan alırken taraf değiştirebilir. Kontrol cihazını seçebilir, farenin ve analog çubukların her eksenini ayrı ayrı ters çevirebilirsin."
   }
 };

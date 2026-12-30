@@ -25,19 +25,80 @@
 
   const workerURL = new URL('assist-hash.js', document.currentScript?.src || document.baseURI);
   workerURL.search = new URL(document.currentScript?.src || document.baseURI).search;
-  const exe = 'recvx-native-public-119-setup.exe';
-  const parts = ['recvx-native-public-109.7z.001', 'recvx-native-public-109.7z.002'];
+  const exe = 'recvx-native-public-153-setup.exe';
+  const parts = ['recvx-native-public-153.7z.001', 'recvx-native-public-153.7z.002'];
   const downloads = new Map([
-    [exe, [187007317, '4d126028972a24ce85b421893c948468198fc7f411eb63187efa8d5e2326dbf4']],
-    [parts[0], [94208000, '359045ad69faed6706c562c15336e98efa99d4b603d23ced659c3bfba9846391']],
-    [parts[1], [92735756, '5935dbdf9b647817c5a2c3ff6c92a057c61de7b31b713b6ef3137ac5572c66ef']],
-    ['recvx-audio-v1.0.0.zip', [191883, '1cfc6adf96efb2502d7b984ef16175f343de706fd800477af65c4bc6a1be0858']],
-    ['recvx-dc-hd-v1.0.0.zip', [4250713, '4e2b5178959c39fa2ccf90da3c6759ef49b93070e5732706c0ec524e182df211']],
-    ['recvx-movies-v1.0.0.zip', [4724944989, '958c89b31f3887ac00692002befaf3472a6296ec32ad83a3a78a085e1b0b6753']],
-    ['recvx-text-v1.0.18.zip', [5003978, 'ebc50be8f0aa4dcf20adb7af9c9eb02a84302254b9ea3413e0c087f5ea14b388']],
-    ['recvx-textures-v1.0.0.zip', [33327221, '1dbeca5688ac7863df8fa0ecb12d3d2abf8321c9ebdd68dc247c5502133a23f6']],
-    ['recvx-ui-v1.0.0.zip', [320519843, '463e1865b850662a1daa984eee8aa523432cfc0fe97f44cf0f2d31cf347707aa']]
-  ]);
+  [
+    "recvx-native-public-153-setup.exe",
+    [
+      187129241,
+      "e9a579a4b522de7620d3fdee3a1836acfdd0139ce8c454b4b050a94374754157"
+    ]
+  ],
+  [
+    "recvx-native-public-153.7z.001",
+    [
+      94208000,
+      "189969b964626a89156be4078e32d92bcd723530d3ea78cfb4a29d6cefd9078a"
+    ]
+  ],
+  [
+    "recvx-native-public-153.7z.002",
+    [
+      92921411,
+      "3a9d79c22c418aa23f3945a971eb3948090e26bbe88309b0a62fe4fecb976f56"
+    ]
+  ],
+  [
+    "recvx-audio-v1.0.0.zip",
+    [
+      191883,
+      "1cfc6adf96efb2502d7b984ef16175f343de706fd800477af65c4bc6a1be0858"
+    ]
+  ],
+  [
+    "recvx-textures-v1.0.0.zip",
+    [
+      33327221,
+      "1dbeca5688ac7863df8fa0ecb12d3d2abf8321c9ebdd68dc247c5502133a23f6"
+    ]
+  ],
+  [
+    "recvx-ui-v1.0.0.zip",
+    [
+      320519843,
+      "463e1865b850662a1daa984eee8aa523432cfc0fe97f44cf0f2d31cf347707aa"
+    ]
+  ],
+  [
+    "recvx-dc-hd-v1.0.0.zip",
+    [
+      4250713,
+      "4e2b5178959c39fa2ccf90da3c6759ef49b93070e5732706c0ec524e182df211"
+    ]
+  ],
+  [
+    "recvx-hd-textures-v1.2.0.zip",
+    [
+      5942603562,
+      "5bf28e8e76330f1988c5d1eb0c9b31990296dfd2996175dbf63eb7fb46e98519"
+    ]
+  ],
+  [
+    "recvx-text-v1.0.53.zip",
+    [
+      5004017,
+      "6160af353ef77c62b9b7808160cafeb46ffcda8e4400832981696cac0e48d3d4"
+    ]
+  ],
+  [
+    "recvx-movies-v1.0.0.zip",
+    [
+      4724944989,
+      "958c89b31f3887ac00692002befaf3472a6296ec32ad83a3a78a085e1b0b6753"
+    ]
+  ]
+]);
   const ps2 = 'PS2 USA · SLUS-20184 · ISO';
   const discs = ['Dreamcast USA · 1/2 · CUE + 3 BIN', 'Dreamcast USA · 2/2 · CUE + 3 BIN', 'Wii USA · SBDE08 Rev 0 · RVZ'];
   const want = [false, false, false];
@@ -264,7 +325,7 @@
     const discGroup = node('div', '', 'rx-assist-discs');
     const source = node('select');
     source.dir = 'ltr';
-    for (const mirror of ['GitHub', 'Google Drive']) source.append(node('option', mirror));
+    for (const mirror of ['GitHub', 'Google Drive', 'Gitee']) source.append(node('option', mirror));
     source.value = state.mirror;
     source.setAttribute('aria-label', t[17]);
     const heading = node('div', '', 'rx-assist-head');
@@ -301,7 +362,7 @@
       const url = URL.createObjectURL(new Blob(['\ufeff', contents], {type: 'text/plain;charset=utf-8'}));
       const a = node('a');
       a.href = url;
-      a.download = 'recvx-1.0.19-' + lang + '.txt';
+      a.download = 'recvx-1.0.53-' + lang + '.txt';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }));
@@ -320,20 +381,21 @@
       dc[0].disabled = dependencies;
       const imageNames = [ps2, ...discs.filter((_, i) => dc[i].checked)];
       const zips = packs.flatMap((group, i) => selected[i] ?
-        group.map(key => 'recvx-' + key + '-v1.0.' + (key === 'text' ? 18 : 0) + '.zip') : []);
-      const files = [exe, ...zips];
+        group.map(key => packNames[key]) : []);
+      const split = state.mirror === 'Gitee';
+      const files = [...(split ? parts : [exe]), ...zips];
       amount.textContent = size(files.reduce((sum, name) => sum + downloads.get(name)[0], 0));
       names.textContent = files.join('\n');
-      const lines = [dependencies ? shared.dc : ''].filter(Boolean);
+      const lines = [split ? t[18] : '', selected[5] ? shared.d5 : '', dependencies ? shared.dc : ''].filter(Boolean);
       note.textContent = lines.join(' ');
       note.hidden = !lines.length;
       feedback.textContent = '';
-      const downloadURL = state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
-        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19';
+      const downloadURL = split ? 'https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53' : state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
+        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53';
       const drive = document.querySelector('#packs a[href*="drive.google.com"]')?.href;
-      contents = ['RECVX Native v1.0.19 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
+      contents = ['RECVX Native v1.0.53 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
         downloadURL, ...(zips.length && drive ? [drive] : []), '', ...files, 'SHA256SUMS.txt', 'Verify-SHA256.cmd',
-        '', ...imageNames, ...(dc.some(box => box.checked) ? [shared.a2] : []), ...(dependencies ? [shared.dc] : []),
+        '', ...lines, ...imageNames, ...(dc.some(box => box.checked) ? [shared.a2] : []),
         '', shared.install, '1. ' + shared.s1, '2. ' + shared.s2, '3. ' + shared.s3,
         ...(zips.length ? ['', shared.help] : []), ''].join('\r\n');
     }

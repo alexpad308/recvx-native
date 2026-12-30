@@ -2,19 +2,23 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · **Türkçe** · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.19 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.53 · Windows x64
 
 Windows’ta Rockfort Adası’na geri dönün. Adayı klasik sabit kameralarla keşfedin veya omuz üstü görüşe geçerek nişan alın.
 
-[Windows için indir](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Ek paketler](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Oyuncu rehberi ↗](https://recvx.com/?lang=tr#features)
+[Windows için indir](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Ek paketler](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Oyuncu rehberi ↗](https://recvx.com/?lang=tr#features)
 
 > 187 MB · Kendi ABD sürümü PS2 diskinizin ISO dosyası gerekir (`SLUS-20184`)
 
-**[Sürüm notları · v1.0.19](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19)**　Gaz veya kendini imha geri sayımı sona erdiğinde oluşabilen hatalar, güvenlik monitöründeki İngilizce seçeneklerin görünümü ve boş envanter sayfalarındaki fazladan yazılar düzeltildi. Aynı türdeki silahlara ayrı kısayollar atayabilirsiniz. v1.0.18 metin paketini kullanmaya devam edebilirsiniz.
+**[Sürüm notları · v1.0.53](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53)**　Eğitim merkezindeki monitörü incelerken, havaalanı köprüsünün hidrolik panelini kullanırken veya iki köpeğin olduğu bölgeye dönerken görülen 78 numaralı hata düzeltildi. Ayağa kalkan zombilere isabet ve düşman öldükten sonra hedef değiştirme iyileştirildi, F2 ile açılan resimli kayıt geçmişi eklendi ve HD paketinde sekiz aile portresi restore edildi.
+
+Omuz kamerası duvarların yanında yaklaşır ve dar alanlarda nişan alırken taraf değiştirebilir. Kontrol cihazını seçebilir, farenin ve analog çubukların her eksenini ayrı ayrı ters çevirebilirsin.
+
+[Sekiz aile portresinin onarımı](https://recvx.com/?lang=tr#portraits) · [Modern kayıtlar ve kayıt geçmişi](https://recvx.com/?lang=tr#history)
 
 ## ABD PS2 sürümünden Windows’a özel sürüme
 
-Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.19’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.
+Sabit kameralardan omuz üstü nişan almaya, daktilodan oda girişinde kayda kadar v1.0.53’un sunduğu seçenekleri keşfedin. Kısayollar varsayılan ayarlara göredir. Tuşları değiştirdiyseniz oyundaki simgeleri izleyin. Bazı bölümler düşmanlar ve hikâye sahneleri hakkında ipuçları içerir.
 
 ## Görüntü ve ses
 
@@ -33,6 +37,10 @@ Varsayılan olarak Direct3D 11 kullanılır. Anizotropik filtreleme dâhil doku 
 ### HD videolar ve menüler
 
 `movies` paketi ara sahneleri 1080p çözünürlükte ve yaklaşık 59,94 FPS hızında, özgün görüntü oranıyla ve disk sesiyle eşzamanlı oynatır. HD dosya yoksa diskteki video kullanılır. `ui` paketi menüleri, eşya simgelerini ve arayüz dokularını yeniler. `audio` paketiyle başlık ekranında Japonca seslendirmeyi seçebilirsiniz. Ses çıkışı stereo veya mono olabilir.
+
+### Müzik çalar
+
+Müzik çalarda favorilerini kaydet, ilerleme çubuğunu sürükle veya sol ve sağ tuşlarıyla on saniye atla. Listeyi tekrarlayabilir ve arka planda dinleyebilirsin. Bazı şarkılarda sözler müzikle eş zamanlı gösterilir.
 
 ## Kamera ve kontroller
 
@@ -88,7 +96,21 @@ Sağ Alt ve klavyenin üst sırasındaki 1–7 ile kaydedin, sağ Ctrl ve 0–9 
 
 `F4` ile kapı ve merdiven animasyonlarını tam izleme, elle atlama (varsayılan) ve otomatik atlama arasında geçiş yapın. Açılışı veya hikâye sahnelerini otomatik atlayabilirsiniz. Doğrudan atlanamayan sahneler, oyuncu müdahalesi gerekene kadar hızlandırılır.
 
+## Modern kayıtlar ve kayıt geçmişi
+
+Hikâye modunda Ayarlar → Modern kayıtlar bölümünü aç, özelliği etkinleştir ve ayarları kaydet. İlk kurulumda kapalıdır. Bu özellik açıkken oyun odaya girdiğin anda otomatik olarak kaydedilir. Çatışmadan sonra elle kaydetsen bile yüklediğinde odaya girdiğin ana dönersin. Mürekkep şeridi harcamazsın.
+
+Karakteri kontrol ederken F2’ye bas veya oyunu duraklatıp Oturum → Modern kaydı yükle seçeneğini kullan. Oda adı, numarası veya notla ara. Önizlemeleri, oyun süresini ve yerel kayıt saatini karşılaştır ya da oturuma ve sürüme göre filtrele. Bir kapıdan tekrar geçmek için çıktığın odanın kaydını favorilere ekle.
+
+− ve + ile yuva değiştir. F7 kaydeder, F8 yükler. Doğrudan kaydetmek için sağ Alt ile üst sıradaki 1–7 tuşlarını, yüklemek için sağ Ctrl ile 0–9 tuşlarını kullan. Otomatik kayıtlar sırayla 8, 9 ve 0’ı doldurur. Sonra en yeni kayıt 0’a, eskiler geçmişe gider. 3, 10 (varsayılan), 30, 100 veya sınırsız otomatik kayıt tutabilirsin. Elle kaydettiklerin ve favorilerin ayrı sayılır.
+
+Temizlik yalnızca filtreye uyan, favorilere eklenmemiş eski otomatik kayıtları arşivden siler. Tek başına not eklemek kaydı korumaz. Notlarını gizli tutmak için dışa aktardığın .rqz dosyasını paylaş. İçe aktardığın kayıtları favorilerden yükle. Yedeklemek için oyundan çık ve history/ ile exports/ dâhil tüm saves/states/ klasörünü kopyala.
+
 ## Zorluk ve çatışma
+
+### Düşman sağlığı ve hasar
+
+Erişilebilirlik ayarlarında düşman sağlığını sürekli veya isabetten sonra yaklaşık üç saniye gösterebilirsin. Sağlık ve hasar sayıları varsayılan olarak kapalıdır. Sağlığı açtığında ikisi de görünür, ardından ayrı ayrı ayarlanabilir.
 
 ### Zor mod
 
@@ -96,7 +118,7 @@ Yeni oyunda Zor’u seçin. Normal moda göre zombiler yaklaşık 1,7 kat canla 
 
 ### Savaş modu ve Paralı Askerler
 
-Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.19’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz.
+Savaş modunda odaları birinci şahıs bakışıyla veya üçüncü şahıs bakışının klasik ya da modern kamerasıyla temizleyin. Üç seçeneğin süreleri ayrı tutulur. v1.0.53’da Paralı Askerler seçeneğini seçtiğinizde yalnızca bir uyarı sesi duyulur ve mod açılmaz.
 
 ### Ateşli silahlar ve rastgele kafadan vuruşlar
 
@@ -142,23 +164,28 @@ The Darkside Chronicles’ın ABD sürümünün RVZ dosyasını (`SBDE08 Rev 0`)
 
 Windows 10/11 x64, Direct3D 11 (özellik düzeyi 11_0) ve Visual C++ v14 x64 önerilir. 20 GB boş alana ek olarak dönüştürme işlemi için geçici alan ayırın.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.19) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.19/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.53) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.53/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. EXE dosyasını ve aşağıdaki iki doğrulama dosyasını aynı klasöre kaydedin. `Verify-SHA256.cmd` dosyasını çalıştırın ve “SHA-256 OK” mesajının göründüğünü doğrulayın.
 2. Kurulumu başlatın. Yazma izniniz olan bir klasör seçin ve yasaların izin verdiği ölçüde kendi ABD sürümü PS2 diskinizden oluşturduğunuz ISO dosyasını belirtin. Diğer diskler isteğe bağlıdır.
 3. İstediğiniz paketleri seçin. Masaüstü kısayolunu veya `NativeLauncher.exe` dosyasını açın, dili ve çözünürlüğü ayarlayıp oyunu başlatın.
 
-[Önceki sürüm · Gitee v1.0.9](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.9) · .7z.001 + .7z.002 · İki parçayı ve doğrulama dosyalarını indirin. Doğruladıktan sonra ilk parçayı 7-Zip ile açın.
+[Gitee · v1.0.53](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.53) · .7z.001 + .7z.002 · Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.
 
 ## Ek paketler
 
 [Google Drive’ı aç](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · İstediğiniz özellikleri işaretleyin ve listedeki ZIP dosyalarını Google Drive’dan indirin. Dosyaların adını değiştirmeyin ve arşivleri açmayın. Paketleri daha sonra başlatıcıdan da ekleyebilirsiniz.
 
-- **Çeviriler ve altyazılar**  `recvx-text-v1.0.18.zip`
+- **Çeviriler ve altyazılar**  `recvx-text-v1.0.53.zip`
 - **16:9 geniş ekran ve HD menüler**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD videolar**  `recvx-movies-v1.0.0.zip`
 - **Başlık ekranında Japonca ses**  `recvx-audio-v1.0.0.zip`
 - **HD Dreamcast fotoğrafları**  `recvx-dc-hd-v1.0.0.zip`
+- **HD ortamlar ve karakterler**  `recvx-hd-textures-v1.2.0.zip` · 5.53 GiB
+
+HD arayüzden ve geniş ekran arka planlarından bağımsızdır. En az 6 GiB ek alan ayır ve özgün dokularla HD dokular arasında geçici olarak geçiş yapmak için F11’e bas.
+
+HD paketindeki bazı ayrıntıların kaynakları JuanchoTexHD / JuanchoTex HD · RE-ENHANCE
 
 HD fotoğraflar için önce ilk Dreamcast sürümünün 1. diskini içe aktarın.
 
