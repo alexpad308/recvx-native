@@ -6,6 +6,8 @@
 
 重返洛克福特島。在 Windows 上以經典的固定視角探索，或切換到越肩視角，親自瞄準敵人。
 
+**觀看專案介紹** · [Bilibili (中文)](https://www.bilibili.com/video/BV1AESJziEuV/) · [YouTube (英文)](https://www.youtube.com/watch?v=9jsOD5zvxcE)
+
 [下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
 
 > 187 MB · 需自備美版 PS2 光碟映像檔（ISO，`SLUS-20184`）

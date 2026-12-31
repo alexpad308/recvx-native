@@ -6,6 +6,8 @@
 
 Torna sull’isola di Rockfort su Windows. Esplora l’isola con le classiche inquadrature fisse o passa alla visuale da sopra la spalla per mirare liberamente.
 
+**Guarda la presentazione** · [YouTube (inglese)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (cinese)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Scarica per Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Pacchetti extra](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guida al gioco ↗](https://recvx.com/?lang=it#features)
 
 > 187 MB · Serve l’immagine ISO del tuo disco PS2 americano (`SLUS-20184`)

@@ -6,6 +6,8 @@
 
 Explore Rockfort Island with the original fixed cameras or switch to an over-the-shoulder view. RECVX Native runs directly on Windows without a console emulator.
 
+**Watch the introduction** · [YouTube (English)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (Chinese)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs on Google Drive](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Build from source](#build-from-source)
 
 > **You need a US PS2 disc image in ISO format (SLUS-20184).** Make a copy from your own disc where permitted. The installer and repository contain no disc images. Dreamcast and Wii discs are optional.

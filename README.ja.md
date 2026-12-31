@@ -6,6 +6,8 @@
 
 ロックフォート島を、オリジナルの固定カメラでも、肩越し視点でも探索できます。Windows 上で直接動作し、エミュレーターは不要です。
 
+**紹介動画を見る** · [YouTube (英語)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (中国語)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Windows 版をダウンロード](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック（Google ドライブ）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [ソースからビルド](#ソースからビルド)
 
 > **北米 PS2 版のディスクイメージ（SLUS-20184、ISO 形式）が必要です。** 法令の範囲内で、ご自身のディスクから作成してください。インストーラーとリポジトリにディスクイメージは含まれません。ドリームキャスト版と Wii 版は任意です。

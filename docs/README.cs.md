@@ -6,6 +6,8 @@
 
 Vraťte se na ostrov Rockfort ve verzi pro Windows. Prozkoumejte ho s klasickými pevnými kamerami nebo přepněte na pohled přes rameno a miřte podle sebe.
 
+**Přehrát úvodní video** · [YouTube (anglicky)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (čínsky)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Stáhnout pro Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Volitelné balíčky](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Herní příručka ↗](https://recvx.com/?lang=cs#features)
 
 > 187 MB · Vyžaduje obraz ISO vlastního disku americké verze pro PS2 (`SLUS-20184`)

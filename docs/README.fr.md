@@ -6,6 +6,8 @@
 
 Retournez sur l’île de Rockfort sous Windows. Explorez les lieux avec les caméras fixes d’origine ou passez en vue à l’épaule pour viser librement.
 
+**Voir la présentation** · [YouTube (anglais)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (chinois)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Télécharger pour Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Packs facultatifs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guide de jeu ↗](https://recvx.com/?lang=fr#features)
 
 > 187 Mo · Image ISO de votre disque PS2 américain requise (`SLUS-20184`)

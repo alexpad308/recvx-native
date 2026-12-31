@@ -6,6 +6,8 @@
 
 重返洛克福特岛。在 Windows 上用经典固定镜头探索，或切换到越肩视角，亲自控制瞄准方向。
 
+**观看项目介绍** · [Bilibili (中文)](https://www.bilibili.com/video/BV1AESJziEuV/) · [YouTube (英文)](https://www.youtube.com/watch?v=9jsOD5zvxcE)
+
 [下载 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [可选增强包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-CN#features)
 
 > 187 MB · 需自备美版 PS2 ISO（`SLUS-20184`）

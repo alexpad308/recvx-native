@@ -18,6 +18,12 @@
 
 </div>
 
+<div dir="rtl">
+
+**شاهد الفيديو التعريفي** · [YouTube (الإنجليزية)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (الصينية)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
+</div>
+
 [تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
 
 <div dir="rtl">

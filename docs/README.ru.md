@@ -6,6 +6,8 @@
 
 Вернитесь на остров Рокфорт. Исследуйте его на Windows с классическими фиксированными камерами или переключитесь на вид из-за плеча, чтобы целиться вручную.
 
+**Смотреть обзор** · [YouTube (на английском)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (на китайском)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Скачать для Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Дополнения](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Руководство игрока ↗](https://recvx.com/?lang=ru#features)
 
 > 187 МБ · Нужен собственный ISO-образ американского издания для PS2 (`SLUS-20184`)

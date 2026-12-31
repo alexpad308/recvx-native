@@ -6,6 +6,8 @@
 
 Windows’ta Rockfort Adası’na geri dönün. Adayı klasik sabit kameralarla keşfedin veya omuz üstü görüşe geçerek nişan alın.
 
+**Tanıtımı izle** · [YouTube (İngilizce)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (Çince)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Windows için indir](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Ek paketler](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Oyuncu rehberi ↗](https://recvx.com/?lang=tr#features)
 
 > 187 MB · Kendi ABD sürümü PS2 diskinizin ISO dosyası gerekir (`SLUS-20184`)

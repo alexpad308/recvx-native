@@ -6,6 +6,8 @@
 
 再びロックフォート島へ。固定カメラと肩越し視点を切り替えながら Windows で探索を楽しめます。
 
+**紹介動画を見る** · [YouTube (英語)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (中国語)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Windows 版を入手](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [プレイガイド ↗](https://recvx.com/?lang=ja#features)
 
 > 187 MB · 北米 PS2 版 ISO（`SLUS-20184`）が必要です

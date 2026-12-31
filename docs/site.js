@@ -362,10 +362,12 @@ async function loadStat(kind) {
   finally { clearTimeout(timeout); }
 }
 
-const videos = [
-  {site:'Bilibili', link:'https://www.bilibili.com/video/BV1AESJziEuV/',
-    embed:'https://player.bilibili.com/player.html?bvid=BV1AESJziEuV&page=1&autoplay=0&danmaku=0&high_quality=1'}
-];
+const introductions = {
+  zh: {site:'Bilibili', link:'https://www.bilibili.com/video/BV1AESJziEuV/',
+    embed:'https://player.bilibili.com/player.html?bvid=BV1AESJziEuV&page=1&autoplay=0&danmaku=0&high_quality=1'},
+  en: {site:'YouTube', link:'https://www.youtube.com/watch?v=9jsOD5zvxcE',
+    embed:'https://www.youtube-nocookie.com/embed/9jsOD5zvxcE'}
+};
 const lightbox = $('lightbox');
 let filter='all', slide=0, compareId=0, viewMode='photos', sequence=[], video=false;
 function loadImage(src, alt) {
@@ -485,11 +487,18 @@ function renderMedia() {
     id==='compare'?renderCompare():renderPhotos();
   }));
   viewMode==='compare'?renderCompare():renderPhotos();
-  $('clips').replaceChildren(...videos.map(clip=>press('▶  '+ui().watch,()=>play(clip))));
-  $('trailer').onclick = e => {
+  const clip = language.startsWith('zh-') ? introductions.zh : introductions.en;
+  const trailer = $('trailer');
+  trailer.href = clip.link;
+  trailer.querySelector('small').textContent = clip.site.toUpperCase() + ' ↗';
+  const direct = document.querySelector('.filmline a');
+  direct.href = clip.link;
+  direct.textContent = clip.site + ' ↗';
+  $('clips').replaceChildren(press('▶  '+ui().watch,()=>play(clip)));
+  trailer.onclick = e => {
     if(e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    play(videos[0]);
+    play(clip);
   };
   for (const key of ['close','prev','next']) $(''+key).setAttribute('aria-label',ui()[key]);
 }

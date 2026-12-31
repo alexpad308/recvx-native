@@ -6,6 +6,8 @@
 
 록포트섬으로 돌아오세요. Windows에서 클래식한 고정 시점으로 섬을 탐험하거나 어깨너머 시점으로 전환해 직접 조준해 보세요.
 
+**소개 영상 보기** · [YouTube (영어)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (중국어)](https://www.bilibili.com/video/BV1AESJziEuV/)
+
 [Windows용 다운로드](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [선택 팩](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [플레이 가이드 ↗](https://recvx.com/?lang=ko#features)
 
 > 187 MB · 미국판 PS2 ISO(`SLUS-20184`)를 직접 준비해야 합니다.
