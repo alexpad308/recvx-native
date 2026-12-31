@@ -283,6 +283,11 @@ static ShoulderCameraMode shoulder_camera_mode(void)
         return departure && (sys->sp_flg&0x40u) && recvx_monitor_room_ready() ?
             SHOULDER_HOLD : SHOULDER_OFF;
     }
+    /* Options closes Player and CUT before its five-tick fade. Only the
+     * in-game request can hold a pose until the menu owns the screen. */
+    if (options_active && !options_ready && options_work.AppMode &&
+        options_generation==room_resource_generation && (sys->state_flags&0x10000000u))
+        return SHOULDER_HOLD;
     /* Ordinary examine messages save Pad and replace sp_flg with 0x30.
      * Fixed examine (0x80) has its own authored camera. */
     if (message_pad.valid && (sys->state_flags&0x2080u)==0x2000u)

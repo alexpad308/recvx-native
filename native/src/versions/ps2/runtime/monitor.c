@@ -1583,8 +1583,9 @@ static int monitor_actor_graph_input(RecvxActorGraphFrameInput *output)
     input.ufo_stand = monitor_ufo_stand;
     input.ufo_stop_sound = monitor_ufo_stop_sound;
     input.ufo_context = NULL;
+    /* bhSetExplosionEffect offsets the center along the world-space camera vector. */
     if (room_runtime.camera.valid)
-        memcpy(input.camera_direction, room_runtime.camera.view_matrix + 8, sizeof(input.camera_direction));
+        memcpy(input.camera_direction, room_runtime.camera.source_view.direction, sizeof(input.camera_direction));
     if (player_host && player_host->model_count && player_host->models[0].pose &&
         player_host->models[0].work && player_host->models[0].model.object_count) {
         input.player_resource = player_host;
@@ -2005,7 +2006,7 @@ static int monitor_event_explosion(void *context, unsigned sign_flags, const flo
     if(!weapon_fire_state)weapon_fire_state=recvx_weapon_fire_create();
     if(!weapon_fire_state)return -1;
     const int result=recvx_weapon_explosion_submit(weapon_fire_state,&effect_instances,
-        recvx_monitor_room_generation(),position,room_runtime.camera.view_matrix+8,&sys->random_state);
+        recvx_monitor_room_generation(),position,room_runtime.camera.source_view.direction,&sys->random_state);
     if (result < 0) return result;
     fprintf(stderr, "Monitor explosion effect accepted: position=%.3f,%.3f,%.3f owner=original-23-24-25\n",
             position[0], position[1], position[2]);

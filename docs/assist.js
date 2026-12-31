@@ -25,28 +25,28 @@
 
   const workerURL = new URL('assist-hash.js', document.currentScript?.src || document.baseURI);
   workerURL.search = new URL(document.currentScript?.src || document.baseURI).search;
-  const exe = 'recvx-native-public-169-setup.exe';
-  const parts = ['recvx-native-public-169.7z.001', 'recvx-native-public-169.7z.002'];
+  const exe = 'recvx-native-public-189-setup.exe';
+  const parts = ['recvx-native-public-189.7z.001', 'recvx-native-public-189.7z.002'];
   const downloads = new Map([
   [
-    "recvx-native-public-169-setup.exe",
+    "recvx-native-public-189-setup.exe",
     [
-      187155500,
-      "5049c7193f6723a9f2b99a452bf044218535dbb92059c87f41ee82c75b8494f0"
+      187197651,
+      "629a8a8eaeccd1a47cbf78dfaf674c5720627a3e75cb4c5a717f1e6947a959f6"
     ]
   ],
   [
-    "recvx-native-public-169.7z.001",
+    "recvx-native-public-189.7z.001",
     [
       94208000,
-      "64b24b2541feac1ecaa4b83d123299366442a0fd638fa912828870d87ea22314"
+      "5b650a141b98af51992a3bf888cb5ea8f623db50cdc3de217ec3d8ef0bc3b431"
     ]
   ],
   [
-    "recvx-native-public-169.7z.002",
+    "recvx-native-public-189.7z.002",
     [
-      92947670,
-      "3dd7ef8c37c2aaf8bb5cd8fd5546d265cff58036c4f85240f70e8c0463c15791"
+      92989821,
+      "6bc25e55bd152c5558062b8c927ace0dfc1961b533e98d5d6f05d8b9d20b664d"
     ]
   ],
   [
@@ -85,10 +85,10 @@
     ]
   ],
   [
-    "recvx-text-v1.0.69.zip",
+    "recvx-text-v1.0.89.zip",
     [
-      5004014,
-      "ce1b5239f8d6f736d6d34c9bf987e888260b62abb69aa0f2331491cf03a9c6b3"
+      5005136,
+      "2c10ec577cb89c5b1de41081071da055ba0d9776a80a1c30a7c290cc148c6094"
     ]
   ],
   [
@@ -362,7 +362,7 @@
       const url = URL.createObjectURL(new Blob(['\ufeff', contents], {type: 'text/plain;charset=utf-8'}));
       const a = node('a');
       a.href = url;
-      a.download = 'recvx-1.0.69-' + lang + '.txt';
+      a.download = 'recvx-1.0.89-' + lang + '.txt';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }));
@@ -390,10 +390,10 @@
       note.textContent = lines.join(' ');
       note.hidden = !lines.length;
       feedback.textContent = '';
-      const downloadURL = split ? 'https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69' : state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
-        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69';
+      const downloadURL = split ? 'https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89' : state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
+        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89';
       const drive = document.querySelector('#packs a[href*="drive.google.com"]')?.href;
-      contents = ['RECVX Native v1.0.69 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
+      contents = ['RECVX Native v1.0.89 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
         downloadURL, ...(zips.length && drive ? [drive] : []), '', ...files, 'SHA256SUMS.txt', 'Verify-SHA256.cmd',
         '', ...lines, ...imageNames, ...(dc.some(box => box.checked) ? [shared.a2] : []),
         '', shared.install, '1. ' + shared.s1, '2. ' + shared.s2, '3. ' + shared.s3,

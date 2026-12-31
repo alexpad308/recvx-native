@@ -97,8 +97,8 @@ static std::wstring merc_herb_name(bool mixed)
     // Prefer the current inventory catalog, including user overrides.
     auto item=recvx_game_item_label(mixed?29u:21u);
     if(!item.empty())return item;
-    return mixed?run_label(L"Mixed Herb",L"混合草药",L"混合草藥",L"調合したハーブ"):
-                 run_label(L"Green Herb",L"绿草药",L"綠草藥",L"グリーンハーブ");
+    return mixed?run_label(L"Mixed Herb",L"混合药草",L"混合藥草",L"調合したハーブ"):
+                 run_label(L"Green Herb",L"绿药草",L"綠藥草",L"グリーンハーブ");
 }
 
 static std::wstring merc_prompt_text(const RecvxMercHud &hud)

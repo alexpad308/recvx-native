@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**バイオハザード CODE:Veronica 完全版** · v1.0.69 · Windows x64
+**バイオハザード CODE:Veronica 完全版** · v1.0.89 · Windows x64
 
 再びロックフォート島へ。固定カメラと肩越し視点を切り替えながら Windows で探索を楽しめます。
 
 **紹介動画を見る** · [YouTube (英語)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (中国語)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Windows 版を入手](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [プレイガイド ↗](https://recvx.com/?lang=ja#features)
+[Windows 版を入手](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [追加パック](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [プレイガイド ↗](https://recvx.com/?lang=ja#features)
 
 > 187 MB · 北米 PS2 版 ISO（`SLUS-20184`）が必要です
 
-**[リリースノート · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　クラシック視点では、銃を構えるたびに背後を含めて射程内の最も近い敵を狙います。壁の向こうは対象外です。肩越し視点で壁際の左右の揺れを抑え、設定で肩の自動切り替えをオフにできるようにしました。
+**[リリースノート · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　砂虫のいるエリアでクリスが引き返し、ドアを開けると同時に攻撃を受けると終了することがある問題を修正しました。設定を開くときの肩越し視点、ドア移動中の霧と照明、拡大したアイテムのはみ出しも修正しました。
 
-走るボタンを押したままアイテム画面やマップを閉じると走り続けます。入室時のスナップショットとストーリーのリトライ地点にボウガンの射撃モードを記録します。新しいテキストパックで、4種類のアイテム説明が途中で英語になる問題を修正しました。
+説明書に選択した本文フォントを反映し、内蔵フォントに41文字を追加しました。新しいテキストパックで簡体字・繁体字の183項目と台詞2か所の字幕を修正しました。所持品の画像読み込みと描画の重複処理も削減しました。
 
 [歴代当主の肖像画8点を修復](https://recvx.com/?lang=ja#portraits) · [モダンセーブと履歴](https://recvx.com/?lang=ja#history)
 
 ## 北米 PS2 版から変わったところ
 
-固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.69 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。
+固定カメラで当時の感覚を味わうか、肩越しに死角を確かめながら進むか。ここでは v1.0.89 の遊び方を初期キー設定に沿って紹介します。敵や物語の演出に関する記述があります。
 
 ## 映像と音声
 
@@ -146,7 +146,7 @@
 
 ### バトルゲームとマーセナリーズ
 
-バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.69 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。
+バトルゲームでは主観視点、クラシックの三人称視点、モダンの三人称視点で敵の全滅に挑戦できます。タイムは視点別に記録されます。v1.0.89 ではマーセナリーズを選択しても効果音が鳴るだけで、プレイできません。
 
 ### 銃器と確率によるヘッドショット
 
@@ -192,19 +192,19 @@ livesplit-core でゲーム内時間、実時間、練習時間と自動スプ�
 
 推奨環境は Windows 10/11 x64、Direct3D 11 機能レベル 11_0、Visual C++ v14 x64。空き容量 20 GB と変換用の一時領域が必要です。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. EXE と下の確認用ファイル 2 点を同じフォルダーに保存し、`Verify-SHA256.cmd` で SHA-256 OK を確認します。
 2. インストーラーで書き込み可能なフォルダーと、ご自身の北米 PS2 版ディスクから法令の範囲内で作成した ISO を指定します。
 3. 追加パックを選び、ショートカットか `NativeLauncher.exe` を開いて言語と解像度を設定し、ゲームを開始します。
 
-[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。
+[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。
 
 ## 追加パック
 
 [Google ドライブを開く](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 必要な機能を選び、表示された ZIP を Google ドライブからダウンロードします。名前は変えず、展開もしないでください。ランチャーで後から追加できます。
 
-- **翻訳と字幕**  `recvx-text-v1.0.69.zip`
+- **翻訳と字幕**  `recvx-text-v1.0.89.zip`
 - **16:9 ワイド画面と高解像度 UI**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD ムービー**  `recvx-movies-v1.0.0.zip`
 - **日本版タイトルコール**  `recvx-audio-v1.0.0.zip`

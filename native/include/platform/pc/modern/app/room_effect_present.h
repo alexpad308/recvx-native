@@ -19,6 +19,11 @@ struct RecvxNativeRoomEffectPresenter {
     int (*capture_models)(void *,const RecvxMonitorDrawViewContext &,unsigned,
         std::vector<RecvxNativeCnkModelSnapshot> &)=nullptr;
     void *capture_context=nullptr;
+#ifndef RECVX_DISTRIBUTION
+    bool trace_effect_geometry=false;
+    uint64_t trace_view=0, trace_generation=0;
+    unsigned trace_mask=0;
+#endif
     uint64_t generation = 0;
     unsigned texture_count = 0;
     std::array<Texture, recvx::QuadRenderer::room_effect_texture_capacity> textures{};

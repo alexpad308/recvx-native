@@ -2430,6 +2430,21 @@ static bool render_hand_node(recvx::QuadRenderer &renderer, const RecvxRoomCamer
     return true;
 }
 
+// Keep unsampled diagnostics empty without constructing an MSVC Debug vector proxy.
+// Each requested readback owns its pixels until the corresponding comparison or capture ends.
+class RoomReadbackPixels {
+    std::unique_ptr<uint8_t[]> pixels_;
+public:
+    static constexpr size_t bytes = 640u * 480u * 4u;
+    explicit RoomReadbackPixels(bool sample) {
+        if (sample) pixels_ = std::make_unique<uint8_t[]>(bytes);
+    }
+    size_t size() const noexcept { return pixels_ ? bytes : 0; }
+    uint8_t *data() noexcept { return pixels_.get(); }
+    const uint8_t *data() const noexcept { return pixels_.get(); }
+    uint8_t operator[](size_t index) const noexcept { return pixels_[index]; }
+};
+
 bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceView &resource,
                         const RecvxRoomCameraView &camera,
                         const recvx::RoomFog &room_fog, const RecvxRoomFogState *fog_state,
@@ -2661,6 +2676,7 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
         const bool human_actor=recvx_shadow_human_actor(actor.id);
         bool use_mask = active.mask_control && active.mask_control->initialized;
         RecvxRoomResourceView model_resource = resource;
+        // A missing stream skips the parser that normally initializes this set.
         RecvxRoomTextureSet textures = {};
         error[0] = 0;
         const int geometry_parse = recvx_effect_parse_mld(
@@ -2948,10 +2964,9 @@ bool render_room_actors(recvx::QuadRenderer &renderer, const RecvxRoomResourceVi
                 return reject_actor("geometry",source);
             }
             if (!recvx::cnk::valid_counts(*decoded)) return reject_actor("geometry-counts",source);
-            std::vector<uint8_t> node_pixels_before;
             const bool trace_node_pixels = node_pixel_trace && actor.id == node_pixel_actor;
+            RoomReadbackPixels node_pixels_before(trace_node_pixels);
             if (trace_node_pixels) {
-                node_pixels_before.resize(640u * 480u * 4u);
                 if (!renderer.readback(node_pixels_before.data(), node_pixels_before.size())) return false;
             }
             unsigned node_clip_forward = 0;
@@ -3931,12 +3946,12 @@ bool render_lighter_effect(recvx::QuadRenderer &renderer, const RecvxRoomCameraV
         fprintf(stderr," screen=%.1f,%.1f..%.1f,%.1f depth=%.3f..%.3f\n",
             min_sx,min_sy,max_sx,max_sy,min_depth,max_depth);
     }
-    std::vector<uint8_t> before(sample ? 640u * 480u * 4u : 0);
+    RoomReadbackPixels before(sample);
     if (sample && !renderer.readback(before.data(), before.size())) return false;
     if (!renderer.draw_room(vertices, 4, indices, 6, camera.view_projection, color,
             recvx::QuadRenderer::lighter_texture_slot, true, true, nullptr, nullptr, false)) return false;
     if (sample) {
-        std::vector<uint8_t> after(before.size());
+        RoomReadbackPixels after(sample);
         if (!renderer.readback(after.data(), after.size())) return false;
         unsigned changed = 0;
         unsigned min_x=640, min_y=480, max_x=0, max_y=0;
@@ -4207,7 +4222,8 @@ bool render_effect_models(recvx::QuadRenderer &renderer,const RecvxRoomResourceV
 }
 
 bool render_pickup_display(recvx::QuadRenderer &renderer,
-                           const RecvxPickupDisplaySnapshot &snapshot,int panel_shift)
+                           const RecvxPickupDisplaySnapshot &snapshot,int panel_shift,
+                           const RecvxInventoryDrawSnapshot &inventory)
 try {
     const auto *resource = snapshot.resource;
     if (!resource || !snapshot.item_id || snapshot.item_id>=160u || !resource->geometry ||
@@ -4221,8 +4237,18 @@ try {
     // Translate clip X by the same logical displacement as parts_08. Z/W,
     // camera pose and depth sorting are untouched.
     projection[8]+=float(panel_shift)/320.0f;
-    const recvx::RoomScissor scissor={draw_view.scissor[0]+panel_shift,draw_view.scissor[1],
-                                      draw_view.scissor[2]+panel_shift,draw_view.scissor[3]};
+    recvx::RoomScissor scissor={draw_view.scissor[0]+panel_shift,draw_view.scissor[1],
+                                draw_view.scissor[2]+panel_shift,draw_view.scissor[3]};
+    // The GS clip includes a margin outside MultiWindowBack. PARTS08 keeps
+    // its edge positions even at zero size, so the same aperture works for
+    // fully open previews and moving shutters. ViewCnt suppresses all four.
+    const auto &[top,bottom,left,right]=inventory.shutters;
+    if (top.submitted && bottom.submitted && left.submitted && right.submitted) {
+        scissor.left=(std::max)(scissor.left,int32_t(left.x+left.width)+panel_shift);
+        scissor.right=(std::min)(scissor.right,int32_t(right.x)+panel_shift);
+        scissor.top=(std::max)(scissor.top,int32_t(top.y+top.height));
+        scissor.bottom=(std::min)(scissor.bottom,int32_t(bottom.y));
+    }
     recvx::RoomLighting lighting = {};
     memcpy(lighting.ambient,draw_view.ambient,sizeof(draw_view.ambient));
     lighting.count=draw_view.light_count;
@@ -4700,7 +4726,7 @@ bool render_inventory_background(recvx::QuadRenderer &renderer, MessageTextureCa
     /* GetItem's 3D preview belongs to the Status backing.  The source shutter
        pass below occludes it while the panel is opening; drawing it later
        makes the preview incorrectly appear on top of the moving flap. */
-    if (pickup_active && !render_pickup_display(renderer, pickup,int(panel_shift))) return false;
+    if (pickup_active && !render_pickup_display(renderer,pickup,int(panel_shift),snapshot)) return false;
     if (snapshot.decoration_visible && snapshot.pulse_frame.strip_count) {
         const auto &frame = snapshot.pulse_frame;
         if (frame.backing_count != 4u) return false;
@@ -4996,7 +5022,7 @@ bool render_computer_character(recvx::QuadRenderer &renderer,const RecvxComputer
     const auto &model=room->enemy_models[view.record].models[view.ordinal];
     unsigned stream=UINT32_MAX;RecvxMldBlockView texture_model{};char error[192]{};
     if(recvx_room_enemy_texture_stream(room,view.record,view.ordinal,&stream,&texture_model,error,sizeof(error)) || stream==UINT32_MAX)return false;
-    RecvxRoomTextureSet textures{};
+    RecvxRoomTextureSet textures;
     if(recvx_room_model_textures(&view.resource,&texture_model,stream,&textures,error,sizeof(error)))return false;
     const RecvxModelTexture *accepted=nullptr;unsigned accepted_count=0;
     if(!recvx_monitor_room_model_textures(stream,&accepted,&accepted_count) || accepted_count!=textures.count)return false;
@@ -5709,6 +5735,18 @@ static bool render_weapon_scope(recvx::QuadRenderer &renderer, const RecvxMonito
 // series keeps partial windows out of the existing cadence averages.
 #ifndef RECVX_DISTRIBUTION
 struct RoomPresentBudget {
+    struct Counts {
+        unsigned intervals=0, below180=0, below60=0;
+        void add(int64_t elapsed, int64_t frequency) {
+            ++intervals;
+            // Equality meets either minimum. Compare ticks before rounding to ms.
+            if(elapsed>frequency/180)++below180;
+            if(elapsed>frequency/60)++below60;
+        }
+    };
+    Counts scenes, retained, inventory, unfocused, focused_transition;
+    bool previous_focused=false, previous_transition=false, transition_seen=false;
+    bool peak_scene=false, peak_inventory=false, peak_unfocused=false, peak_transition=false;
     recvx::QuadRenderer::PresentStamp previous{};
     unsigned intervals=0, scene_misses=0, retained_misses=0, inventory_misses=0;
     int64_t longest=0;
@@ -5716,13 +5754,34 @@ struct RoomPresentBudget {
     unsigned frame=0;
     uint64_t generation=0;
 
-    void record(recvx::QuadRenderer::PresentStamp stamp, int64_t frequency, bool scene) {
+    static bool transitioning() {
+        return recvx_monitor_door_active() || recvx_monitor_retry_loading() || recvx_monitor_room_reveal_pending();
+    }
+
+    void record(recvx::QuadRenderer::PresentStamp stamp, int64_t frequency, bool scene, HWND window) {
         const auto prior=previous;
+        const bool focused=GetForegroundWindow()==window;
+        const bool transition=transitioning();
+        const bool background=!previous_focused || !focused;
+        const bool handoff=previous_transition || transition_seen || transition;
+        previous_focused=focused;
+        previous_transition=transition;
+        transition_seen=false;
         previous=stamp;
         if(!prior.qpc || !stamp.qpc || stamp.serial!=prior.serial+1 || stamp.qpc<prior.qpc)return;
         ++intervals;
         const int64_t elapsed=stamp.qpc-prior.qpc;
+        const bool in_inventory=recvx_monitor_inventory_ui_active()!=0;
+        (scene ? scenes : retained).add(elapsed,frequency);
+        if(in_inventory)inventory.add(elapsed,frequency);
+        // Classify by the two endpoints. A transition can also span scans without a draw.
+        if(background)unfocused.add(elapsed,frequency);
+        else if(handoff)focused_transition.add(elapsed,frequency);
         if(intervals==1 || elapsed>longest) {
+            peak_scene=scene;
+            peak_inventory=in_inventory;
+            peak_unfocused=background;
+            peak_transition=handoff;
             longest=elapsed;
             stage=static_cast<uint8_t>(sys->stg_no);
             room=static_cast<uint8_t>(sys->rom_no);
@@ -5734,20 +5793,36 @@ struct RoomPresentBudget {
         if(elapsed < (frequency+119)/120)return;
         if(scene)++scene_misses;
         else ++retained_misses;
-        if(recvx_monitor_inventory_ui_active())++inventory_misses;
+        if(in_inventory)++inventory_misses;
     }
 
     void flush(unsigned fps, int64_t frequency, bool discontinuity) {
         if(intervals) {
             fprintf(stderr,"Native present budget: target_hz=%u budget_hz=120 intervals=%u scene_ge_budget=%u "
                 "retained_ge_budget=%u inventory_ge_budget=%u max_interval_ms=%.6f "
-                "peak_end_room=%u/%u/%u generation=%llu frame=%u partial=%u scope=room-dxgi-s-ok\n",
+                "peak_end_room=%u/%u/%u generation=%llu frame=%u partial=%u gap_hz=180/60 "
+                "scene_intervals=%u scene_below180=%u scene_below60=%u "
+                "retained_intervals=%u retained_below180=%u retained_below60=%u "
+                "inventory_intervals=%u inventory_below180=%u inventory_below60=%u "
+                "unfocused_intervals=%u unfocused_below180=%u unfocused_below60=%u "
+                "focused_transition_intervals=%u focused_transition_below180=%u focused_transition_below60=%u "
+                "peak_scene=%u peak_inventory=%u peak_unfocused=%u peak_transition=%u scope=room-dxgi-s-ok\n",
                 fps,intervals,scene_misses,retained_misses,inventory_misses,1000.0*static_cast<double>(longest)/static_cast<double>(frequency),
-                stage,room,room_case,static_cast<unsigned long long>(generation),frame,unsigned(discontinuity));
+                stage,room,room_case,static_cast<unsigned long long>(generation),frame,unsigned(discontinuity),
+                scenes.intervals,scenes.below180,scenes.below60,
+                retained.intervals,retained.below180,retained.below60,
+                inventory.intervals,inventory.below180,inventory.below60,
+                unfocused.intervals,unfocused.below180,unfocused.below60,
+                focused_transition.intervals,focused_transition.below180,focused_transition.below60,
+                unsigned(peak_scene),unsigned(peak_inventory),unsigned(peak_unfocused),unsigned(peak_transition));
         }
         intervals=scene_misses=retained_misses=inventory_misses=0;
         longest=0;
-        if(discontinuity)previous={};
+        scenes=retained=inventory=unfocused=focused_transition={};
+        if(discontinuity) {
+            previous={};
+            transition_seen=false;
+        }
     }
 };
 #endif
@@ -5934,6 +6009,9 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     if (recvx_monitor_effect_generation() && !fonts.prepare(renderer)) return false;
     static unsigned light_trace_samples = 0;
     static const RoomCaptureOptions captures;
+#ifndef RECVX_DISTRIBUTION
+    effects.trace_effect_geometry=captures.frames;
+#endif
     bool sample_light = captures.light && light_trace_samples < 30u;
     if (recvx_monitor_inventory_room_hidden()) {
         effect_present_stage="inventory-only";
@@ -6152,7 +6230,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
     // Bind only after the auxiliary CUT, through shadow and OT color replay.
     RoomVisibilityScope visibility_scope(renderer,window,*view_context,*resource);
-    RecvxRoomTextureSet textures = {};
+    RecvxRoomTextureSet textures;
     if (recvx_room_main_textures(resource, &textures, error, sizeof(error)) != 0) {
         fprintf(stderr, "Room texture stream failed: %s\n", error);
         return false;
@@ -6171,6 +6249,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
 #ifndef RECVX_DISTRIBUTION
     const NativeWorkClock cpu_room_textures;
+    const auto uploads_before_scene=renderer.room_upload_counts();
     QueryPerformanceCounter(&timing_textures);
 #endif
     static thread_local recvx::cnk::NodeScratch node_scratch;
@@ -6367,7 +6446,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                     if (entity->model_data_offset != UINT32_MAX && entity->model_size &&
                         recvx_effect_parse_mld(resource->data + entity->model_data_offset,
                                                 entity->model_size, &entity_model) == RECVX_EFFECT_OK) {
-                        RecvxRoomTextureSet entity_textures = {};
+                        RecvxRoomTextureSet entity_textures;
                         char texture_error[96] = {};
                         uint32_t entity_stream = UINT32_MAX;
                         if (!recvx_room_entity_texture_stream(runtime, group != 0, i,
@@ -6588,7 +6667,6 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 if (!runtime || !recvx_native_material_lighting(*light_frame, runtime->state,
                     batch.ambient_bgra, runtime->state.ambient_room, 1.0f, lighting)) return false;
             }
-            std::vector<uint8_t> unlit_pixels;
             bool light_batch_in_view = false;
             if (sample_light && dif_amb) {
                 for (unsigned i = 0; i < batch.index_count; ++i) {
@@ -6604,8 +6682,8 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
             }
             const bool compare_light = sample_light && light_trace_samples < 30u && dif_amb &&
                 light_batch_in_view && !(batch.strip_flags & 8u);
+            RoomReadbackPixels unlit_pixels(compare_light);
             if (compare_light) {
-                unlit_pixels.resize(640u * 480u * 4u);
                 if (!renderer.draw_room(corners, batch.index_count, recvx::cnk::linear_indices(),
                     batch.index_count, camera->view_projection, color,
                     (recvx_room_primitive_textured(batch.primitive_opcode) ? static_cast<int>(texture+2u) : -1), false, (batch.texture_word>>14)!=0, &room_fog) ||
@@ -6646,6 +6724,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #ifndef RECVX_DISTRIBUTION
     const NativeWorkClock cpu_room_scene;
     QueryPerformanceCounter(&timing_scene);
+    const auto scene_linear=renderer.room_upload_counts().linear_batches-uploads_before_scene.linear_batches;
     const auto scene_hits = scene_geometry.generation == room_generation ? scene_geometry.hits - hits_before : 0u;
     const auto scene_decodes = scene_geometry.generation == room_generation ? scene_geometry.misses - misses_before : 0u;
 #endif
@@ -6717,15 +6796,15 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
      * ordinary gameplay, which made the first room progressively feel slower
      * under Debug even when no capture was requested. */
     const bool frame_trace_requested = captures.frames;
-    const size_t room_pixel_bytes = static_cast<size_t>(640) * 480 * 4;
     const bool sample_room = sample_attachments ||
         (!source_ot_main && frame_trace_requested && attachment_frame % 30u == 0u);
-    std::vector<uint8_t> room_pixels(sample_room ? room_pixel_bytes : 0);
+    RoomReadbackPixels room_pixels(sample_room);
     if(sample_room && !renderer.readback(room_pixels.data(),room_pixels.size()))return false;
     effect_present_stage="room-actors";
     if(!source_ot_main && !render_room_actors(renderer,*resource,*camera,
         room_fog,fog_state))return false;
 #ifndef RECVX_DISTRIBUTION
+    const auto linear_before_items=renderer.room_upload_counts().linear_batches;
     QueryPerformanceCounter(&timing_actors);
 #endif
     /* bhDrawObjItm walks the complete room object work list.  Keep the
@@ -6792,6 +6871,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         }
 #ifndef RECVX_DISTRIBUTION
     QueryPerformanceCounter(&timing_items);
+    const auto items_linear=renderer.room_upload_counts().linear_batches-linear_before_items;
     // Split the existing player_readback_ms interval without changing its boundaries.
     // No OT producer means zero time for the first three sections.
     // Include shoulder gameplay in slow-frame attribution, without logging every frame.
@@ -6837,7 +6917,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #endif
     }
     effect_present_stage="player-body";
-    std::vector<uint8_t> enemy_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
+    RoomReadbackPixels enemy_pixels_rgba(sample_attachments);
     if ((sample_attachments && !renderer.readback(enemy_pixels_rgba.data(), enemy_pixels_rgba.size())) ||
         (!view_context->model_snapshot_scope && !recvx_native_player_model_present(renderer, *camera, room_fog, fog_state))) {
         fprintf(stderr, "Native room actor body failed: camera_cut=%u\n", camera->cut_index);
@@ -6847,14 +6927,14 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     if(time_room_passes)QueryPerformanceCounter(&body_end);
 #endif
     effect_present_stage="player-hair";
-    std::vector<uint8_t> body_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
+    RoomReadbackPixels body_pixels_rgba(sample_attachments);
     if ((sample_attachments && !renderer.readback(body_pixels_rgba.data(), body_pixels_rgba.size())) ||
         (!source_ot_main && !recvx_native_player_model_present(renderer, *camera, room_fog, fog_state, 4))) {
         fprintf(stderr, "Native room actor ponytail failed: camera_cut=%u\n", camera->cut_index);
         return false;
     }
     effect_present_stage="player-hands";
-    std::vector<uint8_t> hair_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
+    RoomReadbackPixels hair_pixels_rgba(sample_attachments);
     if ((sample_attachments && !renderer.readback(hair_pixels_rgba.data(), hair_pixels_rgba.size())) ||
         (!source_ot_main && !render_player_hands(renderer, *camera, room_fog, fog_state))) return false;
 #ifndef RECVX_DISTRIBUTION
@@ -6885,11 +6965,11 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #endif
     /* Actor evidence precedes the source screen fade. */
     effect_present_stage="actor-readback";
-    std::vector<uint8_t> actor_pixels_rgba(sample_attachments ? room_pixels.size() : 0);
+    RoomReadbackPixels actor_pixels_rgba(sample_attachments);
     if (sample_attachments &&
         !renderer.readback(actor_pixels_rgba.data(), actor_pixels_rgba.size())) return false;
-    const auto report_player_pass = [](const char *name, const std::vector<uint8_t> &before,
-                                       const std::vector<uint8_t> &after) {
+    const auto report_player_pass = [](const char *name, const RoomReadbackPixels &before,
+                                       const RoomReadbackPixels &after) {
         unsigned changed = 0;
         unsigned min_x = 640, min_y = 480, max_x = 0, max_y = 0;
         for (size_t offset = 0; offset < after.size(); offset += 4) {
@@ -7138,8 +7218,17 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     static int previous_fade_active = -2;
     static uint32_t previous_fade_color = 0;
     if (fade_active != previous_fade_active || fade_color != previous_fade_color) {
-        fprintf(stderr, "Native room final fade: active=%d color=0x%08x inventory=%d\n",
-                fade_active, fade_color, recvx_monitor_inventory_ui_active());
+        fprintf(stderr, "Native room final fade: active=%d color=0x%08x inventory=%d "
+                "generation=%llu view=%llu frame=%d visibility_key=%u view_case=%u cut=%u "
+                "event=%u shoulder=%u fog=%u rgb=%06x near=%.3f far=%.3f shoulder_reduction=%.3f "
+                "lights=%u beam=%.3f\n",
+                fade_active,fade_color,recvx_monitor_inventory_ui_active(),
+                static_cast<unsigned long long>(scene_context.generation),
+                static_cast<unsigned long long>(scene_context.view_serial),scene_context.frame,
+                room_visibility_key(scene_context,*resource),scene_context.room_case,scene_context.cut,
+                unsigned(scene_context.event_camera_active),unsigned(scene_context.shoulder_view),
+                unsigned(room_fog.enabled),room_fog.color&0xffffffu,double(room_fog.near_z),double(room_fog.far_z),
+                double(scene_context.shoulder_fog_reduction),visibility_scope.light_count,double(visibility_scope.beam));
         previous_fade_active = fade_active;
         previous_fade_color = fade_color;
     }
@@ -7332,7 +7421,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         if (event_capture && *event_capture &&
             GetFileAttributesW(event_capture) == INVALID_FILE_ATTRIBUTES) {
             cinematic_sampled=true;
-            std::vector<uint8_t> final_pixels(room_pixel_bytes);
+            std::vector<uint8_t> final_pixels(RoomReadbackPixels::bytes);
             FILE *file = nullptr;
             if (!renderer.readback(final_pixels.data(), final_pixels.size()) ||
                 _wfopen_s(&file, event_capture, L"wb") || !file) {
@@ -7371,7 +7460,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     const bool sample_final = shadow_final_capture || sample_room ||
         (frame_trace_requested && (++final_sample_frame % 30u) == 0u) ||
         !captures.message.empty() || capture_pickup;
-    std::vector<uint8_t> pixels(sample_final ? room_pixel_bytes : 0);
+    RoomReadbackPixels pixels(sample_final);
     if (sample_final && !renderer.readback(pixels.data(), pixels.size())) {
         return false;
     }
@@ -7467,7 +7556,7 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
             return false;
         } else {
             bool saved = fprintf(output, "P6\n640 480\n255\n") > 0;
-            const std::vector<uint8_t> &capture_pixels = (renderer.silhouette_shadows() || source_ot_main) ? pixels :
+            const auto &capture_pixels = (renderer.silhouette_shadows() || source_ot_main) ? pixels :
                 (actor_capture ? actor_pixels_rgba : room_pixels);
             for (size_t i = 0; saved && i < capture_pixels.size(); i += 4)
                 saved = fwrite(capture_pixels.data() + i, 1, 3, output) == 3;
@@ -7500,6 +7589,11 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
 #ifndef RECVX_DISTRIBUTION
     const NativeWorkClock cpu_room_end;
     QueryPerformanceCounter(&timing_end);
+    const auto uploads_end=renderer.room_upload_counts();
+    const auto room_b0_maps=uploads_end.b0_maps-uploads_before_scene.b0_maps;
+    const auto room_b0_reuses=uploads_end.b0_reuses-uploads_before_scene.b0_reuses;
+    const auto shared_binds=uploads_end.shared_texture_binds-uploads_before_scene.shared_texture_binds;
+    const auto shared_scans=uploads_end.shared_texture_scans-uploads_before_scene.shared_texture_scans;
     const double render_frame_ms = 1000.0 *
         (timing_end.QuadPart - timing_begin.QuadPart) / timing_frequency.QuadPart;
     static int memory_trace_mode = -1;
@@ -7543,7 +7637,8 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 "glyphs=%u attachment_sampled=%u final_sampled=%u camera=%s "
                 "room=%u/%u/%u view=%llu frame=%d props_ms=%.4f enemies_ms=%.4f objects_items_ms=%.4f "
                 "player_bucket_ms=%.4f attachments_ms=%.4f effects_ms=%.4f finish_ms=%.4f "
-                "scene_node_hits=%llu scene_node_decodes=%llu\n",
+                "scene_node_hits=%llu scene_node_decodes=%llu scene_linear_batches=%llu items_linear_batches=%llu "
+                "room_b0_maps=%llu room_b0_reuses=%llu shared_texture_binds=%llu shared_texture_scans=%llu\n",
                 render_frame_ms,
                 1000.0 * (timing_textures.QuadPart - timing_begin.QuadPart) / timing_frequency.QuadPart,
                 1000.0 * (timing_scene.QuadPart - timing_textures.QuadPart) / timing_frequency.QuadPart,
@@ -7559,7 +7654,10 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
                 actor_ms(timing_actors,timing_items),actor_ms(timing_items,timing_player),
                 actor_ms(timing_player,timing_effects_begin),actor_ms(timing_effects_begin,timing_effects_end),
                 actor_ms(timing_effects_end,timing_diagnostics),
-                static_cast<unsigned long long>(scene_hits),static_cast<unsigned long long>(scene_decodes));
+                static_cast<unsigned long long>(scene_hits),static_cast<unsigned long long>(scene_decodes),
+                static_cast<unsigned long long>(scene_linear),static_cast<unsigned long long>(items_linear),
+                static_cast<unsigned long long>(room_b0_maps),static_cast<unsigned long long>(room_b0_reuses),
+                static_cast<unsigned long long>(shared_binds),static_cast<unsigned long long>(shared_scans));
     }
     if(effect_benchmark || (time_room_passes && render_frame_ms>50.0)) {
         // Only real room draws reach this point. Extra retained Presents have no
@@ -7591,12 +7689,18 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     }
     static unsigned timing_samples = 0;
     static double timing_sum[4] = {};
+    static uint64_t scene_linear_sum=0, items_linear_sum=0;
+    static uint64_t room_b0_maps_sum=0, room_b0_reuses_sum=0;
+    static uint64_t shared_binds_sum=0, shared_scans_sum=0;
     static double detail_sum[7] = {};
     static uint64_t detail_generation = 0;
     if (detail_generation != room_generation) {
         timing_samples=0;
         for (double &value : timing_sum) value=0;
         for (double &value : detail_sum) value=0;
+        scene_linear_sum=items_linear_sum=0;
+        room_b0_maps_sum=room_b0_reuses_sum=0;
+        shared_binds_sum=shared_scans_sum=0;
         detail_generation=room_generation;
     }
     const LONGLONG detail_boundaries[] = {timing_scene.QuadPart, timing_props.QuadPart,
@@ -7610,6 +7714,12 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
     for (unsigned index = 0; index < 4; ++index)
         timing_sum[index] += 1000.0 * (boundaries[index + 1] - boundaries[index]) /
             timing_frequency.QuadPart;
+    scene_linear_sum+=scene_linear;
+    items_linear_sum+=items_linear;
+    room_b0_maps_sum+=room_b0_maps;
+    room_b0_reuses_sum+=room_b0_reuses;
+    shared_binds_sum+=shared_binds;
+    shared_scans_sum+=shared_scans;
     if (++timing_samples == 30) {
         fprintf(stderr, "Native room render timing: samples=30 texture_decode_upload_ms=%.3f "
             "static_scene_ms=%.3f actors_readback_diagnostics_ms=%.3f "
@@ -7618,11 +7728,19 @@ static int render_attached_room_impl(recvx::QuadRenderer &renderer, HWND window,
         fprintf(stderr,"Native room actor timing: samples=30 generation=%llu room=%u/%u cut=%u "
             "props_ms=%.3f enemies_readback_ms=%.3f objects_items_ms=%.3f player_readback_ms=%.3f "
             "attachments_lighter_sparks_ms=%.3f effects_ms=%.3f finish_scene_message_ms=%.3f "
-            "effect_batches=%u attachment_sampled=%u scope=cpu-wall-includes-driver-waits\n",
+            "effect_batches=%u attachment_sampled=%u scene_linear_batches=%llu items_linear_batches=%llu "
+            "room_b0_maps=%llu room_b0_reuses=%llu shared_texture_binds=%llu shared_texture_scans=%llu "
+            "scope=cpu-wall-includes-driver-waits\n",
             static_cast<unsigned long long>(room_generation),unsigned(sys->stg_no),unsigned(sys->rom_no),
             camera->cut_index,detail_sum[0]/30,detail_sum[1]/30,detail_sum[2]/30,detail_sum[3]/30,
             detail_sum[4]/30,detail_sum[5]/30,detail_sum[6]/30,effects.submitted_batches,
-            sample_attachments?1u:0u);
+            sample_attachments?1u:0u,static_cast<unsigned long long>(scene_linear_sum),
+            static_cast<unsigned long long>(items_linear_sum),
+            static_cast<unsigned long long>(room_b0_maps_sum),static_cast<unsigned long long>(room_b0_reuses_sum),
+            static_cast<unsigned long long>(shared_binds_sum),static_cast<unsigned long long>(shared_scans_sum));
+        scene_linear_sum=items_linear_sum=0;
+        room_b0_maps_sum=room_b0_reuses_sum=0;
+        shared_binds_sum=shared_scans_sum=0;
         timing_samples = 0;
         for (double &value : timing_sum) value = 0;
         for (double &value : detail_sum) value = 0;
@@ -9018,7 +9136,8 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                     RecvxPresentationClock render_clock(frequency.QuadPart, render_fps, gameplay_last.QuadPart);
 #ifndef RECVX_DISTRIBUTION
                     RoomPresentBudget present_budget;
-                    if(!room_frames && initial_render==RoomFrameSubmitted)present_budget.previous=backend.renderer.last_present();
+                    if(!room_frames && initial_render==RoomFrameSubmitted)
+                        present_budget.record(backend.renderer.last_present(),frequency.QuadPart,true,window);
                     unsigned scene_samples = 0;
 #endif
                     bool scene_dirty=initial_render==RoomFrameDeferred;
@@ -9164,6 +9283,8 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                             if (!sample_continuation_input()) recvx_title_required("continuation input sampling failed");
 #ifndef RECVX_DISTRIBUTION
                             const NativeWorkClock cpu_game_tick_end;
+                            if(room_states.rebuilding() || RoomPresentBudget::transitioning())
+                                present_budget.transition_seen=true;
                             const uint64_t game_generation=recvx_monitor_room_generation();
                             const unsigned game_frame=static_cast<unsigned>(sys->eor_ct);
                             native_slow_work("game.tick-files-input",cpu_game_tick_begin,cpu_game_tick_end,
@@ -9287,7 +9408,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
                             if (ok && !scene_waiting_for_game) {
                                 QueryPerformanceCounter(&render_done);
 #ifndef RECVX_DISTRIBUTION
-                                present_budget.record(backend.renderer.last_present(),frequency.QuadPart,submitted_scene);
+                                present_budget.record(backend.renderer.last_present(),frequency.QuadPart,submitted_scene,window);
                                 const double present_interval_ms = 1000.0 *
                                     (render_done.QuadPart - render_actual_last.QuadPart) / frequency.QuadPart;
                                 render_actual_last = render_done;

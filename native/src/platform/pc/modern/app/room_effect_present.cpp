@@ -1025,6 +1025,52 @@ bool recvx_native_room_effect_2d_present(RecvxNativeRoomEffectPresenter &owner,
     return !renderer.debug_errors() || reject("device-diagnostics",count);
 }
 
+#ifndef RECVX_DISTRIBUTION
+// Sample the submitted quad, never a second projection from mutable effect work.
+// Coordinates precede the presentation crop. OT acceptance says nothing about pixel visibility.
+static void trace_effect_quad(RecvxNativeRoomEffectPresenter &owner,
+    const RecvxMonitorDrawViewContext &view, const RecvxEffect3DDraw &draw,
+    const recvx::RoomVertex *vertices, const float *vp, uint64_t serial, uint32_t key)
+{
+    if (!owner.trace_effect_geometry || view.mirror_phase) return;
+    unsigned bit=0;
+    if (draw.id==2u && draw.type==1u) bit=1u;
+    else if (draw.id==182u && draw.type==62u) bit=2u;
+    else if (draw.id==19u) bit=4u;
+    else if (draw.id==23u) bit=8u;
+    else if (draw.id==24u) bit=16u;
+    else if (draw.id==25u) bit=32u;
+    else if (draw.id==130u) bit=64u;
+    else return;
+    if (draw.blend_source==11u) bit<<=8;
+    if (owner.trace_view!=view.view_serial || owner.trace_generation!=view.generation) {
+        owner.trace_view=view.view_serial;
+        owner.trace_generation=view.generation;
+        owner.trace_mask=0;
+    }
+    if (owner.trace_mask&bit) return;
+    owner.trace_mask|=bit;
+    float x[4]{},y[4]{},w[4]{};
+    for (unsigned i=0;i<4u;++i) {
+        const auto &v=vertices[i];
+        x[i]=v.x*vp[0]+v.y*vp[4]+v.z*vp[8]+vp[12];
+        y[i]=v.x*vp[1]+v.y*vp[5]+v.z*vp[9]+vp[13];
+        w[i]=v.x*vp[3]+v.y*vp[7]+v.z*vp[11]+vp[15];
+    }
+    std::fprintf(stderr,"Native effect OT sample: room=%u/%u/%u generation=%llu view=%llu draw=%llu "
+        "frame=%d tick=%u task=%d pc=0x%x cut=%u camera=%u/%u shoulder=%u id=%u/%u "
+        "blend=%u/%u texture=%u/%u key=%u alpha0=%.4f clip_xyw="
+        "%.3f,%.3f,%.3f/%.3f,%.3f,%.3f/%.3f,%.3f,%.3f/%.3f,%.3f,%.3f pixels=unverified\n",
+        view.stage,view.room,view.room_case,static_cast<unsigned long long>(view.generation),
+        static_cast<unsigned long long>(view.view_serial),static_cast<unsigned long long>(serial),
+        view.frame,view.event_tick,view.task,view.script_pc,view.cut,view.event_camera_number,
+        view.event_camera_key,unsigned(view.shoulder_view),unsigned(draw.id),unsigned(draw.type),
+        unsigned(draw.blend_source),unsigned(draw.blend_destination),draw.texture_stream,
+        unsigned(draw.texture_slot),key,vertices[0].tint[3],x[0],y[0],w[0],x[1],y[1],w[1],
+        x[2],y[2],w[2],x[3],y[3],w[3]);
+}
+#endif
+
 bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
     uint64_t generation, const RecvxEffect3DDraw *draws, unsigned count,
     const RecvxRoomCameraView &camera)
@@ -1514,6 +1560,9 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
                     gpu_slot,true,linear,fog,nullptr,true,
                     recvx::QuadRenderer::TextureAlphaRange::Byte128,additive,true,
                     nullptr,false,true,false,source_blend))return reject("jet-ot-submit",&effect);
+#ifndef RECVX_DISTRIBUTION
+                trace_effect_quad(owner,draw_view,effect,geometry,camera.view_projection,jet_serial,key);
+#endif
             } else if(!renderer.draw_room(geometry,vertex_count,topology,index_count,camera.view_projection,white,
                 gpu_slot,true,linear,fog,nullptr,true,
                 recvx::QuadRenderer::TextureAlphaRange::Byte128,additive,true,
@@ -1553,6 +1602,9 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
                     gpu_slot,true,effect.source_filter!=0,&source_fog,nullptr,true,
                     recvx::QuadRenderer::TextureAlphaRange::Byte128,additive,true,
                     nullptr,false,true,false,source_blend))return reject("source3d-full-ot-submit",&effect);
+#ifndef RECVX_DISTRIBUTION
+                trace_effect_quad(owner,draw_view,effect,vertices,effect.source_view_projection,draw_serial,key);
+#endif
             } else if(!renderer.draw_room(vertices,4,indices,6,effect.source_view_projection,color,
                 gpu_slot,true,effect.source_filter!=0,&source_fog,nullptr,true,
                 recvx::QuadRenderer::TextureAlphaRange::Byte128,additive,true,
@@ -1664,6 +1716,9 @@ bool recvx_native_room_effect_frame_present3d(RecvxNativeRoomEffectPresenter &ow
                 static_cast<int>(slot),true,draw.source_filter!=0,&fog,nullptr,true,
                 recvx::QuadRenderer::TextureAlphaRange::Byte128,draw.blend_destination==10u,true,
                 nullptr,false,true,false,source_blend))return effect_frame_refuse(owner,"present3d-ot-submit")==0;
+#ifndef RECVX_DISTRIBUTION
+            trace_effect_quad(owner,frame.view,draw,vertices,draw.source_view_projection,serial,key);
+#endif
         } else if(!renderer.draw_room(vertices,4,indices,6,draw.source_view_projection,white,
             static_cast<int>(slot),true,draw.source_filter!=0,&fog,nullptr,true,
             recvx::QuadRenderer::TextureAlphaRange::Byte128,draw.blend_destination==10u,true,

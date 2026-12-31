@@ -126,7 +126,7 @@ struct SpeedPanel {
     HBITMAP dib=nullptr;
     HGDIOBJ original=nullptr;
     uint32_t *pixels=nullptr;
-    std::map<int,HFONT> fonts;
+    std::map<std::pair<int,RecvxUiLanguage>,HFONT> fonts;
     std::unique_ptr<SpeedWindow> window;
     std::vector<uint8_t> rgba;
     int height=0;
@@ -158,14 +158,21 @@ struct SpeedPanel {
     }
     void text(int x,int y,int w,int size,unsigned color,const std::wstring &content,bool right=false) {
         if(content.empty())return;
-        auto &font=fonts[size];
+        // Keep timer digits in Segoe UI. Use the regional UI face for East
+        // Asian labels instead of depending on the system font link order.
+        const auto language=recvx_ui_language();
+        const bool regional=language==RecvxUiLanguage::Chinese || language==RecvxUiLanguage::TraditionalChinese ||
+            language==RecvxUiLanguage::Japanese || language==RecvxUiLanguage::Korean;
+        const bool localized=regional && std::any_of(content.begin(),content.end(),
+            [](wchar_t c){return c>=0x3000;});
+        auto &font=fonts[{size,localized?language:RecvxUiLanguage::Automatic}];
         if(!font)font=CreateFontW(-size,0,0,0,size>=18?FW_SEMIBOLD:FW_NORMAL,FALSE,FALSE,FALSE,
             DEFAULT_CHARSET,OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,ANTIALIASED_QUALITY,
-            DEFAULT_PITCH|FF_DONTCARE,L"Segoe UI");
+            DEFAULT_PITCH|FF_DONTCARE,localized?recvx_ui_sans_face(language):L"Segoe UI");
         SelectObject(dc,font);
         SetTextColor(dc,rgb(color));
         RECT rect{x,y,x+w,y+size+6};
-        const bool rtl=recvx_ui_language()==RecvxUiLanguage::Arabic &&
+        const bool rtl=language==RecvxUiLanguage::Arabic &&
             std::any_of(content.begin(),content.end(),[](wchar_t c){return c>=0x0600 && c<=0x06ff;});
         DrawTextW(dc,content.c_str(),int(content.size()),&rect,(rtl?DT_RTLREADING:0)|
             DT_NOPREFIX|DT_SINGLELINE|DT_VCENTER|DT_END_ELLIPSIS|(right?DT_RIGHT:DT_LEFT));

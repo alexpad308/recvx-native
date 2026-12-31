@@ -2924,12 +2924,22 @@ static int geometry_error(char *error, size_t error_size, const char *message)
 /* First decoded vertex wins, including overlapping chunks and uint16 wrap.
  * UINT16_MAX is outside the admitted output vertex domain. */
 _Static_assert(RECVX_ROOM_GEOMETRY_MAX_VERTICES < UINT16_MAX,"geometry lookup sentinel");
-static int geometry_find_vertex(const uint16_t *lookup, uint16_t source_index,
+typedef struct GeometryVertexLookup {
+    const uint16_t *indices;
+    uint32_t count;
+    uint16_t first;
+} GeometryVertexLookup;
+
+static int geometry_find_vertex(const GeometryVertexLookup *lookup, uint16_t source_index,
                                uint16_t *index)
 {
-    const uint16_t found=lookup[source_index];
-    if(found==UINT16_MAX)return 0;
-    *index=found;
+    /* For a contiguous stream, subtraction wraps exactly like the source index.
+     * The admitted count is smaller than a full turn, so each match is unique. */
+    uint16_t found;
+    if (lookup->indices) found = lookup->indices[source_index];
+    else found = (uint16_t)(source_index - lookup->first);
+    if (found >= lookup->count) return 0;
+    *index = found;
     return 1;
 }
 
@@ -3025,6 +3035,26 @@ static int geometry_material_apply(GeometryMaterialWork *work,const unsigned cha
     return RECVX_ROOM_OK;
 }
 
+static int geometry_decode_primitives(const unsigned char *block, size_t block_size, uint32_t plist_offset,
+    RecvxRoomGeometry *geometry, char *error, size_t error_size, int raw_uvh,
+    const GeometryVertexLookup *vertex_lookup);
+
+/* Keep the 128 KiB scratch local to the non-contiguous path. Rebuild from
+ * accepted vertices in decode order so overlaps retain the first occurrence. */
+static int geometry_decode_sparse_primitives(const unsigned char *block, size_t block_size,
+    uint32_t plist_offset, RecvxRoomGeometry *geometry, char *error, size_t error_size, int raw_uvh)
+{
+    uint16_t indices[UINT16_MAX + 1u];
+    memset(indices, 0xff, sizeof(indices));
+    for (uint32_t i = 0; i < geometry->vertex_count; ++i) {
+        const uint16_t source = geometry->vertices[i].source_index;
+        if (indices[source] == UINT16_MAX) indices[source] = (uint16_t)i;
+    }
+    const GeometryVertexLookup lookup = {indices, geometry->vertex_count, 0};
+    return geometry_decode_primitives(block, block_size, plist_offset, geometry, error, error_size,
+                                      raw_uvh, &lookup);
+}
+
 static int room_decode_geometry(const RecvxRoomResourceView *view, uint32_t object_index,
     RecvxRoomGeometry *geometry, char *error, size_t error_size, int raw_uvh)
 {
@@ -3041,10 +3071,8 @@ static int room_decode_geometry(const RecvxRoomResourceView *view, uint32_t obje
         return geometry_error(error, error_size, "room geometry model link invalid");
     block = view->model.data;
     block_size = view->model.size;
-    /* Call-local 128 KiB scratch; independent decoders never share state.
-     * Dynamic water rewrites used to cause O(vertices * corners) rescans. */
-    uint16_t vertex_lookup[UINT16_MAX+1u];
-    memset(vertex_lookup,0xff,sizeof(vertex_lookup));
+    uint16_t first_source = 0;
+    int contiguous = 1;
     /* The first pass decodes vertex records. Room CNK uses 0x33 (PS2
      * position+normal) in addition to the effect 0x29 route. */
     {
@@ -3083,13 +3111,15 @@ static int room_decode_geometry(const RecvxRoomResourceView *view, uint32_t obje
                             (unsigned)count, RECVX_ROOM_GEOMETRY_MAX_VERTICES);
                     return RECVX_ROOM_BAD_CHUNK;
                 }
+                if (count) {
+                    if (!geometry->vertex_count) first_source = first;
+                    else if (first != (uint16_t)(first_source + geometry->vertex_count)) contiguous = 0;
+                }
                 for (uint16_t v = 0; v < count; ++v) {
                     const unsigned char *raw = block + vertex_base +
                         (size_t)v * components * sizeof(float);
                     RecvxRoomGeometryVertex *dst = &geometry->vertices[geometry->vertex_count++];
                     dst->source_index = (uint16_t)(first + v);
-                    if(vertex_lookup[dst->source_index]==UINT16_MAX)
-                        vertex_lookup[dst->source_index]=(uint16_t)(geometry->vertex_count-1u);
                     dst->format = chunk.opcode;
                     dst->x = f32(raw); dst->y = f32(raw + 4u); dst->z = f32(raw + 8u);
                     /* PS2 0x33 is two float4 records: position, normal. */
@@ -3104,6 +3134,18 @@ static int room_decode_geometry(const RecvxRoomResourceView *view, uint32_t obje
             cursor = next;
         }
     }
+    if (!contiguous)
+        return geometry_decode_sparse_primitives(block, block_size, model.plist_offset, geometry,
+                                                 error, error_size, raw_uvh);
+    const GeometryVertexLookup lookup = {NULL, geometry->vertex_count, first_source};
+    return geometry_decode_primitives(block, block_size, model.plist_offset, geometry, error, error_size,
+                                      raw_uvh, &lookup);
+}
+
+static int geometry_decode_primitives(const unsigned char *block, size_t block_size, uint32_t plist_offset,
+    RecvxRoomGeometry *geometry, char *error, size_t error_size, int raw_uvh,
+    const GeometryVertexLookup *vertex_lookup)
+{
     /* Preserve texture/material state and per-corner UVs across strip batches. */
     {
         uint16_t texture_word = UINT16_MAX;
@@ -3116,7 +3158,7 @@ static int room_decode_geometry(const RecvxRoomResourceView *view, uint32_t obje
         /* Keep the existing decode contract's zero ambient, rather than
          * claiming original process initialization or cross-model parity. */
         uint8_t ambient_reserved=0;
-        size_t cursor = 0x10u + model.plist_offset;
+        size_t cursor = 0x10u + plist_offset;
         for (;;) {
             RecvxCnkChunkView chunk;
             size_t next;

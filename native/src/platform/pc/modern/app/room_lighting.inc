@@ -92,7 +92,7 @@ bool room_lighting(WindowState &state,const RecvxMonitorDrawViewContext &view,
         return flash;
     }
     if(reset)history={};
-    const unsigned key=view.stage*1000u+view.room*10u+view.room_case;
+    const unsigned key=room_visibility_key(view,room);
     const auto *entry=std::lower_bound(std::begin(light_rooms),std::end(light_rooms),key,
         [](const LightRoom &row,unsigned value){return row.key<value;});
     while(entry!=std::end(light_rooms) && entry->key==key && entry->bytes!=room.size)++entry;

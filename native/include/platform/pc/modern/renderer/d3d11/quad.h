@@ -133,6 +133,7 @@ struct RoomLighting
     float item_direction[3] = {};
     float item_rgb[3] = {};
     bool has_item_light = false;
+    bool easy_multi_dif_spe2_amb = false;
 };
 
 struct RotatedQuad
@@ -539,6 +540,15 @@ class QuadRenderer
     enum class SourceBlend : uint8_t { Existing, DestinationAttenuate };
     // StatusMain walks the item OT twice. These phases use its UI depth target.
     enum class ItemAlphaPass : uint8_t { None, Depth, Color };
+#ifndef RECVX_DISTRIBUTION
+    // Per-device totals. The b0 counts exclude paged shadow and split OT constants.
+    // Shared texture counts cover full object/item ranges and actual slot comparisons.
+    struct RoomUploadCounts {
+        uint64_t linear_batches=0, b0_maps=0, b0_reuses=0;
+        uint64_t shared_texture_binds=0, shared_texture_scans=0;
+    };
+    RoomUploadCounts room_upload_counts() const;
+#endif
     // Character OT callers may opt into GEQUAL128 depth writes with
     // FB_ONLY for failing alpha. Ordinary room/effect policy stays explicit.
     // Static room triangle-list boundary with row-major view-projection,

@@ -264,6 +264,7 @@ struct QuadRenderer::Impl
     bool use_warp=false, use_debug_layer=false, removal_reported=false;
     GraphicsOptions options;
     HdTextures hd;
+    enum class ColorBounds : uint8_t { Unchecked, CasterGroup, Batch };
     struct DrawState {
         std::array<float,16> projection; std::array<float,4> color;
         RoomFog fog{}; RoomLighting lighting{}; RoomScissor scissor{};
@@ -277,7 +278,7 @@ struct QuadRenderer::Impl
         UINT vertex_offset=0,index_offset=0;
         std::array<unsigned,4> constant_records{};
         bool source_ot_color_owned=false, fixed_motion=false;
-        bool color_vertices_bounded=false;
+        ColorBounds color_bounds=ColorBounds::Unchecked;
         unsigned motion_ordinal=0;
     };
     // Frame offsets remain valid across vector growth. Source OT geometry can
@@ -362,6 +363,9 @@ struct QuadRenderer::Impl
     size_t shadow_draw_count=0;
     bool shadow_queue_failed=false;
     size_t shadow_bounded_checks=0, shadow_scalar_checks=0, shadow_reused_vertices=0;
+#ifndef RECVX_DISTRIBUTION
+    size_t shadow_batch_reused_vertices=0;
+#endif
     unsigned shadow_timing_samples=0; double shadow_prepare_ms=0,shadow_depth_ms=0,shadow_replay_ms=0;
     RoomLighting shadow_lights{}; ShadowRole shadow_role=ShadowRole::Occluder;
     bool shadow_collecting=false,shadow_receiving=false,shadow_depth_pass=false;
@@ -513,6 +517,16 @@ struct QuadRenderer::Impl
     uint32_t texture_width[QuadRenderer::texture_slots] = {}, texture_height[QuadRenderer::texture_slots] = {};
     uint8_t texture_address_mode[QuadRenderer::texture_slots] = {};
     uint32_t texture_source_global_index[QuadRenderer::texture_slots] = {};
+    // Only a full shared-range bind proves a suffix has null views and UINT32_MAX indices.
+    // Start conservatively: global indices are zero-initialized on a new device.
+    unsigned object_texture_prefix=room_object_shared_texture_capacity;
+    static_assert(render_small_texture_slot>=room_object_shared_texture_slot+room_object_shared_texture_capacity &&
+                  render_full_texture_slot>=room_object_shared_texture_slot+room_object_shared_texture_capacity);
+    void note_object_texture_write(unsigned slot) noexcept {
+        if(slot>=room_object_shared_texture_slot &&
+           slot<room_object_shared_texture_slot+room_object_shared_texture_capacity)
+            object_texture_prefix=(std::max)(object_texture_prefix,slot-room_object_shared_texture_slot+1u);
+    }
     uint32_t source_current_texture_global_index = UINT32_MAX;
     // 普通纹理用独占副本逐字节比较。内存只在准备阶段分配，换槽或退休时直接释放。
     struct PixelCopy {
@@ -534,6 +548,7 @@ struct QuadRenderer::Impl
         texture_pixels[slot] = PixelCopy{};
     }
     void bind_borrowed_view(unsigned slot, const ResidentTexture &entry) {
+        note_object_texture_write(slot);
         slots[slot] = entry.view;
         texture_width[slot] = entry.width;
         texture_height[slot] = entry.height;
@@ -560,6 +575,8 @@ struct QuadRenderer::Impl
     ComPtr<ID3D11Buffer> rotated_vertices;
     UINT rotated_cursor = 0;
     ComPtr<ID3D11Buffer> room_vertices, room_indices, room_constants, world_constants;
+    float room_payload[128]{};
+    bool room_payload_valid=false;
     // Two independent alpha passes alternate b0. Retain the last complete
     // payload for each one, only within a single OT replay.
     ComPtr<ID3D11Buffer> split_constants[2];
@@ -568,6 +585,9 @@ struct QuadRenderer::Impl
     // Per-strip DISCARD must not rename a whole packed frame for a small upload.
     ComPtr<ID3D11Buffer> strip_vertices, strip_indices;
     UINT strip_vertex_capacity=0, strip_index_capacity=0;
+#ifndef RECVX_DISTRIBUTION
+    RoomUploadCounts room_uploads{};
+#endif
     ComPtr<ID3D11Buffer> constants;
     float quad_payload[24]{};
     bool quad_payload_valid = false;
@@ -603,6 +623,7 @@ struct QuadRenderer::Impl
         x=relative>1?1/relative:1;y=relative<1?relative:1;
     }
     void invalidate_scene_projection(bool targets=false) {
+        room_payload_valid=false;
         // Counter exhaustion retires the identity as well as every old receipt.
         if(projection_revision==UINT64_MAX || (targets && projection_epoch==UINT64_MAX)) {
             projection_owner=std::make_shared<const SceneProjectionOwner>();
@@ -920,6 +941,24 @@ struct QuadRenderer::Impl
         context->PSSetShaderResources(5,1,&modifier_view);
         return true;
     }
+    bool upload_room_constants(const float (&data)[128])
+    {
+        // Triangles and lines share this buffer. Cache its bytes, never its binding.
+        if(room_payload_valid && !removal_reported && !std::memcmp(room_payload,data,sizeof(data))) {
+#ifndef RECVX_DISTRIBUTION
+            ++room_uploads.b0_reuses;
+#endif
+            return true;
+        }
+        room_payload_valid=false;
+        if(!write_constants(room_constants.Get(),data,sizeof(data)))return false;
+        std::memcpy(room_payload,data,sizeof(data));
+        room_payload_valid=true;
+#ifndef RECVX_DISTRIBUTION
+        ++room_uploads.b0_maps;
+#endif
+        return true;
+    }
     bool bind_room_constants(const float (&data)[128],unsigned variant=1)
     {
         if(shadow_constant_stream) {
@@ -954,7 +993,7 @@ struct QuadRenderer::Impl
             context->PSSetConstantBuffers(0,1,buffer.GetAddressOf());
             return true;
         }
-        if(!write_constants(room_constants.Get(),data,sizeof(data)))return false;
+        if(!upload_room_constants(data))return false;
         context->VSSetConstantBuffers(0,1,room_constants.GetAddressOf());
         context->PSSetConstantBuffers(0,1,room_constants.GetAddressOf());
         return true;
@@ -964,7 +1003,8 @@ struct QuadRenderer::Impl
     {
         std::copy_n(projection,16,c);std::copy_n(color,4,c+16);
         c[20]=texture>=0?1.0f:0.0f;c[21]=fog && fog->enabled?1.0f:0.0f;
-        c[22]=lighting?1.0f:0.0f;c[23]=alpha==TextureAlphaRange::Byte128?255.0f/128.0f:1.0f;
+        c[22]=lighting?(lighting->easy_multi_dif_spe2_amb?2.0f:1.0f):0.0f;
+        c[23]=alpha==TextureAlphaRange::Byte128?255.0f/128.0f:1.0f;
         if(fog) {
             c[24]=((fog->color>>16)&255u)/255.0f;c[25]=((fog->color>>8)&255u)/255.0f;
             c[26]=(fog->color&255u)/255.0f;
@@ -1248,7 +1288,12 @@ RoomPixel roomVertex(RoomVertex input) {
         [loop] for(int j=(int)directional_color.w;j<(int)sky_count.w;++j)
             output.indirect+=localRadiance(lamps[j],input.position,input.normal);
     }
-    output.lighting = mode.z != 0 ? saturate(accumulated) * color.rgb : color.rgb;
+    // EasyMulti uses unit diffuse and specular materials. DifSpe2Amb
+    // adds the per-channel excess before interpolation (GS scales 128 and 31).
+    if (mode.z == 2.0)
+        output.lighting = saturate(accumulated) + saturate(accumulated - 1.0) * (31.0 / 128.0);
+    else
+        output.lighting = mode.z != 0 ? saturate(accumulated) * color.rgb : color.rgb;
     return output;
 }
 float compareShadow(float2 uv, float depth, int index) {
@@ -2343,6 +2388,9 @@ try {
         last_group_generation=r.generation;last_group_count=r.shadow_group_count;
     }
     r.shadow_bounded_checks=r.shadow_scalar_checks=r.shadow_reused_vertices=0;
+#ifndef RECVX_DISTRIBUTION
+    r.shadow_batch_reused_vertices=0;
+#endif
     for(const auto &draw:packets)if(!draw.source_ot_color_owned && !submit(draw))return false;
     const auto replay_end=std::chrono::steady_clock::now();
     const double prepare_ms=std::chrono::duration<double,std::milli>(depth_begin-shadow_begin).count();
@@ -2358,12 +2406,18 @@ try {
         fprintf(stderr,"Native shadow constants: generation=%llu packets=%zu mode=%s "
             "page_maps=%u range_binds=%u temporal=%u modifier_maps=%u modifier_reuses=%u vertices=%zu indices=%zu "
             "light_bounded=%zu light_scalar=%zu caster_vertices=%u color_reused_vertices=%zu "
+#ifndef RECVX_DISTRIBUTION
+            "batch_reused_vertices=%zu "
+#endif
             "range_records=%zu range_reuses=%u "
             "scope=frame-upload-before-ot-flush\n",
             static_cast<unsigned long long>(r.generation),packets.size(),
             r.shadow_constant_stream?"paged":"legacy",r.shadow_constant_maps,r.shadow_constant_binds,
             r.options.temporal!=TemporalAA::Off?1u:0u,r.modifier_frame_maps,r.modifier_frame_reuses,gpu_vertices.size(),gpu_indices.size(),
             r.shadow_bounded_checks,r.shadow_scalar_checks,caster_vertices,r.shadow_reused_vertices,
+#ifndef RECVX_DISTRIBUTION
+            r.shadow_batch_reused_vertices,
+#endif
             r.shadow_constant_stream?r.shadow_constant_data.size():size_t(0),r.shadow_constant_reuses);
         fprintf(stderr,"Native character shadow timing: generation=%llu samples=60 caster_batches=%u queued_draws=%zu "
             "depth_submit_ms=%.3f color_replay_submit_ms=%.3f direction=%.4f/%.4f/%.4f "
@@ -3571,6 +3625,7 @@ bool QuadRenderer::texture_slot(unsigned slot, uint32_t width, uint32_t height, 
     ComPtr<ID3D11ShaderResourceView> view;
     if (!r.upload_rgba({width, height, rgba, size, address_mode}, view, "Texture upload", "Texture view"))
         return false;
+    r.note_object_texture_write(slot);
     r.slots[slot] = view;
     r.texture_width[slot] = width;
     r.texture_height[slot] = height;
@@ -3657,6 +3712,7 @@ bool QuadRenderer::texture_batch_range(unsigned first, unsigned capacity,
             r.slots[slot].Reset();
             r.discard_texture_pixels(slot);
         } else if (!reused[i]) {
+            r.note_object_texture_write(slot);
             r.slots[slot] = std::move(staged[i]);
             r.texture_pixels[slot] = std::move(retained[i]);
         }
@@ -3711,12 +3767,21 @@ bool QuadRenderer::bind_resident_textures(unsigned first, unsigned capacity, con
     ID3D11ShaderResourceView *empty = nullptr;
     r.context->PSSetShaderResources(0, 1, &empty);
     const ResidentTexture unused{};
-    for (unsigned i = 0; i < capacity; ++i) {
+    const bool shared=first==room_object_shared_texture_slot && capacity==room_object_shared_texture_capacity;
+    const unsigned used=static_cast<unsigned>(count);
+    const unsigned scan=shared?(std::max)(used,r.object_texture_prefix):capacity;
+    for (unsigned i = 0; i < scan; ++i) {
         const unsigned slot = first + i;
         const auto &entry = i < count ? resident.entries[i] : unused;
         if (r.slots[slot].Get() != entry.view.Get() || r.texture_source_global_index[slot] != entry.global_index)
             r.bind_borrowed_view(slot, entry);
     }
+    if(!shared)return true;
+    r.object_texture_prefix=used;
+#ifndef RECVX_DISTRIBUTION
+    ++r.room_uploads.shared_texture_binds;
+    r.room_uploads.shared_texture_scans+=scan;
+#endif
     return true;
 }
 
@@ -3894,6 +3959,7 @@ bool QuadRenderer::room_models_retire(uint64_t generation)
         r.discard_texture_pixels(slot);
     }
     r.room_models.clear(); r.room_model_generation = 0;
+    r.object_texture_prefix=room_object_shared_texture_capacity;
     r.source_current_texture_global_index = UINT32_MAX;
     return true;
 }
@@ -4175,6 +4241,13 @@ bool QuadRenderer::draw_polygon_rect(const Quad &quad, uint32_t argb)
     return submit(quad, false, false, 4, argb, 0, true);
 }
 
+#ifndef RECVX_DISTRIBUTION
+QuadRenderer::RoomUploadCounts QuadRenderer::room_upload_counts() const
+{
+    return impl->room_uploads;
+}
+#endif
+
 bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
                              const uint16_t *indices, uint32_t index_count,
                              const float view_projection[16], const float color[4],
@@ -4395,8 +4468,8 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         const bool collect_bounds=group_index<r.shadow_group_count && r.shadow_role==ShadowRole::Caster &&
             depth_write && !additive;
         auto next_bounds=collect_bounds?r.caster_bounds[group_index]:Impl::CasterBounds{};
-        // 只给本帧自行回放颜色的投影体记录通过结果。失败仍由原颜色路径按原顺序校验。
-        bool color_bounded=collect_bounds && fog && lighting && !r.trusted_room_submission &&
+        // Only cache checks for our own color replay. Preserve the caster path's fog requirement.
+        bool color_bounded=lighting && !r.trusted_room_submission && (fog || !collect_bounds) &&
             !(r.source_packet_pending && r.source_packet_pending->deferred);
         for(unsigned i=0;i<vertex_count;++i) {
             const auto &v=vertices[i];
@@ -4411,11 +4484,15 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
                 if(v.x>next_bounds.high[0])next_bounds.high[0]=v.x;
                 if(v.y>next_bounds.high[1])next_bounds.high[1]=v.y;
                 if(v.z>next_bounds.high[2])next_bounds.high[2]=v.z;
-                if(color_bounded)
-                    color_bounded=v.fog>=0.0f && v.fog<=255.0f &&
-                        v.nx>=-light_limit && v.nx<=light_limit && v.ny>=-light_limit &&
-                        v.ny<=light_limit && v.nz>=-light_limit && v.nz<=light_limit;
+            } else if(color_bounded) {
+                // Batches excluded from caster bounds must check their own positions.
+                color_bounded=v.x>=-light_limit && v.x<=light_limit &&
+                    v.y>=-light_limit && v.y<=light_limit && v.z>=-light_limit && v.z<=light_limit;
             }
+            if(color_bounded)
+                color_bounded=(!fog || (v.fog>=0.0f && v.fog<=255.0f)) &&
+                    v.nx>=-light_limit && v.nx<=light_limit && v.ny>=-light_limit &&
+                    v.ny<=light_limit && v.nz>=-light_limit && v.nz<=light_limit;
         }
         for(unsigned i=0;i<index_count;++i)if(indices[i]>=vertex_count)
             return r.invalid("renderer.character-shadow.index: outside pose");
@@ -4458,15 +4535,17 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         draw.blend=blend;draw.linear=linear;draw.depth_write=depth_write;draw.alpha_range=alpha_range;
         draw.additive=additive;draw.alpha_depth_write=alpha_depth_write;draw.role=r.shadow_role;
         draw.shadow_group=group_index;
-        // 当前组的累计范围包含本批全部有限位置。前一批越界至多让本批回退。
-        draw.color_vertices_bounded=color_bounded &&
-            next_bounds.low[0]>=-light_limit && next_bounds.high[0]<=light_limit &&
-            next_bounds.low[1]>=-light_limit && next_bounds.high[1]<=light_limit &&
-            next_bounds.low[2]>=-light_limit && next_bounds.high[2]<=light_limit;
+        draw.color_bounds=Impl::ColorBounds::Unchecked;
         if(collect_bounds) {
+            // The group's running bounds include every position in this packet.
+            if(color_bounded &&
+               next_bounds.low[0]>=-light_limit && next_bounds.high[0]<=light_limit &&
+               next_bounds.low[1]>=-light_limit && next_bounds.high[1]<=light_limit &&
+               next_bounds.low[2]>=-light_limit && next_bounds.high[2]<=light_limit)
+                draw.color_bounds=Impl::ColorBounds::CasterGroup;
             next_bounds.vertices+=vertex_count;
             r.caster_bounds[group_index]=next_bounds;
-        }
+        } else if(color_bounded)draw.color_bounds=Impl::ColorBounds::Batch;
         draw.motion_id=r.motion_id;
         draw.source_ot_color_owned=false;draw.fixed_motion=false;draw.motion_ordinal=0;
         if(r.source_packet_pending) {
@@ -4533,8 +4612,14 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     }
     // 只复用同一封存批次的顶点范围。投影、材质、雾状态和各盏灯仍在此处检查。
     const bool reuse_vertices = r.shadow_replaying && !r.shadow_depth_pass && packet &&
-        packet->color_vertices_bounded && fog && lighting && !r.trusted_room_submission;
-    if (reuse_vertices) r.shadow_reused_vertices += vertex_count;
+        packet->color_bounds!=Impl::ColorBounds::Unchecked && packet->has_fog==(fog!=nullptr) &&
+        lighting && !r.trusted_room_submission;
+    if (reuse_vertices) {
+        if(packet->color_bounds==Impl::ColorBounds::CasterGroup)r.shadow_reused_vertices+=vertex_count;
+#ifndef RECVX_DISTRIBUTION
+        else r.shadow_batch_reused_vertices+=vertex_count;
+#endif
+    }
     if (fog) {
         if (!std::isfinite(fog->near_z) || !std::isfinite(fog->far_z) ||
             (fog->enabled && !std::isfinite(static_cast<float>(fog->color))))
@@ -4563,8 +4648,18 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
             !std::isfinite(v.u) || !std::isfinite(v.v))
             return r.invalid("Room vertex contains non-finite position/normal/UV");
     }
+    // Only immediate, validated triangle lists can omit their identity index stream.
+    // Packed replays keep both offsets. Temporal history still uses the original indices.
+    bool direct_vertices=false;
     if (!r.trusted_room_submission && !r.shadow_replaying) {
-        for (uint32_t i = 0; i < index_count; ++i)
+        uint32_t first_unchecked=0;
+        if(index_count==vertex_count && !r.source_ot.replaying && !r.source_packet_pending &&
+           !r.shadow_depth_pass && !screen && !source_2d && !source_3d) {
+            // Each matching index is already in range. Check the first mismatch and the entire tail.
+            while(first_unchecked<index_count && indices[first_unchecked]==first_unchecked)++first_unchecked;
+            direct_vertices=first_unchecked==index_count;
+        }
+        for (uint32_t i = first_unchecked; i < index_count; ++i)
             if (indices[i] >= vertex_count)
                 return r.invalid("Room index outside vertex array");
     }
@@ -4688,12 +4783,14 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     const bool packed=r.shadow_replaying || (r.source_ot.replaying && r.source_ot.geometry_uploaded);
     auto &vertex_buffer=packed?r.room_vertices:r.strip_vertices;
     auto &index_buffer=packed?r.room_indices:r.strip_indices;
-    if (!packed && (!upload(vertex_buffer, r.strip_vertex_capacity,
+    if (!packed) {
+        if (!upload(vertex_buffer, r.strip_vertex_capacity,
                 vertex_count * static_cast<UINT>(sizeof(RoomVertex)),
-                D3D11_BIND_VERTEX_BUFFER, vertices) ||
-        !upload(index_buffer, r.strip_index_capacity,
+                D3D11_BIND_VERTEX_BUFFER, vertices)) return false;
+        if (!direct_vertices && !upload(index_buffer, r.strip_index_capacity,
                 index_count * static_cast<UINT>(sizeof(uint16_t)),
-                D3D11_BIND_INDEX_BUFFER, indices))) return false;
+                D3D11_BIND_INDEX_BUFFER, indices)) return false;
+    }
     if(r.shadow_depth_pass) {
         // Depth-only submission never needs room lighting, temporal history,
         // room render targets or a receiver constant update.
@@ -4871,7 +4968,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         const UINT offsets[]={temporal?offset:0u,0u};
         r.context->IASetVertexBuffers(0,2,streams,strides,offsets);
     }
-    if(first_color)r.context->IASetIndexBuffer(index_buffer.Get(),DXGI_FORMAT_R16_UINT,0);
+    if(first_color && !direct_vertices)r.context->IASetIndexBuffer(index_buffer.Get(),DXGI_FORMAT_R16_UINT,0);
     // Resolve from the captured original view, never from a newer occupant of the slot.
     const bool changed_texture=target_changed || bindings.texture!=texture;
     const bool allow_hd=texture && !source_heat && alpha_range==TextureAlphaRange::Byte128;
@@ -4887,7 +4984,7 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
             bindings.valid=true;bindings.temporal=temporal;bindings.receives_shadow=receives_shadow;
         }
     }
-    // Split alpha draws bind variants2/3 immediately before each DrawIndexed;
+    // Split alpha draws bind variants2/3 immediately before each draw,
     // binding variant1 here has no consumer and needlessly maps legacy b0.
     if (item_alpha) {
         const bool write_item_depth = item_alpha_pass == ItemAlphaPass::Depth;
@@ -4911,6 +5008,10 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
     if(packed)bindings.uses_hd=uses_hd;
     if(first_color || bindings.sampler!=sampler)r.context->PSSetSamplers(0,1,&sampler);
     if(packed) {bindings.texture=texture;bindings.sampler=sampler;}
+    const auto draw_triangles=[&]() {
+        if(direct_vertices)r.context->Draw(vertex_count,0);
+        else r.context->DrawIndexed(index_count,first_index,base_vertex);
+    };
     if (split_alpha) {
         /* Ps2ZbuffOff uses GEQUAL128 with alpha-fail FB_ONLY, rather
          * than disabling all Z writes. Character hair can contain both
@@ -4920,14 +5021,17 @@ bool QuadRenderer::draw_room(const RoomVertex *vertices, uint32_t vertex_count,
         constants[99]=1;
         if(!r.bind_room_constants(constants,2))return false;
         set_depth(r.depth_write.Get());
-        r.context->DrawIndexed(index_count,first_index,base_vertex);
+        draw_triangles();
         constants[99]=-1;
         if(!r.bind_room_constants(constants,3))return false;
         set_depth(r.depth_read.Get());
-        r.context->DrawIndexed(index_count,first_index,base_vertex);
-    } else r.context->DrawIndexed(index_count,first_index,base_vertex);
+        draw_triangles();
+    } else draw_triangles();
     if(scissor)r.context->RSSetState(r.raster.Get());
     const bool device_ok=r.check(r.device->GetDeviceRemovedReason(), "Room draw/device state");
+#ifndef RECVX_DISTRIBUTION
+    if(device_ok && direct_vertices)++r.room_uploads.linear_batches;
+#endif
     if(device_ok && heat_submission.capture)++heat_submission.capture->heat_strips;
     heat_submission.submitted=device_ok;return device_ok;
 }
@@ -5278,7 +5382,7 @@ bool QuadRenderer::draw_lines(const LineVertex *vertices,unsigned count,const fl
     float constants[128]={};memcpy(constants,view_projection,16*sizeof(float));
     if(r.options.temporal!=TemporalAA::Off && !r.scene_finished && !r.source_active)
         r.current_scene_jitter(constants+88);
-    if(!r.write_constants(r.room_constants.Get(),constants,sizeof(constants)))return false;
+    if(!r.upload_room_constants(constants))return false;
     D3D11_VIEWPORT viewport={0,0,static_cast<float>(r.render_width),static_cast<float>(r.render_height),0,1};
     r.context->RSSetViewports(1,&viewport);r.context->RSSetState(r.raster.Get());
     r.context->OMSetRenderTargets(1,r.rtv.GetAddressOf(),r.dsv.Get());

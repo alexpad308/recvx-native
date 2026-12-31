@@ -111,6 +111,8 @@ void recvx_ui_badge(std::vector<RecvxUiLine> &lines,const RecvxUiPrompt &prompt,
                     int center,int y,int width,int height);
 
 void recvx_ui_plate_face(RecvxUiLine &line);
+// Resolve the configured prose face before wrapping literal symbols.
+void recvx_ui_prose_face(RecvxUiLine &line);
 enum class RecvxMenuRole { Title, Label, Body, Button };
 void recvx_ui_menu_style(RecvxUiLine &line,RecvxMenuRole role);
 struct RecvxUiBitmap {

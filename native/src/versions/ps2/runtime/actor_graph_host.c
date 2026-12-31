@@ -8185,6 +8185,13 @@ void recvx_actor_request_player_voice(int n)
         stop(RECVX_ACTOR_SOURCE_REQUIRED, "player voice service required");
     }
     const int result = s->player_voice_request(s->player_voice_context, (unsigned)n);
+    if (n >= 1024 && n <= 1027)
+        fprintf(stderr, "Native player voice context: room=%d/%d/%u generation=%llu game_frame=%u "
+            "mode=%u/%u/%u/%u hp=%d motion=%u sound=0x%04x result=%d audible=unverified\n",
+            (int)s->system.stg_no, (int)s->system.rom_no, s->effect_room_case,
+            (unsigned long long)s->room_generation, (unsigned)s->system.gfrm_ct,
+            (unsigned)s->player.mode0, (unsigned)s->player.mode1, (unsigned)s->player.mode2,
+            (unsigned)s->player.mode3, (int)s->player.hp, (unsigned)s->player.mtn_no, (unsigned)n, result);
     if (result)
         stop(result == -2 ? RECVX_ACTOR_SOURCE_INVALID : RECVX_ACTOR_SOURCE_REQUIRED,
              "player voice acceptance required");

@@ -100,15 +100,25 @@
         guide_rows_=0;
         const auto paragraph=[&](std::wstring text,bool heading) {
             const unsigned pixels=heading?15u:14u;
+            // Reserve the leading edge of the first row only, including RTL.
+            const bool favorite=!heading && text.compare(0,2,L"★ ")==0;
+            constexpr int marker=20;
+            if(favorite)text.erase(0,2);
             RecvxUiLine line{std::move(text),62,guide_rows_*line_pitch,355,4096,pixels,
-                heading?0xff842f2bu:0xff20282cu,false,heading,heading?600u:500u};
+                heading?0xff842f2bu:0xff20282cu};
             recvx_ui_menu_style(line,heading?RecvxMenuRole::Label:RecvxMenuRole::Body);
             line.decorated=false;
+            if(!heading)recvx_ui_prose_face(line);
             recvx_ui_plate_face(line);
             const auto before=guide_lines_.size();
-            if(!recvx_ui_paragraph(line,line.text.size(),density,guide_lines_,0,unsigned(line_pitch)-pixels))
+            if(!recvx_ui_paragraph(line,line.text.size(),density,guide_lines_,0,unsigned(line_pitch)-pixels,
+                                   favorite?unsigned(marker):0u))
                 return false;
             guide_rows_+=int(guide_lines_.size()-before);
+            if(favorite) {
+                const int x=language==RecvxUiLanguage::Arabic?line.x+line.width-marker:line.x;
+                favorite_icon(guide_lines_,true,x,line.y,marker,int(pixels)+10,pixels,line.color);
+            }
             return true;
         };
         const size_t first=guide_offsets[chapter_]+1;

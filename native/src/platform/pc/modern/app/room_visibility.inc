@@ -56,18 +56,32 @@ struct FogRoom {
 struct FogPair { unsigned char classic, legacy_shoulder; };
 #include "visibility_table.inc"
 
+// Event can select the destination case while Game still draws the source
+// RDX. Fog and fixture tables describe the bound resource, not that request.
+unsigned room_visibility_key(const RecvxMonitorDrawViewContext &view,const RecvxRoomResourceView &room)
+{
+    if(view.stage>9 || view.room>99)return UINT32_MAX;
+    unsigned room_case=view.room_case;
+    if(room.text_archive_entry) {
+        const auto *entry=recvx_room_directory_entry(room.text_archive_entry-1u);
+        if(!entry || entry->stage!=view.stage || entry->room!=view.room)return UINT32_MAX;
+        room_case=entry->room_case;
+    }
+    return room_case<=9u ? view.stage*1000u+view.room*10u+room_case : UINT32_MAX;
+}
+
 const FogRoom *room_fog_profile(const RecvxMonitorDrawViewContext &view,const RecvxRoomResourceView &room)
 {
-    if(view.stage>9 || view.room>99 || view.room_case>9)return nullptr;
+    const unsigned key=room_visibility_key(view,room);
+    if(key==UINT32_MAX)return nullptr;
     // Both outdoor confrontations use the authored Antarctic fog and fades.
-    if(view.stage==9u && !view.room_case && (view.room==35u || view.room==37u))return nullptr;
+    if(key==9350u || key==9370u)return nullptr;
     // Keep the active scenario fog and its fade. Neutral lighting in these
     // same rooms still uses the normal visibility table on return.
     const unsigned rgb=view.fog.color & 0xffffffu;
     const unsigned red=rgb>>16,green=(rgb>>8)&255u,blue=rgb&255u;
     if(view.stage==6u && ((view.room==9u && green>red+48u && green>blue+32u) ||
        (view.room==6u && red>blue+24u && green>blue+24u)))return nullptr;
-    const unsigned key=view.stage*1000u+view.room*10u+view.room_case;
     const auto *row=std::lower_bound(std::begin(fog_rooms),std::end(fog_rooms),key,
         [](const FogRoom &entry,unsigned value){return entry.key<value;});
     if(row==std::end(fog_rooms) || row->key!=key)return nullptr;
@@ -134,7 +148,7 @@ int prepare_shoulder_fog(void *context,const RecvxMonitorDrawViewContext *view,
 #ifndef RECVX_DISTRIBUTION
         std::fprintf(stderr,"Native shoulder fog: room=%u/%u/%u generation=%llu view=%llu frame=%d "
             "cut=%u enabled=%u/%u near=%.3f far=%.3f base_rgb=%06x retained_pct=%.3f\n",
-            view->stage,view->room,view->room_case,static_cast<unsigned long long>(view->generation),
+            view->stage,view->room,row->key%10u,static_cast<unsigned long long>(view->generation),
             static_cast<unsigned long long>(view->view_serial),view->frame,view->cut,enabled,row->cuts,
             cache.mean.near_z,cache.mean.far_z,cache.mean.color&0xffffffu,100.0f*(1.0f-cache.reduction));
 #endif

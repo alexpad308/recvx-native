@@ -18,7 +18,7 @@ const archiveUI = {
     "watch": "Watch the introduction",
     "count": "GitHub · installer downloads",
     "split": "Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.",
-    "notes": "Raise a gun in classic view to target the nearest eligible enemy within range, even behind you. Walls still block targeting. Shoulder aiming switches sides less often near corners. Turn off automatic switching in Gameplay to choose the side yourself.",
+    "notes": "Fixed a crash when Chris turned back at the sandworm encounter and took a hit while opening the door. Opening Settings now keeps the shoulder view during the fade. Door transitions preserve the room’s fog and lighting, and enlarged items stay inside the inspection window.",
     "search": "Search help",
     "empty": "No matches",
     "credits": "About & credits",
@@ -51,10 +51,10 @@ const archiveUI = {
       ],
       [
         "Missing translations or widescreen",
-        "Keep the original ZIP names. Import text v1.0.69 for translations, or both ui and textures for widescreen, in the launcher."
+        "Keep the original ZIP names. Import text v1.0.89 for translations, or both ui and textures for widescreen, in the launcher."
       ]
     ],
-    "movement": "Hold Run as you close the inventory or map to keep moving. Modern snapshots restore the crossbow mode you had on room entry. Story retries remember it too. The updated text pack fixes four Japanese item descriptions that switched to English mid-page."
+    "movement": "The manual respects your selected font. Bundled fonts cover 41 more characters. The new text pack revises 183 entries in both Simplified and Traditional Chinese and corrects subtitles for two lines of dialogue. Inventory loading and rendering now do less repeated work."
   },
   "zh-CN": {
     "media": "画面展示",
@@ -65,7 +65,7 @@ const archiveUI = {
     "watch": "观看项目介绍",
     "count": "GitHub 安装器下载次数",
     "split": "把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。",
-    "notes": "经典视角每次举枪都会在四周选择射程内、未被墙挡住的最近有效目标。越肩瞄准减少了墙角的反复换肩，可在「增强设置 → 游戏」中关闭自动换肩。",
+    "notes": "克里斯在沙虫区域立即折返时，开门和受击语音重叠可能导致退出。本版修正了这个问题，也修正了越肩视角打开设置时闪回固定镜头、开门淡出时雾色突变和道具放大后越过边框的问题。",
     "search": "搜索常见问题",
     "empty": "没有匹配的内容",
     "credits": "关于与致谢",
@@ -98,10 +98,10 @@ const archiveUI = {
       ],
       [
         "为什么没有中文字幕或宽屏？",
-        "保留 ZIP 原名，在启动器中补装 text v1.0.69 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
+        "保留 ZIP 原名，在启动器中补装 text v1.0.89 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
       ]
     ],
-    "movement": "按住跑步键离开背包或地图即可续跑。现代快照保留进房时的弩枪模式，剧情重试点也会记住该模式。新版文字包修正了四件物品的日文说明翻页时混入英文的问题。"
+    "movement": "说明书现在沿用所选正文字体，内置字体补齐 41 个字符。新版文字包校订了 183 条简繁中文文本和两段对白的字幕。背包图片读取、场景绘制和模型加载减少了重复工作。"
   },
   "zh-TW": {
     "media": "遊戲畫面",
@@ -112,7 +112,7 @@ const archiveUI = {
     "watch": "觀看專案介紹",
     "count": "GitHub 安裝程式下載次數",
     "split": "將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。",
-    "notes": "經典視角每次舉槍都會從四周選擇射程內、未被牆擋住的最近有效目標。越肩瞄準時不再頻繁左右切換，可在遊戲設定中關閉自動換肩。",
+    "notes": "修正克里斯在沙蟲區域立刻折返時，受傷語音與開門重疊可能造成的遊戲中斷。越肩視角開啟設定時會保持原視角，另修正開門時霧色突變及道具放大後超出邊框的問題。",
     "search": "搜尋常見問題",
     "empty": "找不到相符的內容",
     "credits": "關於與致謝",
@@ -145,10 +145,10 @@ const archiveUI = {
       ],
       [
         "為何沒有中文字幕或寬螢幕？",
-        "請保留 ZIP 原名。用啟動器補裝 text v1.0.69 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
+        "請保留 ZIP 原名。用啟動器補裝 text v1.0.89 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
       ]
     ],
-    "movement": "按住奔跑鍵離開背包或地圖即可繼續跑。現代快照會保留進房時的弩槍模式，劇情重試點也會記住該模式。新版文字包修正四件物品的日文說明翻頁時混入英文的問題。"
+    "movement": "說明書沿用所選正文字型，內建字型補齊 41 個字元。新版文字包校訂了 183 筆簡繁中文文字與兩段對白的字幕。減少讀取背包圖片、繪製場景與載入模型時的重複工作。"
   },
   "ja": {
     "media": "ギャラリー",
@@ -159,7 +159,7 @@ const archiveUI = {
     "watch": "紹介動画を見る",
     "count": "GitHub でのインストーラーのダウンロード数",
     "split": "Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。",
-    "notes": "クラシック視点では、銃を構えるたびに背後を含めて射程内の最も近い敵を狙います。壁の向こうは対象外です。肩越し視点で壁際の左右の揺れを抑え、設定で肩の自動切り替えをオフにできるようにしました。",
+    "notes": "砂虫のいるエリアでクリスが引き返し、ドアを開けると同時に攻撃を受けると終了することがある問題を修正しました。設定を開くときの肩越し視点、ドア移動中の霧と照明、拡大したアイテムのはみ出しも修正しました。",
     "search": "よくある質問を検索",
     "empty": "該当する項目はありません",
     "credits": "プロジェクトと謝辞",
@@ -192,10 +192,10 @@ const archiveUI = {
       ],
       [
         "日本語字幕やワイド画面が表示されない",
-        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.69、ワイド画面には ui と textures の両方を追加してください。"
+        "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.89、ワイド画面には ui と textures の両方を追加してください。"
       ]
     ],
-    "movement": "走るボタンを押したままアイテム画面やマップを閉じると走り続けます。入室時のスナップショットとストーリーのリトライ地点にボウガンの射撃モードを記録します。新しいテキストパックで、4種類のアイテム説明が途中で英語になる問題を修正しました。"
+    "movement": "説明書に選択した本文フォントを反映し、内蔵フォントに41文字を追加しました。新しいテキストパックで簡体字・繁体字の183項目と台詞2か所の字幕を修正しました。所持品の画像読み込みと描画の重複処理も削減しました。"
   },
   "ko": {
     "media": "갤러리",
@@ -206,7 +206,7 @@ const archiveUI = {
     "watch": "소개 영상 보기",
     "count": "GitHub 설치 파일 다운로드 수",
     "split": "Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.",
-    "notes": "클래식 시점에서 총을 들면 뒤쪽까지 포함해 사거리 안에서 벽에 가리지 않은 가장 가까운 적을 조준합니다. 벽 근처에서 어깨 전환이 줄었고 설정에서 자동 전환을 끌 수 있습니다.",
+    "notes": "모래벌레 구역에서 크리스가 되돌아가 문을 열면서 공격받을 때 발생할 수 있는 종료 문제를 수정했습니다. 설정을 열 때 어깨 시점을 유지하며 문 전환 시 안개와 조명, 확대된 아이템의 표시 범위를 바로잡았습니다.",
     "search": "도움말 검색",
     "empty": "검색 결과가 없습니다",
     "credits": "프로젝트 소개 및 감사의 말",
@@ -239,10 +239,10 @@ const archiveUI = {
       ],
       [
         "자막이나 와이드 화면이 보이지 않아요",
-        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.69를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
+        "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.89를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
       ]
     ],
-    "movement": "달리기 버튼을 누른 채 소지품이나 지도를 닫으면 계속 달립니다. 입장 시점의 스냅샷과 스토리 재시도 지점에 석궁 발사 모드가 저장됩니다. 새 텍스트 팩은 아이템 네 개의 일본어 설명에 영어가 섞이는 문제를 수정합니다."
+    "movement": "설명서에 선택한 글꼴이 적용되며 내장 글꼴에 41자를 추가했습니다. 새 텍스트 팩에서 중국어 간체와 번체 183개 항목 및 대사 두 곳의 자막을 수정했습니다. 소지품 이미지 로딩과 렌더링의 중복 작업도 줄였습니다."
   },
   "ar": {
     "media": "المعرض",
@@ -253,7 +253,7 @@ const archiveUI = {
     "watch": "شاهد الفيديو التعريفي",
     "count": "مرات تنزيل برنامج التثبيت من GitHub",
     "split": "احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.",
-    "notes": "عند رفع السلاح في المنظور الكلاسيكي يستهدف اللاعب أقرب عدو في المدى حتى لو كان خلفه ما لم يحجب الجدار الهدف. قلّ تبديل الكتف قرب الجدران ويمكن إيقاف التبديل التلقائي من الإعدادات.",
+    "notes": "أصلحنا تعطل اللعبة عند عودة كريس من منطقة الدودة الرملية وتلقيه ضربة أثناء فتح الباب. يبقى منظور الكتف عند فتح الإعدادات وصححنا الضباب والإضاءة عند الانتقال وحدود عرض الأغراض المكبرة.",
     "search": "البحث في المساعدة",
     "empty": "لا توجد نتائج",
     "credits": "عن المشروع وشكر وتقدير",
@@ -286,10 +286,10 @@ const archiveUI = {
       ],
       [
         "الترجمة أو الشاشة العريضة لا تظهر",
-        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.69 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
+        "احتفظ بأسماء ملفات ZIP. أضف text v1.0.89 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
       ]
     ],
-    "movement": "استمر في ضغط زر الركض عند إغلاق الحقيبة أو الخريطة لمواصلة الركض. تحفظ لقطات دخول الغرفة ونقاط إعادة المحاولة في القصة وضع إطلاق القوس. تصحح حزمة النصوص ظهور الإنجليزية في وصف أربعة أغراض باليابانية."
+    "movement": "يستخدم الدليل الخط المختار وأضفنا 41 محرفًا للخطوط المضمنة. تراجع حزمة النصوص الجديدة 183 مدخلًا بالصينية المبسطة والتقليدية وترجمة جملتين. قللنا العمل المتكرر في تحميل صور الحقيبة والرسم."
   },
   "de": {
     "media": "Galerie",
@@ -300,7 +300,7 @@ const archiveUI = {
     "watch": "Zum Vorstellungsvideo",
     "count": "Installer-Downloads auf GitHub",
     "split": "Speichere beide Teile und beide Prüfdateien von Gitee im selben Ordner. Starte Verify-SHA256.cmd. Wenn SHA-256 OK angezeigt wird, entpacke .001 mit 7-Zip.",
-    "notes": "Beim Anlegen im klassischen Modus wird der nächste erreichbare Gegner anvisiert, auch hinter dir. Wände blockieren die Zielerfassung. Die Kamera wechselt in Ecken seltener die Schulter. Die Automatik lässt sich abschalten.",
+    "notes": "Ein Absturz beim Rückweg vom Sandwurm wurde behoben, wenn Chris beim Öffnen der Tür getroffen wurde. Beim Öffnen der Einstellungen bleibt die Schulterkamera aktiv. Nebel und Licht an Türen sowie die Anzeige vergrößerter Gegenstände wurden korrigiert.",
     "search": "Hilfe durchsuchen",
     "empty": "Keine Treffer",
     "credits": "Projekt und Danksagung",
@@ -333,10 +333,10 @@ const archiveUI = {
       ],
       [
         "Übersetzung oder Breitbild fehlt",
-        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.69 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
+        "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.89 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
       ]
     ],
-    "movement": "Halte beim Schließen von Inventar oder Karte die Lauftaste gedrückt, um weiterzurennen. Raum-Schnappschüsse und Story-Kontrollpunkte merken sich den Feuermodus der Armbrust. Das neue Textpaket korrigiert englische Seiten in vier japanischen Objektbeschreibungen."
+    "movement": "Das Handbuch verwendet die gewählte Schrift. 41 Zeichen kamen hinzu. Das neue Textpaket korrigiert 183 Einträge und die Untertitel zweier Dialogzeilen in beiden chinesischen Schriftvarianten. Inventar und Grafik benötigen weniger doppelte Arbeit."
   },
   "fr": {
     "media": "Galerie",
@@ -347,7 +347,7 @@ const archiveUI = {
     "watch": "Voir la présentation",
     "count": "Téléchargements de l’installeur sur GitHub",
     "split": "Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.",
-    "notes": "En vue classique, lever son arme cible l’ennemi à portée le plus proche, même derrière soi. Les murs bloquent la visée. La caméra change moins souvent d’épaule dans les coins et vous pouvez désactiver ce changement automatique.",
+    "notes": "Correction d’un plantage si Chris était touché en ouvrant la porte sur le chemin du retour face au ver des sables. La vue à l’épaule reste active à l’ouverture des réglages. Le brouillard, l’éclairage des transitions et le cadrage des objets agrandis ont été corrigés.",
     "search": "Rechercher dans l’aide",
     "empty": "Aucun résultat",
     "credits": "À propos et remerciements",
@@ -380,10 +380,10 @@ const archiveUI = {
       ],
       [
         "Traduction ou écran large indisponible",
-        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.69 pour la traduction et les deux packs ui et textures pour le 16:9."
+        "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.89 pour la traduction et les deux packs ui et textures pour le 16:9."
       ]
     ],
-    "movement": "Maintenez la touche de course en fermant la carte ou l’inventaire pour continuer à courir. Les instantanés à l’entrée et les points de reprise du scénario conservent le mode de tir de l’arbalète. Le nouveau pack de textes corrige les pages en anglais de quatre descriptions japonaises."
+    "movement": "Le manuel utilise la police choisie. Les polices intégrées gagnent 41 caractères. Le pack de textes corrige 183 entrées et les sous-titres de deux répliques en chinois simplifié et traditionnel. Le chargement de l’inventaire et le rendu évitent des opérations répétées."
   },
   "es": {
     "media": "Galería",
@@ -394,7 +394,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando aparezca SHA-256 OK, extrae el archivo .001 con 7-Zip.",
-    "notes": "Al apuntar en la vista clásica se selecciona al enemigo más cercano a tu alcance, incluso detrás de ti. Las paredes bloquean la selección. La cámara cambia menos de hombro en las esquinas y puedes desactivar el cambio automático.",
+    "notes": "Se corrigió un cierre al volver de la zona del gusano de arena si Chris recibía un golpe al abrir la puerta. Se conserva la cámara al hombro al abrir los ajustes. Se corrigieron la niebla y la luz en las transiciones y los bordes de los objetos ampliados.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -427,10 +427,10 @@ const archiveUI = {
       ],
       [
         "Faltan los subtítulos o la pantalla panorámica",
-        "Conserva los nombres de los ZIP. Añade text v1.0.69 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
+        "Conserva los nombres de los ZIP. Añade text v1.0.89 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
       ]
     ],
-    "movement": "Mantén pulsado el botón de correr al cerrar el inventario o el mapa para seguir corriendo. Las capturas al entrar y los puntos de reintento de la historia conservan el modo de la ballesta. El paquete de texto corrige páginas en inglés en cuatro descripciones japonesas."
+    "movement": "El manual respeta la fuente elegida. Se añadieron 41 caracteres. El paquete de texto corrige 183 entradas y dos líneas de subtítulos en chino simplificado y tradicional. Se redujeron las tareas repetidas al cargar el inventario y dibujar las escenas."
   },
   "es-419": {
     "media": "Galería",
@@ -441,7 +441,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.",
-    "notes": "Al apuntar en la vista clásica se selecciona al enemigo más cercano a tu alcance, incluso detrás de ti. Las paredes bloquean la selección. La cámara cambia menos de hombro en las esquinas y puedes desactivar el cambio automático.",
+    "notes": "Se corrigió un cierre al regresar de la zona del gusano de arena si Chris recibía un golpe al abrir la puerta. Se conserva la cámara al hombro al abrir la configuración. Se corrigieron la niebla y la luz en las transiciones y los bordes de los objetos ampliados.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -474,10 +474,10 @@ const archiveUI = {
       ],
       [
         "No aparecen los subtítulos o la pantalla ancha",
-        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.69 para la traducción, y ui junto con textures para la pantalla ancha."
+        "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.89 para la traducción, y ui junto con textures para la pantalla ancha."
       ]
     ],
-    "movement": "Mantén presionado el botón de correr al cerrar el inventario o el mapa para seguir corriendo. Las capturas al entrar y los puntos de reintento de la historia conservan el modo de la ballesta. El paquete de texto corrige páginas en inglés en cuatro descripciones japonesas."
+    "movement": "El manual usa la fuente elegida. Se agregaron 41 caracteres. El paquete de texto corrige 183 entradas y dos líneas de subtítulos en chino simplificado y tradicional. Se redujeron las tareas repetidas al cargar el inventario y dibujar las escenas."
   },
   "it": {
     "media": "Galleria",
@@ -488,7 +488,7 @@ const archiveUI = {
     "watch": "Guarda la presentazione",
     "count": "Download del programma di installazione su GitHub",
     "split": "Salva le due parti e i due file di verifica di Gitee nella stessa cartella. Esegui Verify-SHA256.cmd e, quando compare SHA-256 OK, estrai il file .001 con 7-Zip.",
-    "notes": "Nella visuale classica, alzando l’arma punti al nemico più vicino entro la gittata, anche alle tue spalle. I muri bloccano la mira. La telecamera cambia spalla meno spesso negli angoli e puoi disattivare il cambio automatico.",
+    "notes": "Risolto un arresto quando Chris tornava indietro nella zona del verme della sabbia e veniva colpito aprendo la porta. La vista sulla spalla resta attiva aprendo le impostazioni. Corretti nebbia e luci nelle transizioni e i bordi degli oggetti ingranditi.",
     "search": "Cerca nella guida",
     "empty": "Nessun risultato",
     "credits": "Progetto e ringraziamenti",
@@ -521,10 +521,10 @@ const archiveUI = {
       ],
       [
         "Mancano sottotitoli o formato panoramico",
-        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.69 per la traduzione e sia ui sia textures per il formato panoramico."
+        "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.89 per la traduzione e sia ui sia textures per il formato panoramico."
       ]
     ],
-    "movement": "Tieni premuto il tasto di corsa quando chiudi l’inventario o la mappa per continuare a correre. Le istantanee all’ingresso e i punti di ripresa della storia conservano la modalità della balestra. Il pacchetto di testo corregge le pagine in inglese di quattro descrizioni giapponesi."
+    "movement": "Il manuale usa il carattere scelto. Aggiunti 41 caratteri ai font inclusi. Il pacchetto di testo corregge 183 voci e i sottotitoli di due battute in cinese semplificato e tradizionale. Ridotte le operazioni ripetute nel caricamento dell’inventario e nel rendering."
   },
   "pt-BR": {
     "media": "Galeria",
@@ -535,7 +535,7 @@ const archiveUI = {
     "watch": "Assistir à apresentação",
     "count": "Downloads do instalador no GitHub",
     "split": "Salve as duas partes e os dois arquivos de verificação do Gitee na mesma pasta. Execute Verify-SHA256.cmd e, quando aparecer SHA-256 OK, extraia o arquivo .001 com o 7-Zip.",
-    "notes": "Na visão clássica, levantar a arma seleciona o inimigo mais próximo ao alcance, até atrás de você. Paredes bloqueiam a mira. A câmera troca menos de ombro nos cantos e você pode desativar a troca automática.",
+    "notes": "Corrigimos um travamento quando Chris voltava da área do verme da areia e era atingido ao abrir a porta. A câmera fica sobre o ombro ao abrir as configurações. Corrigimos a névoa e a luz nas transições e os limites dos itens ampliados.",
     "search": "Buscar na ajuda",
     "empty": "Nenhum resultado",
     "credits": "Sobre o projeto e agradecimentos",
@@ -568,10 +568,10 @@ const archiveUI = {
       ],
       [
         "Não aparecem legendas ou tela ampla",
-        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.69 para a tradução e os dois pacotes ui e textures para 16:9."
+        "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.89 para a tradução e os dois pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "Segure o botão de correr ao fechar o inventário ou o mapa para continuar correndo. Os registros de entrada e os pontos de retomada da história salvam o modo da besta. O novo pacote de textos corrige páginas em inglês em quatro descrições em japonês."
+    "movement": "O manual usa a fonte escolhida. Adicionamos 41 caracteres. O pacote de textos corrige 183 entradas e as legendas de duas falas em chinês simplificado e tradicional. Reduzimos tarefas repetidas ao carregar o inventário e renderizar as cenas."
   },
   "pt-PT": {
     "media": "Galeria",
@@ -582,7 +582,7 @@ const archiveUI = {
     "watch": "Ver apresentação",
     "count": "Transferências do instalador no GitHub",
     "split": "Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.",
-    "notes": "Na vista clássica, levantar a arma seleciona o inimigo mais próximo ao alcance, mesmo atrás de ti. As paredes bloqueiam a mira. A câmara troca menos de ombro nos cantos e podes desativar a troca automática.",
+    "notes": "Corrigimos uma falha quando Chris regressava da zona do verme da areia e era atingido ao abrir a porta. A câmara mantém-se sobre o ombro ao abrir as definições. Corrigimos o nevoeiro e a luz nas transições e os limites dos objetos ampliados.",
     "search": "Pesquisar na ajuda",
     "empty": "Sem resultados",
     "credits": "Sobre o projeto e agradecimentos",
@@ -615,10 +615,10 @@ const archiveUI = {
       ],
       [
         "Faltam legendas ou ecrã panorâmico",
-        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.69 para a tradução e os pacotes ui e textures para 16:9."
+        "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.89 para a tradução e os pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "Mantém o botão de corrida premido ao fechar o inventário ou o mapa para continuares a correr. Os registos à entrada e os pontos de retoma da história guardam o modo da besta. O novo pacote de textos corrige páginas em inglês em quatro descrições em japonês."
+    "movement": "O manual usa o tipo de letra escolhido. Adicionámos 41 carateres. O pacote de textos corrige 183 entradas e as legendas de duas falas em chinês simplificado e tradicional. Reduzimos tarefas repetidas ao carregar o inventário e desenhar as cenas."
   },
   "cs": {
     "media": "Galerie",
@@ -629,7 +629,7 @@ const archiveUI = {
     "watch": "Přehrát úvodní video",
     "count": "Počet stažení instalátoru z GitHubu",
     "split": "Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.",
-    "notes": "Při zamíření v klasickém pohledu vyberete nejbližšího nepřítele v dosahu i za zády. Zdi míření dál blokují. Kamera u zdí méně často mění rameno a automatické přepínání lze vypnout.",
+    "notes": "Opravili jsme pád hry, když se Chris u písečného červa vracel a při otevírání dveří dostal zásah. Při otevření nastavení zůstává kamera za ramenem. Upravili jsme mlhu a světlo při průchodu dveřmi i zobrazení zvětšených předmětů.",
     "search": "Hledat v nápovědě",
     "empty": "Žádné výsledky",
     "credits": "O projektu a poděkování",
@@ -662,10 +662,10 @@ const archiveUI = {
       ],
       [
         "Chybí překlad nebo širokoúhlý obraz",
-        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.69 pro překlad a oba balíčky ui a textures pro 16:9."
+        "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.89 pro překlad a oba balíčky ui a textures pro 16:9."
       ]
     ],
-    "movement": "Při zavření inventáře nebo mapy držte tlačítko běhu a poběžíte dál. Snímky při vstupu i body opakování příběhu si pamatují režim kuše. Nový balíček opravuje anglické stránky ve čtyřech japonských popisech předmětů."
+    "movement": "Příručka respektuje vybrané písmo. Přibylo 41 znaků. Nový balíček textů opravuje 183 položek a titulky dvou replik v obou variantách čínštiny. Omezili jsme opakované operace při načítání inventáře a vykreslování."
   },
   "pl": {
     "media": "Galeria",
@@ -676,7 +676,7 @@ const archiveUI = {
     "watch": "Obejrzyj prezentację",
     "count": "Pobrania instalatora z GitHub",
     "split": "Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.",
-    "notes": "W widoku klasycznym po podniesieniu broni celujesz w najbliższego wroga w zasięgu, także za plecami. Ściany blokują celowanie. Kamera rzadziej zmienia ramię w narożnikach. Automatykę można wyłączyć.",
+    "notes": "Usunięto awarię, gdy Chris wracał z obszaru pustynnego robaka i został trafiony podczas otwierania drzwi. Przy otwieraniu ustawień pozostaje widok zza ramienia. Poprawiono mgłę i światło przy drzwiach oraz kadrowanie powiększonych przedmiotów.",
     "search": "Szukaj w pomocy",
     "empty": "Brak wyników",
     "credits": "O projekcie i podziękowania",
@@ -709,10 +709,10 @@ const archiveUI = {
       ],
       [
         "Brak tłumaczenia lub obrazu panoramicznego",
-        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.69 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
+        "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.89 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
       ]
     ],
-    "movement": "Przytrzymaj przycisk biegu podczas zamykania ekwipunku lub mapy, aby biec dalej. Migawki przy wejściu i punkty wznowienia fabuły zachowują tryb kuszy. Nowy pakiet tekstów poprawia angielskie strony w czterech japońskich opisach przedmiotów."
+    "movement": "Podręcznik używa wybranej czcionki. Dodano 41 znaków. Pakiet tekstów poprawia 183 wpisy i napisy dwóch kwestii w obu odmianach pisma chińskiego. Ograniczono powtarzane operacje przy wczytywaniu ekwipunku i renderowaniu."
   },
   "ru": {
     "media": "Галерея",
@@ -723,7 +723,7 @@ const archiveUI = {
     "watch": "Смотреть обзор",
     "count": "Загрузки установщика с GitHub",
     "split": "Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.",
-    "notes": "В классическом режиме при поднятии оружия выбирается ближайший противник в пределах дальности, даже за спиной. Стены блокируют прицеливание. В углах камера реже меняет плечо. Автосмену можно отключить.",
+    "notes": "Исправлен сбой при возвращении от песчаного червя, если Криса задели в момент открытия двери. При входе в настройки камера остаётся за плечом. Исправлены туман и освещение при переходах и границы увеличенных предметов.",
     "search": "Поиск в справке",
     "empty": "Ничего не найдено",
     "credits": "О проекте и благодарности",
@@ -756,10 +756,10 @@ const archiveUI = {
       ],
       [
         "Нет перевода или широкоформатного режима",
-        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.69 для перевода, а для 16:9 оба пакета ui и textures."
+        "Сохраните имена ZIP. В программе запуска добавьте text v1.0.89 для перевода, а для 16:9 оба пакета ui и textures."
       ]
     ],
-    "movement": "Удерживайте кнопку бега при закрытии карты или инвентаря, чтобы продолжить бег. Снимки при входе и точки повтора сюжета сохраняют режим арбалета. Новый текстовый пакет исправляет английские страницы в четырёх японских описаниях предметов."
+    "movement": "В руководстве используется выбранный шрифт. Добавлен 41 символ. Текстовый пакет исправляет 183 записи и субтитры двух реплик на упрощённом и традиционном китайском. Сокращено число повторных операций при загрузке инвентаря и отрисовке."
   },
   "uk": {
     "media": "Галерея",
@@ -770,7 +770,7 @@ const archiveUI = {
     "watch": "Переглянути огляд",
     "count": "Завантаження інсталятора з GitHub",
     "split": "Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.",
-    "notes": "У класичному режимі підняття зброї вибирає найближчого ворога в межах дальності, навіть за спиною. Стіни блокують прицілювання. У кутках камера рідше змінює плече. Автозміну можна вимкнути.",
+    "notes": "Виправлено збій під час повернення від піщаного хробака, якщо Кріса вдарили, коли він відчиняв двері. Під час відкриття налаштувань камера залишається за плечем. Виправлено туман і освітлення під час переходів та межі збільшених предметів.",
     "search": "Пошук у довідці",
     "empty": "Нічого не знайдено",
     "credits": "Про проєкт і подяки",
@@ -803,10 +803,10 @@ const archiveUI = {
       ],
       [
         "Немає перекладу або широкоформатного режиму",
-        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.69 для перекладу, а для 16:9 обидва пакети ui й textures."
+        "Збережіть назви ZIP. У програмі запуску додайте text v1.0.89 для перекладу, а для 16:9 обидва пакети ui й textures."
       ]
     ],
-    "movement": "Утримуйте кнопку бігу під час закриття мапи чи інвентарю, щоб бігти далі. Знімки при вході й точки повтору сюжету зберігають режим арбалета. Новий текстовий пакет виправляє англійські сторінки в чотирьох японських описах предметів."
+    "movement": "Посібник використовує вибраний шрифт. Додано 41 символ. Текстовий пакет виправляє 183 записи та субтитри двох реплік спрощеною і традиційною китайською. Зменшено кількість повторних операцій під час завантаження інвентарю та відтворення сцен."
   },
   "tr": {
     "media": "Galeri",
@@ -817,7 +817,7 @@ const archiveUI = {
     "watch": "Tanıtımı izle",
     "count": "GitHub yükleyici indirme sayısı",
     "split": "Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.",
-    "notes": "Klasik görünümde silahı kaldırdığında arkandakiler dahil menzil içindeki en yakın düşmanı hedeflersin. Duvarlar hedeflemeyi engeller. Kamera köşelerde daha az omuz değiştirir. Otomatik geçişi kapatabilirsin.",
+    "notes": "Chris kum solucanı bölgesinden geri dönerken kapıyı açtığı anda darbe alırsa oluşabilen çökme giderildi. Ayarlar açılırken omuz kamerası korunuyor. Geçişlerde sis ve ışık ile büyütülen eşyaların çerçevesi düzeltildi.",
     "search": "Yardımda ara",
     "empty": "Sonuç bulunamadı",
     "credits": "Proje hakkında ve teşekkürler",
@@ -850,9 +850,9 @@ const archiveUI = {
       ],
       [
         "Çeviri veya geniş ekran görünmüyor",
-        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.69, geniş ekran için hem ui hem de textures paketini ekleyin."
+        "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.89, geniş ekran için hem ui hem de textures paketini ekleyin."
       ]
     ],
-    "movement": "Envanteri veya haritayı kapatırken koşma tuşunu basılı tutarak koşmaya devam et. Odaya giriş kayıtları ve hikâyedeki yeniden deneme noktaları arbaletin atış modunu saklar. Yeni metin paketi dört Japonca eşya açıklamasındaki İngilizce sayfaları düzeltir."
+    "movement": "Kılavuz seçtiğiniz yazı tipini kullanıyor. Yerleşik yazı tiplerine 41 karakter eklendi. Metin paketi her iki Çince yazı sisteminde 183 girdiyi ve iki repliğin altyazısını düzeltiyor. Envanter yüklenirken ve sahneler çizilirken yinelenen işlemler azaltıldı."
   }
 };

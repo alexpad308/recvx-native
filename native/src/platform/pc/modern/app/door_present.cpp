@@ -123,6 +123,11 @@ int recvx_native_door_present(void *context, const RecvxDoorResource *resource,
             const float color[4]={((d>>16)&255)/255.f,((d>>8)&255)/255.f,
                 (d&255)/255.f,(d>>24)/255.f};
             recvx::RoomLighting lighting={};
+            // njCnkCsUvh, EasyMulti row 1: index 0 selects DifSpe2Amb,
+            // index 2 selects DifAmb. Both consume the current door lights.
+            const unsigned attributes=batch.strip_flags&7u;
+            lighting.easy_multi_dif_spe2_amb=batch.primitive_opcode==0x42u && attributes==0u;
+            const bool lit=attributes==2u || lighting.easy_multi_dif_spe2_amb;
             for (unsigned axis=0; axis<3; ++axis) {
                 const float material=float((a>>(16-8*axis))&255)/255.f;
                 lighting.ambient[axis]=source_light.ambient[axis]*material;
@@ -139,7 +144,7 @@ int recvx_native_door_present(void *context, const RecvxDoorResource *resource,
             if (!renderer.draw_room(vertices.data(),unsigned(vertices.size()),indices.data(),
                 unsigned(indices.size()),frame->camera.view_projection,color,
                 recvx::QuadRenderer::door_texture_slot+texture,(batch.strip_flags&8u)!=0,
-                (batch.texture_word>>14)!=0,nullptr,(batch.strip_flags&7u)==2u?&lighting:nullptr,
+                (batch.texture_word>>14)!=0,nullptr,lit?&lighting:nullptr,
                 true,recvx::QuadRenderer::TextureAlphaRange::Byte128,batch.material_blend==0x21u)) return -1;
         }
     }

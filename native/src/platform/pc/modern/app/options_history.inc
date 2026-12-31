@@ -305,7 +305,7 @@
         return page?RECVX_OPTIONS_PAGE:RECVX_OPTIONS_MOVE;
     }
     template<class Box,class Text>
-    bool history_draw(unsigned white,Box &box,Text &label) {
+    bool history_draw(unsigned white,Box &box,Text &label,std::vector<RecvxUiLine> &lines) {
         using recvx::menu::gold;
         using recvx::menu::ink;
         using recvx::menu::teal;
@@ -328,9 +328,10 @@
             const int y=81+int(i-first)*40;
             const bool selected=i==view.index;
             if(!box(35,y,349,38,selected?0xff304e50u:0xff1b292fu))return false;
-            std::wstring number=item.star?L"★ ":L"";
-            number+=item.archived?L"#"+std::to_wstring(item.info.sequence):L"["+std::to_wstring(item.info.slot)+L"]";
-            label(number,38,y,57,38,14,item.star?gold:teal,true);
+            const auto number=item.archived?L"#"+std::to_wstring(item.info.sequence):L"["+std::to_wstring(item.info.slot)+L"]";
+            const int marker=item.star?16:0;
+            if(item.star)favorite_icon(lines,true,38,y,marker,38,12,gold);
+            label(number,38+marker,y,57-marker,38,14,item.star?gold:teal,true);
             label(history_room(item),99,y,279,20,15,selected?gold:ink);
             label(history_time(item),99,y+19,279,18,13,selected?ink:muted);
         }

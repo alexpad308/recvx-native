@@ -22,10 +22,12 @@
 #include <cfloat>
 #include <filesystem>
 #include <fstream>
+#include <memory>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include <type_traits>
 
 namespace {
 #include "steve_finish.inc"
@@ -398,20 +400,19 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
     }
     model.data=entity.material_data;model.size=entity.material_size;
     if(recvx_room_entity_texture_stream(runtime,item?1:0,index,&stream,error,sizeof(error)))return reject("object.texture.owner");
-    RecvxRoomTextureSet textures={};
+    // The source aliases the first owner's TEXLIST. Only its accepted count is needed here.
     const RecvxModelTexture *accepted_textures = nullptr;
     unsigned accepted_count = 0;
     if (!recvx_monitor_room_model_textures(stream,&accepted_textures,&accepted_count))
         return reject("object.texture.range");
-    textures.count = accepted_count; /* Source aliases the first owner's TEXLIST. */
     static_assert(recvx::QuadRenderer::room_object_shared_texture_capacity ==
-        sizeof(textures.textures)/sizeof(textures.textures[0]),
+        std::extent_v<decltype(RecvxRoomTextureSet::textures)>,
         "PS2 object scratch range must hold the accepted MLD texture list");
     /* Small early objects retain their dedicated ranges. All other objects,
        including a larger model in an early record, borrow a full MLD range.
        Capacity is a host allocation choice, never a source visibility gate. */
     const bool shared_texture_range=item || index<4u || index>14u ||
-        textures.count>recvx::QuadRenderer::object_texture_capacity;
+        accepted_count>recvx::QuadRenderer::object_texture_capacity;
     const unsigned texture_capacity=shared_texture_range ?
         recvx::QuadRenderer::room_object_shared_texture_capacity :
         recvx::QuadRenderer::object_texture_capacity;
@@ -419,9 +420,9 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         index==4u ? recvx::QuadRenderer::object_texture_slot :
         index==5u ? recvx::QuadRenderer::chair_texture_slot :
         recvx::QuadRenderer::linked_object_texture_slot+(index-6u)*recvx::QuadRenderer::object_texture_capacity;
-    if (textures.count>texture_capacity) {
+    if (accepted_count>texture_capacity) {
         snprintf(error,sizeof(error),"stream=%u textures=%u capacity=%u first_slot=%u",
-            stream,textures.count,texture_capacity,first_texture);
+            stream,accepted_count,texture_capacity,first_texture);
         return reject("object.texture.range");
     }
     // 独立头饰只跟随被替换的本人。1127 与 1174 在同一头节点交替挂接。
@@ -506,7 +507,7 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         owner.draw_frames=0;
         owner.yaw_valid=false;
         owner.camera_sample_valid=false;
-        fprintf(stderr,"Native room object texture owner: object=%u stream=%u textures=%u first_slot=%u kind=%s publication=pending lifetime=startup-session\n",index,stream,textures.count,first_texture,item?"item":"object");
+        fprintf(stderr,"Native room object texture owner: object=%u stream=%u textures=%u first_slot=%u kind=%s publication=pending lifetime=startup-session\n",index,stream,accepted_count,first_texture,item?"item":"object");
     }
     if (!renderer.room_model_bind(generation,stream,first_texture,texture_capacity))
         return reject("object.texture.submit");
@@ -515,7 +516,7 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
     owner.generation=generation;
     if (new_generation) {
         fprintf(stderr,"Native room object texture publication: object=%u textures=%u first_slot=%u capacity=%u kind=%s scope=%s\n",
-            index,textures.count,first_texture,texture_capacity,
+            index,accepted_count,first_texture,texture_capacity,
             item?"item":"object",shared_texture_range?"resident-owner-shared-binding":"room-generation");
     }
     /* Read the same lock-preserved work written by Game and explicit Event
@@ -587,27 +588,31 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         const bool enabled=value && *value;free(value);return enabled;
     }();
     const bool sample_frame=(owner.draw_frames++%30u)==0 || camera_changed;
-    wchar_t *medicine_stem = nullptr;
-    size_t medicine_length = 0;
-    _wdupenv_s(&medicine_stem, &medicine_length, L"RECVX_MEDICINE_NODE_STEM");
-    const bool capture_medicine = medicine_stem && *medicine_stem && !item &&
-        index == 14u && event_camera && camera_number == 35u && sample_frame;
-    std::wstring medicine_path_stem = capture_medicine ? medicine_stem : L"";
-    free(medicine_stem);
-    wchar_t *chair_stem = nullptr;
-    size_t chair_length = 0;
-    _wdupenv_s(&chair_stem, &chair_length, L"RECVX_CHAIR_NODE_STEM");
-    const bool capture_chair = chair_stem && *chair_stem && !item && index == 5u &&
-        event_camera && (camera_number == 32u || (camera_number == 33u && camera_key == 2u)) && camera_changed;
+    // The two node captures are mutually exclusive. Re-read the requested path on each eligible draw.
+    const bool medicine_frame = !item && index == 14u && event_camera && camera_number == 35u && sample_frame;
+    const bool chair_frame = !item && index == 5u && event_camera && camera_changed &&
+        (camera_number == 32u || (camera_number == 33u && camera_key == 2u));
+    wchar_t *stem = nullptr;
+    if (medicine_frame || chair_frame) {
+        size_t length = 0;
+        _wdupenv_s(&stem, &length, medicine_frame ? L"RECVX_MEDICINE_NODE_STEM" : L"RECVX_CHAIR_NODE_STEM");
+    }
+    auto free_stem = [](wchar_t *value) noexcept { std::free(value); };
+    const std::unique_ptr<wchar_t, decltype(free_stem)> capture_stem(stem, free_stem);
+    const bool capture_medicine = medicine_frame && capture_stem && *capture_stem;
+    const bool capture_chair = chair_frame && capture_stem && *capture_stem;
     const bool sample=(object_trace && sample_frame) || capture_medicine || capture_chair;
-    const std::wstring chair_path_stem = capture_chair ? chair_stem : L"";
-    free(chair_stem);
 #else
     ++owner.draw_frames;
     constexpr bool sample = false;
 #endif
-    std::vector<uint8_t> before(sample?640u*480u*4u:0);
-    if(sample && !renderer.readback(before.data(),before.size())) return false;
+    // Even an empty vector allocates an iterator proxy in MSVC Debug.
+    constexpr size_t capture_bytes = 640u * 480u * 4u;
+    std::unique_ptr<uint8_t[]> before;
+    if (sample) {
+        before = std::make_unique<uint8_t[]>(capture_bytes);
+        if (!renderer.readback(before.get(), capture_bytes)) return false;
+    }
     const bool water=!item && entity.type==5u && !skin_active;
 #ifndef RECVX_DISTRIBUTION
     const bool time_water=water && (owner.draw_frames-1u)%120u==0u;
@@ -720,9 +725,10 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         }
 #endif
         const bool sample_chair_node = sample && !item && index == 5u;
-        std::vector<uint8_t> node_before(sample_chair_node ? 640u * 480u * 4u : 0);
-        if (sample_chair_node && !renderer.readback(node_before.data(), node_before.size())) return false;
+        std::unique_ptr<uint8_t[]> node_before;
         if (sample_chair_node) {
+            node_before = std::make_unique<uint8_t[]>(capture_bytes);
+            if (!renderer.readback(node_before.get(), capture_bytes)) return false;
             const auto &pose = entity.pose[node];
             fprintf(stderr, "Native chair node: node=%u eval=0x%08x model=0x%08x vertices=%u batches=%u "
                 "position=%.4f,%.4f,%.4f angles=%d,%d,%d child=%u sibling=%u camera=%u key=%u\n",
@@ -763,11 +769,11 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         for(unsigned b=0;b<geometry->batch_count;++b) {
             const auto &batch=geometry->batches[b];unsigned texture=batch.texture_word&0xfffu;
             const bool textured=recvx_room_primitive_textured(batch.primitive_opcode);
-            if((textured && (texture>=textures.count || (batch.texture_word&0x2000u) ||
+            if((textured && (texture>=accepted_count || (batch.texture_word&0x2000u) ||
                 (batch.texture_word>>14)>1)) || batch.index_count>65535 || (batch.material_blend!=0x25u && batch.material_blend!=0x21u)) {
                 fprintf(stderr,"Native boundary failure: boundary=cnk.surface.material caller=room-object-present room=%u/%u generation=%llu kind=%s object=%u id=%u node=%u batch=%u opcode=0x%02x texture=0x%04x textures=%u blend=0x%02x indices=%u\n",
                     unsigned(sys->stg_no),unsigned(sys->rom_no),(unsigned long long)generation,
-                    item?"item":"object",index,entity.id,node,b,batch.primitive_opcode,batch.texture_word,textures.count,batch.material_blend,batch.index_count);
+                    item?"item":"object",index,entity.id,node,b,batch.primitive_opcode,batch.texture_word,accepted_count,batch.material_blend,batch.index_count);
                 return false;
             }
             unsigned invalid_corner = UINT32_MAX;
@@ -891,9 +897,9 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
             wchar_t capture_path[1024] = {};
             const int path_result = capture_chair ?
                 swprintf_s(capture_path, L"%ls_camera%u_key%u_sample%u_node%u.ppm",
-                    chair_path_stem.c_str(), camera_number, camera_key, owner.draw_frames, node) :
+                    capture_stem.get(), camera_number, camera_key, owner.draw_frames, node) :
                 swprintf_s(capture_path, L"%ls_sample%u_node%u.ppm",
-                    medicine_path_stem.c_str(), owner.draw_frames, node);
+                    capture_stem.get(), owner.draw_frames, node);
             if (path_result < 0) return false;
             if (GetFileAttributesW(capture_path) == INVALID_FILE_ATTRIBUTES) {
                 std::vector<uint8_t> pixels(640u * 480u * 4u);
@@ -912,11 +918,11 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         }
 #endif
         if (sample_chair_node) {
-            std::vector<uint8_t> node_after(node_before.size());
+            std::vector<uint8_t> node_after(capture_bytes);
             if (!renderer.readback(node_after.data(), node_after.size())) return false;
             unsigned changed = 0, min_x = 640, min_y = 480, max_x = 0, max_y = 0;
             for (unsigned p = 0; p < 640u * 480u; ++p) {
-                if (!memcmp(node_before.data() + p * 4, node_after.data() + p * 4, 3)) continue;
+                if (!memcmp(node_before.get() + p * 4, node_after.data() + p * 4, 3)) continue;
                 ++changed;
                 min_x = (std::min)(min_x, p % 640u); max_x = (std::max)(max_x, p % 640u);
                 min_y = (std::min)(min_y, p / 640u); max_y = (std::max)(max_y, p / 640u);
@@ -927,10 +933,10 @@ bool recvx_native_room_object_present(recvx::QuadRenderer &renderer, RecvxNative
         }
     }
     if(sample) {
-        std::vector<uint8_t> after(before.size());
+        std::vector<uint8_t> after(capture_bytes);
         if(!renderer.readback(after.data(),after.size())) return false;
         unsigned changed=0,min_x=640,min_y=480,max_x=0,max_y=0;
-        for(unsigned p=0;p<640u*480u;++p) if(memcmp(before.data()+p*4,after.data()+p*4,3)) {
+        for(unsigned p=0;p<640u*480u;++p) if(memcmp(before.get()+p*4,after.data()+p*4,3)) {
             ++changed;min_x=std::min(min_x,p%640u);max_x=std::max(max_x,p%640u);
             min_y=std::min(min_y,p/640u);max_y=std::max(max_y,p/640u);
         }

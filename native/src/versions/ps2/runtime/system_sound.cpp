@@ -60,6 +60,7 @@ struct ShotPcmEntry {
     unsigned peak;
     std::unique_ptr<recvx::SampledOutput> stream_after_lead;
     bool stream_exhausted = false;
+    unsigned channel_peak[2]{};
 };
 std::list<ShotPcmEntry> shot_pcm_cache;
 size_t shot_pcm_bytes;
@@ -285,6 +286,29 @@ recvx::AudioPeriodResult room_midi_service(void *context, uint64_t due)
 }
 }
 
+uint64_t recvx_system_sound_time_us(void)
+{
+    return static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::microseconds>(
+        std::chrono::steady_clock::now().time_since_epoch()).count());
+}
+
+int recvx_system_midi_trace_enabled(void)
+{
+#ifdef RECVX_DISTRIBUTION
+    return 0;
+#else
+    static const bool enabled = [] {
+        char *value = nullptr;
+        size_t length = 0;
+        const int result = _dupenv_s(&value, &length, "RECVX_MIDI_TRACE");
+        const bool requested = !result && value && value[0] == '1' && !value[1];
+        std::free(value);
+        return requested;
+    }();
+    return enabled ? 1 : 0;
+#endif
+}
+
 int recvx_system_midi_output_prepare(unsigned port, const RecvxMidiEffectBusOpaque *bus)
 {
     if (port >= 10 || !bus) return RECVX_SOUND_SEQUENCE_INVALID;
@@ -308,12 +332,7 @@ int recvx_system_midi_output_prepare(unsigned port, const RecvxMidiEffectBusOpaq
     }
     try {
         auto next = std::make_unique<RoomMidiOutput>();
-#ifndef RECVX_DISTRIBUTION
-        char *trace_value = nullptr; size_t trace_length = 0;
-        const int trace_result = _dupenv_s(&trace_value, &trace_length, "RECVX_MIDI_TRACE");
-        next->trace = !trace_result && trace_value && trace_value[0] == '1' && !trace_value[1];
-        std::free(trace_value);
-#endif
+        next->trace = recvx_system_midi_trace_enabled() != 0;
         std::string error;
         const int initialized = recvx::spu2_reverb_init_us_v263(&next->dsp);
         if (initialized) return initialized;
@@ -1157,9 +1176,10 @@ static int system_sound_play_shot_batch(const RecvxShotSubmission *requests,
             for(unsigned channel=0;channel<2;++channel) {
                 const int sample=entry.pcm[frame+channel];
                 const unsigned magnitude=static_cast<unsigned>(sample<0?-sample:sample);
-                entry.peak=(std::max)(entry.peak,magnitude);
+                entry.channel_peak[channel]=(std::max)(entry.channel_peak[channel],magnitude);
             }
         }
+        entry.peak=(std::max)(entry.channel_peak[0],entry.channel_peak[1]);
         cache_shot_pcm(std::move(entry));
         cached = shot_pcm_cache.begin();
     } else {
@@ -1198,11 +1218,12 @@ static int system_sound_play_shot_batch(const RecvxShotSubmission *requests,
     frames[i]=pcm.size()/2u;staged[i]=std::move(voice);
     fprintf(stderr, "SHOT native delivery prepared: bank=%u program=%u slot=%u "
         "request_volume=%u effective_volume=%u registers=pan:%u volume:%u/%u pitch:%u pcm_frames=%zu nonzero_frames=%zu peak=%u "
-        "request_pitch=%u key=%u group=%u cadence=%u positioned_lr=%u/%u pcm_cache=%s channel_owner=fresh-bounded "
+        "request_pitch=%u key=%u group=%u cadence=%u positioned_lr=%u/%u pcm_cache=%s pcm_peak_lr=%u/%u channel_owner=fresh-bounded "
         "device_submission=paused source_commit=pending lifecycle=bounded-one-shot parity=pending\n",
         bank, program, slot, volume, effective_volume, pan, registers.left, registers.right, registers.pitch,
         pcm.size() / 2u, nonzero_frames, peak, pitch, source->program(program)->view().base_note, group, cadence,
-        unsigned(positioned.left), unsigned(positioned.right), cache_hit ? "hit" : "miss");
+        unsigned(positioned.left), unsigned(positioned.right), cache_hit ? "hit" : "miss",
+        cached->channel_peak[0], cached->channel_peak[1]);
     }
     for(unsigned i=0;i<count;++i) {
         std::string error;

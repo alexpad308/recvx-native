@@ -217,8 +217,7 @@
                 return false;
             if(player.playing==id && !box(197,y+4,3,17,teal))return false;
             const bool marked=player.favorite(id);
-            label(marked?L"★":L"☆",200,y,23,25,17,marked?gold:muted,true);
-            lines.back().face=L"Source Han Sans CN";
+            favorite_icon(lines,marked,200,y,23,25,16,marked?gold:muted);
             label(std::to_wstring(row+1),223,y,28,25,14,muted,true);
             label(entry.title,255,y,242,25,16,selected?gold:player.playing==id?teal:ink);
             label(entry.origin(),500,y,57,25,12,muted,true);

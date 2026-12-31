@@ -198,12 +198,12 @@ RecvxUiLanguage line_language(const RecvxUiLine &line) {
     return line.language==RecvxUiLanguage::Automatic || unsigned(line.language)>recvx_ui_columns
         ? recvx_ui_language() : line.language;
 }
-RecvxUiFontStyle style_for(const RecvxUiLine &line) {
+RecvxUiFontStyle style_for(const RecvxUiLine &line,bool pad_symbols=true) {
     if (!line.face.empty()) return {line.face,L"",line.weight};
     const auto language=line_language(line);
     // The same pad label can appear alone, after LS/RS or inside a localized
     // sentence when the optional controller atlas is absent.
-    if(line.text==L"×" || line.text.find_first_of(L"□○△↑↓←→")!=std::wstring::npos)
+    if(pad_symbols && (line.text==L"×" || line.text.find_first_of(L"□○△↑↓←→")!=std::wstring::npos))
         return {recvx_ui_sans_face(language),L"",line.weight};
     const bool title_sans=line.sans && (line.region==RecvxUiRegion::Title || line.menu_fit);
     if(language==RecvxUiLanguage::Korean || language==RecvxUiLanguage::Arabic)
@@ -228,6 +228,13 @@ RecvxUiFontStyle style_for(const RecvxUiLine &line) {
     if(!result.weight)result.weight=profile==0u && !line.menu_fit ? 700u : line.weight;
     return result;
 }
+}
+void recvx_ui_prose_face(RecvxUiLine &line) {
+    // A menu path arrow or a circle in an explanation is not a pad label.
+    // Pin both metrics for wrapped copies. Plate coverage can still fall back.
+    auto style=style_for(line,false);
+    line.face=std::move(style.face);
+    line.weight=style.weight;
 }
 bool recvx_ui_font_setting(RecvxUiFonts &fonts,const std::string &name,const std::string &value) {
     if(name.rfind("font_",0)!=0)return false;

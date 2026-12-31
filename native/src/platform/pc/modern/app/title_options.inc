@@ -953,6 +953,12 @@ private:
     size_t manual_page() const {return pages().size();}
     // 标签可见性先于目的地初始化。标题和佣兵模式不显示穿越页。
     bool travel_page_available() const {return in_game_ && !recvx_monitor_merc_session();}
+    // Keep the icon out of prose shaping and numeric font selection.
+    static void favorite_icon(std::vector<RecvxUiLine> &lines,bool filled,int x,int y,
+                              int width,int height,unsigned pixels,uint32_t color) {
+        recvx::menu::label(lines,filled?L"★":L"☆",x,y,width,height,pixels,color,true,RecvxMenuRole::Button);
+        lines.back().face=L"Source Han Sans CN";
+    }
 #include "options_music.inc"
     size_t bag_page() const {return music_page()+1;}
     bool is_bag_page() const {return travel_page_available() && page_==bag_page();}
@@ -1614,7 +1620,7 @@ public:
         if(!box(0,0,640,480,0x9604070au) || !box(24,24,592,432,0xee10191fu) ||
            !box(35,78,570,1,0xff756248u))return false;
         if(in_game_ && state_.history.active)
-            return history_draw(white,box,label) && recvx_ui_text_draw(renderer,slot,text_,lines);
+            return history_draw(white,box,label,lines) && recvx_ui_text_draw(renderer,slot,text_,lines);
         if(!box(35,394,570,1,0xff756248u))return false;
         label(Label{L"Options",L"增强设置",L"增強設定",L"オプション"}.get(),40,32,125,38,24,gold,false,true);
         label(port_title(),165,edits_.empty()?36:26,435,27,14,muted,false,true);
@@ -1671,8 +1677,8 @@ public:
                     const int y=guide_top+(index-guide_first_)*guide_step;
                     const bool selected=index==guide_hover_;
                     if(selected && !box(206,y,388,26,0xff345052u))return false;
-                    label(guide_number(size_t(index)+1)+L"    "+manual_text(guide_offsets[index]),
-                          215,y,375,26,16,selected?gold:ink);
+                    recvx::menu::label(lines,guide_number(size_t(index)+1)+L"    "+manual_text(guide_offsets[index]),
+                          215,y,375,26,14,selected?gold:ink,false,RecvxMenuRole::Label);
                 }
                 recvx_ui_badge(lines,recvx_ui_prompt(ok_mask_),399,352,46,30);
             } else if(music_open()) {
@@ -1823,6 +1829,7 @@ public:
         if(show_message || hint) {
             label(show_message?message_:hint->get(),32,397,576,28,14,show_message?gold:ink,true);
             recvx_ui_menu_style(lines.back(),RecvxMenuRole::Body);
+            if(!show_message)recvx_ui_prose_face(lines.back());
         }
         const Label select{L"OK",L"确认",L"確認",L"決定"};
         const Label cancel{L"Back",L"返回",L"返回",L"戻る"};

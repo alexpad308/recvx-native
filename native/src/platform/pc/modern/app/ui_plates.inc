@@ -7,7 +7,7 @@ struct WideKey {const char *tree,*group,*source;unsigned width,height;};
 #include "ui_plate_keys.inc"
 #include "ui_plate_text.inc"
 
-bool clean_image(const PlateKey &id, Image &out, std::vector<uint8_t> *png = nullptr)
+bool clean_image(const PlateKey &id, Image &out, const InventoryPng *png = nullptr)
 {
     const auto folder=std::string(id.group)+"-clean";
     return load("ui",folder.c_str(),id.source,out,id.width,id.height,png) && key(out.view())==id.clean;
@@ -299,7 +299,7 @@ struct Painter {
     }
 };
 
-bool compose_plate(const PlateKey &entry, Image &out, std::vector<uint8_t> *png)
+bool compose_plate(const PlateKey &entry, Image &out, const InventoryPng *png)
 {
     if (!clean_image(entry, out, png)) return false;
     Painter painter{out,entry.kind==Plate::File || entry.kind==Plate::Map?128u:255u};

@@ -4,6 +4,7 @@
 #include "versions/ps2/runtime/dc_extras.h"
 #include "platform/pc/modern/app/ui_text.h"
 #include <windows.h>
+#include <share.h>
 #include "platform/pc/modern/client_paths.h"
 #include <wincodec.h>
 #include <wrl/client.h>
@@ -13,6 +14,7 @@
 #include <cmath>
 #include <iterator>
 #include <map>
+#include <memory>
 #include <new>
 #include <cstdio>
 #include <cstring>
@@ -77,13 +79,19 @@ std::string key(const TexturePixels &image)
     return digest;
 }
 
+// The digest and WIC decoder borrow the same complete, bounded file image.
+struct InventoryPng {
+    std::unique_ptr<uint8_t[]> bytes;
+    unsigned size = 0;
+};
+
 bool load(const char *tree, const char *group, const std::string &id, Image &out, unsigned w, unsigned h,
-          std::vector<uint8_t> *png = nullptr)
+          const InventoryPng *png = nullptr)
 {
     if (id.size() != 64u) return false;
     const auto relative = Path("textures") / tree / group / (id + ".png");
     if (png) {
-        if (embedded_png(png->data(), static_cast<unsigned>(png->size()), out, w, h)) return true;
+        if (embedded_png(png->bytes.get(), png->size, out, w, h)) return true;
     }
     const auto path = locate(relative);
     if (path.empty()) return false;
@@ -267,7 +275,7 @@ static const PlateKey *find_plate(const char *group, const std::string &id, cons
 
 // 缓存候选的摘要和解码必须来自同一份压缩字节。可选资源失败仍走原有回退。
 static bool atlas_by_key(const char *group, const std::string &id, TexturePixels &source, Image &storage,
-                         std::vector<uint8_t> *png = nullptr, bool *complete = nullptr)
+                         const InventoryPng *png = nullptr, bool *complete = nullptr)
 {
     storage = {};
     if(!replacements)return false;
@@ -332,25 +340,28 @@ struct InventoryCache {
 };
 
 static bool read_inventory_png(const TexturePixels &image, const InventoryCache::Identity &identity,
-                               std::vector<uint8_t> &png, size_t remaining)
+                               InventoryPng &png, size_t remaining)
 {
     if (identity.source.empty()) return false;
     const auto folder = find_plate("inventory", identity.source, image) ? "inventory-clean" : "inventory";
     const auto path = locate(Path("textures") / "ui" / folder / (identity.source + ".png"));
     if (path.empty()) return false;
-    std::ifstream file(path, std::ios::binary | std::ios::ate);
-    if (!file) return false;
-    const auto size = static_cast<std::streamoff>(file.tellg());
-    if (size <= 0 || size > 32 * 1024 * 1024 || static_cast<size_t>(size) > remaining) return false;
-    try {
-        png.resize(static_cast<size_t>(size));
-    } catch (const std::bad_alloc &) {
-        // 压缩副本是可选加速项，空间不足仍允许 WIC 按文件解码。
-        return false;
-    }
-    file.seekg(0);
-    return file.read(reinterpret_cast<char *>(png.data()), static_cast<std::streamsize>(size)) &&
-        file.peek() == std::char_traits<char>::eof() && !file.bad();
+    // MSVC filebuf splits even binary reads into 4095-byte fread calls.
+    // Preserve its sharing mode and check the end on the same open file.
+    std::unique_ptr<FILE, decltype(&std::fclose)> file(
+        _wfsopen(path.c_str(), L"rb", _SH_DENYNO), &std::fclose);
+    if (!file || _fseeki64(file.get(), 0, SEEK_END)) return false;
+    const auto size = _ftelli64(file.get());
+    if (size <= 0 || size > 32 * 1024 * 1024 || static_cast<size_t>(size) > remaining ||
+        _fseeki64(file.get(), 0, SEEK_SET)) return false;
+
+    const auto length = static_cast<unsigned>(size);
+    std::unique_ptr<uint8_t[]> bytes(new (std::nothrow) uint8_t[length]);
+    if (!bytes || std::fread(bytes.get(), 1, length, file.get()) != length ||
+        std::fgetc(file.get()) != EOF || std::ferror(file.get()) || !std::feof(file.get())) return false;
+    png.bytes = std::move(bytes);
+    png.size = length;
+    return true;
 }
 
 bool publish_inventory(QuadRenderer &renderer, const TexturePixels *images, unsigned count)
@@ -374,7 +385,7 @@ bool publish_inventory(QuadRenderer &renderer, const TexturePixels *images, unsi
     record.language = unsigned(recvx_ui_language());
     record.font_revision = recvx_ui_font_revision();
     next->steve = recvx_dc_steve_enabled() != 0;
-    std::array<std::vector<uint8_t>, capacity> png;
+    std::array<InventoryPng, capacity> png;
     size_t compressed = 32u * 1024u * 1024u;
     size_t budget = 84u * 1024u * 1024u;
     bool complete = replacements && count == capacity;
@@ -398,13 +409,13 @@ bool publish_inventory(QuadRenderer &renderer, const TexturePixels *images, unsi
 #endif
         if (!complete) continue;
         char digest[65]{};
-        complete = recvx_sha256_bytes(png[i].data(), png[i].size(), digest) != 0;
+        complete = recvx_sha256_bytes(png[i].bytes.get(), png[i].size, digest) != 0;
 #ifndef RECVX_DISTRIBUTION
         png_time += Clock::now() - loaded;
 #endif
         if (!complete) continue;
         identity.png = digest;
-        compressed -= png[i].size();
+        compressed -= png[i].size;
         budget -= image.size * 16u;
     }
     const auto &previous = renderer.inventory_cache;

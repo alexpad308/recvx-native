@@ -806,6 +806,9 @@ int recvx_game_sound_request_player_voice(void *context, unsigned sound_number)
     if (bank == 4u) {
         const int result = player_voice_bank_load(sound);
         if (result) {
+            fprintf(stderr, "Native boundary failure: boundary=audio.player-voice.bank caller=player_voice_bank_load "
+                "reason=bank-load-failed code=0x%04x player=%u flags=0x%x result=%d\n",
+                sound_number, (unsigned)sound->player_id, (unsigned)sound->source_ss_flg, result);
             fprintf(stderr, "Player voice rejected: reason=bank-load-failed sound=0x%04x bank=%u program=%u result=%d "
                 "player=%u source_ss_flg=0x%x disc=%p\n",
                 sound_number, bank, program, result, sound->player_id, sound->source_ss_flg,
@@ -1584,11 +1587,15 @@ static int midi_server_worker_stage(const RecvxMidiCommandQueue *source_queue,
 static int collect_midi_batch(unsigned wait_us);
 static int submit_midi_batch(void);
 
-/* Immutable inspection receipts retire with their owning bank value. */
+/* Immutable inspection receipts retire with their bank. A budget limit is
+ * neither a completed inspection nor a missing service. No receipt in this
+ * cache can acknowledge a production command. */
+enum { MIDI_INSPECTION_BUDGET = -3 };
 typedef struct RecvxMidiInspectionReceipt {
     unsigned valid, list, master, port;
     uint16_t group;
     uint32_t cadence;
+    int result;
 } RecvxMidiInspectionReceipt;
 typedef struct RecvxMidiBankCache {
     RecvxDisc *disc;
@@ -2273,8 +2280,7 @@ static int player_voice_bank_step(void)
 
 static int player_voice_bank_begin(RecvxGameSoundContext *sound, unsigned asynchronous)
 {
-    if (door_bank_pending.active)
-        return door_bank_pending.result ? door_bank_pending.result : -1;
+    if (door_bank_pending.active && door_bank_pending.result) return door_bank_pending.result;
     if (!ready || !sound || !sound->disc || sound->player_id > 3u || sound->source_sound_failed)
         return -2;
     const unsigned key = 0xfff0u | sound->player_id;
@@ -2288,7 +2294,18 @@ static int player_voice_bank_begin(RecvxGameSoundContext *sound, unsigned asynch
             player_voice_bank_pending.archive_number == archive &&
             player_voice_bank_pending.key == key ? 0 : -1;
     }
-    if (!asynchronous && player_voice_bank_matches(sound->disc, archive, key)) return 0;
+    /* A door MIDI transfer owns the loader through its FX tail, not the
+     * published SHOT bank 4. A hit during door preparation can still play
+     * that exact bank on slot 7 without starting or advancing a transfer. */
+    const int reuse = !asynchronous && player_voice_bank_matches(sound->disc, archive, key);
+    if (door_bank_pending.active) {
+        fprintf(stderr, "Native boundary context: boundary=audio.player-voice.door caller=player_voice_bank_begin "
+            "reason=%s player=%u file_status=%u id=%u index=%u code=0x%04x\n",
+            reuse ? "bank-reuse" : "transfer-busy", (unsigned)sound->player_id,
+            door_bank_pending.read_mode, door_bank_pending.number, archive, key);
+        return reuse ? 0 : -1;
+    }
+    if (reuse) return 0;
     player_voice_bank_pending.active = 1u;
     player_voice_bank_pending.asynchronous = asynchronous;
     player_voice_bank_pending.disc = sound->disc;
@@ -2866,6 +2883,24 @@ static int scheduler_audit_dispatch(void *context, const RecvxSoundSequenceEvent
     return 0;
 }
 
+typedef struct RecvxSourceAudit {
+    unsigned count, forward;
+    uint32_t highest_offset;
+} RecvxSourceAudit;
+
+/* A loop replays a range already decoded from this same immutable record. */
+static int source_audit_dispatch(void *context, const RecvxSoundSequenceEvent *event)
+{
+    RecvxSourceAudit *audit = (RecvxSourceAudit *)context;
+    if (!audit || !event) return RECVX_SOUND_SEQUENCE_INVALID;
+    if (!audit->count || event->offset > audit->highest_offset) {
+        audit->highest_offset = event->offset;
+        ++audit->forward;
+    }
+    ++audit->count;
+    return RECVX_SOUND_SEQUENCE_OK;
+}
+
 static int inspected_event(void *context, const RecvxSoundSequenceEvent *event)
 {
     if(!context || !event) return RECVX_SOUND_SEQUENCE_INVALID;
@@ -3067,12 +3102,16 @@ resource_ready:
         return -2;
     }
     for (unsigned i = 0; i < 16; ++i) recvx_sound_channel_init(&channels[i]);
+    const int trace = recvx_system_midi_trace_enabled();
     while (result == RECVX_SOUND_SEQUENCE_OK && !cursor.ended && events < 4096) {
         result = recvx_sound_sequence_next(pack, pack_size, &cursor, &event);
         if (result == RECVX_SOUND_SEQUENCE_OK) {
-            fprintf(stderr, "Event MIDI decoded: index=%u tick=%u time_us=%llu status=0x%02x "
-                    "data=%u/%u tempo=%u playback=not-executed\n", events++, event.tick,
-                    (unsigned long long)event.time_us, event.status, event.data1, event.data2, event.tempo);
+            if (trace) {
+                fprintf(stderr, "Event MIDI decoded: index=%u tick=%u time_us=%llu status=0x%02x "
+                        "data=%u/%u tempo=%u playback=not-executed\n", events, event.tick,
+                        (unsigned long long)event.time_us, event.status, event.data1, event.data2, event.tempo);
+            }
+            ++events;
             const unsigned channel = event.status & 15u;
             const unsigned kind = event.status & 0xf0u;
             RecvxSoundSequenceEvent sent={0};
@@ -3080,7 +3119,7 @@ resource_ready:
                 if(owns_pack) free(pack);
                 return -2;
             }
-            if(kind==0xb0 && event.data1==7)
+            if (trace && kind == 0xb0 && event.data1 == 7)
                 fprintf(stderr,"Event MIDI volume routing: channel=%u authored=%u trim=%u master=%u "
                     "sent_cc7=%u source=MODMIDI-f30 group=separate scope=inspection playback=not-executed\n",
                     channel,event.data2,midi_volume.trim[channel],midi_volume.master,sent.data2);
@@ -3096,9 +3135,11 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return control == RECVX_SOUND_PROGRAM_INVALID ? -2 : -1;
                 }
-                fprintf(stderr, "Event MIDI control applied: channel=%u status=0x%02x data=%u/%u "
-                        "voices=0 scope=inspection lists=owner-held/sustained/releasing playback=not-executed\n",
-                        channel, sent.status, sent.data1, sent.data2);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI control applied: channel=%u status=0x%02x data=%u/%u "
+                            "voices=0 scope=inspection lists=owner-held/sustained/releasing playback=not-executed\n",
+                            channel, sent.status, sent.data1, sent.data2);
+                }
             }
             if ((event.status & 0xf0u) == 0x90u && event.data2) {
                 RecvxSoundProgramView voice = {0};
@@ -3122,14 +3163,24 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return mapped == RECVX_SOUND_PROGRAM_INVALID ? -2 : -1;
                 }
-                fprintf(stderr, "Event MIDI program resolved: channel=%u program=%u note=%u velocity=%u "
-                        "set=%u sample=%u wave=%u wave_offset=0x%x wave_bytes=%u rate=%u base=%u "
-                        "volumes=%u/%u/%u curve=%u adsr=%04x/%04x spu=0x%02x "
-                        "selection=not-executed synthesis=required playback=not-executed\n",
-                        channel, voice.program_index, event.data1, event.data2, voice.set_index,
-                        voice.sample_index, voice.wave_index, voice.wave_offset, voice.wave_size,
-                        voice.rate, voice.base_note, voice.program[6], voice.split[16], voice.sample[16],
-                        voice.velocity_curve, voice.adsr1, voice.adsr2, voice.spu_attributes);
+                /* A valid multi-split table may have no range for this key.
+                 * SampledResource::load_for_note returns no resource in that case. */
+                if (!voice.wave_size) {
+                    if (trace)
+                        fprintf(stderr, "Event MIDI no split: list=%u program=%u note=%u voice=unallocated\n",
+                                list, channels[channel].program, event.data1);
+                    continue;
+                }
+                if (trace) {
+                    fprintf(stderr, "Event MIDI program resolved: channel=%u program=%u note=%u velocity=%u "
+                            "set=%u sample=%u wave=%u wave_offset=0x%x wave_bytes=%u rate=%u base=%u "
+                            "volumes=%u/%u/%u curve=%u adsr=%04x/%04x spu=0x%02x "
+                            "selection=not-executed synthesis=required playback=not-executed\n",
+                            channel, voice.program_index, event.data1, event.data2, voice.set_index,
+                            voice.sample_index, voice.wave_index, voice.wave_offset, voice.wave_size,
+                            voice.rate, voice.base_note, voice.program[6], voice.split[16], voice.sample[16],
+                            voice.velocity_curve, voice.adsr1, voice.adsr2, voice.spu_attributes);
+                }
                 RecvxSoundProgramNote note = {0};
                 const int selected = recvx_sound_program_note(&voice, event.data1, event.data2, &note);
                 if (selected != RECVX_SOUND_PROGRAM_OK) {
@@ -3139,41 +3190,62 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return selected == RECVX_SOUND_PROGRAM_INVALID ? -2 : -1;
                 }
-                fprintf(stderr, "Event MIDI note selected: matched=%u velocity=%u crossfade=%u "
-                        "base_gain=%u synthesis=required playback=not-executed\n",
-                        note.selected, note.velocity, note.crossfade, note.base_gain);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI note selected: matched=%u velocity=%u crossfade=%u "
+                            "base_gain=%u synthesis=required playback=not-executed\n",
+                            note.selected, note.velocity, note.crossfade, note.base_gain);
+                }
+                /* Match the owner's no-allocation path before pitch, slot
+                 * and reservation checks. No channel override is consumed. */
+                if (!note.selected) {
+                    const RecvxSoundChannel before = channels[channel];
+                    const int ignored = recvx_sound_note_start(channels + channel, &voice,
+                        event.data1, event.data2, NULL, NULL);
+                    if (ignored != RECVX_SOUND_PROGRAM_OK ||
+                        memcmp(channels + channel, &before, sizeof(before))) {
+                        if (owns_pack) free(pack);
+                        return -2;
+                    }
+                    continue;
+                }
                 RecvxSoundVoiceControls controls = {0};
                 if (recvx_sound_voice_controls_begin(channels + channel, &note, &controls)) {
                     if (owns_pack) free(pack);
                     return -2;
                 }
-                fprintf(stderr, "Event MIDI channel prepared: channel=%u volume=%u expression=%u pan=%d "
-                        "gain=%u group_gain=pending synthesis=required playback=not-executed\n",
-                        channel, channels[channel].volume, channels[channel].expression,
-                        (int)channels[channel].pan, controls.gain);
-                fprintf(stderr, "Event MIDI voice controls: expression_override=%u pan_override=%u "
-                        "expression=%u pan=%d gain=%u scope=note-on output=not-executed\n",
-                        controls.expression_override, controls.pan_override,
-                        controls.expression, (int)controls.pan, controls.gain);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI channel prepared: channel=%u volume=%u expression=%u pan=%d "
+                            "gain=%u group_gain=pending synthesis=required playback=not-executed\n",
+                            channel, channels[channel].volume, channels[channel].expression,
+                            (int)channels[channel].pan, controls.gain);
+                    fprintf(stderr, "Event MIDI voice controls: expression_override=%u pan_override=%u "
+                            "expression=%u pan=%d gain=%u scope=note-on output=not-executed\n",
+                            controls.expression_override, controls.pan_override,
+                            controls.expression, (int)controls.pan, controls.gain);
+                }
                 RecvxSoundPan pan = {0};
                 if (recvx_sound_program_pan(&voice, event.data1, controls.pan, &pan)) {
                     if (owns_pack) free(pack);
                     return -2;
                 }
-                fprintf(stderr, "Event MIDI stereo pan projection: base=%d channel=%d "
-                        "left=%u right=%u positive=%u mode=%u "
-                        "voice_override=resolved output=not-executed\n",
-                        pan.base, (int)controls.pan, pan.left, pan.right,
-                        pan.positive, voice.program[12] & 1u);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI stereo pan projection: base=%d channel=%d "
+                            "left=%u right=%u positive=%u mode=%u "
+                            "voice_override=resolved output=not-executed\n",
+                            pan.base, (int)controls.pan, pan.left, pan.right,
+                            pan.positive, voice.program[12] & 1u);
+                }
                 const RecvxSoundChannel channel_before = channels[channel];
                 RecvxSoundModulationDepth depths = {0};
                 const int depth_result = recvx_sound_modulation_depth(&voice, event.data1,
                                                      event.data2, channels + channel, &depths);
-                fprintf(stderr, "Event MIDI modulation depth: result=%d pitch=%d/%d volume=%d/%d "
-                        "channel=%u/%u playback=not-executed\n", depth_result,
-                        depths.pitch_positive, depths.pitch_negative, depths.volume_positive,
-                        depths.volume_negative, channels[channel].pitch_modulation,
-                        channels[channel].amplitude_modulation);
+                if (trace || depth_result) {
+                    fprintf(stderr, "Event MIDI modulation depth: result=%d pitch=%d/%d volume=%d/%d "
+                            "channel=%u/%u playback=not-executed\n", depth_result,
+                            depths.pitch_positive, depths.pitch_negative, depths.volume_positive,
+                            depths.volume_negative, channels[channel].pitch_modulation,
+                            channels[channel].amplitude_modulation);
+                }
                 if (depth_result == RECVX_SOUND_PROGRAM_INVALID) {
                     if (owns_pack) free(pack);
                     return -2;
@@ -3181,10 +3253,12 @@ resource_ready:
                 RecvxSoundLfo pitch_lfo = {0}, volume_lfo = {0};
                 const int pitch_lfo_result = recvx_sound_lfo_begin(&voice, 0, synth_step, NULL, &pitch_lfo);
                 const int volume_lfo_result = recvx_sound_lfo_begin(&voice, 1, synth_step, NULL, &volume_lfo);
-                fprintf(stderr, "Event MIDI LFO preparation: flags=0x%02x pitch_result=%d volume_result=%d "
-                        "pitch_mode=%u volume_mode=%u outputs=%d/%d step=configured wakeup=unbound playback=not-executed\n",
-                        voice.sample[40], pitch_lfo_result, volume_lfo_result,
-                        pitch_lfo.mode, volume_lfo.mode, pitch_lfo.output, volume_lfo.output);
+                if (trace || pitch_lfo_result || volume_lfo_result) {
+                    fprintf(stderr, "Event MIDI LFO preparation: flags=0x%02x pitch_result=%d volume_result=%d "
+                            "pitch_mode=%u volume_mode=%u outputs=%d/%d step=configured wakeup=unbound playback=not-executed\n",
+                            voice.sample[40], pitch_lfo_result, volume_lfo_result,
+                            pitch_lfo.mode, volume_lfo.mode, pitch_lfo.output, volume_lfo.output);
+                }
                 if (pitch_lfo_result == RECVX_SOUND_PROGRAM_INVALID ||
                     volume_lfo_result == RECVX_SOUND_PROGRAM_INVALID) {
                     if (owns_pack) free(pack);
@@ -3195,20 +3269,24 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return -2;
                 }
-                fprintf(stderr, "Event MIDI pitch bend prepared: override=0x%04x effective=%d "
-                        "offset=%d modulation=required output=not-executed\n",
-                        bend.captured_override, bend.effective_bend, bend.offset);
-                fprintf(stderr, "Event MIDI bend binding: channel=%u bend=%d e0=host-state "
-                        "accepted_voices=0 pitch_write=deferred playback=not-executed\n",
-                        channel, channels[channel].pitch_bend);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI pitch bend prepared: override=0x%04x effective=%d "
+                            "offset=%d modulation=required output=not-executed\n",
+                            bend.captured_override, bend.effective_bend, bend.offset);
+                    fprintf(stderr, "Event MIDI bend binding: channel=%u bend=%d e0=host-state "
+                            "accepted_voices=0 pitch_write=deferred playback=not-executed\n",
+                            channel, channels[channel].pitch_bend);
+                }
                 RecvxSoundPortamento portamento = {0};
                 portamento.flags = 0x0208; /* Ordinary allocation62f0. */
                 const int porta_result = recvx_sound_portamento_begin(channels + channel,
                                                       event.data1, &synth_step, &portamento);
-                fprintf(stderr, "Event MIDI portamento preparation: time=%u key=%u result=%d "
-                        "offset=%d active=%u step=configured wakeup=unbound playback=not-executed\n",
-                        channels[channel].portamento_time, channels[channel].portamento_key,
-                        porta_result, portamento.offset, portamento.flags & 6u);
+                if (trace || porta_result) {
+                    fprintf(stderr, "Event MIDI portamento preparation: time=%u key=%u result=%d "
+                            "offset=%d active=%u step=configured wakeup=unbound playback=not-executed\n",
+                            channels[channel].portamento_time, channels[channel].portamento_key,
+                            porta_result, portamento.offset, portamento.flags & 6u);
+                }
                 if (porta_result == RECVX_SOUND_PROGRAM_INVALID) {
                     if (owns_pack) free(pack);
                     return -2;
@@ -3234,10 +3312,12 @@ resource_ready:
                                                                     &pitch_input, cache, &update);
                     const int accepted = recvx_sound_pitch_update(&voice, event.data1,
                                                         &pitch_input, &cache, NULL, NULL);
-                    fprintf(stderr, "Event MIDI initial pitch: prepared=%d register=%u scale=%u "
-                            "write=%u cache=%d backend_result=%d scope=deferred-after-portamento playback=not-executed\n",
-                            prepared, update.pitch.register_pitch, update.pitch.rate_scale,
-                            update.write_required, cache, accepted);
+                    if (trace || prepared || accepted != RECVX_SOUND_PROGRAM_REQUIRED) {
+                        fprintf(stderr, "Event MIDI initial pitch: prepared=%d register=%u scale=%u "
+                                "write=%u cache=%d backend_result=%d scope=deferred-after-portamento playback=not-executed\n",
+                                prepared, update.pitch.register_pitch, update.pitch.rate_scale,
+                                update.write_required, cache, accepted);
+                    }
                     if (prepared == RECVX_SOUND_PROGRAM_INVALID || accepted == RECVX_SOUND_PROGRAM_INVALID) {
                         if (owns_pack) free(pack);
                         return -2;
@@ -3262,9 +3342,11 @@ resource_ready:
                      * not advance an artificial production tick or assume group256. */
                     const int tick_result = recvx_sound_voice_tick(&voice, &tick, NULL, NULL, NULL, NULL);
                     const int unchanged = !memcmp(&tick, &before, sizeof(tick));
-                    fprintf(stderr, "Event MIDI voice tick binding: result=%d state_unchanged=%s "
-                            "group=missing sink=missing tick=not-executed playback=not-executed\n",
-                            tick_result, unchanged ? "true" : "false");
+                    if (trace || tick_result != RECVX_SOUND_PROGRAM_REQUIRED || !unchanged) {
+                        fprintf(stderr, "Event MIDI voice tick binding: result=%d state_unchanged=%s "
+                                "group=missing sink=missing tick=not-executed playback=not-executed\n",
+                                tick_result, unchanged ? "true" : "false");
+                    }
                     if (tick_result != RECVX_SOUND_PROGRAM_REQUIRED || !unchanged) {
                         if (owns_pack) free(pack);
                         return -2;
@@ -3280,9 +3362,11 @@ resource_ready:
                     channels + channel, &pending_voice, NULL, NULL, &synth_step, NULL, &initial);
                 const int init_unchanged = !memcmp(&pending_voice, &pending_voice_before, sizeof(pending_voice)) &&
                     !memcmp(&initial, &initial_before, sizeof(initial));
-                fprintf(stderr, "Event MIDI pending initialization: staged=%d result=%d state_unchanged=%s "
-                        "envelope=missing group=missing initialization=not-executed playback=not-executed\n",
-                        staged, initialized, init_unchanged ? "true" : "false");
+                if (trace || staged || initialized != RECVX_SOUND_PROGRAM_REQUIRED || !init_unchanged) {
+                    fprintf(stderr, "Event MIDI pending initialization: staged=%d result=%d state_unchanged=%s "
+                            "envelope=missing group=missing initialization=not-executed playback=not-executed\n",
+                            staged, initialized, init_unchanged ? "true" : "false");
+                }
                 if (initialized == RECVX_SOUND_PROGRAM_INVALID || !init_unchanged) {
                     if (owns_pack) free(pack);
                     return -2;
@@ -3293,29 +3377,36 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return slot_result == RECVX_SOUND_PROGRAM_INVALID ? -2 : -1;
                 }
-                fprintf(stderr, "Event MIDI slot candidate: core=%u voice=%u free=%u/%u "
-                        "flags=0x%02x allocated=false backend=required\n", next_slot / 24,
-                        next_slot % 24, voice_owner.pool.free_count[0], voice_owner.pool.free_count[1],
-                        voice.spu_attributes);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI slot candidate: core=%u voice=%u free=%u/%u "
+                            "flags=0x%02x allocated=false backend=required\n", next_slot / 24,
+                            next_slot % 24, voice_owner.pool.free_count[0], voice_owner.pool.free_count[1],
+                            voice.spu_attributes);
+                }
                 unsigned reserved_slot = UINT_MAX;
                 const RecvxSoundChannel reserve_channel_before = channels[channel];
                 const int reserved = recvx_sound_voice_owner_enqueue(&voice_owner, channel,
                     channels + channel, 0, &voice, event.data1, event.data2, 255, &synth_step,
                     NULL, NULL, &reserved_slot);
-                fprintf(stderr, "Event MIDI voice owner: result=%d free=%u/%u pending=%u/%u active=%u/%u "
-                        "reservation=missing playback=not-executed\n", reserved,
-                        voice_owner.pool.free_count[0], voice_owner.pool.free_count[1],
-                        voice_owner.pending[0].count, voice_owner.pending[1].count,
-                        voice_owner.active[0].count, voice_owner.active[1].count);
-                fprintf(stderr, "Event MIDI voice lifecycle: held=%u sustained=%u releasing=%u "
-                        "key_off=%06x/%06x endx=unbound envelope=unbound retirement=not-executed\n",
-                        voice_owner.channel_order.count, voice_owner.sustained_order.count,
-                        voice_owner.release_order.count, voice_owner.key_off[0], voice_owner.key_off[1]);
+                if (trace || reserved != RECVX_SOUND_PROGRAM_REQUIRED || reserved_slot != UINT_MAX) {
+                    fprintf(stderr, "Event MIDI voice owner: result=%d free=%u/%u pending=%u/%u active=%u/%u "
+                            "reservation=missing playback=not-executed\n", reserved,
+                            voice_owner.pool.free_count[0], voice_owner.pool.free_count[1],
+                            voice_owner.pending[0].count, voice_owner.pending[1].count,
+                            voice_owner.active[0].count, voice_owner.active[1].count);
+                    fprintf(stderr, "Event MIDI voice lifecycle: held=%u sustained=%u releasing=%u "
+                            "key_off=%06x/%06x endx=unbound envelope=unbound retirement=not-executed\n",
+                            voice_owner.channel_order.count, voice_owner.sustained_order.count,
+                            voice_owner.release_order.count, voice_owner.key_off[0], voice_owner.key_off[1]);
+                }
                 const unsigned retirement_before = voice_owner.retirement_enabled;
                 const int owner_tick_result = recvx_sound_voice_owner_tick(&voice_owner, NULL, NULL, NULL, NULL);
-                fprintf(stderr, "Event MIDI owner tick binding: result=%d retirement_gate=%u->%u "
-                        "observations=missing sink=missing tick=not-executed playback=not-executed\n",
-                        owner_tick_result, retirement_before, voice_owner.retirement_enabled);
+                if (trace || owner_tick_result != RECVX_SOUND_PROGRAM_REQUIRED ||
+                    retirement_before != voice_owner.retirement_enabled) {
+                    fprintf(stderr, "Event MIDI owner tick binding: result=%d retirement_gate=%u->%u "
+                            "observations=missing sink=missing tick=not-executed playback=not-executed\n",
+                            owner_tick_result, retirement_before, voice_owner.retirement_enabled);
+                }
                 if (owner_tick_result != RECVX_SOUND_PROGRAM_REQUIRED ||
                     retirement_before != voice_owner.retirement_enabled) {
                     if (owns_pack) free(pack);
@@ -3332,20 +3423,24 @@ resource_ready:
                     if (owns_pack) free(pack);
                     return -2;
                 }
-                fprintf(stderr, "Event MIDI ADSR prepared: key=%u raw=%04x/%04x effective=%04x/%04x "
-                        "key_follow=resolved envelope=required output=not-executed\n",
-                        event.data1, voice.adsr1, voice.adsr2, adsr.adsr1, adsr.adsr2);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI ADSR prepared: key=%u raw=%04x/%04x effective=%04x/%04x "
+                            "key_follow=resolved envelope=required output=not-executed\n",
+                            event.data1, voice.adsr1, voice.adsr2, adsr.adsr1, adsr.adsr2);
+                }
                 const int accepted = recvx_sound_note_start(channels + channel, &voice,
                     event.data1, event.data2, NULL, NULL);
-                if (accepted != (note.selected ? RECVX_SOUND_PROGRAM_REQUIRED : RECVX_SOUND_PROGRAM_OK) ||
+                if (accepted != RECVX_SOUND_PROGRAM_REQUIRED ||
                     memcmp(channels + channel, &channel_before, sizeof(channel_before))) {
                     if (owns_pack) free(pack);
                     return -2;
                 }
-                fprintf(stderr, "Event MIDI note acceptance: selected=%u backend=missing result=%s "
-                        "overrides=%u/%u consumed=false channel_unchanged=true playback=not-executed\n",
-                        note.selected, accepted == RECVX_SOUND_PROGRAM_REQUIRED ? "required" : "unselected",
-                        channels[channel].expression_override, channels[channel].pan_override);
+                if (trace) {
+                    fprintf(stderr, "Event MIDI note acceptance: selected=%u backend=missing result=required "
+                            "overrides=%u/%u consumed=false channel_unchanged=true playback=not-executed\n",
+                            note.selected,
+                            channels[channel].expression_override, channels[channel].pan_override);
+                }
             }
         }
     }
@@ -3389,6 +3484,7 @@ resource_ready:
                 (unsigned long long)midi_scheduler.midi.elapsed_fixed,
                 (unsigned long long)end_us);
         if (owns_pack) free(pack);
+        if (scheduler_result == RECVX_MIDI_CLOCK_BUDGET) return MIDI_INSPECTION_BUDGET;
         return scheduler_result == RECVX_MIDI_CLOCK_INVALID ? -2 : -1;
     }
     fprintf(stderr, "Event MIDI scheduler audit: model=ideal-deadline source_quantization=unverified events=%u scheduled=%u scans=%u "
@@ -3400,7 +3496,8 @@ resource_ready:
     /* Separate inspection reaches EOT without an accepting cleanup sink.
      * It cannot claim voice cleanup, live dispatch or playback completion. */
     RecvxSoundMidiSourceScheduler source_scheduler = {0};
-    unsigned source_scheduled = 0, source_wakeups = 0;
+    RecvxSourceAudit audit = {0};
+    unsigned source_wakeups = 0;
     int source_result = recvx_sound_midi_source_begin(pack, pack_size, &sequence,
                                                        533376, 256,
                                                        &source_scheduler);
@@ -3408,15 +3505,20 @@ resource_ready:
            !source_scheduler.ended) {
         unsigned delivered = 0;
         source_result = recvx_sound_midi_source_wake(&source_scheduler, 1, 4096,
-                                                      scheduler_audit_dispatch, NULL,
-                                                      &source_scheduled, &delivered);
+                                                      source_audit_dispatch, NULL,
+                                                      &audit, &delivered);
         ++source_wakeups;
     }
     const int cleanup_required = source_result == RECVX_SOUND_SEQUENCE_REQUIRED &&
                                  source_scheduler.cleanup_pending;
+    /* Linear preflight sees each record once. Finite loops can dispatch
+     * additional events before reaching the very same end marker. */
+    const RecvxSoundSequenceCursor *terminal = cleanup_required ?
+        &source_scheduler.eot_cursor : &source_scheduler.cursor;
     const int source_complete = (cleanup_required ||
         (source_result == RECVX_SOUND_SEQUENCE_OK && source_scheduler.ended)) &&
-        source_scheduled + 1 == events;
+        terminal->ended && terminal->offset == cursor.offset &&
+        audit.count == source_scheduler.dispatched && audit.forward + 1 == events;
     if (!source_complete) {
         if (source_result == RECVX_SOUND_SEQUENCE_OK)
             source_result = source_scheduler.ended ? RECVX_SOUND_SEQUENCE_INVALID :
@@ -3425,16 +3527,17 @@ resource_ready:
                 "tick=%u residual=%u period=%u parser=source-order playback=not-executed\n",
                 source_result == RECVX_SOUND_SEQUENCE_INVALID ? "malformed" :
                 source_result == RECVX_SOUND_SEQUENCE_BUDGET ? "budget-exhausted" : "required",
-                events, source_scheduled, source_wakeups, source_scheduler.source_tick,
+                events, audit.count, source_wakeups, source_scheduler.source_tick,
                 source_scheduler.residual, source_scheduler.period);
         if (owns_pack) free(pack);
+        if (source_result == RECVX_SOUND_SEQUENCE_BUDGET) return MIDI_INSPECTION_BUDGET;
         return source_result == RECVX_SOUND_SEQUENCE_INVALID ? -2 : -1;
     }
     if (cleanup_required) {
         const RecvxSoundMidiSourceScheduler before_retry = source_scheduler;
         unsigned delivered = 0;
         const int retry = recvx_sound_midi_source_wake(&source_scheduler, 0, 4096,
-            scheduler_audit_dispatch, NULL, &source_scheduled, &delivered);
+            source_audit_dispatch, NULL, &audit, &delivered);
         if (retry != RECVX_SOUND_SEQUENCE_REQUIRED || delivered ||
             memcmp(&before_retry, &source_scheduler, sizeof(source_scheduler))) {
             if (owns_pack) free(pack);
@@ -3445,7 +3548,7 @@ resource_ready:
             "events=%u inspected=%u scans=%u completed=%llu tick=%u residual=%u period=%u "
             "channels=0x%04x eot=%s cleanup=%s retry=stable "
             "dispatch=inspection-only wakeup=unbound synthesis=required playback=not-executed\n",
-            events, source_scheduled, source_wakeups, (unsigned long long)source_scheduler.wakeups,
+            events, audit.count, source_wakeups, (unsigned long long)source_scheduler.wakeups,
             source_scheduler.source_tick, source_scheduler.residual, source_scheduler.period,
             source_scheduler.used_channels, source_scheduler.ended ? "complete" : "pending",
             cleanup_required ? "required" : "no-used-channels");
@@ -3468,12 +3571,19 @@ static int inspect_event_sequence_cached(RecvxGameSoundContext *context, unsigne
         const RecvxMidiInspectionReceipt *entry = &room_bank.inspections[i];
         if (entry->valid && entry->list == list && entry->master == master &&
             entry->port == port && entry->group == group && entry->cadence == synth_step)
-            return 0;
+            return entry->result;
     }
+    const uint64_t begin_us = recvx_system_sound_time_us();
     const int result = inspect_event_sequence(context, list, master, port);
-    if (!result) {
+    const uint64_t elapsed_us = recvx_system_sound_time_us() - begin_us;
+    if (elapsed_us >= 4000u || recvx_system_midi_trace_enabled())
+        fprintf(stderr,"Event MIDI inspection time: key=%u list=%u port=%u result=%d elapsed_us=%llu "
+                "cache=miss scope=before-fifo trace=%d\n",
+                room_bank.key, list, port, result, (unsigned long long)elapsed_us,
+                recvx_system_midi_trace_enabled());
+    if (!result || result == MIDI_INSPECTION_BUDGET) {
         RecvxMidiInspectionReceipt *entry = &room_bank.inspections[room_bank.inspection_next];
-        *entry = (RecvxMidiInspectionReceipt){1, list, master, port, group, synth_step};
+        *entry = (RecvxMidiInspectionReceipt){1, list, master, port, group, synth_step, result};
         room_bank.inspection_next = (room_bank.inspection_next + 1u) % 64u;
     }
     return result;
@@ -3665,11 +3775,12 @@ static int collect_midi_batch(unsigned wait_us)
             if (stage != 1u || midi_start_pair_at(&midi_control_commands,0,&pair) ||
                 !midi_start_pair_same(pair,&midi_delivery.queued_start_pair)) return RECVX_SOUND_SEQUENCE_INVALID;
             const uint64_t age = sound_control_vsync_tick - pair->accepted_tick;
-            if (age >= 6u)
-                fprintf(stderr, "Event MIDI delayed start receipt: port=%u slot=%u bank=%d key=%u "
+            if (age >= 6u || recvx_system_midi_trace_enabled())
+                fprintf(stderr, "Event MIDI %sstart receipt: port=%u slot=%u bank=%d key=%u "
                     "sequence=%d object=%d ticks=%llu queue=%u room_generation=%llu bank_generation=%llu "
                     "boundary=source-accept-to-receipt device_playback=unverified\n",
-                    port, pair->source_slot, (int)pair->staged.bank, pair->key, (int)pair->staged.sequence,
+                    age >= 6u ? "delayed " : "", port, pair->source_slot, (int)pair->staged.bank,
+                    pair->key, (int)pair->staged.sequence,
                     pair->object, (unsigned long long)age, midi_control_commands.count,
                     (unsigned long long)pair->room_generation, (unsigned long long)pair->bank_generation);
             midi_info = (unsigned short)(midi_info | (1u << port));
@@ -4263,9 +4374,16 @@ static int begin_midi_play(unsigned slot,int work_index,char bank,char list,char
          * writes. Missing offline services do not block the real driver. */
         const int inspection=inspect_event_sequence_cached(inspection_context,
             (unsigned)port->sequence,(unsigned)port->volume,route);
-        if (inspection == RECVX_SOUND_SEQUENCE_INVALID) return midi_play_refuse(slot,4,-2);
-        if (inspection == RECVX_SOUND_SEQUENCE_REQUIRED)
-            fprintf(stderr,"Event MIDI inspection bypass: list=%d result=required production_driver=owned\n",port->sequence);
+        /* The inspection wrapper has already translated the sequence enums
+         * into host results. An incomplete offline audit is not a driver receipt. */
+        if (inspection == -2) {
+            fprintf(stderr,"Event MIDI inspection invalid: key=%u list=%d port=%u slot=%u before_fifo=1\n",
+                    inspection_context->room_sound_key, port->sequence, route, slot);
+            return midi_play_refuse_route(slot,4,route,-2);
+        }
+        if (inspection == -1 || inspection == MIDI_INSPECTION_BUDGET)
+            fprintf(stderr,"Event MIDI inspection incomplete: list=%d result=%s production_driver=pending\n",
+                    port->sequence, inspection == MIDI_INSPECTION_BUDGET ? "budget-exhausted" : "required");
     }
     RecvxMidiHostDriver *delivery_driver = NULL;
     if (port->bank == 1) {

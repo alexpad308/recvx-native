@@ -15,6 +15,10 @@ extern "C"
     } SND_REQ;
     extern SND_REQ RequestInfo;
     extern int SystemSeSlotSwitch;
+    /* Monotonic diagnostics only. Never drives source or device scheduling. */
+    uint64_t recvx_system_sound_time_us(void);
+    /* Process-wide opt-in for detailed inspection and PCM diagnostics. */
+    int recvx_system_midi_trace_enabled(void);
     /* Shared pre-DSP bus output with synthetic zero DSP history. Session
      * voice allocators remain independent; source IOP phase is unverified. */
     /* Prepare with the accepted DSP controls before its clock/worker starts.

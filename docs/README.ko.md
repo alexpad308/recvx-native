@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**바이오하자드 코드: 베로니카 X** · v1.0.69 · Windows x64
+**바이오하자드 코드: 베로니카 X** · v1.0.89 · Windows x64
 
 록포트섬으로 돌아오세요. Windows에서 클래식한 고정 시점으로 섬을 탐험하거나 어깨너머 시점으로 전환해 직접 조준해 보세요.
 
 **소개 영상 보기** · [YouTube (영어)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (중국어)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Windows용 다운로드](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [선택 팩](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [플레이 가이드 ↗](https://recvx.com/?lang=ko#features)
+[Windows용 다운로드](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [선택 팩](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [플레이 가이드 ↗](https://recvx.com/?lang=ko#features)
 
 > 187 MB · 미국판 PS2 ISO(`SLUS-20184`)를 직접 준비해야 합니다.
 
-**[릴리스 노트 · v1.0.69](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69)**　클래식 시점에서 총을 들면 뒤쪽까지 포함해 사거리 안에서 벽에 가리지 않은 가장 가까운 적을 조준합니다. 벽 근처에서 어깨 전환이 줄었고 설정에서 자동 전환을 끌 수 있습니다.
+**[릴리스 노트 · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　모래벌레 구역에서 크리스가 되돌아가 문을 열면서 공격받을 때 발생할 수 있는 종료 문제를 수정했습니다. 설정을 열 때 어깨 시점을 유지하며 문 전환 시 안개와 조명, 확대된 아이템의 표시 범위를 바로잡았습니다.
 
-달리기 버튼을 누른 채 소지품이나 지도를 닫으면 계속 달립니다. 입장 시점의 스냅샷과 스토리 재시도 지점에 석궁 발사 모드가 저장됩니다. 새 텍스트 팩은 아이템 네 개의 일본어 설명에 영어가 섞이는 문제를 수정합니다.
+설명서에 선택한 글꼴이 적용되며 내장 글꼴에 41자를 추가했습니다. 새 텍스트 팩에서 중국어 간체와 번체 183개 항목 및 대사 두 곳의 자막을 수정했습니다. 소지품 이미지 로딩과 렌더링의 중복 작업도 줄였습니다.
 
 [역대 가주 초상화 여덟 점 복원](https://recvx.com/?lang=ko#portraits) · [모던 저장과 저장 기록](https://recvx.com/?lang=ko#history)
 
 ## 북미 PS2판에서 Windows 네이티브 버전으로
 
-고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.69의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.
+고정 카메라와 어깨너머 조준, 타자기 저장과 방 진입 시점 저장 등 v1.0.89의 차이를 플레이 방식에 따라 소개합니다. 단축키는 기본값입니다. 키를 바꿨다면 게임 내 표시를 따르세요. 일부 적과 스토리 연출에 관한 내용이 포함되어 있습니다.
 
 ## 화면과 사운드
 
@@ -120,7 +120,7 @@
 
 ### 배틀 모드와 머서너리즈
 
-배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.69에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다.
+배틀 모드에서는 1인칭, 클래식 3인칭, 모던 3인칭으로 적을 모두 처치하는 시간에 도전합니다. 세 방식은 따로 기록됩니다. v1.0.89에서 머서너리즈를 선택하면 알림음만 울리고 시작되지 않습니다.
 
 ### 총기와 확률 헤드샷
 
@@ -166,19 +166,19 @@ livesplit-core 기반으로 게임 시간, 실제 경과 시간, 연습 시간�
 
 Windows 10 또는 11 x64, Direct3D 11 기능 수준 11_0을 지원하는 그래픽 카드, Visual C++ v14 x64를 권장합니다. 20 GB의 여유 공간 외에 변환용 임시 공간이 필요합니다.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.69) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.69/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. EXE 파일과 아래 검증 파일 두 개를 같은 폴더에 저장하세요. `Verify-SHA256.cmd`를 실행하고 ‘SHA-256 OK’가 표시되는지 확인하세요.
 2. 설치 프로그램을 실행하고 쓰기 권한이 있는 폴더를 선택하세요. 법적으로 허용되는 범위에서 직접 소유한 미국판 PS2 디스크로 만든 ISO 파일을 지정하세요. 다른 디스크는 선택 사항입니다.
 3. 원하는 팩을 선택하세요. 바탕 화면 바로 가기나 `NativeLauncher.exe`를 열어 언어와 해상도를 설정하고 게임을 시작하세요.
 
-[Gitee · v1.0.69](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.69) · .7z.001 + .7z.002 · Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.
+[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.
 
 ## 선택 팩
 
 [Google Drive 열기](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · 원하는 기능을 선택하고 목록에 표시된 ZIP 파일을 Google Drive에서 다운로드하세요. 파일 이름을 그대로 두고 압축을 풀지 마세요. 나중에 런처에서 추가할 수도 있습니다.
 
-- **번역 및 자막**  `recvx-text-v1.0.69.zip`
+- **번역 및 자막**  `recvx-text-v1.0.89.zip`
 - **16:9 와이드스크린 및 HD 메뉴**  `recvx-ui-v1.0.0.zip` + `recvx-textures-v1.0.0.zip`
 - **HD CG 영상**  `recvx-movies-v1.0.0.zip`
 - **일본판 타이틀 음성**  `recvx-audio-v1.0.0.zip`
