@@ -292,10 +292,14 @@ struct QuadRenderer::Impl
         SourceInvocation invocation{};
         bool source_2d=false,source_3d=false,custom_2d=false;
         Source2DDomain source_2d_domain=Source2DDomain::OrdinaryUI;
-        int32_t next=-1;
+        int32_t next=-1,replay=-1;
+        unsigned pane=0;
+        bool blast=false;
+        float eye_x=0,eye_z=0;
     };
     struct SourceOT {
         bool active=false,failed=false,replaying=false;
+        bool has_pane=false,has_blast=false;
         uint64_t generation=0,view_serial=0,draw_serial=0,frame=0;
         SourceDrawScope scope=SourceDrawScope::OrdinaryMain;
         // Temporary borrow of the exact immutable FullMain2D command being
@@ -793,6 +797,17 @@ struct QuadRenderer::Impl
             draw.trusted=trusted_room_submission;draw.motion_id=motion_id;draw.role=shadow_role;
             candidate.source_2d=source_2d;candidate.source_3d=source_3d;
             candidate.custom_2d=packet.custom_2d;
+            if(packet.scope==SourceDrawScope::OrdinaryMain || packet.scope==SourceDrawScope::FullMain) {
+                if(packet.blast && source_3d && vertex_count==4u && index_count==6u) {
+                    candidate.blast=true;
+                    candidate.eye_x=packet.eye_x;
+                    candidate.eye_z=packet.eye_z;
+                } else if(!source_2d && !source_3d && !scissor && !draw_additive && index_count &&
+                          texture_slot>=0 && alpha_range==TextureAlphaRange::Byte128) {
+                    const unsigned id=texture_source_global_index[texture_slot]&0x03ffffffu;
+                    if(id==18055u || id==26932u)candidate.pane=id;
+                }
+            }
             candidate.source_2d_domain=packet.source_2d_domain;
             draw.fixed_motion=index_count!=0u && !source_2d && options.temporal!=TemporalAA::Off;
             if(draw.fixed_motion) {
@@ -810,6 +825,8 @@ struct QuadRenderer::Impl
             ot.failed=true;return invalid("renderer.source-ot.accept: command allocation refused");
         }
         const auto index=static_cast<int32_t>(ot.draws.size()-1u);
+        if(ot.draws.back().pane)ot.has_pane=true;
+        if(ot.draws.back().blast)ot.has_blast=true;
         // A single strip depth cannot order an entire grille against a
         // close blast. Resolve its bars and holes before translucent color
         // using the normal GS alpha test and the captured texture binding.
@@ -825,6 +842,52 @@ struct QuadRenderer::Impl
         if(ot.draws.back().draw.fixed_motion)++motion_ordinals[motion_id];
         return true;
     }
+    // The aquarium and the three hangar windows are each one plane. A strip
+    // mean can fall on either side of the same blast across adjacent panels.
+    // Only permute these tags within their original OT positions. Preserve
+    // the per-layer FIFO, leases, shadow records and all other draw slots.
+    static void order_pane_blasts(SourceOT &ot)
+    {
+        const auto vertex=[&](const PackedDraw &draw) {
+            return ot.gpu_vertices.data()+draw.vertex_offset/sizeof(RoomVertex);
+        };
+        unsigned pane=0;
+        float plane=0;
+        for(const auto &tag:ot.draws) {
+            if(!tag.pane)continue;
+            if(pane && pane!=tag.pane)return;
+            const auto *v=vertex(tag.draw);
+            for(unsigned i=0;i<tag.draw.vertex_count;++i) {
+                const float axis=tag.pane==18055u?v[i].z:v[i].x;
+                if(!std::isfinite(axis) || (pane && std::abs(axis-plane)>0.01f))return;
+                if(!pane) {pane=tag.pane;plane=axis;}
+            }
+        }
+        if(!pane)return;
+        std::vector<int32_t> positions;
+        std::array<std::vector<int32_t>,3> layers;
+        for(int32_t head:ot.heads)for(int32_t i=head;i>=0;i=ot.draws[i].next) {
+            const auto &tag=ot.draws[i];
+            if(!tag.pane && !tag.blast)continue;
+            unsigned layer=1;
+            if(tag.blast) {
+                const auto *v=vertex(tag.draw);
+                const float eye=pane==18055u?tag.eye_z:tag.eye_x;
+                float center=0;
+                for(unsigned j=0;j<4u;++j)center+=0.25f*(pane==18055u?v[j].z:v[j].x);
+                if(!std::isfinite(eye) || !std::isfinite(center) ||
+                   std::abs(eye-plane)<0.01f || std::abs(center-plane)<0.01f)continue;
+                layer=((eye>plane)==(center>plane))?2u:0u;
+            }
+            positions.push_back(i);
+            layers[layer].push_back(i);
+        }
+        // Remap replay indices only. The FIFO links still refer to the
+        // original positions and remain intact on every failure path.
+        size_t ordinal=0;
+        for(const auto &layer:layers)for(int32_t i:layer)ot.draws[positions[ordinal++]].replay=i;
+    }
+
     bool projection_sample_pending(const SceneProjectionData &sample) const {
         return projection_pass_available() && frame_number!=UINT64_MAX && projection_revision<UINT64_MAX-1 &&
             sample.frame==frame_number+1 &&
@@ -5233,9 +5296,11 @@ bool QuadRenderer::flush_source_ot()
     if(!upload(r.room_vertices,r.room_vertex_capacity,ot.gpu_vertices.size()*sizeof(RoomVertex),D3D11_BIND_VERTEX_BUFFER,ot.gpu_vertices.data()) ||
        !upload(r.room_indices,r.room_index_capacity,ot.gpu_indices.size()*sizeof(uint16_t),D3D11_BIND_INDEX_BUFFER,ot.gpu_indices.data())) {ot.failed=true;return false;}
     ot.geometry_uploaded=true;
+    if(ot.has_pane && ot.has_blast)Impl::order_pane_blasts(ot);
     for(const int32_t head:ot.heads) {
         for(int32_t index=head;index>=0;index=ot.draws[index].next) {
-            const auto &packet=ot.draws[index];const auto &draw=packet.draw;
+            const int32_t replay=ot.draws[index].replay;
+            const auto &packet=ot.draws[replay<0?index:replay];const auto &draw=packet.draw;
             if(!r.source_invocation_known(packet.invocation)) {
                 ot.failed=true;return r.invalid("renderer.source-ot.consume: unregistered invocation");
             }
@@ -5274,6 +5339,7 @@ bool QuadRenderer::flush_source_ot()
     else scene.main_flushed=true;
     ot.draws.clear();ot.gpu_vertices.clear();ot.gpu_indices.clear();
     ot.sample.reset();ot.target.Reset();ot.depth.Reset();
+    ot.has_pane=ot.has_blast=false;
     ot.active=false;ot.source_bytes=0;ot.generation=ot.view_serial=ot.draw_serial=ot.frame=0;
     ot.width=ot.height=0;ot.heads.fill(-1);ot.tails.fill(-1);return true;
 }
@@ -5293,6 +5359,7 @@ bool QuadRenderer::discard_source_ot(uint64_t generation)
     }
     ot.draws.clear();ot.gpu_vertices.clear();ot.gpu_indices.clear();
     ot.sample.reset();ot.target.Reset();ot.depth.Reset();
+    ot.has_pane=ot.has_blast=false;
     ot.active=ot.failed=false;ot.source_bytes=0;
     scene.invocations.clear();scene.sample.reset();scene.generation=scene.view_serial=scene.frame=0;
     scene.main_serial=scene.mirror_serial=0;scene.current=0;scene.next_model=1;

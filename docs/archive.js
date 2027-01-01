@@ -18,7 +18,7 @@ const archiveUI = {
     "watch": "Watch the introduction",
     "count": "GitHub · installer downloads",
     "split": "Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.",
-    "notes": "Fixed a crash when Chris turned back at the sandworm encounter and took a hit while opening the door. Opening Settings now keeps the shoulder view during the fade. Door transitions preserve the room’s fog and lighting, and enlarged items stay inside the inspection window.",
+    "notes": "Fixed crashes when upgrading the Glock 17 after opening a locker or hitting zombies in water. Warehouse snapshots and retries now restore inherited enemy sounds. Reloading finds ammo in both extra slots. Hold aim and fire through a normal hit to resume shooting.",
     "search": "Search help",
     "empty": "No matches",
     "credits": "About & credits",
@@ -54,7 +54,7 @@ const archiveUI = {
         "Keep the original ZIP names. Import text v1.0.89 for translations, or both ui and textures for widescreen, in the launcher."
       ]
     ],
-    "movement": "The manual respects your selected font. Bundled fonts cover 41 more characters. The new text pack revises 183 entries in both Simplified and Traditional Chinese and corrects subtitles for two lines of dialogue. Inventory loading and rendering now do less repeated work."
+    "movement": "C4 is visible on zombies’ backs again. This update improves scanner lighting, explosions behind glass and music fades when skipping doors. Moving the pointer over another category no longer changes pages while you edit settings. Back up your saves and any custom snapshot folder before updating. Older snapshots still load. Snapshots that carry enemy sounds over from another room use format 3 and require v1.0.99 or later. Typewriter saves are unchanged."
   },
   "zh-CN": {
     "media": "画面展示",
@@ -65,7 +65,7 @@ const archiveUI = {
     "watch": "观看项目介绍",
     "count": "GitHub 安装器下载次数",
     "split": "把 Gitee 的两个分卷和两份校验文件放在同一目录。运行 Verify-SHA256.cmd，确认显示 SHA-256 OK 后，用 7-Zip 打开 .001 解压。",
-    "notes": "克里斯在沙虫区域立即折返时，开门和受击语音重叠可能导致退出。本版修正了这个问题，也修正了越肩视角打开设置时闪回固定镜头、开门淡出时雾色突变和道具放大后越过边框的问题。",
+    "notes": "修正开柜后改造 Glock 17、攻击水中丧尸时可能退出的问题。仓库读档和死亡重试会恢复继承的敌人音效库。装弹能找到扩容背包最后两格的弹药，普通受击后持续按住举枪和开火即可续射。",
     "search": "搜索常见问题",
     "empty": "没有匹配的内容",
     "credits": "关于与致谢",
@@ -101,7 +101,7 @@ const archiveUI = {
         "保留 ZIP 原名，在启动器中补装 text v1.0.89 获取译文和字幕。16:9 需要同时导入 ui 和 textures。"
       ]
     ],
-    "movement": "说明书现在沿用所选正文字体，内置字体补齐 41 个字符。新版文字包校订了 183 条简繁中文文本和两段对白的字幕。背包图片读取、场景绘制和模型加载减少了重复工作。"
+    "movement": "丧尸背部的 C4 重新可见。改进了扫描光、玻璃前后的爆炸层次和跳门时的音乐淡出。在增强设置右栏编辑时，鼠标经过左侧分类不再切页。 升级前请备份存档和自定义快照目录。新版兼容旧快照。继承其他房间敌人音效库的快照使用格式 3，需 v1.0.99 或更高版本读取。打字机存档格式不变。"
   },
   "zh-TW": {
     "media": "遊戲畫面",
@@ -112,7 +112,7 @@ const archiveUI = {
     "watch": "觀看專案介紹",
     "count": "GitHub 安裝程式下載次數",
     "split": "將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。",
-    "notes": "修正克里斯在沙蟲區域立刻折返時，受傷語音與開門重疊可能造成的遊戲中斷。越肩視角開啟設定時會保持原視角，另修正開門時霧色突變及道具放大後超出邊框的問題。",
+    "notes": "修正開櫃後改造 Glock 17 或攻擊水中喪屍時可能退出的問題。讀取倉庫快照或重試會恢復繼承的敵人音效。裝彈可用擴充背包最後兩格的彈藥。一般受擊後持續按住瞄準和射擊即可續射。",
     "search": "搜尋常見問題",
     "empty": "找不到相符的內容",
     "credits": "關於與致謝",
@@ -148,7 +148,7 @@ const archiveUI = {
         "請保留 ZIP 原名。用啟動器補裝 text v1.0.89 取得譯文和字幕，16:9 需同時匯入 ui 與 textures。"
       ]
     ],
-    "movement": "說明書沿用所選正文字型，內建字型補齊 41 個字元。新版文字包校訂了 183 筆簡繁中文文字與兩段對白的字幕。減少讀取背包圖片、繪製場景與載入模型時的重複工作。"
+    "movement": "恢復喪屍背部的 C4，改善掃描光、玻璃前後的爆炸顯示及跳過開門時的音樂淡出。編輯右欄設定時，滑鼠經過左欄不會切頁。 升級前請備份存檔與自訂快照目錄。新版可讀取舊快照。繼承其他房間敵人音效的快照使用格式 3，需 v1.0.99 以上版本。打字機存檔格式不變。"
   },
   "ja": {
     "media": "ギャラリー",
@@ -159,7 +159,7 @@ const archiveUI = {
     "watch": "紹介動画を見る",
     "count": "GitHub でのインストーラーのダウンロード数",
     "split": "Gitee の分割ファイル 2 点と検証用ファイル 2 点を同じフォルダーに保存します。Verify-SHA256.cmd で SHA-256 OK と表示されたら、7-Zip で .001 を開いて展開します。",
-    "notes": "砂虫のいるエリアでクリスが引き返し、ドアを開けると同時に攻撃を受けると終了することがある問題を修正しました。設定を開くときの肩越し視点、ドア移動中の霧と照明、拡大したアイテムのはみ出しも修正しました。",
+    "notes": "ロッカーを開けてから Glock 17 を改造したときや水中のゾンビを攻撃したときの強制終了を修正。倉庫でのロードや再挑戦で敵の音声を復元し、拡張した最後の2枠の弾も装填できます。",
     "search": "よくある質問を検索",
     "empty": "該当する項目はありません",
     "credits": "プロジェクトと謝辞",
@@ -195,7 +195,7 @@ const archiveUI = {
         "ZIP の元の名前を保ち、ランチャーで翻訳には text v1.0.89、ワイド画面には ui と textures の両方を追加してください。"
       ]
     ],
-    "movement": "説明書に選択した本文フォントを反映し、内蔵フォントに41文字を追加しました。新しいテキストパックで簡体字・繁体字の183項目と台詞2か所の字幕を修正しました。所持品の画像読み込みと描画の重複処理も削減しました。"
+    "movement": "通常の被弾後も構えと射撃を押し続けると射撃を再開します。背中の C4、スキャナーの光、ガラス越しの爆発、ドア演出を飛ばした際の音楽と設定画面の操作を改善しました。 更新前にセーブと任意の保存先をバックアップしてください。旧スナップショットは読み込めます。別室の敵の音声を引き継ぐ形式 3 のデータには v1.0.99 以降が必要です。"
   },
   "ko": {
     "media": "갤러리",
@@ -206,7 +206,7 @@ const archiveUI = {
     "watch": "소개 영상 보기",
     "count": "GitHub 설치 파일 다운로드 수",
     "split": "Gitee 분할 파일 두 개와 검증 파일 두 개를 한 폴더에 저장하세요. Verify-SHA256.cmd를 실행해 SHA-256 OK를 확인한 후 7-Zip으로 .001의 압축을 푸세요.",
-    "notes": "모래벌레 구역에서 크리스가 되돌아가 문을 열면서 공격받을 때 발생할 수 있는 종료 문제를 수정했습니다. 설정을 열 때 어깨 시점을 유지하며 문 전환 시 안개와 조명, 확대된 아이템의 표시 범위를 바로잡았습니다.",
+    "notes": "사물함을 연 뒤 Glock 17을 개조하거나 물속 좀비를 공격할 때 발생하는 종료 문제를 수정했습니다. 창고에서 불러오거나 재시도하면 적 효과음이 복원됩니다. 확장한 두 칸의 탄약도 장전됩니다.",
     "search": "도움말 검색",
     "empty": "검색 결과가 없습니다",
     "credits": "프로젝트 소개 및 감사의 말",
@@ -242,7 +242,7 @@ const archiveUI = {
         "ZIP 이름은 그대로 두세요. 런처에서 번역용 text v1.0.89를 추가하고 와이드 화면은 ui와 textures를 모두 추가하세요."
       ]
     ],
-    "movement": "설명서에 선택한 글꼴이 적용되며 내장 글꼴에 41자를 추가했습니다. 새 텍스트 팩에서 중국어 간체와 번체 183개 항목 및 대사 두 곳의 자막을 수정했습니다. 소지품 이미지 로딩과 렌더링의 중복 작업도 줄였습니다."
+    "movement": "일반 피격 후 조준과 사격을 계속 누르면 사격을 재개합니다. 등 뒤 C4, 스캔 조명, 유리 너머 폭발, 문 연출을 건너뛸 때의 음악과 설정 조작을 개선했습니다. 업데이트 전 저장 파일과 사용자 지정 폴더를 백업하세요. 이전 스냅샷도 읽을 수 있습니다. 다른 방의 적 효과음을 이어받는 형식 3 스냅샷은 v1.0.99 이상이 필요합니다."
   },
   "ar": {
     "media": "المعرض",
@@ -253,7 +253,7 @@ const archiveUI = {
     "watch": "شاهد الفيديو التعريفي",
     "count": "مرات تنزيل برنامج التثبيت من GitHub",
     "split": "احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.",
-    "notes": "أصلحنا تعطل اللعبة عند عودة كريس من منطقة الدودة الرملية وتلقيه ضربة أثناء فتح الباب. يبقى منظور الكتف عند فتح الإعدادات وصححنا الضباب والإضاءة عند الانتقال وحدود عرض الأغراض المكبرة.",
+    "notes": "أصلحنا توقف اللعبة عند تعديل Glock 17 بعد فتح الخزانة أو إصابة الزومبي في الماء. تعود أصوات الأعداء عند تحميل لقطة المستودع أو إعادة المحاولة. يمكن التلقيم من الخانتين الإضافيتين.",
     "search": "البحث في المساعدة",
     "empty": "لا توجد نتائج",
     "credits": "عن المشروع وشكر وتقدير",
@@ -289,7 +289,7 @@ const archiveUI = {
         "احتفظ بأسماء ملفات ZIP. أضف text v1.0.89 للترجمة وحزمتَي ui وtextures معًا للشاشة العريضة من المشغّل."
       ]
     ],
-    "movement": "يستخدم الدليل الخط المختار وأضفنا 41 محرفًا للخطوط المضمنة. تراجع حزمة النصوص الجديدة 183 مدخلًا بالصينية المبسطة والتقليدية وترجمة جملتين. قللنا العمل المتكرر في تحميل صور الحقيبة والرسم."
+    "movement": "استمر بالضغط على التصويب وإطلاق النار لاستئناف الرمي بعد ضربة عادية. حسّنا ظهور متفجرات C4 وضوء المسح والانفجارات خلف الزجاج وتلاشي الموسيقى عند تخطي الأبواب والتنقل في الإعدادات. انسخ ملفات الحفظ ومجلد اللقطات قبل التحديث. تعمل اللقطات القديمة. اللقطات التي تحتفظ بأصوات الأعداء من غرفة أخرى تستخدم التنسيق 3 وتتطلب الإصدار v1.0.99 أو أحدث."
   },
   "de": {
     "media": "Galerie",
@@ -300,7 +300,7 @@ const archiveUI = {
     "watch": "Zum Vorstellungsvideo",
     "count": "Installer-Downloads auf GitHub",
     "split": "Speichere beide Teile und beide Prüfdateien von Gitee im selben Ordner. Starte Verify-SHA256.cmd. Wenn SHA-256 OK angezeigt wird, entpacke .001 mit 7-Zip.",
-    "notes": "Ein Absturz beim Rückweg vom Sandwurm wurde behoben, wenn Chris beim Öffnen der Tür getroffen wurde. Beim Öffnen der Einstellungen bleibt die Schulterkamera aktiv. Nebel und Licht an Türen sowie die Anzeige vergrößerter Gegenstände wurden korrigiert.",
+    "notes": "Abstürze beim Aufrüsten der Glock 17 nach dem Öffnen des Spinds und bei Treffern auf Zombies im Wasser wurden behoben. Beim Laden im Lager werden Gegnergeräusche wiederhergestellt. Nachladen nutzt beide Zusatzplätze.",
     "search": "Hilfe durchsuchen",
     "empty": "Keine Treffer",
     "credits": "Projekt und Danksagung",
@@ -336,7 +336,7 @@ const archiveUI = {
         "Behalte die ZIP-Namen bei. Füge im Launcher text v1.0.89 für Übersetzungen bzw. ui und textures zusammen für Breitbild hinzu."
       ]
     ],
-    "movement": "Das Handbuch verwendet die gewählte Schrift. 41 Zeichen kamen hinzu. Das neue Textpaket korrigiert 183 Einträge und die Untertitel zweier Dialogzeilen in beiden chinesischen Schriftvarianten. Inventar und Grafik benötigen weniger doppelte Arbeit."
+    "movement": "Nach normalen Treffern zum Weiterfeuern Zielen und Feuern gedrückt halten. Verbessert wurden C4, Scannerlicht, Explosionen hinter Glas, Musik beim Überspringen von Türen und die Bedienung der Einstellungen. Vor dem Update Spielstände und eigene Snapshot-Ordner sichern. Alte Snapshots bleiben lesbar. Snapshots mit Gegnergeräuschen aus einem anderen Raum verwenden Format 3 und erfordern v1.0.99 oder neuer."
   },
   "fr": {
     "media": "Galerie",
@@ -347,7 +347,7 @@ const archiveUI = {
     "watch": "Voir la présentation",
     "count": "Téléchargements de l’installeur sur GitHub",
     "split": "Placez les deux parties et les deux fichiers de vérification de Gitee dans le même dossier. Lancez Verify-SHA256.cmd. Après le message SHA-256 OK, décompressez le fichier .001 avec 7-Zip.",
-    "notes": "Correction d’un plantage si Chris était touché en ouvrant la porte sur le chemin du retour face au ver des sables. La vue à l’épaule reste active à l’ouverture des réglages. Le brouillard, l’éclairage des transitions et le cadrage des objets agrandis ont été corrigés.",
+    "notes": "Correction des plantages lors de la modification du Glock 17 après ouverture du casier et des tirs sur les zombies dans l’eau. Les sons ennemis sont restaurés au chargement dans l’entrepôt. Le rechargement utilise les deux cases supplémentaires.",
     "search": "Rechercher dans l’aide",
     "empty": "Aucun résultat",
     "credits": "À propos et remerciements",
@@ -383,7 +383,7 @@ const archiveUI = {
         "Conservez les noms des ZIP. Dans le lanceur, ajoutez text v1.0.89 pour la traduction et les deux packs ui et textures pour le 16:9."
       ]
     ],
-    "movement": "Le manuel utilise la police choisie. Les polices intégrées gagnent 41 caractères. Le pack de textes corrige 183 entrées et les sous-titres de deux répliques en chinois simplifié et traditionnel. Le chargement de l’inventaire et le rendu évitent des opérations répétées."
+    "movement": "Maintenez la visée et le tir pour reprendre le feu après un coup ordinaire. Améliorations du C4, du faisceau, des explosions derrière les vitres, du fondu musical des portes passées et de la navigation dans les options. Sauvegardez vos fichiers et dossiers personnalisés avant la mise à jour. Les anciens instantanés restent lisibles. Ceux qui conservent les sons ennemis d’une autre pièce utilisent le format 3 et exigent la v1.0.99 ou ultérieure."
   },
   "es": {
     "media": "Galería",
@@ -394,7 +394,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando aparezca SHA-256 OK, extrae el archivo .001 con 7-Zip.",
-    "notes": "Se corrigió un cierre al volver de la zona del gusano de arena si Chris recibía un golpe al abrir la puerta. Se conserva la cámara al hombro al abrir los ajustes. Se corrigieron la niebla y la luz en las transiciones y los bordes de los objetos ampliados.",
+    "notes": "Se corrigieron cierres al mejorar la Glock 17 tras abrir la taquilla y al disparar a zombis en el agua. Al cargar en el almacén se recuperan los sonidos enemigos. La recarga usa las dos casillas extra.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -430,7 +430,7 @@ const archiveUI = {
         "Conserva los nombres de los ZIP. Añade text v1.0.89 para traducir el juego y tanto ui como textures para el formato panorámico desde el lanzador."
       ]
     ],
-    "movement": "El manual respeta la fuente elegida. Se añadieron 41 caracteres. El paquete de texto corrige 183 entradas y dos líneas de subtítulos en chino simplificado y tradicional. Se redujeron las tareas repetidas al cargar el inventario y dibujar las escenas."
+    "movement": "Mantén pulsados apuntar y disparar para reanudar el fuego tras un golpe normal. Mejoras en el C4, el escáner, las explosiones tras el cristal, la música al omitir puertas y la navegación por los ajustes. Haz una copia de tus partidas y de la carpeta de instantáneas. Las antiguas siguen funcionando. Las que conservan sonidos enemigos de otra sala usan el formato 3 y requieren la v1.0.99 o posterior."
   },
   "es-419": {
     "media": "Galería",
@@ -441,7 +441,7 @@ const archiveUI = {
     "watch": "Ver presentación",
     "count": "Descargas del instalador en GitHub",
     "split": "Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.",
-    "notes": "Se corrigió un cierre al regresar de la zona del gusano de arena si Chris recibía un golpe al abrir la puerta. Se conserva la cámara al hombro al abrir la configuración. Se corrigieron la niebla y la luz en las transiciones y los bordes de los objetos ampliados.",
+    "notes": "Se corrigieron cierres al mejorar la Glock 17 después de abrir el casillero y al atacar zombis en el agua. Al cargar en el almacén se restauran los sonidos enemigos. La recarga usa los dos espacios extra.",
     "search": "Buscar en la ayuda",
     "empty": "Sin resultados",
     "credits": "Acerca del proyecto y agradecimientos",
@@ -477,7 +477,7 @@ const archiveUI = {
         "Conserva los nombres de los ZIP. En el iniciador agrega text v1.0.89 para la traducción, y ui junto con textures para la pantalla ancha."
       ]
     ],
-    "movement": "El manual usa la fuente elegida. Se agregaron 41 caracteres. El paquete de texto corrige 183 entradas y dos líneas de subtítulos en chino simplificado y tradicional. Se redujeron las tareas repetidas al cargar el inventario y dibujar las escenas."
+    "movement": "Mantén presionados apuntar y disparar para seguir disparando tras un golpe normal. Mejoras en el C4, el escáner, las explosiones detrás del vidrio, la música al saltar puertas y la navegación en ajustes. Respalda tus partidas y la carpeta de capturas de estado. Las anteriores siguen funcionando. Las que guardan sonidos enemigos de otra sala usan el formato 3 y necesitan la v1.0.99 o posterior."
   },
   "it": {
     "media": "Galleria",
@@ -488,7 +488,7 @@ const archiveUI = {
     "watch": "Guarda la presentazione",
     "count": "Download del programma di installazione su GitHub",
     "split": "Salva le due parti e i due file di verifica di Gitee nella stessa cartella. Esegui Verify-SHA256.cmd e, quando compare SHA-256 OK, estrai il file .001 con 7-Zip.",
-    "notes": "Risolto un arresto quando Chris tornava indietro nella zona del verme della sabbia e veniva colpito aprendo la porta. La vista sulla spalla resta attiva aprendo le impostazioni. Corretti nebbia e luci nelle transizioni e i bordi degli oggetti ingranditi.",
+    "notes": "Corretti gli arresti durante la modifica della Glock 17 dopo aver aperto l’armadietto e colpendo gli zombi in acqua. Il caricamento nel magazzino ripristina i suoni dei nemici. La ricarica usa i due spazi aggiuntivi.",
     "search": "Cerca nella guida",
     "empty": "Nessun risultato",
     "credits": "Progetto e ringraziamenti",
@@ -524,7 +524,7 @@ const archiveUI = {
         "Mantieni i nomi degli ZIP. Nel programma di avvio aggiungi text v1.0.89 per la traduzione e sia ui sia textures per il formato panoramico."
       ]
     ],
-    "movement": "Il manuale usa il carattere scelto. Aggiunti 41 caratteri ai font inclusi. Il pacchetto di testo corregge 183 voci e i sottotitoli di due battute in cinese semplificato e tradizionale. Ridotte le operazioni ripetute nel caricamento dell’inventario e nel rendering."
+    "movement": "Tieni premuti mira e fuoco per riprendere a sparare dopo un colpo normale. Migliorati C4, luce dello scanner, esplosioni dietro i vetri, musica quando si saltano le porte e navigazione nelle opzioni. Fai una copia dei salvataggi e delle cartelle personalizzate. Le vecchie istantanee restano leggibili. Quelle con suoni dei nemici di un’altra stanza usano il formato 3 e richiedono la v1.0.99 o successiva."
   },
   "pt-BR": {
     "media": "Galeria",
@@ -535,7 +535,7 @@ const archiveUI = {
     "watch": "Assistir à apresentação",
     "count": "Downloads do instalador no GitHub",
     "split": "Salve as duas partes e os dois arquivos de verificação do Gitee na mesma pasta. Execute Verify-SHA256.cmd e, quando aparecer SHA-256 OK, extraia o arquivo .001 com o 7-Zip.",
-    "notes": "Corrigimos um travamento quando Chris voltava da área do verme da areia e era atingido ao abrir a porta. A câmera fica sobre o ombro ao abrir as configurações. Corrigimos a névoa e a luz nas transições e os limites dos itens ampliados.",
+    "notes": "Corrigimos travamentos ao aprimorar a Glock 17 depois de abrir o armário e ao atingir zumbis na água. Carregar no depósito restaura os sons dos inimigos. A recarga usa os dois espaços extras.",
     "search": "Buscar na ajuda",
     "empty": "Nenhum resultado",
     "credits": "Sobre o projeto e agradecimentos",
@@ -571,7 +571,7 @@ const archiveUI = {
         "Mantenha os nomes dos ZIPs. No inicializador, adicione text v1.0.89 para a tradução e os dois pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "O manual usa a fonte escolhida. Adicionamos 41 caracteres. O pacote de textos corrige 183 entradas e as legendas de duas falas em chinês simplificado e tradicional. Reduzimos tarefas repetidas ao carregar o inventário e renderizar as cenas."
+    "movement": "Mantenha a mira e o disparo pressionados para voltar a atirar após um golpe comum. Melhorias no C4, na luz do scanner, nas explosões atrás do vidro, na música ao pular portas e na navegação das opções. Faça backup dos seus dados e das pastas personalizadas. Os estados antigos continuam compatíveis. Os que guardam sons de inimigos de outra sala usam o formato 3 e exigem a v1.0.99 ou posterior."
   },
   "pt-PT": {
     "media": "Galeria",
@@ -582,7 +582,7 @@ const archiveUI = {
     "watch": "Ver apresentação",
     "count": "Transferências do instalador no GitHub",
     "split": "Guarda as duas partes e os dois ficheiros de verificação do Gitee na mesma pasta. Executa Verify-SHA256.cmd. Quando aparecer SHA-256 OK, extrai o ficheiro .001 com o 7-Zip.",
-    "notes": "Corrigimos uma falha quando Chris regressava da zona do verme da areia e era atingido ao abrir a porta. A câmara mantém-se sobre o ombro ao abrir as definições. Corrigimos o nevoeiro e a luz nas transições e os limites dos objetos ampliados.",
+    "notes": "Corrigimos falhas ao melhorar a Glock 17 depois de abrir o cacifo e ao atingir zombies na água. Carregar no armazém repõe os sons dos inimigos. A recarga usa os dois espaços adicionais.",
     "search": "Pesquisar na ajuda",
     "empty": "Sem resultados",
     "credits": "Sobre o projeto e agradecimentos",
@@ -618,7 +618,7 @@ const archiveUI = {
         "Mantém os nomes dos ZIP. No programa de arranque, adiciona text v1.0.89 para a tradução e os pacotes ui e textures para 16:9."
       ]
     ],
-    "movement": "O manual usa o tipo de letra escolhido. Adicionámos 41 carateres. O pacote de textos corrige 183 entradas e as legendas de duas falas em chinês simplificado e tradicional. Reduzimos tarefas repetidas ao carregar o inventário e desenhar as cenas."
+    "movement": "Mantém a mira e o disparo premidos para retomar o fogo após um golpe normal. Melhorámos o C4, a luz do scanner, as explosões atrás do vidro, a música ao saltar portas e a navegação nas opções. Faz uma cópia dos dados e das pastas personalizadas. Os estados antigos continuam a funcionar. Os que guardam sons de inimigos de outra sala usam o formato 3 e exigem a v1.0.99 ou posterior."
   },
   "cs": {
     "media": "Galerie",
@@ -629,7 +629,7 @@ const archiveUI = {
     "watch": "Přehrát úvodní video",
     "count": "Počet stažení instalátoru z GitHubu",
     "split": "Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.",
-    "notes": "Opravili jsme pád hry, když se Chris u písečného červa vracel a při otevírání dveří dostal zásah. Při otevření nastavení zůstává kamera za ramenem. Upravili jsme mlhu a světlo při průchodu dveřmi i zobrazení zvětšených předmětů.",
+    "notes": "Opraveny pády při úpravě Glocku 17 po otevření skříňky a při zásahu zombie ve vodě. Načtení ve skladu obnoví zvuky nepřátel. Přebíjení využívá obě přidaná místa.",
     "search": "Hledat v nápovědě",
     "empty": "Žádné výsledky",
     "credits": "O projektu a poděkování",
@@ -665,7 +665,7 @@ const archiveUI = {
         "Ponechte názvy ZIP beze změn. Ve spouštěči přidejte text v1.0.89 pro překlad a oba balíčky ui a textures pro 16:9."
       ]
     ],
-    "movement": "Příručka respektuje vybrané písmo. Přibylo 41 znaků. Nový balíček textů opravuje 183 položek a titulky dvou replik v obou variantách čínštiny. Omezili jsme opakované operace při načítání inventáře a vykreslování."
+    "movement": "Po běžném zásahu stačí dál držet míření a střelbu. Vylepšili jsme C4, světlo skeneru, výbuchy za sklem, hudbu při přeskočení dveří a ovládání nastavení. Zálohujte uložené pozice a vlastní složky. Starší snímky fungují dál. Snímky se zvuky nepřátel z jiné místnosti používají formát 3 a vyžadují v1.0.99 nebo novější."
   },
   "pl": {
     "media": "Galeria",
@@ -676,7 +676,7 @@ const archiveUI = {
     "watch": "Obejrzyj prezentację",
     "count": "Pobrania instalatora z GitHub",
     "split": "Zapisz obie części i oba pliki weryfikacyjne z Gitee w jednym folderze. Uruchom Verify-SHA256.cmd. Po wyświetleniu SHA-256 OK wypakuj plik .001 programem 7-Zip.",
-    "notes": "Usunięto awarię, gdy Chris wracał z obszaru pustynnego robaka i został trafiony podczas otwierania drzwi. Przy otwieraniu ustawień pozostaje widok zza ramienia. Poprawiono mgłę i światło przy drzwiach oraz kadrowanie powiększonych przedmiotów.",
+    "notes": "Usunięto awarie przy ulepszaniu Glocka 17 po otwarciu szafki oraz po trafieniu zombie w wodzie. Wczytanie w magazynie przywraca dźwięki wrogów. Przeładowanie uwzględnia oba dodatkowe miejsca.",
     "search": "Szukaj w pomocy",
     "empty": "Brak wyników",
     "credits": "O projekcie i podziękowania",
@@ -712,7 +712,7 @@ const archiveUI = {
         "Zachowaj nazwy plików ZIP. W programie uruchamiającym dodaj text v1.0.89 dla tłumaczeń oraz oba pakiety ui i textures dla 16:9."
       ]
     ],
-    "movement": "Podręcznik używa wybranej czcionki. Dodano 41 znaków. Pakiet tekstów poprawia 183 wpisy i napisy dwóch kwestii w obu odmianach pisma chińskiego. Ograniczono powtarzane operacje przy wczytywaniu ekwipunku i renderowaniu."
+    "movement": "Po zwykłym trafieniu trzymaj celowanie i strzał, aby wznowić ogień. Poprawiono C4, światło skanera, wybuchy za szybą, muzykę po pominięciu drzwi i obsługę ustawień. Zrób kopię zapisów i własnych folderów. Starsze migawki nadal działają. Migawki z dźwiękami wrogów z innego pomieszczenia używają formatu 3 i wymagają v1.0.99 lub nowszej."
   },
   "ru": {
     "media": "Галерея",
@@ -723,7 +723,7 @@ const archiveUI = {
     "watch": "Смотреть обзор",
     "count": "Загрузки установщика с GitHub",
     "split": "Сохраните обе части и оба файла проверки с Gitee в одной папке. Запустите Verify-SHA256.cmd. После сообщения SHA-256 OK распакуйте файл .001 с помощью 7-Zip.",
-    "notes": "Исправлен сбой при возвращении от песчаного червя, если Криса задели в момент открытия двери. При входе в настройки камера остаётся за плечом. Исправлены туман и освещение при переходах и границы увеличенных предметов.",
+    "notes": "Исправлены вылеты при улучшении Glock 17 после открытия шкафчика и при попадании в зомби в воде. При загрузке на складе восстанавливаются звуки врагов. Перезарядка учитывает обе дополнительные ячейки.",
     "search": "Поиск в справке",
     "empty": "Ничего не найдено",
     "credits": "О проекте и благодарности",
@@ -759,7 +759,7 @@ const archiveUI = {
         "Сохраните имена ZIP. В программе запуска добавьте text v1.0.89 для перевода, а для 16:9 оба пакета ui и textures."
       ]
     ],
-    "movement": "В руководстве используется выбранный шрифт. Добавлен 41 символ. Текстовый пакет исправляет 183 записи и субтитры двух реплик на упрощённом и традиционном китайском. Сокращено число повторных операций при загрузке инвентаря и отрисовке."
+    "movement": "Удерживайте прицел и огонь, чтобы продолжить стрельбу после обычного удара. Улучшены отображение C4, свет сканера, взрывы за стеклом, затухание музыки при пропуске дверей и управление настройками. Сделайте копию сохранений и своих папок. Старые снимки работают. Для снимков формата 3 со звуками врагов из другой комнаты нужна v1.0.99 или новее."
   },
   "uk": {
     "media": "Галерея",
@@ -770,7 +770,7 @@ const archiveUI = {
     "watch": "Переглянути огляд",
     "count": "Завантаження інсталятора з GitHub",
     "split": "Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.",
-    "notes": "Виправлено збій під час повернення від піщаного хробака, якщо Кріса вдарили, коли він відчиняв двері. Під час відкриття налаштувань камера залишається за плечем. Виправлено туман і освітлення під час переходів та межі збільшених предметів.",
+    "notes": "Виправлено вильоти під час покращення Glock 17 після відкриття шафки та влучання в зомбі у воді. Завантаження на складі відновлює звуки ворогів. Перезаряджання враховує обидві додаткові комірки.",
     "search": "Пошук у довідці",
     "empty": "Нічого не знайдено",
     "credits": "Про проєкт і подяки",
@@ -806,7 +806,7 @@ const archiveUI = {
         "Збережіть назви ZIP. У програмі запуску додайте text v1.0.89 для перекладу, а для 16:9 обидва пакети ui й textures."
       ]
     ],
-    "movement": "Посібник використовує вибраний шрифт. Додано 41 символ. Текстовий пакет виправляє 183 записи та субтитри двох реплік спрощеною і традиційною китайською. Зменшено кількість повторних операцій під час завантаження інвентарю та відтворення сцен."
+    "movement": "Утримуйте приціл і вогонь, щоб продовжити стрільбу після звичайного удару. Поліпшено показ C4, світло сканера, вибухи за склом, музику під час пропуску дверей та керування налаштуваннями. Зробіть копію збережень і власних папок. Старі знімки працюють. Знімки формату 3 зі звуками ворогів з іншої кімнати потребують v1.0.99 або новішої версії."
   },
   "tr": {
     "media": "Galeri",
@@ -817,7 +817,7 @@ const archiveUI = {
     "watch": "Tanıtımı izle",
     "count": "GitHub yükleyici indirme sayısı",
     "split": "Gitee’den iki parçayı ve iki doğrulama dosyasını aynı klasöre kaydedin. Verify-SHA256.cmd dosyasını çalıştırın. SHA-256 OK mesajını gördükten sonra .001 dosyasını 7-Zip ile çıkarın.",
-    "notes": "Chris kum solucanı bölgesinden geri dönerken kapıyı açtığı anda darbe alırsa oluşabilen çökme giderildi. Ayarlar açılırken omuz kamerası korunuyor. Geçişlerde sis ve ışık ile büyütülen eşyaların çerçevesi düzeltildi.",
+    "notes": "Dolabı açtıktan sonra Glock 17 geliştirirken veya sudaki zombilere ateş ederken oluşan çökmeler düzeltildi. Depoda kayıt yükleyince düşman sesleri geri geliyor. Şarjör doldururken iki ek yuva da kullanılıyor.",
     "search": "Yardımda ara",
     "empty": "Sonuç bulunamadı",
     "credits": "Proje hakkında ve teşekkürler",
@@ -853,6 +853,6 @@ const archiveUI = {
         "ZIP adlarını koruyun. Başlatıcıda çeviri için text v1.0.89, geniş ekran için hem ui hem de textures paketini ekleyin."
       ]
     ],
-    "movement": "Kılavuz seçtiğiniz yazı tipini kullanıyor. Yerleşik yazı tiplerine 41 karakter eklendi. Metin paketi her iki Çince yazı sisteminde 183 girdiyi ve iki repliğin altyazısını düzeltiyor. Envanter yüklenirken ve sahneler çizilirken yinelenen işlemler azaltıldı."
+    "movement": "Normal darbeden sonra ateşe devam etmek için nişan ve ateş tuşlarını basılı tutun. C4, tarayıcı ışığı, cam arkasındaki patlamalar, kapıları atlarken müzik geçişi ve ayar menüsü iyileştirildi. Kayıtları ve özel klasörleri yedekleyin. Eski kayıtlar açılır. Başka bir odadan düşman sesleri taşıyan biçim 3 anlık kayıtları için v1.0.99 veya üzeri gerekir."
   }
 };

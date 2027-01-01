@@ -76,6 +76,9 @@ def main():
                      "sha256": hashlib.sha256(reload_search.encode()).hexdigest()})
     adapted_reload_search = reload_search.replace("int bhSearchBullet()",
         "static int source_reload_search(void)", 1)
+    # bhCheckSubPack publishes the pack bit in gm_flg. st_flg owns unrelated UI state.
+    adapted_reload_search = replace_checked(adapted_reload_search,
+        "sys->st_flg & 0x8000000", "sys->gm_flg & 0x8000000")
     # Slot indices are 2..11 and pip[0] is a uint32_t. Keep the signed loop and Combi_99 argument.
     adapted_reload_search = replace_checked(adapted_reload_search, "*st->pip > (i + 2)", "*st->pip > (uint32_t)(i + 2)")
     # A type-2 item can have no recipe (cmb == -1). Match ItemCombination
@@ -85,7 +88,7 @@ def main():
         "if ((itemdata[y].type & 0x2) && itemdata[y].cmb >= 0)")
     evidence.append({"function": "bhSearchBullet.portable",
                      "sha256": hashlib.sha256(adapted_reload_search.encode()).hexdigest(),
-                     "patch": "internal name, void parameter and unsigned slot comparison; exclude absent recipes before lookup; shared native ItemSort service"})
+                     "patch": "gm_flg pack capacity, internal name, void parameter and unsigned slot comparison; exclude absent recipes before lookup; shared native ItemSort service"})
     cursor_set = extract_function(text, "CursorSet")
     evidence.append({"function": "CursorSet",
                      "sha256": hashlib.sha256(cursor_set.encode()).hexdigest()})
@@ -144,7 +147,7 @@ typedef struct {
     unsigned colorcount, colorflg, boxwait, keywait;
     uint8_t testmode;
 } S_WORK;
-typedef struct { uint32_t gm_mode, st_flg, cb_flg, mes_sel; } COMB_SYS;
+typedef struct { uint32_t gm_mode, st_flg, cb_flg, mes_sel, gm_flg; } COMB_SYS;
 static S_WORK swork;
 static COMB_SYS comb_sys;
 static uint16_t combine_message;
@@ -553,7 +556,7 @@ int recvx_ps2_inventory_reload_search(RecvxInventoryReloadWork *work)
 {
     if (!work || !work->items || work->item_count < 12u || work->item_count > 16u ||
         work->game_mode > 3u ||
-        work->capacity != ((work->state_flags & 0x8000000u) ? 10u : 8u) ||
+        work->capacity != ((work->game_flags & 0x8000000u) ? 10u : 8u) ||
         work->items[0] < 1u || work->items[0] >= 12u)
         return RECVX_INVENTORY_COMBINE_MALFORMED;
     const unsigned weapon = (work->items[work->items[0]] >> 16) & 0xffu;
@@ -563,6 +566,7 @@ int recvx_ps2_inventory_reload_search(RecvxInventoryReloadWork *work)
             return RECVX_INVENTORY_COMBINE_MALFORMED;
     work->source_executed = work->result = 0;
     comb_sys.gm_mode = work->game_mode;
+    comb_sys.gm_flg = work->game_flags;
     comb_sys.st_flg = work->state_flags;
     swork = (S_WORK){0};
     swork.pip = work->items;

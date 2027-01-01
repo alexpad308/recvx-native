@@ -519,12 +519,16 @@
     bool track_click_=false;
     int pointer_input(int action) {
         if(action!=RECVX_OPTIONS_IDLE)return action;
+        if(click_==2)return RECVX_OPTIONS_CANCEL;
+        const int x=pointer_x_,y=pointer_y_;
+        // Crossing into the panel also pins pages without hoverable rows.
+        if((moved_ || wheel_) && focus_==Focus::Pages && (in_game_ || page_!=last_page()) &&
+           x>=197 && x<616 && y>=83 && y<394)enter_page();
         if(wheel_) {
             if(focus_!=Focus::Prompt && pointer_x_>=34 && pointer_x_<190 &&
                pointer_y_>=tab_top && pointer_y_<tab_top+int(visible_tabs)*tab_step) {
                 const int first=std::clamp(int(first_tab_)-wheel_,0,list_bar(List::Tabs).limit());
-                const int next=std::clamp(int(page_)-wheel_,0,int(last_page()));
-                scroll_tabs(size_t(first),size_t(next));
+                scroll_tabs(size_t(first),-wheel_);
                 return RECVX_OPTIONS_IDLE;
             }
             if(focus_!=Focus::Prompt && page_==manual_page() && pointer_x_>=198 && pointer_x_<616 &&
@@ -551,14 +555,11 @@
                 focus_=Focus::Rows;
                 return RECVX_OPTIONS_IDLE;
             }
-            if(focus_!=Focus::Prompt && pointer_x_<190)return RECVX_OPTIONS_IDLE;
+            if(focus_!=Focus::Prompt && (x<190 || !tabs_locked()))return RECVX_OPTIONS_IDLE;
             return wheel_>0?RECVX_OPTIONS_UP:RECVX_OPTIONS_DOWN;
         }
         if(!moved_)return action;
 
-        const int x=pointer_x_,y=pointer_y_;
-        if(y<424 || y>=452)guide_hover_=-1;
-        if(click_==2)return RECVX_OPTIONS_CANCEL;
         if(y>=424 && y<452 && click_==1) {
             if(x>=42 && x<116) {
                 if(focus_==Focus::Rows && (music_open() || session_page() || is_bag_page() || is_travel_page() ||
@@ -579,7 +580,19 @@
         } else if(x>=34 && x<176 && y>=tab_top && y<tab_top+int(visible_tabs)*tab_step) {
             const size_t next=first_tab_+size_t((y-tab_top)/tab_step);
             if(next<tab_count()) {
+                if(tabs_locked()) {
+                    if(click_!=1) {
+                        tab_hover_=int(next);
+                        return RECVX_OPTIONS_IDLE;
+                    }
+                    if(page_==next) {
+                        if(armed_) {armed_=false;message_=nullptr;}
+                        return RECVX_OPTIONS_IDLE;
+                    }
+                }
+                // Only the page layer consumes this click, never the first control.
                 if(page_!=next)row_=first_row_=0;
+                guide_hover_=-1;
                 page_=next;focus_=Focus::Pages;
                 if(click_==1)return RECVX_OPTIONS_CONFIRM;
             }
@@ -618,9 +631,9 @@
                 }
             }
         } else if(page_==manual_page() && x>=198 && x<602 && y>=101 && y<382) {
-            if(y>=guide_top && y<guide_top+guide_visible*guide_step)
-                guide_hover_=guide_first_+(y-guide_top)/guide_step;
-            if(click_==1 && (guide_hover_>=0 || (y>=352 && x>=365 && x<435)))return RECVX_OPTIONS_CONFIRM;
+            const bool chapter_hit=y>=guide_top && y<guide_top+guide_visible*guide_step && (y-guide_top)%guide_step<26;
+            if(chapter_hit)guide_hover_=guide_first_+(y-guide_top)/guide_step;
+            if(click_==1 && (chapter_hit || (y>=352 && x>=365 && x<435)))return RECVX_OPTIONS_CONFIRM;
 
         } else if(session_page() && x>=197 && x<604 && y>=97 && y<343) {
             const auto rows=session_rows();

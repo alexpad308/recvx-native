@@ -131,6 +131,7 @@ __declspec(noreturn) void recvx_title_required(const char *operation)
 {
     /* Monitor/event error storage is cleared during state_close. Keep the
      * diagnostic alive until the synchronous notice returns. */
+    recvx_system_capture_required(operation);
     (void)recvx_fault_decide(RECVX_FAULT_REQUIRED, 0);
     char reason[512];
     snprintf(reason, sizeof(reason), "%s", operation && *operation ? operation : "unspecified native service");

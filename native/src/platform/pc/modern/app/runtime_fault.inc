@@ -66,13 +66,14 @@ void native_fault_record(RecvxFault id,const char *boundary,RecvxFaultAction lev
 #if defined(RECVX_DISTRIBUTION) && defined(NDEBUG) && !defined(_DEBUG)
     SYSTEMTIME utc{};
     GetSystemTime(&utc);
-    char line[384];
+    char line[512];
     const int length=snprintf(line,sizeof(line),
-        "%04u-%02u-%02uT%02u:%02u:%02uZ L%u %s action=%s room=%u/%u/%u gen=%llu frame=%d tick=%u task=%d pc=%x detail=%u count=%u%s%s\r\n",
+        "%04u-%02u-%02uT%02u:%02u:%02uZ L%u %s action=%s room=%u/%u/%u gen=%llu frame=%d tick=%u task=%d pc=%x detail=%u count=%u%s%s%s\r\n",
         unsigned(utc.wYear),unsigned(utc.wMonth),unsigned(utc.wDay),unsigned(utc.wHour),
         unsigned(utc.wMinute),unsigned(utc.wSecond),unsigned(level),boundary,actions[action],
         stage,room,variant,gen,frame,tick,task,pc,detail,count,
-        frame_failure?" stage=":"",frame_failure?stopped_frame.stage:"");
+        frame_failure?" stage=":"",frame_failure?stopped_frame.stage:"",
+        id==RECVX_FAULT_REQUIRED?recvx_system_required_context():"");
     if(length>0 && size_t(length)<sizeof(line))append_fault_record(line,DWORD(length));
 #else
     fprintf(stderr,"Native runtime fault: level=L%u boundary=%s action=%s room=%u/%u/%u "

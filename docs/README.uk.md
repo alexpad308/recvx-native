@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · **Українська**
 
-**Resident Evil CODE: Veronica X** · v1.0.89 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.99 · Windows x64
 
 Поверніться на острів Рокфорт. Досліджуйте його у Windows із класичними фіксованими камерами або перемикайтеся на вигляд з-за плеча, щоб цілитися вручну.
 
 **Переглянути огляд** · [YouTube (англійською)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (китайською)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Завантажити для Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Додаткові пакети](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Посібник гравця ↗](https://recvx.com/?lang=uk#features)
+[Завантажити для Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Додаткові пакети](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Посібник гравця ↗](https://recvx.com/?lang=uk#features)
 
 > 187 МБ · Потрібен власний ISO-образ американського видання для PS2 (`SLUS-20184`)
 
-**[Про випуск · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　Виправлено збій під час повернення від піщаного хробака, якщо Кріса вдарили, коли він відчиняв двері. Під час відкриття налаштувань камера залишається за плечем. Виправлено туман і освітлення під час переходів та межі збільшених предметів.
+**[Про випуск · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　Виправлено вильоти під час покращення Glock 17 після відкриття шафки та влучання в зомбі у воді. Завантаження на складі відновлює звуки ворогів. Перезаряджання враховує обидві додаткові комірки.
 
-Посібник використовує вибраний шрифт. Додано 41 символ. Текстовий пакет виправляє 183 записи та субтитри двох реплік спрощеною і традиційною китайською. Зменшено кількість повторних операцій під час завантаження інвентарю та відтворення сцен.
+Утримуйте приціл і вогонь, щоб продовжити стрільбу після звичайного удару. Поліпшено показ C4, світло сканера, вибухи за склом, музику під час пропуску дверей та керування налаштуваннями. Зробіть копію збережень і власних папок. Старі знімки працюють. Знімки формату 3 зі звуками ворогів з іншої кімнати потребують v1.0.99 або новішої версії.
 
 [Відновлення восьми родинних портретів](https://recvx.com/?lang=uk#portraits) · [Сучасні збереження та історія](https://recvx.com/?lang=uk#history)
 
 ## Від американського видання для PS2 до версії для Windows
 
-Як у v1.0.89 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.
+Як у v1.0.99 перемикати камеру, цілитися з-за плеча й повертатися до моменту входу в кімнату. Тут наведено стандартні клавіші. Якщо ви їх змінили, звіряйтеся з підказками в грі. Далі згадано ворогів і деякі сюжетні сцени.
 
 ## Зображення та звук
 
@@ -120,7 +120,7 @@
 
 ### Бойовий режим і «Найманці»
 
-У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.89 під час вибору режиму «Найманці» лунає лише сигнал.
+У бойовому режимі зачищайте кімнати від першої особи або від третьої з класичною чи сучасною камерою. Час обліковується окремо для кожного варіанта. У v1.0.99 під час вибору режиму «Найманці» лунає лише сигнал.
 
 ### Зброя й випадкові влучання в голову
 
@@ -166,13 +166,13 @@
 
 Рекомендуємо Windows 10 або 11 x64, відеокарту з підтримкою Direct3D 11 рівня функцій 11_0 і Visual C++ v14 x64. Звільніть 20 ГБ на диску та залиште додаткове місце для тимчасових файлів перетворення.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Збережіть EXE-файл і два наведені нижче файли перевірки в одній папці. Запустіть `Verify-SHA256.cmd` і переконайтеся, що бачите «SHA-256 OK».
 2. Запустіть інсталятор, виберіть папку з правом запису й укажіть ISO-образ, законно створений із власного диска американського видання для PS2. Інші диски необов’язкові.
 3. Виберіть потрібні пакети. Відкрийте лаунчер за допомогою ярлика на робочому столі або файлу `NativeLauncher.exe`, налаштуйте мову й роздільну здатність і запустіть гру.
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · Збережіть обидві частини й обидва файли перевірки з Gitee в одній папці. Запустіть Verify-SHA256.cmd. Після повідомлення SHA-256 OK розпакуйте файл .001 за допомогою 7-Zip.
 
 ## Додаткові пакети
 

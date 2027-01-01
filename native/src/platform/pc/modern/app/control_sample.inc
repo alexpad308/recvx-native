@@ -146,7 +146,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         memory.previous=physical;
         for(unsigned j=1;j<256;++j)memory.held[j]=held[j] && state.key_down[j];
     };
-    if(modal || state.binding_capture)memory.fire_weapon=0;
+    if(modal || state.binding_capture)memory.fire={};
     if(state.binding_capture) {
         if(state.capture_pad && has_pad) {
             unsigned pressed=0;
@@ -207,6 +207,13 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
     const bool resume_run=gameplay && !movie && !start_only && !state.binding_capture &&
         (door || inventory || map_pressure || (cinematic_callback && !menu) ||
          (menu && !recvx_monitor_options_active() && recvx_monitor_run_dialog()));
+    // Only accepted bindings can continue a hold. A latched tap or a
+    // release and re-press between two samples is not continuous.
+    bool aim_continued=false,fire_continued=false;
+    const auto note_hold=[&](A action) {
+        if(action==A::Aim)aim_continued=true;
+        if(action==A::Fire)fire_continued=true;
+    };
     const auto read=[&](A action,unsigned mask=0u,bool press=false,bool consume=false,int *travel=nullptr,
                         bool invert_stick=false) {
         // Preserve held levels across modal input. Edge actions remain
@@ -237,6 +244,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
             if(consume)mark_pad(memory.blocked.pressure,code);
             if((modal || consume) && !(resume_run && (modal || action==A::Skip)))
                 mark_pad(memory.run_used_pad,code);
+            if(mask && !edge && !physical.handoff)note_hold(action);
             pad_edge|=edge;
             pad_mask|=mask;
             strength=(std::max)(strength,int(physical.pressure[code]));
@@ -283,6 +291,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
                     msg && msg->valid?msg->timer:-1);
             }
 #endif
+            if(mask && vk<256 && !edge && state.key_down[vk])note_hold(action);
             key_edge|=edge;
             key_mask|=mask;
             strength=(std::max)(strength,vk>=256?512*std::abs(notches):255);
@@ -376,7 +385,7 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
     } else quick.hide();
     memory.aiming=false;
     if(quick_modal || (gameplay && !modal && recvx_monitor_quick_busy())) {
-        memory.fire_weapon=0;
+        memory.fire={};
         // 隔离仍按住的按键直到松开，避免编辑操作传给角色或背包。
         for(unsigned j=1;j<=148;++j)if(physical.pressure[j]) {
             mark_pad(memory.blocked.pressure,j);memory.pre_menu_pad[j]=false;
@@ -460,18 +469,21 @@ static bool sample_controls(WindowState &state,const bool (&keys)[256],uint8_t (
         }
         const bool reload=weapon && read(A::Reload,0,true,true);
         if(lamp && lamp_active)*lamp=read(A::Light,0,true,true)!=0;
-        // The physical press is still available to struggle actions
-        // during damage/grabs. Never carry it into the next ready pose.
         const auto room=recvx_monitor_room_generation();
         const unsigned trigger=weapon?weapon:recvx_monitor_raise_weapon();
-        const bool same_hold=trigger && memory.fire_weapon==trigger && memory.fire_room==room;
-        memory.fire_weapon=0;
+        const auto prior=memory.fire;
+        memory.fire={};
         if(aiming) {
+            const bool same_room=room && prior.room==room;
+            const bool same_hold=trigger && same_room && prior.weapon==trigger &&
+                (!prior.interrupted || aim_continued);
+            // Preserve the physical Pad level for struggle actions. Only
+            // a live trigger may start a hold or resume ordinary firing.
             const bool fire=read(A::Fire,bit(8),trigger && !same_hold)!=0;
-            if(fire && trigger) {
-                memory.fire_weapon=trigger;
-                memory.fire_room=room;
-            }
+            if(fire && trigger && room)memory.fire={trigger,room,false};
+            else if(!trigger && same_room && aim_continued && fire_continued &&
+                    recvx_monitor_damage_fire_hold(prior.weapon,prior.interrupted))
+                memory.fire={prior.weapon,room,true};
             if(!shoulder && !scoped)axis_pair(A::AimUp,A::AimDown,7,0x1000,0x4000);
         } else {
             const unsigned target=scoped?0u:wardrobe_target(state);

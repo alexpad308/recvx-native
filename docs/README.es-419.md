@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · **Español (Latinoamérica)** · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.89 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.99 · Windows x64
 
 Regresa a la isla Rockfort en Windows. Explora con las cámaras fijas clásicas o cambia a la vista sobre el hombro para apuntar con precisión.
 
 **Ver presentación** · [YouTube (inglés)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (chino)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Descargar para Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Paquetes opcionales](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guía de juego ↗](https://recvx.com/?lang=es-419#features)
+[Descargar para Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Paquetes opcionales](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Guía de juego ↗](https://recvx.com/?lang=es-419#features)
 
 > 187 MB · Necesitas tu propia ISO de PS2 de EE. UU. (`SLUS-20184`)
 
-**[Notas de la versión · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　Se corrigió un cierre al regresar de la zona del gusano de arena si Chris recibía un golpe al abrir la puerta. Se conserva la cámara al hombro al abrir la configuración. Se corrigieron la niebla y la luz en las transiciones y los bordes de los objetos ampliados.
+**[Notas de la versión · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　Se corrigieron cierres al mejorar la Glock 17 después de abrir el casillero y al atacar zombis en el agua. Al cargar en el almacén se restauran los sonidos enemigos. La recarga usa los dos espacios extra.
 
-El manual usa la fuente elegida. Se agregaron 41 caracteres. El paquete de texto corrige 183 entradas y dos líneas de subtítulos en chino simplificado y tradicional. Se redujeron las tareas repetidas al cargar el inventario y dibujar las escenas.
+Mantén presionados apuntar y disparar para seguir disparando tras un golpe normal. Mejoras en el C4, el escáner, las explosiones detrás del vidrio, la música al saltar puertas y la navegación en ajustes. Respalda tus partidas y la carpeta de capturas de estado. Las anteriores siguen funcionando. Las que guardan sonidos enemigos de otra sala usan el formato 3 y necesitan la v1.0.99 o posterior.
 
 [Restauración de ocho retratos familiares](https://recvx.com/?lang=es-419#portraits) · [Guardado moderno e historial de partidas](https://recvx.com/?lang=es-419#history)
 
 ## De la edición estadounidense de PS2 a la versión nativa para Windows
 
-De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.89. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.
+De las cámaras fijas a la vista sobre el hombro y de las máquinas de escribir a las instantáneas de sala. Estas son las opciones de la versión v1.0.99. Los atajos corresponden a la configuración predeterminada. Si los cambiaste, consulta los íconos del juego. Algunos apartados revelan detalles de enemigos y escenas de la historia.
 
 ## Imagen y sonido
 
@@ -120,7 +120,7 @@ Elige Difícil al empezar una partida. Frente a Normal, los zombis empiezan con 
 
 ### Modo Batalla y Los Mercenarios
 
-En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.89 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar.
+En Batalla, despeja las salas en primera persona o en tercera con la cámara clásica o moderna. Cada variante tiene su propio cronómetro. En v1.0.99 solo se oye un aviso al seleccionar Los Mercenarios y no se puede entrar.
 
 ### Armas de fuego y disparos críticos en la cabeza
 
@@ -166,13 +166,13 @@ El disco 1 recupera el peinado y los retratos originales de Steve, además de la
 
 Se recomienda usar Windows 10/11 x64, Direct3D 11 con nivel de funcionalidad 11_0 y Visual C++ v14 x64. Reserva 20 GB más espacio temporal para la conversión.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Guarda el EXE y los dos archivos de verificación que aparecen más abajo en la misma carpeta. Ejecuta `Verify-SHA256.cmd` y verifica que aparezca “SHA-256 OK”.
 2. Abre el instalador y elige una carpeta con permisos de escritura. Selecciona la ISO que hayas creado a partir de tu disco de PS2 de EE. UU., siempre que la ley lo permita. Los demás discos son opcionales.
 3. Selecciona los paquetes que quieras. Abre el acceso directo del escritorio o `NativeLauncher.exe` para elegir el idioma y la resolución e iniciar el juego.
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · Guarda las dos partes y los dos archivos de verificación de Gitee en la misma carpeta. Ejecuta Verify-SHA256.cmd. Cuando veas SHA-256 OK, descomprime el archivo .001 con 7-Zip.
 
 ## Paquetes opcionales
 

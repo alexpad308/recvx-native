@@ -222,7 +222,7 @@ $('input').onchange = async e => {
   $('status').textContent = text.checking;
   try {
     let matches = false;
-    if (file.size === 187197651) {
+    if (file.size === 187425586) {
       const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
       const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
       matches = hex === document.querySelector('#install code').textContent;
@@ -282,7 +282,7 @@ function metric(name, channel) {
     }
     if (name) {
       payload.name = name;
-      payload.data = {version:'1.0.89', locale:language};
+      payload.data = {version:'1.0.99', locale:language};
       if (channel) payload.data.channel = channel;
     }
     fetch('https://gateway.umami.is/api/send', {
@@ -334,7 +334,7 @@ function drawStats() {
   $('stars').textContent = starTotal === undefined ? '' : '★ ' + starTotal.toLocaleString(language);
 }
 async function loadStat(kind) {
-  const key = 'recvx.189.' + kind;
+  const key = 'recvx.199.' + kind;
   let cached;
   try { cached = JSON.parse(localStorage.getItem(key)); } catch { /* Missing cache. */ }
   const show = n => {
@@ -348,12 +348,12 @@ async function loadStat(kind) {
   }
   const abort = new AbortController(), timeout = setTimeout(()=>abort.abort(),6000);
   try {
-    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.89' : '';
+    const suffix = kind === 'downloads' ? '/releases/tags/v1.0.99' : '';
     const response = await fetch('https://api.github.com/repos/alexpad308/recvx-native' + suffix,
       {signal:abort.signal, credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) return;
     const data = await response.json();
-    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-189-setup.exe' && x.size === 187197651);
+    const asset = data.assets?.find(x=>x.name === 'recvx-native-public-199-setup.exe' && x.size === 187425586);
     const n = suffix ? asset?.download_count : data.stargazers_count;
     if (!Number.isSafeInteger(n) || n < 0) return;
     show(n);

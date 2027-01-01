@@ -528,12 +528,12 @@ static unsigned player_reload_input(RecvxPlayerBasicFrameInput *input,unsigned p
 /* Read the current weapon before routing a physical Triangle away
  * from its configured menu slot. Recheck after the next Game scan's
  * event, damage and trigger translation, before publishing a change. */
-static unsigned live_trigger_weapon(void)
+static unsigned live_trigger_weapon(unsigned player_mode)
 {
     const unsigned weapon=player_action_work.weapon_number;
     if(!sys || !player_host || !room_runtime.player_placement.valid || !player_weapons.initialized ||
        weapon!=(uint8_t)player_weapon || weapon!=player_weapons.installed_weapon ||
-       weapon<2u || weapon>=23u || player_hp<=0 || player_actor.mode[0]!=1u ||
+       weapon<2u || weapon>=23u || player_hp<=0 || player_actor.mode[0]!=player_mode ||
        !player_gameplay_input_active() || title_return_owner.active || options_active ||
        room_runtime.event_camera_active || retry_loading || (sys->cb_flg&4u) ||
        (sys->state_flags&1u) || (sys->ss_flg&0x400000u) || (sys->player_flags&0x4000000u) ||
@@ -543,20 +543,34 @@ static unsigned live_trigger_weapon(void)
 
 unsigned recvx_monitor_aim_weapon(void)
 {
-    const unsigned weapon=live_trigger_weapon();
+    const unsigned weapon=live_trigger_weapon(1u);
     if(!weapon)return 0u;
     if(player_actor.mode[1]==1u)return weapon;
     return player_can_ready() && player_actor.mode[2]<=13u ? weapon : 0u;
 }
 
 /* A fresh physical press during ground-to-raise may precede the ready
- * flag. It may sustain a hold, never arm a shot across damage or swaps. */
+ * flag. This query never grants fire during damage or swaps. */
 unsigned recvx_monitor_raise_weapon(void)
 {
-    const unsigned weapon=live_trigger_weapon();
+    const unsigned weapon=live_trigger_weapon(1u);
     if(!weapon || quick_generation || local_controls_blocked || player_actor.mode[1] ||
        player_actor.mode[2]>13u || (player_stflg&0x10480u))return 0u;
     return weapon;
+}
+
+/* Preserve an existing hold only. Damage is not an aiming state and
+ * neither a throw nor an enemy-controlled reaction may inherit fire. */
+int recvx_monitor_damage_fire_hold(unsigned weapon,int recovering)
+{
+    if(weapon<3u || quick_generation || local_controls_blocked)return 0;
+    if(player_actor.mode[0]==2u)
+        return player_actor.mode[1]<=1u && player_actor.mode[2]<=2u && player_actor.mode[3]<=1u &&
+            live_trigger_weapon(2u)==weapon;
+    /* bhCPM0_damage returns to 1/0/0/0. The old aim bit can survive
+     * until bhControlPlayerPad clears it on the next ground update. */
+    return recovering && !player_actor.mode[1] && !player_actor.mode[2] && !player_actor.mode[3] &&
+        (player_stflg&0x10480u)==0x400u && live_trigger_weapon(1u)==weapon;
 }
 
 static unsigned player_fire_mode_item(unsigned weapon)

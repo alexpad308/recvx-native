@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · **繁體中文** · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**惡靈古堡：聖女密碼 完全版** · v1.0.89 · Windows x64
+**惡靈古堡：聖女密碼 完全版** · v1.0.99 · Windows x64
 
 重返洛克福特島。在 Windows 上以經典的固定視角探索，或切換到越肩視角，親自瞄準敵人。
 
 **觀看專案介紹** · [Bilibili (中文)](https://www.bilibili.com/video/BV1AESJziEuV/) · [YouTube (英文)](https://www.youtube.com/watch?v=9jsOD5zvxcE)
 
-[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
+[下載 Windows 版](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [選用擴充包](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [玩家指南 ↗](https://recvx.com/?lang=zh-TW#features)
 
 > 187 MB · 需自備美版 PS2 光碟映像檔（ISO，`SLUS-20184`）
 
-**[版本說明 · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　修正克里斯在沙蟲區域立刻折返時，受傷語音與開門重疊可能造成的遊戲中斷。越肩視角開啟設定時會保持原視角，另修正開門時霧色突變及道具放大後超出邊框的問題。
+**[版本說明 · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　修正開櫃後改造 Glock 17 或攻擊水中喪屍時可能退出的問題。讀取倉庫快照或重試會恢復繼承的敵人音效。裝彈可用擴充背包最後兩格的彈藥。一般受擊後持續按住瞄準和射擊即可續射。
 
-說明書沿用所選正文字型，內建字型補齊 41 個字元。新版文字包校訂了 183 筆簡繁中文文字與兩段對白的字幕。減少讀取背包圖片、繪製場景與載入模型時的重複工作。
+恢復喪屍背部的 C4，改善掃描光、玻璃前後的爆炸顯示及跳過開門時的音樂淡出。編輯右欄設定時，滑鼠經過左欄不會切頁。 升級前請備份存檔與自訂快照目錄。新版可讀取舊快照。繼承其他房間敵人音效的快照使用格式 3，需 v1.0.99 以上版本。打字機存檔格式不變。
 
 [八幅家主肖像的修復](https://recvx.com/?lang=zh-TW#portraits) · [現代存檔與歷史](https://recvx.com/?lang=zh-TW#history)
 
 ## 從美版 PS2 到 Windows 原生版
 
-從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.89 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
+從固定鏡頭、越肩瞄準到打字機存檔與進房快照，以下依玩法介紹 v1.0.99 的特色。文中的快捷鍵皆為預設值，若已改過按鍵，請以遊戲內的提示為準。部分內容涉及敵人與劇情演出。
 
 ## 畫面與音效
 
@@ -120,7 +120,7 @@
 
 ### 戰鬥模式與傭兵模式
 
-戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.89 選取傭兵模式後只會播放提示音，無法進入。
+戰鬥模式可用第一人稱、經典第三人稱或現代第三人稱挑戰清場，三種玩法分別計時。在 v1.0.99 選取傭兵模式後只會播放提示音，無法進入。
 
 ### 槍械與隨機爆頭
 
@@ -166,13 +166,13 @@
 
 建議使用 Windows 10 或 11 x64、支援 Direct3D 11 功能等級 11_0 的顯示卡及 Visual C++ v14 x64。請預留 20 GB，另需轉換用的暫存空間。
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. 將 EXE 和下方兩個驗證檔案存入同一個資料夾。執行 `Verify-SHA256.cmd`，確認畫面顯示「SHA-256 OK」。
 2. 執行安裝程式，選擇有寫入權限的資料夾，並指定您依法從自有的美版 PS2 光碟製作的 ISO 檔。其他光碟映像檔可略過。
 3. 依需求選取擴充包。透過桌面捷徑或 `NativeLauncher.exe` 開啟啟動器，設定語言與解析度，再啟動遊戲。
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · 將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · 將 Gitee 的兩個分割檔和兩個驗證檔放在同一個資料夾。執行 Verify-SHA256.cmd，確認顯示 SHA-256 OK 後，用 7-Zip 開啟 .001 解壓縮。
 
 ## 選用擴充包
 

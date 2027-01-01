@@ -5834,6 +5834,21 @@ static int execute(RecvxEventRuntime *r)
         if (p[1] == 128) { /* Player_controll case128 falls through case139. */
             task->mode0 = 1;
             ++r->pc; /* Selector remains at the reset scalar prefix. */
+            if (task->work_kind == 2u) {
+                const unsigned index = task->work_index;
+                const int reset = recvx_room_actor_graph_player_reset_object(r->room, index,
+                    r->player_motion_bank, r->error, sizeof(r->error));
+                if (reset) return reset == RECVX_ROOM_REQUIRED ? -2 : -1;
+                const unsigned char *cursor = p + 1;
+                source_PlayerCommon139(&cursor, task);
+                r->pc += (uint32_t)(cursor - (p + 1));
+                fprintf(stderr, "Native boundary context: boundary=event.player-reset.object caller=bhPlCtr "
+                    "room=%u/%u/%u generation=%llu task=%d event=%u next_pc=0x%x object=%u id=%u\n",
+                    (unsigned)r->stage, (unsigned)r->room_number, (unsigned)r->room_case,
+                    (unsigned long long)r->room->actor_graph_generation, r->task, (unsigned)task->event_id,
+                    r->pc, index, (unsigned)r->room->objects[index].id);
+                return 1;
+            }
             if (task->work_kind == 4u) {
                 RecvxEffectInstance *effect = NULL;
                 const int admission = event_effect_work(r, task->work_index, &effect);
@@ -8714,12 +8729,13 @@ static int event_player_reset_prefix_result(RecvxEventRuntime *r,
     if (work_task >= 16u) return result;
     r->source_relative_failure=result;
     fprintf(stderr,"Native boundary failure: boundary=event.player-reset.prefix "
-        "caller=bhPlCtr/Player128 pc=0x%x next_pc=0x%x task=%d owner_task=%u "
+        "caller=bhPlCtr selector=128 pc=0x%x next_pc=0x%x task=%d owner_task=%u "
         "event=%u stage=%u room=%u generation=%llu result=%d "
-        "accepted_reset_prefix=retained continuation=refused\n",
+        "type=%u index=%u accepted_reset_prefix=retained continuation=refused\n",
         opcode_pc,r->pc,r->task,work_task,(unsigned)r->tasks[work_task].event_id,
         (unsigned)r->stage,(unsigned)r->room_number,
-        (unsigned long long)(r->room?r->room->actor_graph_generation:0u),result);
+        (unsigned long long)(r->room?r->room->actor_graph_generation:0u),result,
+        (unsigned)r->tasks[work_task].work_kind,(unsigned)r->tasks[work_task].work_index);
     return result;
 }
 
@@ -9151,11 +9167,12 @@ static int execute_with_actor_owner(RecvxEventRuntime *r)
     if (r->opcode == 0x67u && fits(r, r->pc, 2u) && r->data[r->pc + 1u] == 128u &&
         selected_work_task(r) < 16u && r->tasks[selected_work_task(r)].work_kind == 2u)
         return execute(r);
-    /* Player128 on a selected ordinary effect owns no enemy snapshot or
+    /* Player128 on an ordinary object or effect owns no enemy snapshot or
      * publication. Its reached owner/bank failures use the same prefix lock. */
     if (r->opcode == 0x64u && fits(r, r->pc, 2u) &&
         r->data[r->pc + 1u] == 128u && selected_work_task(r) < 16u &&
-        r->tasks[selected_work_task(r)].work_kind == 4u) {
+        (r->tasks[selected_work_task(r)].work_kind == 4u ||
+         r->tasks[selected_work_task(r)].work_kind == 2u)) {
         const uint32_t opcode_pc = r->pc;
         return event_player_reset_prefix_result(r, opcode_pc, execute(r));
     }

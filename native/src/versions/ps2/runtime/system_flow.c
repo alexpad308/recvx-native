@@ -5,6 +5,7 @@
 #include "versions/ps2/runtime/screen_fade.h"
 #include "versions/ps2/runtime/monitor.h"
 #include "versions/ps2/runtime/game_sound.h"
+#include "versions/ps2/runtime/sound_monitor.h"
 #include "versions/ps2/content/voice_adx.h"
 #include "versions/ps2/content/bgm_adx.h"
 #include "versions/ps2/runtime/background.h"
@@ -344,9 +345,105 @@ void recvx_system_trace_task(unsigned slot, const char *name, const char *event)
     current_task = name;
     trace_row(event, NULL);
 }
+/* Never project arbitrary service text (paths, input or local errors)
+ * into a crash report. Only these literal categories cross that boundary. */
+static const char *required_service_category(const char *operation)
+{
+    static const struct { const char *prefix, *category; } services[] = {
+        {"bhEasySESet PlayGameSe4Event", "event.se.play"},
+        {"bhEasySESet", "event.se.target"},
+        {"bhBgmOn", "event.bgm"},
+        {"room.checkpoint.enemy-shot", "checkpoint.enemy-shot"},
+        {"room MIDI bank binding", "room.bank"},
+        {"native room checkpoint RDX", "checkpoint.rdx"},
+        {"VsyncFunc sound control", "sound.vsync"},
+        {"bhControlEOR", "frame.eor"},
+        {"bhMainSequence fixed examine", "examine.fixed"},
+        {"bhMainSequence message", "message.modal"},
+        {"bhControlMessage", "message.control"},
+        {"message pointer", "message.navigation"},
+        {"bhCheckExmAtari", "examine.trigger"},
+        {"bhControlPlayer", "player.control"},
+        {"bhPlCtr", "player.event"},
+        {"bhControlEvent", "event.control"},
+        {"event ", "event.runtime"},
+        {"bhCheckCut", "camera.cut"},
+        {"bhControlActiveCamera", "camera.active"},
+        {"bhControlCamera", "camera.control"},
+        {"camera ", "camera.view"},
+        {"room actor graph frame", "actor.frame"},
+        {"Game requires a published room", "game.entry"},
+        {"bhCheckSubTask", "game.subtask"},
+        {"object entry parent", "object.parent"},
+        {"object live controller", "object.type"},
+        {"object stored-list", "object.list"},
+        {"bhControlObjItm equipment", "object.equipment"},
+        {"bhControlObjItm ordered item", "object.item"},
+        {"bhControlObjItm", "object.control"},
+        {"bhControlEffect", "effect.control"},
+        {"Game draw", "game.draw"},
+        {"Game source draw", "game.source"},
+        {"Game full", "game.full"},
+        {"Monitor case16", "room.arrival"},
+        {"Monitor post-InitEvent sound", "room.sound"},
+        {"bhStartDoorDemo departure", "door.departure"},
+        {"bhControlDoor skipped BGM", "door.bgm"},
+        {"player.sound", "player.sound"},
+        {"bhControlDoor", "door.control"}
+    };
+    if (operation) {
+        if (!strcmp(operation, "bhSysCallSndMonitor sound-bank request"))
+            return recvx_sound_monitor_failure();
+        for (size_t i = 0; i < sizeof(services) / sizeof(services[0]); ++i)
+            if (!strncmp(operation, services[i].prefix, strlen(services[i].prefix)))
+                return services[i].category;
+    }
+    return "unclassified";
+}
+
+/* The local release log has no detailed stderr stream. Capture only fixed
+ * labels and scalars before the synchronous fatal sink and session close.
+ * The published draw view can still point at the preceding event tick. */
+static char required_context[192];
+
+void recvx_system_capture_required(const char *operation)
+{
+    const RecvxEventRuntime *runtime = recvx_monitor_event_runtime();
+    const int task = runtime ? runtime->task : -1;
+    const unsigned event_id = runtime && task >= 0 && task < 16 ?
+        runtime->tasks[task].event_id : UINT32_MAX;
+    const char *service = required_service_category(operation);
+    snprintf(required_context, sizeof(required_context),
+        " service=%s sys_slot=%d evt_tick=%u evt_task=%d event=%u evt_pc=%x opcode=%02x bank3=%d entry=%u arrival=%u",
+        service, current_slot, runtime ? runtime->timer : 0u, task, event_id,
+        runtime ? runtime->pc : 0u, runtime ? (unsigned)runtime->opcode : 0u,
+        recvx_system_sound_shot_bank_ready(3u), sys ? (unsigned)sys->pos_no : UINT32_MAX,
+        recvx_monitor_arrival_flags());
+}
+
+const char *recvx_system_required_context(void)
+{
+    return required_context;
+}
+
 void recvx_system_trace_required(const char *operation)
 {
-    trace_row("required", operation);
+    const RecvxEventRuntime *runtime = recvx_monitor_event_runtime();
+    fprintf(stderr, "Native boundary failure: boundary=title.service caller=recvx_title_required "
+        "reason=%s slot=%d room=%d/%d/%d generation=%llu frame=%u tick=%u task=%d "
+        "script_pc=0x%x opcode=0x%02x flags=0x%08x status=0x%08x "
+        "index=%u flag=%u event=%u result=%d\n",
+        required_service_category(operation), current_slot,
+        sys ? (int)sys->stg_no : -1, sys ? (int)sys->rom_no : -1, sys ? (int)sys->rcase : -1,
+        (unsigned long long)recvx_monitor_room_generation(), Ps2_sys_cnt,
+        runtime ? runtime->timer : 0u, runtime ? runtime->task : -1,
+        runtime ? runtime->pc : 0u, runtime ? (unsigned)runtime->opcode : 0u,
+        sys ? sys->tk_flg : 0u, sys ? sys->ts_flg : 0u,
+        sys ? (unsigned)sys->pos_no : UINT32_MAX, recvx_monitor_arrival_flags(),
+        runtime && runtime->task >= 0 && runtime->task < 16 ?
+            (unsigned)runtime->tasks[runtime->task].event_id : UINT32_MAX,
+        recvx_system_sound_shot_bank_ready(3u));
+    if (sys) trace_row("required", operation);
 }
 
 unsigned recvx_system_task_resume_slot(void)

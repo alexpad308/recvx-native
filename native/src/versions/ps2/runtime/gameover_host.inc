@@ -145,6 +145,7 @@ static void gvo_pop(void)
     /* Durable copy before original ExitGame can retire CPU/source/GPU owners. */
     const uint64_t old_generation=room_resource_generation;
     uint8_t saved[RECVX_PS2_SAVE_PAYLOAD_SIZE];memcpy(saved,retry_checkpoint.bytes,sizeof(saved));
+    const RecvxEnemyShotSource enemy_shot = retry_checkpoint.enemy_shot;
     const unsigned sound_key=retry_checkpoint.sound_key,sound_valid=retry_checkpoint.sound_valid;
     RecvxDisc *disc=source;
     RecvxMonitorModelTextures models=model_textures_publish;void *models_context=model_textures_context;
@@ -183,6 +184,8 @@ static void gvo_pop(void)
     memcpy(retry_checkpoint.bytes,saved,sizeof(saved));retry_checkpoint.valid=1u;
     retry_checkpoint.triple=crossbow_triple;
     retry_checkpoint.sound_key=sound_key;retry_checkpoint.sound_valid=sound_valid;
+    retry_checkpoint.enemy_shot = enemy_shot;
+    if (sound_valid) native_load_enemy_shot = enemy_shot;
     native_load_sound_key=sound_key;native_load_sound_valid=sound_valid;
     if(sys->retry_ct<99)++sys->retry_ct;
     sys->gm_flg|=2u;sys->ss_flg|=0x200u;

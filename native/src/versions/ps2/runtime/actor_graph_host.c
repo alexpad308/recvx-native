@@ -815,8 +815,8 @@ int recvx_actor_source_player_firearm(RecvxActorSourceState *s, int manual_reloa
             if(!(word&0x08000000u) && !recvx_actor_infinite_ammo() &&
                (word&65535u)<recvx_source_getbulletmax[item][difficulty]) {
                 RecvxInventoryReloadWork reload={s->player_inventory,16,(uint8_t)difficulty,
-                    (uint8_t)((s->system.st_flg&0x8000000u)?10u:8u),0,0,
-                    s->system.st_flg,s->player_inventory_check_flags};
+                    (uint8_t)((s->system.gm_flg&0x8000000u)?10u:8u),0,0,
+                    s->system.gm_flg,s->system.st_flg,s->player_inventory_check_flags};
                 if(s->player.wpnr_no==8 && item!=34u)
                     recvx_actor_source_invalid("player.shoulder.reload-item");
                 if(s->player.wpnr_no!=8 &&
@@ -6738,8 +6738,8 @@ void bhEne01_LinkFireEffect(BH_PWORK *actor, int type)
     if (type < 0 || type >= 12 || !actor->mlwP || !actor->mlwP->owP ||
         actor->mlwP->obj_num < 16u)
         stop(RECVX_ACTOR_SOURCE_INVALID, "linked fire actor/type/node invalid");
-    if (actor->stflg & 0x100000u)
-        stop(RECVX_ACTOR_SOURCE_REQUIRED, "linked fire water intersection required");
+    /* The adapted source checks the water hit before using its height.
+     * Each linked fire then gets that height for bhEff_Sub352. */
     recvx_raw_bhEne01_LinkFireEffect(actor, type);
 }
 

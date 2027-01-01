@@ -4,8 +4,8 @@
 
 #ifdef RECVX_DISTRIBUTION
 1 VERSIONINFO
- FILEVERSION 1,0,89,189
- PRODUCTVERSION 1,0,89,0
+ FILEVERSION 1,0,99,199
+ PRODUCTVERSION 1,0,99,0
  FILEOS VOS_NT_WINDOWS32
  FILETYPE VFT_APP
 BEGIN
@@ -14,9 +14,9 @@ BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "FileDescription", "RECVX Native"
-   VALUE "FileVersion", "1.0.89.189"
+   VALUE "FileVersion", "1.0.99.199"
    VALUE "ProductName", "RECVX Native"
-   VALUE "ProductVersion", "1.0.89"
+   VALUE "ProductVersion", "1.0.99"
   END
  END
  BLOCK "VarFileInfo"

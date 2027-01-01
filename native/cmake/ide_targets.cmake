@@ -28,6 +28,7 @@ recvx_ide_group("10 Gameplay"
   recvx_game_input_gate
   recvx_game_inventory
   recvx_game_map_busy
+  recvx_game_mercenaries
   recvx_inventory_combine
   recvx_inventory_context_use
   recvx_item_tables
@@ -41,6 +42,7 @@ recvx_ide_group("10 Gameplay"
 recvx_ide_group("20 Host Resources"
   recvx_adxf
   recvx_content
+  recvx_dc_extras
   recvx_expand
   recvx_host_archive
   recvx_host_disc
@@ -65,6 +67,8 @@ recvx_ide_group("40 Input"
 recvx_ide_group("50 Presentation"
   recvx_adv_fade
   recvx_background
+  recvx_cnk_packet_present
+  recvx_cnk_strip
   recvx_door_present
   recvx_exit_prompt
   recvx_quad
@@ -81,7 +85,13 @@ recvx_ide_group("60 Video"
   recvx_movie_pss
   recvx_movie_video)
 
+if(TARGET recvx-native${RECVX_SUFFIX}-release)
+  recvx_ide_group("70 Release" recvx-native${RECVX_SUFFIX}-release)
+endif()
+
 recvx_ide_group("80 Source Objects"
+  recvx_actor_source_generation
+  recvx_effect_work_snapshot_generation
   recvx_weather_source_generation
   recvx_adx_original
   recvx_game_pad_original

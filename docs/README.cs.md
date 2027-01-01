@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · **Čeština** · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.89 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.99 · Windows x64
 
 Vraťte se na ostrov Rockfort ve verzi pro Windows. Prozkoumejte ho s klasickými pevnými kamerami nebo přepněte na pohled přes rameno a miřte podle sebe.
 
 **Přehrát úvodní video** · [YouTube (anglicky)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (čínsky)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Stáhnout pro Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Volitelné balíčky](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Herní příručka ↗](https://recvx.com/?lang=cs#features)
+[Stáhnout pro Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Volitelné balíčky](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Herní příručka ↗](https://recvx.com/?lang=cs#features)
 
 > 187 MB · Vyžaduje obraz ISO vlastního disku americké verze pro PS2 (`SLUS-20184`)
 
-**[Poznámky k vydání · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　Opravili jsme pád hry, když se Chris u písečného červa vracel a při otevírání dveří dostal zásah. Při otevření nastavení zůstává kamera za ramenem. Upravili jsme mlhu a světlo při průchodu dveřmi i zobrazení zvětšených předmětů.
+**[Poznámky k vydání · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　Opraveny pády při úpravě Glocku 17 po otevření skříňky a při zásahu zombie ve vodě. Načtení ve skladu obnoví zvuky nepřátel. Přebíjení využívá obě přidaná místa.
 
-Příručka respektuje vybrané písmo. Přibylo 41 znaků. Nový balíček textů opravuje 183 položek a titulky dvou replik v obou variantách čínštiny. Omezili jsme opakované operace při načítání inventáře a vykreslování.
+Po běžném zásahu stačí dál držet míření a střelbu. Vylepšili jsme C4, světlo skeneru, výbuchy za sklem, hudbu při přeskočení dveří a ovládání nastavení. Zálohujte uložené pozice a vlastní složky. Starší snímky fungují dál. Snímky se zvuky nepřátel z jiné místnosti používají formát 3 a vyžadují v1.0.99 nebo novější.
 
 [Obnova osmi rodinných portrétů](https://recvx.com/?lang=cs#portraits) · [Moderní ukládání a historie](https://recvx.com/?lang=cs#history)
 
 ## Od americké verze pro PS2 k nativní verzi pro Windows
 
-Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.89. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.
+Pevná kamera, nebo míření přes rameno? Psací stroj, nebo uložení při vstupu do místnosti? Projděte si možnosti verze v1.0.99. Zkratky odpovídají výchozímu nastavení. Po změně se řiďte pokyny ve hře. Některé části prozrazují podrobnosti o nepřátelích a ději.
 
 ## Obraz a zvuk
 
@@ -120,7 +120,7 @@ Při spuštění nové hry zvolte těžkou obtížnost. Oproti normální mají 
 
 ### Bojový režim a Žoldáci
 
-V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.89 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí.
+V bojovém režimu zlikvidujte nepřátele z pohledu první osoby nebo ze třetí osoby s klasickou či moderní kamerou. Každá varianta má samostatnou časomíru. Ve verzi 1.0.99 po výběru režimu Žoldáci pouze zazní zvuk a režim se nespustí.
 
 ### Náhodné zásahy do hlavy
 
@@ -166,13 +166,13 @@ Disk 1 přidává původní účes a portréty Steva i Weskerovy fotografie z bo
 
 Doporučujeme Windows 10 nebo 11 x64, Direct3D 11 s úrovní funkcí 11_0 a Visual C++ v14 x64. Vyhraďte si 20 GB volného místa a další dočasný prostor pro převod.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Uložte soubor EXE a oba níže uvedené ověřovací soubory do stejné složky. Spusťte `Verify-SHA256.cmd` a zkontrolujte, zda se zobrazí „SHA-256 OK“.
 2. Spusťte instalátor. Vyberte složku s právem zápisu a obraz ISO, který jste v souladu se zákonem vytvořili z vlastního disku americké verze pro PS2. Ostatní disky jsou volitelné.
 3. Vyberte si balíčky. Otevřete spouštěč pomocí zástupce na ploše nebo souboru `NativeLauncher.exe`, nastavte jazyk a rozlišení a spusťte hru.
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · Obě části a oba ověřovací soubory z Gitee uložte do stejné složky. Spusťte Verify-SHA256.cmd. Po zobrazení SHA-256 OK rozbalte soubor .001 pomocí 7-Zipu.
 
 ## Volitelné balíčky
 

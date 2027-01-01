@@ -1200,9 +1200,36 @@ PLAYER_EXP_FIELDS(ASSERT_PLAYER_EXP_FIELD)
 #undef ASSERT_PLAYER_EXP_FIELD
 #undef PLAYER_EXP_FIELDS
 
+/* A Player128 object borrows the saved player's table, including across
+ * a weapon rebuild at the same native address. Move only live aliases
+ * before releasing the old bridge. Object and player poses are untouched. */
+static void rebind_object_player_motion(RecvxActorGraphRoomOwner *owner,
+    MN_WORK *replacement, const RecvxRoomMotionBank *bank)
+{
+    RecvxRoomRuntimeView *room = owner->room_binding;
+    MN_WORK *old = owner->player_previous_motion;
+    if (!old || !room || !owner->attached) return;
+    for (unsigned i = 4; i < room->object_count && i < 128u; ++i) {
+        O_WRK *work = &owner->source.objects[i];
+        if (work->mnwP != old && work->mnwPb != old) continue;
+        RecvxRoomActorState *view = room->object_motion_state && i < room->object_motion_capacity ?
+            &room->object_motion_state[i] : NULL;
+        if (work->mnwP == old) {
+            work->mnwP = replacement;
+            if (view && view->motion_bank == owner->player_previous_motion_bank)
+                view->motion_bank = bank;
+        }
+        if (work->mnwPb == old) {
+            work->mnwPb = replacement;
+            if (view && view->previous_motion_bank == owner->player_previous_motion_bank)
+                view->previous_motion_bank = bank;
+        }
+    }
+}
+
 static int refresh_player_motion(const RecvxRoomMotionBank *bank,
     const RecvxRoomMotionBank **identity, RecvxRoomMotionBank **snapshot,
-    void **storage, MN_WORK **motion)
+    void **storage, MN_WORK **motion, RecvxActorGraphRoomOwner *saved_owner)
 {
     if (!bank || bank->slot_count > RECVX_ROOM_MOTION_SLOTS) return 0;
     if (*storage && *identity == bank && *snapshot &&
@@ -1213,6 +1240,7 @@ static int refresh_player_motion(const RecvxRoomMotionBank *bank,
         release_motion_bridge(candidate); free(copy); return 0;
     }
     memcpy(copy, bank, sizeof(*bank));
+    if (saved_owner) rebind_object_player_motion(saved_owner, candidate->bank, bank);
     release_motion_bridge(*storage); free(*snapshot);
     *storage = candidate; *motion = candidate->bank;
     *snapshot = copy; *identity = bank;
@@ -1418,10 +1446,10 @@ static int bind_player_source(RecvxActorGraphRoomOwner *owner,
         owner->source.room_motion_count!=actor->motion_bank->slot_count))
         return require_owner(error,error_size,"player.script-motion.room-owner");
     if ((!reaction_bank && !room_script && !refresh_player_motion(actor->motion_bank, &owner->player_motion_bank,
-            &owner->player_motion_snapshot, &owner->player_motion_bridge, &owner->player_motion)) ||
+            &owner->player_motion_snapshot, &owner->player_motion_bridge, &owner->player_motion, NULL)) ||
         !refresh_player_motion(previous, &owner->player_previous_motion_bank,
             &owner->player_previous_motion_snapshot, &owner->player_previous_motion_bridge,
-            &owner->player_previous_motion))
+            &owner->player_previous_motion, owner))
         return require_owner(error, error_size, "actor graph player motion bridge required");
     if(bind_node_links(owner->player_nodes,input->player_pose,owner->player_node_count,error,error_size))
         return RECVX_ROOM_REQUIRED;
@@ -5165,7 +5193,9 @@ int recvx_room_actor_graph_attachment(const RecvxRoomRuntimeView *room,
         memcpy(view->flags,owner->giant_spider_baby_draw[slot].flags,sizeof(owner->giant_spider_baby_draw[slot].flags));
         return 1;
     }
-    if(actor->id!=18u && actor->id!=0x22u && actor->id!=0x23u && actor->id!=0x25u && actor->id!=31u && actor->id!=32u)return 0;
+    const int bomb=actor->id==0x24u;
+    if(actor->id!=18u && actor->id!=0x22u && actor->id!=0x23u && !bomb &&
+       actor->id!=0x25u && actor->id!=31u && actor->id!=32u)return 0;
     /* The original draws neither hidden heads nor hidden fragments. The
      * current ID31 controller can have been registered by a different family. */
     if(actor->mdflg&1u)return 0;
@@ -5181,6 +5211,12 @@ int recvx_room_actor_graph_attachment(const RecvxRoomRuntimeView *room,
     if(actor->id==32u && !steve_arm)return 0;
     if(!parent || (!alexia && !steve_arm && parent->id!=1u && !(actor->id==31u && parent->id==2u)) ||
        !source_model_descriptor_owned(owner,actor->mlwP))return -1;
+    /* bhEne01Bom_Init/Move own visibility, including retirement on blast.
+     * bhCalcModel already wrote the linked work used by the hit capsules. */
+    if(bomb && ((parent->mdlver!=40u && parent->mdlver!=41u) ||
+       !(actor->flg&0x80u) || actor->lkono!=9 || actor->lkwkp!=(const unsigned char *)parent ||
+       actor->mlwP!=&actor->mdl[0] ||
+       actor->mlwP->owP!=parent->mdl[2].owP))return -1;
     const int worm=actor->id==0x23u;
     if(worm && actor->exp1!=(const unsigned char *)parent)return -1;
     if(actor->flg&0x80u) {
@@ -5197,6 +5233,7 @@ int recvx_room_actor_graph_attachment(const RecvxRoomRuntimeView *room,
     while(record<room->enemy_count && room->enemy_pool_slot[record]!=donor)++record;
     if(record==room->enemy_count || ordinal>=room->enemy_models[record].model_count ||
        owner->model_slot_generation[donor]!=ref.slot_generation)return -1;
+    if(bomb && (ordinal!=2u || first || !count || count!=owner->model_node_counts[donor][ordinal]))return -1;
     view->slot=slot;view->record=record;view->ordinal=ordinal;view->first=first;view->count=count;
     /* The worm borrows a full SKIN+MDL ordinal from its zombie parent. The
      * renderer evaluates the skin with this child's current work matrices. */
@@ -5783,6 +5820,7 @@ void recvx_room_actor_graph_player_swap_commit(RecvxPlayerGraphSwap *stage,
     p->mnwPb=stage->motion[1]->bank;
     owner->source.system.plmthp=p->mnwPb;
     owner->source.player_motion_count=actor->motion_bank->slot_count;
+    rebind_object_player_motion(owner, p->mnwPb, actor->previous_motion_bank);
     owner->source.player_previous_motion_count=actor->previous_motion_bank->slot_count;
     release_motion_bridge(owner->player_motion_bridge);
     release_motion_bridge(owner->player_previous_motion_bridge);
@@ -9115,7 +9153,7 @@ int recvx_room_actor_graph_player_event_reset(RecvxRoomRuntimeView *room,
             return require_owner(error,error_size,"player.event-reset.saved-bank-borrowed");
         if(!refresh_player_motion(bank,&owner->player_reset_motion_bank,
                 &owner->player_reset_motion_snapshot,&owner->player_reset_motion_bridge,
-                &owner->player_reset_motion))
+                &owner->player_reset_motion, NULL))
             return require_owner(error,error_size,"player.event-reset.saved-bank-owner");
         motion=owner->player_reset_motion;
     }
@@ -9564,6 +9602,55 @@ static void import_object_scalars(O_WRK *work,const RecvxRoomEntityState *view,
     memcpy(witness->angles,view->angles,12);
 }
 
+/* event.c Player_controll 128 writes bhCetask->work. Event_init keeps
+ * that selection across task reuse. This is not Sub_controll's emtp lookup. */
+int recvx_room_actor_graph_player_reset_object(RecvxRoomRuntimeView *room,
+    unsigned index, const RecvxRoomMotionBank *bank, char *error, size_t error_size)
+{
+    RecvxActorGraphRoomOwner *owner = room ? room->actor_graph_owner : NULL;
+    if (recvx_room_actor_graph_validate(room, owner, error, error_size))
+        return RECVX_ROOM_REQUIRED;
+    if (index >= room->object_count || index >= 128u)
+        return fail(error, error_size, "event.player128.object.index");
+    if (index < 4u || owner->room_binding != room ||
+        owner->source.room_generation != owner->room_generation ||
+        owner->source.system.obwp != owner->source.objects ||
+        !room->object_motion_state || index >= room->object_motion_capacity)
+        return require_owner(error, error_size, "event.player128.object.owner");
+    O_WRK *work = &owner->source.objects[index];
+    RecvxRoomActorState *motion = &room->object_motion_state[index];
+    if (work->idx_ct != (int)index || work->id != room->objects[index].id ||
+        motion->pool_slot != index || motion->id != work->id)
+        return require_owner(error, error_size, "event.player128.object.identity");
+
+    RecvxRoomEntityState *view = &room->object_state[index];
+    RecvxRoomEntityState *witness = &owner->wire_projection[index];
+    import_object_scalars(work, view, witness);
+    work->mtn_add = 65536;
+    motion->motion_add = work->mtn_add;
+    work->flg |= 0x10u;
+    witness->flags = view->flags = work->flg;
+
+    /* The scalar prefix survives a missing or stale saved bank. */
+    if (!bank || bank != owner->player_previous_motion_bank ||
+        !owner->player_previous_motion || owner->source.system.plmthp != owner->player_previous_motion ||
+        !owner->player_previous_motion_snapshot ||
+        memcmp(owner->player_previous_motion_snapshot, bank, sizeof(*bank)))
+        return require_owner(error, error_size, "event.player128.object.saved-bank");
+    work->mnwP = owner->source.system.plmthp;
+    motion->motion_bank = bank;
+    work->mode0 = 1;
+    work->mode1 = 0;
+    work->mode2 = 0;
+    work->mode3 = 0;
+    memcpy(motion->mode, &work->mode0, 4);
+    work->stflg &= ~0x10000u;
+    witness->status_flags = view->status_flags = work->stflg;
+    work->flg &= ~0x210000u;
+    witness->flags = view->flags = work->flg;
+    return RECVX_ROOM_OK;
+}
+
 /* Sub_controll 128 can inherit a static object from scd0. On PS2,
  * SYS.emtp + 4*id then lands in the unused SYS.txb shorts for some IDs
  * (802 -> 0x1be58). main.c clears SYS, and txb has no subsequent writer.
@@ -9630,6 +9717,40 @@ int recvx_room_actor_graph_event_object_position_publish(RecvxRoomRuntimeView *r
     room->object_state[index].position[axis]=value;
     owner->wire_projection[index].position[axis]=value;
     return RECVX_ROOM_OK;
+}
+
+/* Source failures may contain formatted addresses. Export only fixed
+ * categories, and keep the original local diagnostic unchanged. */
+static const char *actor_frame_reason(const char *failure)
+{
+    static const struct { const char *prefix, *category; } categories[] = {
+        {"zombie Move", "zombie.move-owner"},
+        {"zombie controller", "zombie.controller"},
+        {"zombie damage", "zombie.damage"},
+        {"zombie motion", "zombie.motion"},
+        {"zombie push", "zombie.push"},
+        {"zombie stair", "zombie.stair"},
+        {"zombie tracker", "zombie.tracker"},
+        {"zombie steering", "zombie.steering"},
+        {"zombie.acid.", "zombie.acid"},
+        {"zombie ", "zombie.other"},
+        {"actor.route.", "actor.route"},
+        {"actor.motion.", "actor.motion"},
+        {"enemy.scan.", "enemy.scan"},
+        {"enemy.seplay.", "enemy.seplay"},
+        {"enemy.sound.", "enemy.sound"},
+        {"enemy.wall", "enemy.wall"},
+        {"wall.", "wall.collision"},
+        {"effect.", "effect.control"},
+        {"blood.", "blood.effect"},
+        {"player.", "player.control"}
+    };
+    if (failure) {
+        for (size_t i = 0; i < sizeof(categories) / sizeof(categories[0]); ++i)
+            if (!strncmp(failure, categories[i].prefix, strlen(categories[i].prefix)))
+                return categories[i].category;
+    }
+    return "unclassified";
 }
 
 int recvx_room_actor_graph_frame(RecvxRoomRuntimeView *room,
@@ -9723,6 +9844,18 @@ int recvx_room_actor_graph_frame(RecvxRoomRuntimeView *room,
         owner->source.player_weapon_context=NULL;
         if (result && error && error_size) {
             const int slot=owner->source.dispatch_slot;
+            if (slot >= 0 && slot < 128) {
+                const BH_PWORK *failed = &owner->source.actors[slot];
+                fprintf(stderr, "Native boundary failure: boundary=actor.source.frame caller=bhControlEnemy "
+                    "reason=%s room=%u/%u/%u frame=%u generation=%llu slot=%d resource_generation=%llu "
+                    "id=%u type=%u mode=%u/%u/%u/%u motion=%u sample=%d floor=%d result=%d\n",
+                    actor_frame_reason(owner->source.failure), input->stage, input->room_number,
+                    input->room_case, input->game_frame, (unsigned long long)owner->room_generation,
+                    slot, (unsigned long long)owner->source.slot_generation[slot],
+                    (unsigned)failed->id, (unsigned)failed->type, (unsigned)failed->mode0,
+                    (unsigned)failed->mode1, (unsigned)failed->mode2, (unsigned)failed->mode3,
+                    (unsigned)failed->mtn_no, (int)failed->frm_no, (int)failed->flr_no, result);
+            }
             if(slot>=0 && slot<128 && owner->source.actors[slot].id==4u) {
                 const BH_PWORK *dog=&owner->source.actors[slot];
                 fprintf(stderr,"Native boundary failure: boundary=actor.en04 caller=bhControlEnemy "

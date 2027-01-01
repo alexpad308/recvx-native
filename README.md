@@ -2,21 +2,21 @@
 
 [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md) · [العربية](docs/README.ar.md) · [Čeština](docs/README.cs.md) · [Deutsch](docs/README.de.md) · [Español (España)](docs/README.es.md) · [Español (Latinoamérica)](docs/README.es-419.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Polski](docs/README.pl.md) · [Português (Brasil)](docs/README.pt-BR.md) · [Português (Portugal)](docs/README.pt-PT.md) · [Русский](docs/README.ru.md) · [Türkçe](docs/README.tr.md) · [Українська](docs/README.uk.md)
 
-**《生化危机 代号：维罗妮卡 完全版》Windows 原生移植**  ·  v1.0.89  ·  Windows x64  ·  Direct3D 11
+**《生化危机 代号：维罗妮卡 完全版》Windows 原生移植**  ·  v1.0.99  ·  Windows x64  ·  Direct3D 11
 
 RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版》，无需模拟器。你可以保留经典的固定镜头和 4:3 画面，也可以切换到 16:9 宽屏，用鼠标和键盘从越肩视角探索洛克福特岛。
 
 **观看项目介绍** · [Bilibili (中文)](https://www.bilibili.com/video/BV1AESJziEuV/) · [YouTube (英文)](https://www.youtube.com/watch?v=9jsOD5zvxcE)
 
-[Gitee 分卷下载](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · [GitHub 单文件安装器](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [下载可选增强包（Google Drive）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [从源码构建](#从源码构建)
+[Gitee 分卷下载](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · [GitHub 单文件安装器](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [下载可选增强包（Google Drive）](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [从源码构建](#从源码构建)
 
 > **首次安装只需要美版 PS2 游戏镜像（SLUS-20184，ISO）。** 请从自己合法持有的游戏光盘制作镜像。安装器和源码仓库均不提供游戏镜像。DC、Wii 镜像和增强包均为可选内容。
 
-## [版本说明 · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89)
+## [版本说明 · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99)
 
-- 克里斯在沙虫区域立即折返时，开门和受击语音重叠可能导致退出。本版修正了这个问题，也修正了越肩视角打开设置时闪回固定镜头、开门淡出时雾色突变和道具放大后越过边框的问题。
+- 修正开柜后改造 Glock 17、攻击水中丧尸时可能退出的问题。仓库读档和死亡重试会恢复继承的敌人音效库。装弹能找到扩容背包最后两格的弹药，普通受击后持续按住举枪和开火即可续射。
 
-- 说明书现在沿用所选正文字体，内置字体补齐 41 个字符。新版文字包校订了 183 条简繁中文文本和两段对白的字幕。背包图片读取、场景绘制和模型加载减少了重复工作。
+- 丧尸背部的 C4 重新可见。改进了扫描光、玻璃前后的爆炸层次和跳门时的音乐淡出。在增强设置右栏编辑时，鼠标经过左侧分类不再切页。
 
 - 在「辅助功能」中可常显敌人血量，或只在受伤后显示约 3 秒。血量和伤害数字默认关闭，开启血量会同时开启数字，之后可分别设置。
 
@@ -31,13 +31,15 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 - **画面与声音**　窗口和内部渲染分辨率分别设置，支持 4K、16:9 和高清 CG。雾气按机位微调，局部光源配合柔和的角色轮廓阴影。也可保留 4:3、原版雾气和阴影。
 - **操作与语言**　F10 切换固定镜头和越肩视角。键鼠与手柄单独改键，支持换肩、快捷武器和 PS5 DualSense 自适应扳机。安装器、启动器和游戏均支持 18 种语言，可跟随 Windows。
 - **存档与流程**　保留打字机存档，另可开启不消耗色带的进房快照。开门、楼梯可手动或自动跳过，剧情跳过单独设置。
-- **战斗与挑战**　困难模式调整敌人体力与伤害。随机爆头、手枪强化、爆头与断肢表现可分别控制。战斗模式支持三种视角。v1.0.89 的佣兵模式入口只播放提示音，无法进入。
+- **战斗与挑战**　困难模式调整敌人体力与伤害。随机爆头、手枪强化、爆头与断肢表现可分别控制。战斗模式支持三种视角。v1.0.99 的佣兵模式入口只播放提示音，无法进入。
 - **速攻与练习**　内置 LiveSplit 计时与自动分段。可选无敌、生命保护、无限弹药。编辑道具栏或穿越房间后按练习处理，不计成绩及奖励。
 - **角色与特典**　分别替换玩家和剧情角色外观。Wii 版提供九套外观，DC 美版初版可还原史蒂夫的发型、威斯克的照片及他与阿莱克西亚的对决演出。
 
 ## 现代存档与历史
 
-弩枪的单发或连发模式以进房时为准。在房内切换后按 F7，读取时仍会恢复进房时的模式。旧快照默认单发，带连发标志的新快照需用 v1.0.69 或更高版本读取。打字机存档格式未变。
+弩枪的单发或连发模式以进房时为准。在房内切换后按 F7，读取时仍会恢复进房时的模式。旧快照默认单发，带连发标志的新快照需用 v1.0.69 或更高版本读取。
+
+升级前请备份存档和自定义快照目录。新版兼容旧快照。继承其他房间敌人音效库的快照使用格式 3，需 v1.0.99 或更高版本读取。打字机存档格式不变。
 
 **想重试一场战斗？** 在剧情模式打开「增强设置 → 现代存档」，开启总开关并保存设置。新装时总开关默认关闭，「进房自动快照」默认开启。进房后按 `F2`，选中这次入口并收藏。下次读取就能回到进门时，重新安排装备和行动。
 
@@ -77,8 +79,8 @@ RECVX Native 让你在 Windows 上直接运行《代号：维罗妮卡 完全版
 
 从同一个发行页下载所需文件，放在同一目录。运行 `Verify-SHA256.cmd`，确认显示 `SHA-256 OK`。
 
-- **[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89)**　下载 `recvx-native-public-189.7z.001` 和 `.7z.002` 两卷，以及 `SHA256SUMS.txt` 和 `Verify-SHA256.cmd`。校验后用 7-Zip 解压第一卷，得到 `recvx-native-public-189-setup.exe`。
-- **[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　下载单文件 EXE 和本页提供的两份校验文件，校验后直接运行安装器。
+- **[Gitee](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99)**　下载 `recvx-native-public-199.7z.001` 和 `.7z.002` 两卷，以及 `SHA256SUMS.txt` 和 `Verify-SHA256.cmd`。校验后用 7-Zip 解压第一卷，得到 `recvx-native-public-199-setup.exe`。
+- **[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　下载单文件 EXE 和本页提供的两份校验文件，校验后直接运行安装器。
 
 1. 运行公开版安装器，选择语言和一个可写的独立安装目录。
 2. 在「游戏原盘」页选择美版 PS2 ISO。其他镜像可留空。

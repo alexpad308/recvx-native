@@ -106,7 +106,8 @@ typedef struct RecvxInventoryReloadWork {
     uint8_t game_mode, capacity;
     uint8_t source_executed;
     uint8_t result;
-    /* bhSearchBullet reads st_flg, unlike the menu capacity's gm_flg. */
+    /* Use the live pack bit. Combi_99 still needs the independent status flags. */
+    uint32_t game_flags;
     uint32_t state_flags;
     uint8_t check_flags;
 } RecvxInventoryReloadWork;

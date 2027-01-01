@@ -1261,19 +1261,49 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
                effect.blend_source!=8u || (effect.blend_destination!=10u &&
                !(effect.id==366u && effect.blend_destination==3u)))return reject("triangle-state",&effect);
             if(!flush())return false;
+            // njDrawPolygon3D loads bytes / 256. Mode 0 multiplies RGB by
+            // 128 and alpha by 256 before FTOI0. Untextured GS RGB is a
+            // framebuffer byte, while the blend factor still uses alpha / 128.
+            const unsigned rgb_shift=effect.id==261u?1u:0u;
             recvx::RoomVertex vertices[3]={};
             for(unsigned j=0;j<3;++j) {
                 vertices[j].x=effect.local_position[j][0];
                 vertices[j].y=effect.local_position[j][1];
                 vertices[j].z=effect.local_position[j][2];
                 const uint32_t c=effect.corner_color[j];
-                vertices[j].tint[0]=float((c>>16)&255u)/255.0f;
-                vertices[j].tint[1]=float((c>>8)&255u)/255.0f;
-                vertices[j].tint[2]=float(c&255u)/255.0f;
+                vertices[j].tint[0]=float(((c>>16)&255u)>>rgb_shift)/255.0f;
+                vertices[j].tint[1]=float(((c>>8)&255u)>>rgb_shift)/255.0f;
+                vertices[j].tint[2]=float((c&255u)>>rgb_shift)/255.0f;
                 vertices[j].tint[3]=float(c>>24)/128.0f;
             }
             const uint16_t indices[3]={0,1,2};const float white[4]={1,1,1,1};
-            if(!renderer.draw_room(vertices,3,indices,3,camera.view_projection,white,
+            if(effect.id==261u && renderer.source_ot_active()) {
+                // vu1DrawTriangleStripTransDouble -> Ps2AddPrim3DEx. Keep the
+                // world triangle for near clipping; only bound Q for ordering.
+                if(!draw_view.valid || draw_view_generation!=generation || !draw_view_serial ||
+                   !recvx_native_source_ot_identity(draw_view,scope,draw_serial))
+                    return reject("spotter-ot-identity",&effect);
+                RecvxCnkPacketVertex corners[3]{};
+                const float *vp=camera.view_projection;
+                bool forward=false;
+                for(unsigned j=0;j<3u;++j) {
+                    const auto &v=vertices[j];
+                    const float w=v.x*vp[3]+v.y*vp[7]+v.z*vp[11]+vp[15];
+                    if(!std::isfinite(w))return reject("spotter-ot-depth",&effect);
+                    if(w>0.0f)forward=true;
+                    corners[j].stq[2]=1.0f/std::fmax(w,0.001f);
+                }
+                if(!forward)continue;
+                uint32_t key=0;const char *reason=nullptr;
+                if(recvx_cnk_packet_key_3d(draw_view.depth_coefficients,corners,3u,
+                    renderer.source_ice_texture(-1,camera.clip_ice!=0),&key,&reason))
+                    return reject(reason?reason:"spotter-ot-key",&effect);
+                const recvx::QuadRenderer::SourcePacket packet{key,80u+48u*3u,true,
+                    generation,draw_view_serial,draw_serial,scope};
+                if(!renderer.draw_source_packet(packet,vertices,3,indices,3,vp,white,
+                    -1,true,false,nullptr,nullptr,true,recvx::QuadRenderer::TextureAlphaRange::Byte128,
+                    true,true))return reject("spotter-ot-submit",&effect);
+            } else if(!renderer.draw_room(vertices,3,indices,3,camera.view_projection,white,
                 -1,true,true,nullptr,nullptr,false,
                 recvx::QuadRenderer::TextureAlphaRange::Byte128,effect.blend_destination==10u))return reject("triangle-submit",&effect);
             ++owner.submitted_batches;
@@ -1554,8 +1584,13 @@ bool recvx_native_room_effect_present(RecvxNativeRoomEffectPresenter &owner,
                 recvx::QuadRenderer::SourceDrawScope jet_scope{};uint64_t jet_serial=0;
                 if(!recvx_native_source_ot_identity(draw_view,jet_scope,jet_serial))
                     return reject("jet-ot-identity",&effect);
-                const recvx::QuadRenderer::SourcePacket packet{key,80u+48u*vertex_count,true,
+                recvx::QuadRenderer::SourcePacket packet{key,80u+48u*vertex_count,true,
                     generation,draw_view_serial,jet_serial,jet_scope};
+                if(blast_sprite || effect.id==18u || effect.id==131u) {
+                    packet.blast=true;
+                    packet.eye_x=camera.source_view.eye[0];
+                    packet.eye_z=camera.source_view.eye[2];
+                }
                 if(!renderer.draw_source_packet(packet,geometry,vertex_count,topology,index_count,camera.view_projection,white,
                     gpu_slot,true,linear,fog,nullptr,true,
                     recvx::QuadRenderer::TextureAlphaRange::Byte128,additive,true,

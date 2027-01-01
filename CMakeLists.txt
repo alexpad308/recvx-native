@@ -40,7 +40,6 @@ if(CMAKE_GENERATOR MATCHES "Ninja")
 endif()
 include(native/cmake/production_targets.cmake)
 include(native/cmake/sdk_deployment.cmake)
-include(native/cmake/ide_targets.cmake)
 
 if(RECVX_DISTRIBUTION)
   set_target_properties(recvx_native PROPERTIES OUTPUT_NAME "recvx-native${RECVX_SUFFIX}-release")
@@ -65,3 +64,5 @@ else()
     COMMAND "${CMAKE_COMMAND}" --build "${recvx_dist_dir}" --config Release --target recvx_native
     USES_TERMINAL VERBATIM)
 endif()
+
+include(native/cmake/ide_targets.cmake)

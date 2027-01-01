@@ -678,6 +678,8 @@ static int monitor_saved_start(void)
     return native_load_requested || (title_return_owner.active && !title_return_owner.placed);
 }
 static unsigned native_load_sound_key, native_load_sound_valid;
+static RecvxEnemyShotSource native_load_enemy_shot;
+static void monitor_checkpoint_room_digest(const uint8_t *data, char digest[65]);
 static struct {
     uint8_t candidate[RECVX_ROOM_CHECKPOINT_BYTES];
     uint8_t certified[RECVX_ROOM_CHECKPOINT_BYTES];
@@ -797,6 +799,7 @@ static void monitor_countdown_restore_after_load(const unsigned char *payload);
 static unsigned retry_loading;
 static struct {
     unsigned valid, sound_key, sound_valid;
+    RecvxEnemyShotSource enemy_shot;
     int triple;
     uint64_t generation;
     uint8_t bytes[RECVX_PS2_SAVE_PAYLOAD_SIZE];
@@ -1016,7 +1019,7 @@ static void *door_present_context;
 /* Only an untouched host loading gate can resume departure. Accepted sound
  * or attachment prefixes stay with their owners and refuse same-session replay. */
 static struct {
-    unsigned valid, phase, sound_prefix;
+    unsigned valid, phase, sound_prefix, bgm_stop;
     uint32_t tasks, suppressed, special, pad_on, pad_press;
     uint8_t mode, demo_mode;
     uint32_t fade_pbk, fade_callback;
@@ -2884,6 +2887,7 @@ static struct {
     unsigned door, arrival_attempted, complete;
     unsigned saved_entry;
     unsigned bank_accepted, bank_key;
+    RecvxEnemyShotSource enemy_shot;
     int failure;
 } room_sound_resume;
 static uint64_t crane_sound_generation;
@@ -3982,6 +3986,7 @@ int recvx_monitor_attach(RecvxDisc *disc)
     monitor_title_return_reset();
     native_load_requested = 0;
     native_load_applied = 0;
+    memset(&native_load_enemy_shot, 0, sizeof(native_load_enemy_shot));
     native_load_sound_key=native_load_sound_valid=0;
     monitor_checkpoint_reset();
     monitor_gameover_reset();
@@ -4163,6 +4168,7 @@ int recvx_monitor_detach(void)
     monitor_title_return_reset();
     native_load_requested = 0;
     native_load_applied = 0;
+    memset(&native_load_enemy_shot, 0, sizeof(native_load_enemy_shot));
     native_load_sound_key=native_load_sound_valid=0;
     monitor_checkpoint_reset();
     monitor_gameover_reset();
@@ -10912,15 +10918,32 @@ static int monitor_initialization_tick(uint32_t *mode)
                         game_sound_context.room_sound_key, room_sound_ready);
                 return 0;
             }
-            native_load_sound_valid=0;
+            /* Pin the accepted target across donor read yields. Task 21
+             * must rebind that key without consuming another room case. */
             room_sound_resume.bank_key = game_sound_context.room_sound_key;
             room_sound_resume.bank_generation = room_resource_generation;
             room_sound_resume.bank_accepted = 1u;
+            if (native_load_enemy_shot.archive) {
+                const int restored = recvx_game_sound_restore_shot(&game_sound_context, &native_load_enemy_shot);
+                if (restored == RECVX_GAME_SOUND_WAITING) return 1;
+                if (restored) {
+                    monitor_sound_request_result(restored, "room.checkpoint.enemy-shot");
+                    return 0;
+                }
+                fprintf(stderr, "Monitor boundary=room.checkpoint.enemy-shot generation=%llu "
+                    "room_key=%u source=%u/%u result=accepted\n",
+                    (unsigned long long)room_resource_generation, game_sound_context.room_sound_key,
+                    native_load_enemy_shot.archive, native_load_enemy_shot.key);
+                memset(&native_load_enemy_shot, 0, sizeof(native_load_enemy_shot));
+            }
+            room_sound_resume.enemy_shot = recvx_game_sound_inherited_shot();
+            native_load_sound_valid=0;
             /* bhPushGameData runs before this bank is accepted. Complete its
              * sound sidecar now, at the actual same-room acceptance boundary;
              * a retry must not consume the default case0 for this room. */
             if(retry_checkpoint.valid && retry_checkpoint.generation==room_resource_generation) {
                 retry_checkpoint.sound_key=room_sound_resume.bank_key;
+                retry_checkpoint.enemy_shot = room_sound_resume.enemy_shot;
                 retry_checkpoint.sound_valid=1u;
             }
             if (recvx_event_bind(&room_view, &event_runtime) != RECVX_EVENT_DONE) {
@@ -12835,6 +12858,8 @@ static int monitor_publish_retry_checkpoint(int midpoint)
     retry_checkpoint.sound_key = midpoint ? 0u : game_sound_context.room_sound_key;
     retry_checkpoint.sound_valid = !midpoint && room_sound_resume.bank_accepted &&
         room_sound_resume.bank_generation == room_resource_generation;
+    if (retry_checkpoint.sound_valid) retry_checkpoint.enemy_shot = room_sound_resume.enemy_shot;
+    else memset(&retry_checkpoint.enemy_shot, 0, sizeof(retry_checkpoint.enemy_shot));
     fprintf(stderr,"Monitor boundary=retry.checkpoint caller=bhPushGameData room=%d/%d/%d "
         "generation=%llu hp=%d owner=source-freemem midpoint=%d sound_valid=%u\n",
         (int)payload[0x09], (int)payload[0x0a], (int)payload[0x0b],
@@ -13379,6 +13404,23 @@ int recvx_monitor_init_event(void)
     return 1;
 }
 
+/* Snapshot only the reached transition. The Event cursor in Game is
+ * the last observed cursor, not necessarily the cause of a failure. */
+static void monitor_interaction_trace(const char *boundary, const char *caller,
+    const char *reason, unsigned message, int result)
+{
+    fprintf(stderr, "Native boundary %s: boundary=%s caller=%s reason=%s "
+        "room=%d/%d/%d generation=%llu frame=%d tick=%u task=%d script_pc=0x%x opcode=0x%02x "
+        "index=%u id=%u cut=%u mode=%u/%u/%u/%u flag=0x%08x flags=0x%08x status=0x%08x result=%d\n",
+        result ? "failure" : "context", boundary, caller, reason,
+        sys->stg_no, sys->rom_no, sys->rcase, (unsigned long long)room_resource_generation,
+        sys->eor_ct, event_runtime.timer, event_runtime.task, event_runtime.pc, (unsigned)event_runtime.opcode,
+        message ? message - 1u : UINT32_MAX, (unsigned)event_runtime.etc_index,
+        (unsigned)room_runtime.camera.cut_index, (unsigned)message_pad.valid,
+        (unsigned)message_runtime.valid, (unsigned)room_runtime.event_camera_active,
+        (unsigned)player_action_work.examine_pending, sys->sp_flg, sys->state_flags, sys->cb_flg, result);
+}
+
 /* bhCamSet immediately publishes setup in Event. bhCheckCut then runs the
  * per-frame controller in Game, after enemy/player/effect work. */
 static int recvx_monitor_step_event_camera(void)
@@ -13407,15 +13449,17 @@ static int recvx_monitor_step_event_camera(void)
         base.clip_volume_valid=room_runtime.camera.clip_volume_valid;
         base.clip_ice=room_runtime.camera.clip_ice;
         const RecvxRoomResourceView camera_resource = recvx_room_camera_resource(&room_runtime);
-        if (recvx_room_event_camera_step_runtime(&camera_resource,
+        const int camera_result = recvx_room_event_camera_step_runtime(&camera_resource,
                                          &room_runtime.event_camera,
                                          &base,
                                          &room_runtime,
                                          &room_runtime.event_camera_controller,
                                          &room_runtime.camera,
                                          (sys->state_flags & 0x80u) != 0,
-                                         camera_error, sizeof(camera_error)) != RECVX_ROOM_OK) {
+                                         camera_error, sizeof(camera_error));
+        if (camera_result != RECVX_ROOM_OK) {
             monitor_failure = camera_error[0] ? camera_error : "event camera apply";
+            monitor_interaction_trace("camera.event.step", "bhCheckCut", "controller", message_runtime.index, camera_result);
             fprintf(stderr, "Monitor Game task event camera required: %s\n",
                     monitor_failure);
             return 0;
@@ -13428,10 +13472,12 @@ static int recvx_monitor_step_event_camera(void)
             memcpy(light_selection.keyframe.hidden_lights,
                    room_runtime.event_camera_controller.hidden_lights,
                    sizeof(light_selection.keyframe.hidden_lights));
-            if (recvx_room_apply_event_light_visibility(&light_selection,
+            const int light_result = recvx_room_apply_event_light_visibility(&light_selection,
                     current_flags, room_runtime.event_lights,
-                    room_runtime.event_light_count, camera_error, sizeof(camera_error)) != RECVX_ROOM_OK) {
+                    room_runtime.event_light_count, camera_error, sizeof(camera_error));
+            if (light_result != RECVX_ROOM_OK) {
                 monitor_failure = camera_error[0] ? camera_error : "event camera light visibility";
+                monitor_interaction_trace("camera.event.light", "bhCheckCut", "visibility", message_runtime.index, light_result);
                 fprintf(stderr, "Monitor Game task event light required: %s\n", monitor_failure);
                 return 0;
             }
@@ -13582,6 +13628,7 @@ int recvx_monitor_control_event(void)
         message_pad.on=sys->pad_on;message_pad.press=sys->pad_ps;message_pad.old=sys->pad_old;
         message_pad.press|=pickup_edge|dialog_edge|item_page_edge;
         const int modal_before=message_pad.valid;
+        const unsigned modal_index = message_runtime.index;
         /* ItemModelCheck requests system message 8 for both blade variants.
          * Capture the selected slot before control can retire the page. */
         const int axe_description=message_runtime.system_table && message_runtime.index==8u+1u &&
@@ -13610,9 +13657,11 @@ int recvx_monitor_control_event(void)
                 "bhControlMessage control/draw service required";
             return monitor_source_sound_task_result(0);
         }
-        if(modal_before && !message_pad.valid)
+        if(modal_before && !message_pad.valid) {
+            monitor_interaction_trace("message.examine", "bhControlMessage", "retired", modal_index, 0);
             fprintf(stderr,"Monitor examine message retired: index=%u special=0x%08x pad=restored scope=production\n",
                 message_runtime.index-1u,sys->sp_flg);
+        }
         if(message_draws.count)
             recvx_system_frame_log("Monitor message glyphs queued: index=%u glyphs=%u first=0x%04x count=%d mode=%u\n",
                 message_runtime.index-1,message_draws.count,message_draws.glyphs[0].code,message_runtime.count,mode);
@@ -13697,8 +13746,10 @@ int recvx_monitor_control_event(void)
     event_runtime.shoulder_gameplay = monitor_shoulder_gameplay();
     /* bhControlEvent first runs bhScenarioCheck on scd1 on every frame, then
      * schedules the event tasks that scenario check or earlier work created. */
-    if (recvx_event_begin_scenario(&event_runtime, 1) != RECVX_EVENT_DONE) {
+    const int binding = recvx_event_begin_scenario(&event_runtime, 1);
+    if (binding != RECVX_EVENT_DONE) {
         monitor_failure = event_runtime.error[0] ? event_runtime.error : "bhControlEvent scenario binding";
+        monitor_interaction_trace("event.control", "bhControlEvent", "scenario-bind", message_runtime.index, binding);
         fprintf(stderr, "Monitor bhControlEvent scenario binding required: %s\n",
                 event_runtime.error);
         return monitor_source_sound_task_result(0);
@@ -13712,6 +13763,7 @@ int recvx_monitor_control_event(void)
     const int scenario = recvx_event_resume(&event_runtime, 2048);
     if (scenario != RECVX_EVENT_DONE) {
         monitor_failure = event_runtime.error[0] ? event_runtime.error : "bhControlEvent scenario";
+        monitor_interaction_trace("event.control", "bhControlEvent", "scenario", message_runtime.index, scenario);
         fprintf(stderr, "Monitor bhControlEvent scenario required: %s pc=0x%x opcode=0x%02x\n",
                 event_runtime.error, event_runtime.pc, event_runtime.opcode);
         return monitor_source_sound_task_result(0);
@@ -13723,6 +13775,7 @@ int recvx_monitor_control_event(void)
     const int scheduled = recvx_event_schedule(&event_runtime, (sys->sp_flg & 0x10u) != 0, 2048);
     if (scheduled != RECVX_EVENT_DONE) {
         monitor_failure = event_runtime.error[0] ? event_runtime.error : "bhControlEvent event runtime";
+        monitor_interaction_trace("event.control", "bhControlEvent", "schedule", message_runtime.index, scheduled);
         fprintf(stderr, "Monitor bhControlEvent %s: %s pc=0x%x opcode=0x%02x\n",
                 scheduled == RECVX_EVENT_REQUIRED ? "required" :
                 scheduled == RECVX_EVENT_BUDGET ? "budget" : "malformed",
@@ -15020,9 +15073,11 @@ int recvx_monitor_game_tick(void)
                 player_actor.interpolation_rate,player_knife_work.attack_flags,player_knife_work.angle_x,player_knife_work.target_x,
                 room_runtime.player_state.position[0],room_runtime.player_state.position[1],room_runtime.player_state.position[2]);
         sys->pad_on=message_pad.on;sys->pad_ps=message_pad.press;sys->pad_old=message_pad.old;
-        if(!(before_callback&0x20u) && (sys->cb_flg&0x20u))
+        if(!(before_callback&0x20u) && (sys->cb_flg&0x20u)) {
+            monitor_interaction_trace("message.examine", "bhCheckExmAtari", "activated", message_runtime.index, 0);
             fprintf(stderr,"Monitor examine message activated: record=%u index=%u state=0x%08x callback=0x%08x pad_press=0 scope=production\n",
                 event_runtime.etc_index,message_runtime.index-1u,sys->state_flags,sys->cb_flg);
+        }
         sys->player_flags = staged_action_work.flags;
         player_stflg = staged_action_work.status;
         if(before_turn_ticks || player_action_work.turn_ticks)
@@ -15473,19 +15528,29 @@ int recvx_monitor_game_tick(void)
                 if(!result)result=recvx_room_actor_graph_live_object_index(&room_runtime,&input,index,
                     (unsigned)sleep_count,0,error,sizeof(error));
             }
-            if(!result)result=recvx_room_object_list_enqueue(&room_runtime,index,sys->pt_flg,
-                error,sizeof(error));
+            const char *object_step="control";
+            if(!result) {
+                object_step="enqueue";
+                result=recvx_room_object_list_enqueue(&room_runtime,index,sys->pt_flg,error,sizeof(error));
+            }
             /* Original wall check follows enqueue, before alpha/model. The
              * enemy-only collision host cannot accept ordinary O_WRK yet. */
             if(!result && (room_runtime.object_state[index].flags&0x10000u)) {
+                object_step="wall";
                 snprintf(error,sizeof(error),"object.wall.source-work-owner required after stored enqueue");
                 result=RECVX_ROOM_REQUIRED;
             }
-            if(!result)result=recvx_room_tick_object_tail_entered(&room_runtime,index,
-                error,sizeof(error));
+            if(!result) {
+                object_step="tail";
+                result=recvx_room_tick_object_tail_entered(&room_runtime,index,error,sizeof(error));
+            }
             if(result) {
                 room_object_prefix_failed=1;
                 monitor_failure="bhControlObjItm ordered controller/model required";
+                fprintf(stderr,"Native boundary failure: boundary=object.ordered caller=bhControlObjItm "
+                    "reason=%s object=%u id=%u type=%u generation=%llu result=%d\n",object_step,
+                    index,(unsigned)room_runtime.objects[index].id,type,
+                    (unsigned long long)room_resource_generation,result);
                 fprintf(stderr,"Monitor ordered object rejected: index=%u type=%u generation=%llu "
                     "prefix=retained replay=refused reason=%s\n",index,type,
                     (unsigned long long)room_resource_generation,error[0]?error:"required source dependency");
@@ -15874,6 +15939,7 @@ int recvx_monitor_game_tick(void)
     const float *examine_source_ground=examine_ground_result ? NULL : examine_ground;
     /* The camera consumes this view only when the original examination
      * releases its CUT. Missing ownership is required at that reached call. */
+    const int examine_pad_before = message_pad.valid;
     const int examine_result=recvx_camera_examine_tick(&room_runtime,player_actor.floor,examine_ground_result,examine_source_ground,
         &player_action_work,&message_pad,&movie_background,examine_error,sizeof(examine_error));
     if(examine_result) {
@@ -15891,6 +15957,8 @@ int recvx_monitor_game_tick(void)
             sys->fixcno,sys->fixkno,sys->exm_attr,examine_error);
         return monitor_source_sound_task_result(monitor_effect_frame_result(0));
     }
+    if (examine_pad_before && !message_pad.valid)
+        monitor_interaction_trace("message.examine", "bhMainSequence", "camera-restored", message_runtime.index, 0);
     /* Prepared command scenes keep their pre-examine draw values, including
      * the bounded full subset. Other special scopes keep the tail refresh. */
     if(!recvx_monitor_effect_packets_prepared(&frame_context)) {
@@ -15906,6 +15974,7 @@ int recvx_monitor_game_tick(void)
     const uint32_t state_before = sys->state_flags;
     const uint32_t callback_before = sys->cb_flg;
     const int modal_before=message_pad.valid;
+    const unsigned modal_index = message_runtime.index;
     message_pad.on=sys->pad_on;message_pad.press=sys->pad_ps;message_pad.old=sys->pad_old;
     /* Terminal pages retire in Game, before Event handles nonterminal
      * pages and FF04 choices. Never borrow an edge on saved-Pad restore. */
@@ -15934,9 +16003,11 @@ int recvx_monitor_game_tick(void)
         return monitor_source_sound_task_result(monitor_effect_frame_result(0));
     }
     sys->pad_on=message_pad.on;sys->pad_ps=message_pad.press;sys->pad_old=message_pad.old;
-    if(modal_before && !message_pad.valid)
+    if(modal_before && !message_pad.valid) {
+        monitor_interaction_trace("message.examine", "bhMainSequence", "retired", modal_index, 0);
         fprintf(stderr,"Monitor examine message retired: index=%u special=0x%08x pad=restored scope=production\n",
             message_runtime.index-1u,sys->sp_flg);
+    }
     if (state_before != sys->state_flags || callback_before != sys->cb_flg)
         fprintf(stderr,"Monitor Game message transition: state=0x%08x->0x%08x callback=0x%08x->0x%08x pad_press=0x%08x message=%u camera_event=%u camera=%u hokan_count=%u\n",
                 state_before,sys->state_flags,callback_before,sys->cb_flg,sys->pad_ps,
@@ -16226,6 +16297,7 @@ static int monitor_load_native_slot(unsigned slot)
     monitor_countdown_restore_after_load(payload);
     native_load_requested = 1;
     native_load_applied = 0;
+    memset(&native_load_enemy_shot, 0, sizeof(native_load_enemy_shot));
     native_load_sound_key=native_load_sound_valid=0;
     fprintf(stderr, "Monitor typewriter native load decoded: stage=%u room=%u position=%u player=%u save_count=%d xyz=%.6f,%.6f,%.6f angle=%d room_attach=pending\n",
             (unsigned)(uint8_t)sys->stg_no, (unsigned)(uint8_t)sys->rom_no,
@@ -16664,6 +16736,12 @@ int recvx_monitor_door_tick(void)
         if (prepared_door == 2) return 1;
         if (!prepared_door) return 0;
         const int door_published = door_resource != departure_resource;
+        /* Command 2 consumes ReqFadeBgmNo. Remember whether the source
+         * script had already stopped its track without a deferred request. */
+        const unsigned bgm_stop = CurrentBgmNo == -1 && !ReqFadeBgmNo;
+        fprintf(stderr, "Door departure music: room=%d/%d/%d target=%u/%u flags=0x%08x track=%d request=%d\n",
+            sys->stg_no, sys->rom_no, sys->rcase, (unsigned)sys->door_stage, (unsigned)sys->door_room,
+            sys->room_flags, CurrentBgmNo, ReqFadeBgmNo);
         /* Execute original command2 on the persistent sound owner. Its BGM
          * request clear and accepted per-port fades survive a later refusal;
          * screen/task/input gates still publish only after audio accepts. */
@@ -16686,6 +16764,7 @@ int recvx_monitor_door_tick(void)
          * it does not claim the full PS2 door cinematic implementation. */
         door_loading_gate.valid = 1;
         door_loading_gate.sound_prefix = 0;
+        door_loading_gate.bgm_stop = bgm_stop;
         door_loading_gate.phase = monitor_phase;
         door_loading_gate.tasks = sys->tk_flg;
         door_loading_gate.suppressed = sys->ts_flg;
@@ -16788,6 +16867,13 @@ int recvx_monitor_door_tick(void)
                     return 0;
                 }
                 if (pending) return 1;
+            }
+            /* The old room still owns playback here. Do not retire a track
+             * started by the destination initializer or advance the ADX clock. */
+            if (monitor_phase == 7 && door_loading_gate.valid && door_loading_gate.bgm_stop &&
+                recvx_game_sound_finish_skipped_bgm()) {
+                monitor_failure = "bhControlDoor skipped BGM stop";
+                return 0;
             }
             sys->pad_on = sys->pad_ps = 0;
             door_procedures.status |= 0x40u;
@@ -17440,6 +17526,20 @@ int recvx_monitor_room_reveal_pending(void)
     return sys && sys->room_finish_new_game && sys->room_finish_committed &&
         !door_room_load_pending && room_resource_generation != 0 &&
         room_frame_generation != room_resource_generation;
+}
+
+/* Fatal diagnostics must distinguish a retired draw view from a room
+ * that has never completed Game. Only sample receipts for this generation. */
+unsigned recvx_monitor_arrival_flags(void)
+{
+    if (!room_resource_generation) return 0u;
+    unsigned flags = room_frame_generation == room_resource_generation ? 1u : 0u;
+    if (room_sound_resume.generation == room_resource_generation) {
+        if (room_sound_resume.complete) flags |= 2u;
+        if (room_sound_resume.door) flags |= 4u;
+    }
+    if (native_load_applied) flags |= 8u;
+    return flags;
 }
 
 int recvx_monitor_room_frame_ready(void)

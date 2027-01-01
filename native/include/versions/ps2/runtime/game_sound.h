@@ -44,6 +44,7 @@ extern "C"
     /* Complete original arrival consumer; partial accepted writes are retained.
      * Caller must stop on failure, never replay an already accepted prefix. */
     int recvx_game_sound_room_arrival(void *context);
+    int recvx_game_sound_finish_skipped_bgm(void);
     int recvx_game_sound_background_se_off(void *context,uint8_t slot,uint16_t rate);
     int recvx_game_sound_background_se_on(void *context,uint8_t slot,uint16_t number,uint16_t rate);
     void recvx_game_sound_open(void);
@@ -57,6 +58,15 @@ extern "C"
     /* WAITING retains the old bank, context and shared output until its queued
      * commands, source fades and synth release tails retire. No global reset. */
     int recvx_game_sound_prepare_room(RecvxGameSoundContext *context);
+    /* Only a source inherited from another SPQ needs a checkpoint receipt.
+     * archive == 0 denotes no dependency. No live bank or device pointers. */
+    typedef struct RecvxEnemyShotSource {
+        unsigned archive, key;
+        char digest[65];
+    } RecvxEnemyShotSource;
+    RecvxEnemyShotSource recvx_game_sound_inherited_shot(void);
+    int recvx_game_sound_restore_shot(const RecvxGameSoundContext *context,
+        const RecvxEnemyShotSource *source);
     /* Original deferred room-bank case; independent of SYS.rcase. Request
      * clears the live source environment once and retains identity through
      * Vsync transfer/Fx completion. Return0 still means resource acceptance. */

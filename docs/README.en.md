@@ -2,25 +2,25 @@
 
 [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español (España)](README.es.md) · [Español (Latinoamérica)](README.es-419.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Português (Brasil)](README.pt-BR.md) · [Português (Portugal)](README.pt-PT.md) · [Русский](README.ru.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md)
 
-**Resident Evil CODE: Veronica X** · v1.0.89 · Windows x64
+**Resident Evil CODE: Veronica X** · v1.0.99 · Windows x64
 
 Return to Rockfort Island. Explore with classic fixed cameras or aim over the shoulder, directly on Windows.
 
 **Watch the introduction** · [YouTube (English)](https://www.youtube.com/watch?v=9jsOD5zvxcE) · [Bilibili (Chinese)](https://www.bilibili.com/video/BV1AESJziEuV/)
 
-[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
+[Download for Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [Optional packs](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [Player guide ↗](https://recvx.com/?lang=en#features)
 
 > 187 MB · Requires your own US PS2 ISO (`SLUS-20184`)
 
-**[Release notes · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　Fixed a crash when Chris turned back at the sandworm encounter and took a hit while opening the door. Opening Settings now keeps the shoulder view during the fade. Door transitions preserve the room’s fog and lighting, and enlarged items stay inside the inspection window.
+**[Release notes · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　Fixed crashes when upgrading the Glock 17 after opening a locker or hitting zombies in water. Warehouse snapshots and retries now restore inherited enemy sounds. Reloading finds ammo in both extra slots. Hold aim and fire through a normal hit to resume shooting.
 
-The manual respects your selected font. Bundled fonts cover 41 more characters. The new text pack revises 183 entries in both Simplified and Traditional Chinese and corrects subtitles for two lines of dialogue. Inventory loading and rendering now do less repeated work.
+C4 is visible on zombies’ backs again. This update improves scanner lighting, explosions behind glass and music fades when skipping doors. Moving the pointer over another category no longer changes pages while you edit settings.
 
 [Restoring the eight family portraits](https://recvx.com/?lang=en#portraits) · [Modern saves and history](https://recvx.com/?lang=en#history)
 
 ## What changes from the US PS2 release?
 
-Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.89. It uses the default controls and mentions some enemies and story scenes.
+Watch the camera cut as you cross the prison yard, or look around the corner yourself. This guide covers both ways to play v1.0.99. It uses the default controls and mentions some enemies and story scenes.
 
 ## Picture and sound
 
@@ -100,7 +100,9 @@ Press `F4` to cycle between playing transitions in full, skipping on request (th
 
 ## Modern saves and history
 
-The crossbow uses the firing mode you had when you entered the room. Switching modes and pressing F7 in that room still saves the entry mode. Older snapshots load in single-shot mode. Snapshots with burst mode enabled require v1.0.69 or later. Typewriter saves are unchanged.
+The crossbow uses the firing mode you had when you entered the room. Switching modes and pressing F7 in that room still saves the entry mode. Older snapshots load in single-shot mode. Snapshots with burst mode enabled require v1.0.69 or later.
+
+Back up your saves and any custom snapshot folder before updating. Older snapshots still load. Snapshots that carry enemy sounds over from another room use format 3 and require v1.0.99 or later. Typewriter saves are unchanged.
 
 **Want to practice a fight?** In Story mode, open **Options → Modern saves**, enable the feature and save your settings. On a fresh install, Modern saves is off and Room autosave is on. Enter the room, press `F2` and mark that visit as a favorite. Load it to try a different approach.
 
@@ -146,7 +148,7 @@ Choose Hard when starting a new story. It builds on Normal, with roughly 1.7 tim
 
 ### Battle Game and The Mercenaries
 
-Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.89 plays an alert sound and leaves you at the menu.
+Race to clear rooms in first person, classic third person or modern third person in Battle Game. Each view has its own times. Selecting The Mercenaries in v1.0.99 plays an alert sound and leaves you at the menu.
 
 ### Random critical hits
 
@@ -192,13 +194,13 @@ Disc 1 adds Steve’s original hairstyle and portraits, plus Wesker’s Battle G
 
 Recommended Windows 10/11 x64, Direct3D 11 feature level 11_0 and Visual C++ v14 x64. Allow 20 GB plus temporary space for conversion.
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 1. Save the EXE and both verification files below in one folder. Run `Verify-SHA256.cmd` and check for SHA-256 OK.
 2. Run the installer. Choose a writable folder and a US PS2 ISO made from your own disc where permitted. Other discs are optional.
 3. Select any packs. Use the shortcut or `NativeLauncher.exe` to set language and resolution and start the game.
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · Save both parts and both verification files from Gitee in one folder. Run Verify-SHA256.cmd. After SHA-256 OK, extract .001 with 7-Zip.
 
 ## Optional packs
 

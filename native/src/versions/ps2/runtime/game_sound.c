@@ -2,6 +2,7 @@
 #include "versions/ps2/runtime/system_sound.h"
 #include "versions/ps2/runtime/monitor.h"
 #include "host/disc/disc.h"
+#include "host/disc/hash.h"
 #include "versions/ps2/cri/adxf.h"
 #include "versions/ps2/content/bgm_adx.h"
 #include "versions/ps2/content/voice_adx.h"
@@ -190,6 +191,11 @@ int recvx_game_sound_object_required(const char *phase,int result)
         object_sound_failure.generation = object_sound_context ? object_sound_context->occlusion_generation : 0;
         object_sound_failure.phase = phase;
         if (object_sound_context) object_sound_context->source_sound_failed = 1u;
+        /* This phase comes only from fixed source/driver rejection sites. */
+        fprintf(stderr, "Native boundary failure: boundary=sound.object caller=recvx_game_sound_object_required "
+            "reason=%s result=%d object=%d slot=%d generation=%llu\n",
+            phase, result, object_current, object_current_slot,
+            (unsigned long long)object_sound_failure.generation);
         fprintf(stderr,"Object sound REQUIRED: boundary=OBJECT-SE-CONTINUOUS-SOURCE-OWNER-01 "
             "phase=%s result=%d object=%d slot=%d session=%llu generation=%llu "
             "source_prefix=retained replay=refused\n",phase,result,object_current,object_current_slot,
@@ -1612,6 +1618,8 @@ typedef struct RecvxMidiBankCache {
     unsigned inspection_next;
 } RecvxMidiBankCache;
 static RecvxMidiBankCache room_bank;
+/* Follows the installed enemy SHOT, independently of MIDI bank 3. */
+static RecvxEnemyShotSource enemy_shot_source;
 /* CheckSpecialBank retains MIDI bank3 independently of room bank2. */
 static RecvxMidiBankCache background_bank;
 static unsigned background_stop_pending;
@@ -1952,6 +1960,7 @@ static void clear_room_bank(void)
      * ordinary request changes leave a pending or failed source prefix
      * observable to the shared Vsync service. */
     room_read_owner_reset();
+    memset(&enemy_shot_source, 0, sizeof(enemy_shot_source));
     room_spq_retire();
     destroy_room_drivers(&room_bank);
     destroy_room_drivers(&background_bank);
@@ -2531,7 +2540,14 @@ int recvx_game_sound_prepare_room(RecvxGameSoundContext *context)
             recvx_midi_driver_destroy(staged.driver); free(pack); return shot_result;
         }
     }
+    RecvxEnemyShotSource incoming_shot = {0};
     if (enemy_shot_bytes) {
+        incoming_shot.archive = staged.archive_number;
+        incoming_shot.key = staged.key;
+        if (!recvx_sha256_bytes(pack + enemy_shot_offset, enemy_shot_bytes, incoming_shot.digest)) {
+            recvx_system_sound_discard_shot(staged_shot);
+            recvx_midi_driver_destroy(staged.driver); free(pack); return -1;
+        }
         const int shot_result = recvx_system_sound_stage_shot(3, pack + enemy_shot_offset,
             enemy_shot_bytes, &staged_enemy_shot);
         if (shot_result) {
@@ -2559,6 +2575,7 @@ int recvx_game_sound_prepare_room(RecvxGameSoundContext *context)
     }
     recvx_system_sound_commit_shot(staged_shot);
     recvx_system_sound_commit_shot(staged_enemy_shot);
+    if (enemy_shot_bytes) enemy_shot_source = incoming_shot;
     free(room_bank.pack);
     room_bank = staged;
     /* LoadSoundPackFile case3 releases the read buffer only after the
@@ -2598,6 +2615,72 @@ int recvx_game_sound_prepare_room(RecvxGameSoundContext *context)
             "bank=2 program_bytes=%u sequence_bytes=%u transfer=host-owned "
             "iop_transfer=pending\n", archive_name, entry_index, context->room_sound_key,
             sequence.program_size, sequence.sequence_size);
+    return 0;
+}
+
+RecvxEnemyShotSource recvx_game_sound_inherited_shot(void)
+{
+    const RecvxEnemyShotSource none = {0};
+    if (!room_bank.valid || (enemy_shot_source.archive == room_bank.archive_number &&
+                             enemy_shot_source.key == room_bank.key)) return none;
+    return enemy_shot_source;
+}
+
+/* FinishRoom has accepted its own pack. Reuse the now idle IDX/AFS reader
+ * for the donor only; never run its MIDI, environment or FX header walk.
+ * The normal room cache hit on resume must not consume the donor read. */
+int recvx_game_sound_restore_shot(const RecvxGameSoundContext *context,
+    const RecvxEnemyShotSource *source)
+{
+    if (!ready || !context || !context->disc || !room_bank.valid ||
+        room_bank.disc != context->disc || room_bank.archive_number != room_midi_archive_number(context) ||
+        room_bank.key != context->room_sound_key || context->room_bank_state != &room_bank)
+        return -1;
+    if (!source || source->archive < 1u || source->archive > 2u || source->key >= 65535u)
+        return -2;
+    if (room_spq_owner.result) return room_spq_owner.result;
+    /* The target read retired at commit. Only our own pending donor read
+     * can advance here; waiting for an unrelated reader would stall attach. */
+    if (room_read_owner.active && (room_read_owner.disc != context->disc ||
+        room_read_owner.archive_number != source->archive || room_read_owner.key != source->key))
+        return -2;
+    /* A local SHOT always wins. A warm retry may still own the exact bank. */
+    if ((enemy_shot_source.archive == room_bank.archive_number && enemy_shot_source.key == room_bank.key) ||
+        (enemy_shot_source.archive == source->archive && enemy_shot_source.key == source->key &&
+         !memcmp(enemy_shot_source.digest, source->digest, 64u)))
+        return recvx_system_sound_shot_bank_ready(3u);
+    if (room_bank.archive_number == source->archive && room_bank.key == source->key) return -2;
+
+    RecvxGameSoundContext donor = {0};
+    donor.disc = context->disc;
+    donor.source_ss_flg = source->archive - 1u;
+    donor.room_sound_key = source->key;
+    int result = room_read_owner_step(&donor);
+    if (result == RECVX_GAME_SOUND_WAITING) return result;
+    uint32_t offset = 0, bytes = 0;
+    RecvxShotBankStage *shot = NULL;
+    if (!result) {
+        const int section = recvx_sound_spq_section(room_read_owner.pack_data,
+            room_read_owner.pack_size, 2u, 3u, &offset, &bytes);
+        if (section) result = section == RECVX_SOUND_SEQUENCE_INVALID ? -2 : -1;
+    }
+    if (!result) {
+        const unsigned char *payload = room_read_owner.pack_data + offset;
+        char digest[65];
+        if (!recvx_sha256_bytes(payload, bytes, digest)) result = -1;
+        else if (memcmp(digest, source->digest, 64u)) result = -2;
+        else result = recvx_system_sound_stage_shot(3u, payload, bytes, &shot);
+    }
+    fprintf(stderr, "Native boundary=room.checkpoint.enemy-shot room_key=%u archive=%u "
+        "source_key=%u entry=%u bytes=%u bank=3 result=%d\n", room_bank.key,
+        source->archive, source->key, room_read_owner.entry, bytes, result);
+    if (result) {
+        room_read_owner.result = result;
+        return result;
+    }
+    recvx_system_sound_commit_shot(shot);
+    enemy_shot_source = *source;
+    room_read_owner_reset();
     return 0;
 }
 
@@ -6158,6 +6241,22 @@ int recvx_game_sound_room_arrival(void *context)
     if(!MidiInfo[2].Flag || slot_work_index(2)<0 || !midi_control_valid(&MidiInfo[2]))return -1;
     const int result=recvx_source_room_fade_in(context);
     fprintf(stderr,"Room arrival source consumer: result=%d request=%d init=%d owner=Com_ExecRoomFadeIn partial_writes=retained\n",result,ReqFadeBgmNo,StartInitScriptFlag);
+    return result;
+}
+
+/* A skipped cinematic removes the Vsync interval used by StopBgm.
+ * Finish only a live, explicitly stopped stream at the black handoff.
+ * Volume automation, queued starts and continuing tracks keep their clock. */
+int recvx_game_sound_finish_skipped_bgm(void)
+{
+    if (CurrentBgmNo != -1 || ReqFadeBgmNo || CurrentBgmVolume != -127 || NextBgmVolume != -127)
+        return 0;
+    RecvxBgmFadeSnapshot fade;
+    if (recvx_bgm_runtime_snapshot(&fade)) return -1;
+    if (!fade.active || fade.function != 2 || fade.last != -127.0f) return 0;
+    if (!ready || recvx_adx_runtime_sleeping()) return -1;
+    const int result = recvx_bgm_runtime_stop(0);
+    fprintf(stderr, "Door skipped BGM stop: remaining=%d result=%d owner=StopBgm\n", fade.count, result);
     return result;
 }
 

@@ -4277,8 +4277,8 @@ static int bhSearchBullet(void) {
         return 0;
     RecvxInventoryReloadWork work = {s ? s->player_inventory : NULL, 16,
         (uint8_t)(s ? s->system.gm_mode : 0),
-        (uint8_t)((s && (s->system.st_flg & 0x8000000u)) ? 10u : 8u), 0, 0,
-        s ? s->system.st_flg : 0, s ? s->player_inventory_check_flags : 0};
+        (uint8_t)((s && (s->system.gm_flg & 0x8000000u)) ? 10u : 8u), 0, 0,
+        s ? s->system.gm_flg : 0, s ? s->system.st_flg : 0, s ? s->player_inventory_check_flags : 0};
     if (recvx_ps2_inventory_reload_search(&work))
         recvx_actor_source_require("player.firearm.reload-search");
     return work.result ? 1 : 0;

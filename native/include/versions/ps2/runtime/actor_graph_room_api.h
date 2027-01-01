@@ -984,6 +984,8 @@ typedef struct RecvxRoomSubControlFields {
     int32_t *counter2, *interpolation_rate;
     uint32_t *flags, *status_flags, *motion_mode, *model_flags;
 } RecvxRoomSubControlFields;
+int recvx_room_actor_graph_player_reset_object(RecvxRoomRuntimeView *room,
+    unsigned index, const RecvxRoomMotionBank *bank, char *error, size_t error_size);
 int recvx_room_actor_graph_subcontrol_object(RecvxRoomRuntimeView *room,
     unsigned index, char *error, size_t error_size);
 int recvx_room_actor_graph_subcontrol_parent(RecvxRoomRuntimeView *room,

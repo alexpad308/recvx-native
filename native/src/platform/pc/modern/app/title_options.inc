@@ -815,7 +815,7 @@ private:
     std::vector<std::string> samples_{"1"};
     size_t page_=0,row_=0,first_row_=0,choice_=0;
     enum class Focus { Pages, Rows, Prompt };
-    Focus focus_=Focus::Pages;
+    Focus focus_=Focus::Pages,before_prompt_=Focus::Pages;
     bool visible_=false;
     const wchar_t *message_=nullptr;
     static size_t cycle(size_t index,size_t count,bool forward) {
@@ -934,15 +934,31 @@ private:
     static constexpr int tab_top=89,tab_step=32,tab_track=181;
     static constexpr size_t visible_tabs=9;
     size_t first_tab_=0;
-    void frame_tabs() {
+    int tab_hover_=-1;
+    bool tabs_locked() const {
+        // The manual keeps its chapter selection outside the settings rows.
+        return focus_==Focus::Rows || (focus_==Focus::Pages && page_==manual_page() && guide_hover_>=0);
+    }
+    void enter_page() {
+        if(page_==manual_page()) {
+            if(guide_hover_<0)guide_hover_=guide_first_;
+        } else {
+            if(music_open()) {music_tools_=false;music_transport_=-1;}
+            focus_=Focus::Rows;
+        }
+    }
+    void frame_tabs(bool reveal=true) {
         const size_t count=tab_count();
         const size_t last=count>visible_tabs?count-visible_tabs:0;
         first_tab_=(std::min)(first_tab_,last);
+        if(!reveal)return;
         if(page_<first_tab_)first_tab_=page_;
         if(page_>=first_tab_+visible_tabs)first_tab_=page_+1-visible_tabs;
     }
-    void scroll_tabs(size_t first,size_t next) {
+    void scroll_tabs(size_t first,int delta) {
         first_tab_=first;
+        if(tabs_locked())return;
+        const size_t next=size_t(std::clamp(int(page_)+delta,0,int(last_page())));
         if(page_!=next)row_=first_row_=0;
         page_=next;
         focus_=Focus::Pages;
@@ -1040,8 +1056,7 @@ private:
         const size_t first=size_t(index);
         switch(list) {
         case List::Tabs:
-            // Keep the selected category on the same visible line while dragging.
-            scroll_tabs(first,first+(page_-first_tab_));
+            scroll_tabs(first,index-int(first_tab_));
             break;
         case List::Music:
             focus_=Focus::Rows;
@@ -1050,6 +1065,7 @@ private:
             gallery_.scroll(first);
             break;
         case List::Contents:
+            enter_page();
             scroll_contents(index);
             break;
         case List::Manual:guide_scroll_=index;break;
@@ -1211,7 +1227,11 @@ private:
         return item.kind==Kind::Language && edits_.count(item.key)!=0;
     }
     int finish() {
-        if(!edits_.empty()) {focus_=Focus::Prompt;choice_=0;return RECVX_OPTIONS_ACCEPT;}
+        if(!edits_.empty()) {
+            before_prompt_=focus_;
+            focus_=Focus::Prompt;choice_=0;
+            return RECVX_OPTIONS_ACCEPT;
+        }
         focus_=Focus::Pages;
         return RECVX_OPTIONS_LEAVE;
     }
@@ -1283,6 +1303,7 @@ private:
     }
     int input(int action) {
         visible_=true;
+        if(action!=RECVX_OPTIONS_IDLE || moved_ || click_ || wheel_ || state_.history.opening)tab_hover_=-1;
         if(state_.state_strip.menu_slot>=0 && state_.state_strip.menu_slot!=int(state_.state_slot)) {
             armed_=false;
             message_=nullptr;
@@ -1299,7 +1320,7 @@ private:
             stop_drag();
         }
         track_click_=false;
-        frame_tabs();
+        if(focus_!=Focus::Prompt)frame_tabs(!tabs_locked());
         const bool tabs=!reading_ && !keys_open_ && focus_!=Focus::Prompt &&
             (list_drag_==List::Tabs || (list_drag_==List::None && list_bar(List::Tabs).hit(pointer_x_,pointer_y_)));
         if(action!=RECVX_OPTIONS_IDLE || click_==2)stop_drag();
@@ -1337,27 +1358,19 @@ private:
             armed_=false;
             message_=nullptr;
         }
-        // Right enters the contents. While a chapter is highlighted, up/down
-        // stay in the list. Left or Back returns focus to the settings tabs.
-        if(page_==manual_page() && focus_==Focus::Pages) {
-            if(action==RECVX_OPTIONS_RIGHT && guide_hover_<0) {
-                guide_hover_=guide_first_;
+        // The chapter list owns movement until Left or Back returns to the tabs.
+        if(page_==manual_page() && focus_==Focus::Pages && guide_hover_>=0) {
+            if(action==RECVX_OPTIONS_LEFT || action==RECVX_OPTIONS_CANCEL) {
+                guide_hover_=-1;
+                return RECVX_OPTIONS_BACK;
+            }
+            if(action==RECVX_OPTIONS_UP || action==RECVX_OPTIONS_DOWN) {
+                guide_hover_=int(cycle(size_t(guide_hover_),chapters,action==RECVX_OPTIONS_DOWN));
+                frame_contents();
                 return RECVX_OPTIONS_MOVE;
             }
-            if(guide_hover_>=0) {
-                if(action==RECVX_OPTIONS_LEFT || action==RECVX_OPTIONS_CANCEL) {
-                    guide_hover_=-1;
-                    return RECVX_OPTIONS_BACK;
-                }
-                if(action==RECVX_OPTIONS_UP || action==RECVX_OPTIONS_DOWN) {
-                    guide_hover_=int(cycle(size_t(guide_hover_),chapters,action==RECVX_OPTIONS_DOWN));
-                    frame_contents();
-                    return RECVX_OPTIONS_MOVE;
-                }
-                if(action==RECVX_OPTIONS_RIGHT)action=RECVX_OPTIONS_CONFIRM;
-            }
+            if(action==RECVX_OPTIONS_RIGHT)action=RECVX_OPTIONS_CONFIRM;
         }
-        if(action!=RECVX_OPTIONS_IDLE && action!=RECVX_OPTIONS_CONFIRM)guide_hover_=-1;
         if(action==RECVX_OPTIONS_IDLE && guide_hover_>=0 && lastGuide!=guide_hover_)return RECVX_OPTIONS_MOVE;
         if(action==RECVX_OPTIONS_IDLE && (oldPage!=page_ || oldRow!=row_ || oldFocus!=focus_ || oldChoice!=choice_))
             return RECVX_OPTIONS_MOVE;
@@ -1374,7 +1387,10 @@ private:
                             in_game_?"game":"title",recvx_ui_language_code(recvx_ui_language()),lang->second.c_str(),
                             back?"back":"confirm",choice_,state_.keyboard.pad_region.c_str(),ok_mask_,back_mask_);
             }
-            if(back || (confirm && choice_==2)) {requested_=Session::Resume;focus_=Focus::Pages;return RECVX_OPTIONS_BACK;}
+            if(back || (confirm && choice_==2)) {
+                requested_=Session::Resume;focus_=before_prompt_;
+                return RECVX_OPTIONS_BACK;
+            }
             if(confirm) {
                 if(!choice_)return commit();
                 edits_.clear();expected_.clear();
@@ -1387,11 +1403,19 @@ private:
             return music_input(action);
         } else if(action==RECVX_OPTIONS_PREV || action==RECVX_OPTIONS_NEXT) {
             const bool forward=action==RECVX_OPTIONS_NEXT;
+            const bool pinned=tabs_locked();
             page_=page_<last_page()?cycle(page_,last_page(),forward):(forward?0:last_page()-1);
-            if(page_==manual_page())focus_=Focus::Pages;
             row_=first_row_=0;
+            guide_hover_=-1;
+            focus_=Focus::Pages;
+            if(pinned)enter_page();
+            frame_tabs();
         } else if(focus_==Focus::Pages) {
             if(back)return finish();
+            if(right && page_==manual_page()) {
+                enter_page();
+                return RECVX_OPTIONS_MOVE;
+            }
             if(right && (is_bag_page() || music_open())) {
                 if(music_open()) {
                     gallery_.init();
@@ -1404,13 +1428,10 @@ private:
             }
             if(up || down) {page_=cycle(page_,tab_count(),down);row_=first_row_=0;}
             else if(confirm || (right && is_travel_page())) {
-                if(page_==manual_page()) {
-                    open_chapter(size_t(guide_hover_>=0?guide_hover_:guide_first_));
-                    return RECVX_OPTIONS_ACCEPT;
-                }
                 if(!in_game_ && page_==last_page())return finish();
-                if(music_open()) {music_tools_=false;music_transport_=-1;}
-                focus_=Focus::Rows;return RECVX_OPTIONS_ACCEPT;
+                if(page_==manual_page() && guide_hover_>=0)open_chapter(size_t(guide_hover_));
+                else enter_page();
+                return RECVX_OPTIONS_ACCEPT;
             } else return RECVX_OPTIONS_STAY;
         } else {
             if(back) {focus_=Focus::Pages;return RECVX_OPTIONS_BACK;}
@@ -1479,7 +1500,7 @@ public:
         const bool pointer_invalid=(edge.moved && !pointer.moved) || GetForegroundWindow()!=window_;
         if(pointer_invalid) {
             toggle_hover_=false;
-            guide_hover_=-1;
+            tab_hover_=-1;
         }
         const float x=pointer.x,y=pointer.y;
         moved_=pointer.moved;
@@ -1525,6 +1546,7 @@ public:
             recvx_monitor_inventory_mouse(-1,-1,0,0);
         }
         recvx_monitor_options_page(nullptr,nullptr);
+        if(!visible_)tab_hover_=-1;
         if(!visible_ || !music_open() || (in_game_ && !recvx_monitor_options_active()))gallery_.leave();
         if(!visible_ && (list_drag_!=List::Saves || !recvx_monitor_typewriter_menu()))stop_drag();
         if(in_game_) {
@@ -1655,7 +1677,8 @@ public:
             if(!state_.console.has_ini() && !edits_.empty() && !message_)
                 message_=Label{L"No active INI. Launch with --config.",L"未加载配置文件，请用 --config 启动。",L"未載入設定檔，請用 --config 啟動。",L"--config で設定ファイルを指定してください。"}.get();
         } else {
-            frame_tabs();
+            const bool pinned=tabs_locked();
+            frame_tabs(!pinned);
             if(!list_bar(List::Tabs).draw(box,0xffd5b27cu))return false;
             constexpr int tab_height=tab_step-2;
             const auto tab_end=(std::min)(tab_count(),first_tab_+visible_tabs);
@@ -1666,9 +1689,12 @@ public:
                     travel_page_available() && i==travel_page()?
                         Label{L"Room travel",L"房间穿越",L"房間穿越",L"部屋移動"}.get():leave.get();
                 const int y=tab_top+int(i-first_tab_)*tab_step;
-                if(i==page_ && (!box(34,y,142,tab_height,focus_==Focus::Pages?0xff345052u:0xff233439u) ||
-                    !box(34,y,3,tab_height,gold)))return false;
-                label(name,40,y,133,tab_height,16,i==page_?gold:muted,false,true);
+                const bool active=i==page_;
+                if(active) {
+                    if(!box(34,y,142,tab_height,pinned?0xff233439u:0xff345052u) ||
+                       !box(34,y,3,tab_height,gold))return false;
+                } else if(pinned && tab_hover_==int(i) && !box(34,y,142,tab_height,0xff1c2b31u))return false;
+                label(name,40,y,133,tab_height,16,active?gold:muted,false,true);
             }
             if(page_==manual_page()) {
                 label(manual_text(0),205,89,390,36,22,gold,true,true);

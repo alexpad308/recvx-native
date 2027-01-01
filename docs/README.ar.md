@@ -8,7 +8,7 @@
 
 <div dir="rtl">
 
-**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.89 · Windows x64
+**ريزدنت إيفل كود فيرونيكا إكس** · v1.0.99 · Windows x64
 
 </div>
 
@@ -24,7 +24,7 @@
 
 </div>
 
-[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
+[تنزيل إصدار Windows](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [حزم اختيارية](https://drive.google.com/drive/folders/15ipI5XmG99OacAFIHbRZ9r5zNeRwQW2D?usp=sharing) · [دليل اللاعب ↗](https://recvx.com/?lang=ar#features)
 
 <div dir="rtl">
 
@@ -34,9 +34,9 @@
 
 <div dir="rtl">
 
-**[ملاحظات الإصدار · v1.0.89](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89)**　أصلحنا تعطل اللعبة عند عودة كريس من منطقة الدودة الرملية وتلقيه ضربة أثناء فتح الباب. يبقى منظور الكتف عند فتح الإعدادات وصححنا الضباب والإضاءة عند الانتقال وحدود عرض الأغراض المكبرة.
+**[ملاحظات الإصدار · v1.0.99](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99)**　أصلحنا توقف اللعبة عند تعديل Glock 17 بعد فتح الخزانة أو إصابة الزومبي في الماء. تعود أصوات الأعداء عند تحميل لقطة المستودع أو إعادة المحاولة. يمكن التلقيم من الخانتين الإضافيتين.
 
-يستخدم الدليل الخط المختار وأضفنا 41 محرفًا للخطوط المضمنة. تراجع حزمة النصوص الجديدة 183 مدخلًا بالصينية المبسطة والتقليدية وترجمة جملتين. قللنا العمل المتكرر في تحميل صور الحقيبة والرسم.
+استمر بالضغط على التصويب وإطلاق النار لاستئناف الرمي بعد ضربة عادية. حسّنا ظهور متفجرات C4 وضوء المسح والانفجارات خلف الزجاج وتلاشي الموسيقى عند تخطي الأبواب والتنقل في الإعدادات. انسخ ملفات الحفظ ومجلد اللقطات قبل التحديث. تعمل اللقطات القديمة. اللقطات التي تحتفظ بأصوات الأعداء من غرفة أخرى تستخدم التنسيق 3 وتتطلب الإصدار v1.0.99 أو أحدث.
 
 [ترميم ثماني لوحات لرؤساء العائلة](https://recvx.com/?lang=ar#portraits) · [الحفظ الحديث وسجل الحفظ](https://recvx.com/?lang=ar#history)
 
@@ -46,7 +46,7 @@
 
 <div dir="rtl">
 
-يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.89، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
+يوضّح هذا الدليل ما يقدّمه الإصدار v1.0.99، من الكاميرات الثابتة والتصويب من فوق الكتف إلى الحفظ بالآلة الكاتبة ولقطات دخول الغرف. الاختصارات المذكورة هي الافتراضية. إذا غيّرتها، فاتبع الإرشادات داخل اللعبة. تتناول بعض الفقرات أعداء ومشاهد من القصة.
 
 </div>
 
@@ -274,7 +274,7 @@
 
 <div dir="rtl">
 
-في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.89 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
+في طور المعركة، اقضِ على الأعداء من منظور الشخص الأول أو بمنظور الشخص الثالث الكلاسيكي أو الحديث. لكل خيار توقيت مستقل. اختيار طور المرتزقة في v1.0.99 يُصدر صوت تنبيه فقط ولا يبدأ الطور.
 
 </div>
 
@@ -410,7 +410,7 @@
 
 </div>
 
-[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.89/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
+[GitHub](https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99) · [Google Drive · EXE](https://drive.google.com/drive/folders/1WqJlzeAfcKqOY3t4hMqwEkNX3fAx7c-V) · [SHA256SUMS.txt](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/SHA256SUMS.txt) · [Verify-SHA256.cmd](https://github.com/alexpad308/recvx-native/releases/download/v1.0.99/Verify-SHA256.cmd) · [Visual C++ x64](https://aka.ms/vc14/vc_redist.x64.exe)
 
 <div dir="rtl">
 
@@ -420,7 +420,7 @@
 
 </div>
 
-[Gitee · v1.0.89](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89) · .7z.001 + .7z.002 · احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.
+[Gitee · v1.0.99](https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99) · .7z.001 + .7z.002 · احفظ الجزأين وملفّي التحقق من Gitee في مجلد واحد. شغّل Verify-SHA256.cmd وعند ظهور SHA-256 OK فك ضغط ‎.001 باستخدام 7-Zip.
 
 <div dir="rtl">
 

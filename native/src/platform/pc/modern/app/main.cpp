@@ -402,8 +402,11 @@ struct WindowState
         bool run_held=false,run_pressed=false;
         bool aiming=false,menu=false,pad_connected=false;
         unsigned keyboard_actions=0,context=0;
-        unsigned fire_weapon=0;
-        uint64_t fire_room=0;
+        struct FireHold {
+            unsigned weapon=0;
+            uint64_t room=0;
+            bool interrupted=false;
+        } fire;
         int wheel=0,map_steps=0;
     } controls;
     bool capture_pad=false,capture_ready=false,capture_literal=false;
@@ -1120,6 +1123,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
     }
     if(state && (message==WM_KILLFOCUS || (message==WM_SIZE && wp==SIZE_MINIMIZED))) {
 #ifdef RECVX_INPUT
+        state->controls.fire={};
         // A minimized window can skip all subsequent input ticks. Retire
         // the active route now without sampling hardware or advancing Pad.
         if(!state->input_trace) {
@@ -1337,6 +1341,7 @@ LRESULT CALLBACK window_proc(HWND window, UINT message, WPARAM wp, LPARAM lp)
                     state->key_blocked[key]=true;
                     state->key_pressed[key]=false;
                 }
+                state->controls.fire={};
                 state->keyboard.shoulder_view=!state->keyboard.shoulder_view;
                 state->console.changed_hotkey(state->keyboard,"gameplay.shoulder_view");
                 state->quick.hide();state->run.inspect(state->keyboard);
@@ -1576,7 +1581,7 @@ RecvxExitDecision host_exit_prompt(HWND window, WindowState &state,
             controls.pre_menu_key[key]=controls.held[key] && state.key_down[key];
         for(unsigned code=1;code<=148;++code)
             controls.pre_menu_pad[code]=controls.previous.pressure[code]!=0;
-        controls.fire_weapon=0;
+        controls.fire={};
         controls.menu=true;
     }
     auto consume = [&]() {
@@ -8670,6 +8675,7 @@ int run_original_title(HWND window, WindowState &state, RecvxDisc &disc,
             game_options.service_inventory(interactive_scan && !room_states.busy() &&
                 !recvx_monitor_options_active() && !recvx_monitor_door_active());
             const bool switched=state.quick.apply();
+            if(!interactive_scan || switched)state.controls.fire={};
             if(switched)state.run.mark(RecvxRunQuick);
             if(merc_session && !smoke)arena_menu.records.observe(state.keyboard,switched);
             if(!smoke && !demo_play && !room_states.rebuilding())state.run.inspect(state.keyboard);

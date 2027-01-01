@@ -384,6 +384,7 @@ extern "C"
     /* Initial Load/Opening reveal waits for its first completed Game frame. */
     int recvx_monitor_room_reveal_pending(void);
     uint64_t recvx_monitor_room_generation(void);
+    unsigned recvx_monitor_arrival_flags(void);
     const RecvxRoomGeometry *recvx_monitor_room_geometry(void);
     const RecvxRoomCameraView *recvx_monitor_room_camera(void);
     int recvx_monitor_sound_camera_tick(void);
@@ -618,6 +619,7 @@ extern "C"
     /* A single host sample. Only the next ordinary player scan may use it. */
     unsigned recvx_monitor_aim_weapon(void);
     unsigned recvx_monitor_raise_weapon(void);
+    int recvx_monitor_damage_fire_hold(unsigned weapon,int recovering);
     void recvx_monitor_weapon_input(unsigned fire_weapon,int swap,int reload,int scope,int zoom,int turn);
     void recvx_monitor_run_mode(int toggle,int default_run,int toggle_3d,int default_run_3d,
         int held,int pressed);

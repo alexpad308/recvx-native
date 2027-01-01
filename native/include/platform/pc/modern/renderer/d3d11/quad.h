@@ -606,6 +606,9 @@ class QuadRenderer
         // Frozen by the producer and retained with each deferred command.
         Source2DDomain source_2d_domain=Source2DDomain::OrdinaryUI;
         uint32_t model_ordinal=0;
+        // The effect camera is the same snapshot used to project the sprite.
+        bool blast=false;
+        float eye_x=0, eye_z=0;
     };
     bool begin_source_ot(const SceneProjectionSample &sample, uint64_t generation,
         uint64_t view_serial, uint64_t draw_serial,

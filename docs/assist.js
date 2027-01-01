@@ -25,28 +25,28 @@
 
   const workerURL = new URL('assist-hash.js', document.currentScript?.src || document.baseURI);
   workerURL.search = new URL(document.currentScript?.src || document.baseURI).search;
-  const exe = 'recvx-native-public-189-setup.exe';
-  const parts = ['recvx-native-public-189.7z.001', 'recvx-native-public-189.7z.002'];
+  const exe = 'recvx-native-public-199-setup.exe';
+  const parts = ['recvx-native-public-199.7z.001', 'recvx-native-public-199.7z.002'];
   const downloads = new Map([
   [
-    "recvx-native-public-189-setup.exe",
+    "recvx-native-public-199-setup.exe",
     [
-      187197651,
-      "629a8a8eaeccd1a47cbf78dfaf674c5720627a3e75cb4c5a717f1e6947a959f6"
+      187425586,
+      "9201d49f9eda0d7aa74c911f115005594965bb6fa05578000db5422a0904709f"
     ]
   ],
   [
-    "recvx-native-public-189.7z.001",
+    "recvx-native-public-199.7z.001",
     [
       94208000,
-      "5b650a141b98af51992a3bf888cb5ea8f623db50cdc3de217ec3d8ef0bc3b431"
+      "ec89c781cc4f83765c94dbaf7e3569dbcc53ab24d5e40d6d468848215d73fdfb"
     ]
   ],
   [
-    "recvx-native-public-189.7z.002",
+    "recvx-native-public-199.7z.002",
     [
-      92989821,
-      "6bc25e55bd152c5558062b8c927ace0dfc1961b533e98d5d6f05d8b9d20b664d"
+      93217756,
+      "0c8847704e8acfd6d02fb36e5d15664d55cec94038614f54ef91fa5a9f269764"
     ]
   ],
   [
@@ -362,7 +362,7 @@
       const url = URL.createObjectURL(new Blob(['\ufeff', contents], {type: 'text/plain;charset=utf-8'}));
       const a = node('a');
       a.href = url;
-      a.download = 'recvx-1.0.89-' + lang + '.txt';
+      a.download = 'recvx-1.0.99-' + lang + '.txt';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }));
@@ -390,10 +390,10 @@
       note.textContent = lines.join(' ');
       note.hidden = !lines.length;
       feedback.textContent = '';
-      const downloadURL = split ? 'https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.89' : state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
-        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.89';
+      const downloadURL = split ? 'https://gitee.com/Alexpad/recvx-native/releases/tag/v1.0.99' : state.mirror === 'Google Drive' ? document.querySelector('#drive a').href
+        : 'https://github.com/alexpad308/recvx-native/releases/tag/v1.0.99';
       const drive = document.querySelector('#packs a[href*="drive.google.com"]')?.href;
-      contents = ['RECVX Native v1.0.89 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
+      contents = ['RECVX Native v1.0.99 · ' + t[0], shared.system, '', source.value + ' · ' + amount.textContent,
         downloadURL, ...(zips.length && drive ? [drive] : []), '', ...files, 'SHA256SUMS.txt', 'Verify-SHA256.cmd',
         '', ...lines, ...imageNames, ...(dc.some(box => box.checked) ? [shared.a2] : []),
         '', shared.install, '1. ' + shared.s1, '2. ' + shared.s2, '3. ' + shared.s3,
